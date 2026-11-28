@@ -1203,7 +1203,7 @@ function waveD(k, t, x0 = -400, x1 = 1480, base0 = 1036) {
 function render(t) {
   // sea
   waves.forEach((w, k) => w.setAttribute('d', waveD(k, t)));
-  clouds.forEach((c, k) => { c.setAttribute('cx', ((k * 430 + t * (6 + k * 2) * (k % 2 ? 1 : -1)) % 3200 + 3200) % 3200 - 1060);   // wraps only far off screen (no popping clouds) c.setAttribute('cy', 180 + k * 95); });
+  clouds.forEach((c, k) => { c.setAttribute('cx', ((k * 430 + t * (6 + k * 2) * (k % 2 ? 1 : -1)) % 3200 + 3200) % 3200 - 1060); /* wraps only far off screen (no popping clouds) */ c.setAttribute('cy', 180 + k * 95); });
   glints.forEach((g, k) => { const y = 1050 + k * 22, a = .5 + .5 * Math.sin(t * 3 + k * 1.7); g.setAttribute('cx', 760 + Math.sin(k * 2.3 + t * .8) * (30 + k * 8)); g.setAttribute('cy', y); g.setAttribute('rx', 20 + k * 6); g.setAttribute('opacity', a.toFixed(2)); });
   fogs.forEach((f, k) => { f.setAttribute('cx', 540 + Math.sin(t * .07 + k * 1.9) * 300); f.setAttribute('cy', 1000 + k * 120); });
   const bob = Math.sin(t * .9) * 6, roll = SH.roll + Math.sin(t * .7) * 2.4 + Math.sin(t * 1.9) * .6;
