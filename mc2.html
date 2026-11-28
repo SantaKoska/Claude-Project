@@ -8,13 +8,13 @@
 <script id="config" type="application/json">
 {
  "title": "The Mary Celeste · Part 2/3",
- "voice": "audio/mc2.mp3",
+ "voice": "audio/mc2v2.wav",
  "voiceTempo": 1.0,
  "timing": {
-  "phraseGap": 0.26,
-  "sentenceGap": 0.55,
-  "head": 0.6,
-  "tail": 3.4
+  "phraseGap": 10,
+  "sentenceGap": 10,
+  "head": 0.4,
+  "tail": 4.0
  },
  "music": {
   "style": "dark",
@@ -31,11 +31,19 @@
  },
  "sentences": [
   {
+   "scene": "hook",
+   "phrases": [
+    "ആയിരത്തി എഴുനൂറ് വീപ്പ മദ്യം.",
+    "പത്ത് പേർ.",
+    "പിന്നെ, ഒരു വാളിൽ ഒരു കറ."
+   ]
+  },
+  {
    "scene": "recap",
    "phrases": [
     "കഴിഞ്ഞ ഭാഗത്ത്:",
     "കടലിനു നടുവിൽ,",
-    "പത്ത് പേരും അപ്രത്യക്ഷമായ ഒരു കപ്പൽ."
+    "ആളില്ലാതെ ഒഴുകിയ മേരി സെലസ്റ്റ്."
    ]
   },
   {
@@ -55,7 +63,7 @@
    "phrases": [
     "താഴെ,",
     "ചരക്കറയിൽ,",
-    "ആയിരത്തി എഴുനൂറ് വീപ്പ മദ്യം.",
+    "മദ്യവീപ്പകൾ.",
     "അടിയിൽ,",
     "മൂന്നര അടി വെള്ളം."
    ]
@@ -63,12 +71,10 @@
   {
    "scene": "gib",
    "phrases": [
-    "കപ്പൽ ജിബ്രാൾട്ടറിൽ എത്തി.",
-    "അവിടെ,",
+    "കപ്പൽ ജിബ്രാൾട്ടറിൽ എത്തിയപ്പോൾ,",
     "അന്വേഷണ ഉദ്യോഗസ്ഥൻ ഒരു ഭയങ്കര സംശയം ഉയർത്തി.",
     "കൊലപാതകം."
-   ],
-   "holdAfter": 0.7
+   ]
   },
   {
    "scene": "stain",
@@ -84,22 +90,20 @@
     "പരിശോധിച്ചു.",
     "ഫലം വന്നു...",
     "അത്, രക്തമല്ല."
-   ],
-   "holdAfter": 1.2
+   ]
   },
   {
    "scene": "ten",
    "phrases": [
     "കൊലപാതകമല്ലെങ്കിൽ,",
-    "ആ പത്ത് പേർ,",
+    "ആ പത്ത് പേർ",
     "എങ്ങോട്ട് പോയി?"
-   ],
-   "holdAfter": 0.9
+   ]
   },
   {
    "scene": "doctor",
    "phrases": [
-    "പന്ത്രണ്ട് വർഷം കഴിഞ്ഞ്, ഒരു യുവ ഡോക്ടർ, ഈ കപ്പലിനെക്കുറിച്ച് ഒരു കഥയെഴുതി.",
+    "പന്ത്രണ്ട് വർഷം കഴിഞ്ഞ്, ഒരു യുവ ഡോക്ടർ ഈ കപ്പലിനെക്കുറിച്ച് ഒരു കഥയെഴുതി.",
     "ആ കഥ, ലോകം വിശ്വസിച്ചു."
    ]
   }
@@ -1006,17 +1010,21 @@ const DAYS = { ta: 1e9, list: ['25 NOV'] };
 const front = $('front'), endG = $('end');
 const ROW = { u: 0, on: 0 };
 const scenes = {
-  recap(si) {
-    // frame 0: the ghost ship in a pale dusk, the part title; "previously"
-    tl.set(skyHook, { opacity: 1 }, 0); tl.to(skyHook, { opacity: 0, duration: 3.2, ease: 'power1.in' }, 1.2);
-    tl.set(SH, { x: 560, y: 1036, s: .62, roll: 0 }, 0); tl.to(SH, { x: 600, s: .8, duration: sEnd(si), ease: 'none' }, 0);
-    camSet(0, { s: 1, x: 0, y: 0 }); camTo(0, { s: 1.08, y: -30 }, sEnd(si), 'none');
+  hook(si) {
+    // frame 0: the numbers over the ghost ship at pale dusk (series look), then the recap continues on the same shot
+    tl.set(skyHook, { opacity: 1 }, 0); tl.to(skyHook, { opacity: 0, duration: 4, ease: 'power1.in' }, 1.6);
+    tl.set(SH, { x: 560, y: 1036, s: .6, roll: 0 }, 0); tl.to(SH, { x: 600, s: .82, duration: sEnd(si + 1), ease: 'none' }, 0);
+    camSet(0, { s: 1, x: 0, y: 0 }); camTo(0, { s: 1.1, y: -30 }, sEnd(si + 1), 'none');
     const H = el('g', {}, front);
-    text(H, 540, 300, 'ഇരുട്ടിലെ കഥകൾ · 1', 40, '#F2EEE6', 'middle', { opacity: .9 });
-    fitW(text(H, 540, 420, 'ആരും തിരിച്ചുവന്നില്ല', 104, '#FFFFFF', 'middle', { stroke: '#05070C', 'stroke-width': 10, 'paint-order': 'stroke' }), 860);
-    text(H, 540, 530, 'THE MARY CELESTE · PART 2/3', 34, '#F2EEE6', 'middle', { 'letter-spacing': 6 });
-    tl.to(H, { opacity: 0, duration: .6 }, pS(si, 2) + .4);
-    sfx('wave', .2, .8); sfx('creak', 1.4, .8); sfx('wave', 3.2, .6);
+    text(H, 540, 280, 'ഇരുട്ടിലെ കഥകൾ · 1 · PART 2/3', 34, '#F2EEE6', 'middle', { opacity: .9 });
+    const l1 = text(H, 540, 410, '1,700 വീപ്പ', 120, '#FFFFFF', 'middle', { stroke: '#05070C', 'stroke-width': 10, 'paint-order': 'stroke' });
+    const l2 = text(H, 540, 545, '10 പേർ', 96, C.amber, 'middle', { stroke: '#05070C', 'stroke-width': 8, 'paint-order': 'stroke' }); tl.set(l2, { opacity: 0 }, 0); tl.to(l2, { opacity: 1, duration: .3 }, pS(si, 1));
+    const l3 = text(H, 540, 660, 'ഒരു വാളിൽ ഒരു കറ', 66, C.red, 'middle', { stroke: '#05070C', 'stroke-width': 8, 'paint-order': 'stroke' }); tl.set(l3, { opacity: 0 }, 0); tl.to(l3, { opacity: 1, duration: .3 }, pS(si, 2) + .3); sfx('sting', pS(si, 2) + .3, .7);
+    tl.to(H, { opacity: 0, duration: .5 }, sEnd(si) - .3);
+    sfx('wave', .2, .8); sfx('creak', 1.4, .8);
+  },
+  recap(si) {
+    const r = stamp(front, 540, 340, 'PREVIOUSLY', 34, sStart(si) + .1); tl.to(r, { opacity: 0, duration: .3 }, sEnd(si) - .3); sfx('wave', sStart(si) + .5, .6);
   },
   log(si) {
     const t0 = sStart(si) - .1; dip(t0, .6); tl.set(sea, { opacity: 0 }, t0); showSet(desk, t0, pS(si, 2) - .05); camSet(t0, { s: 1.9, x: -199, y: 51 });
@@ -1049,9 +1057,9 @@ const scenes = {
     tl.to(gibMask, { attr: { 'stroke-dashoffset': -gibLen }, duration: 1.2, ease: 'power1.inOut' }, t0 + .2);
     tl.to(gibDot, { opacity: 1, duration: .3 }, t0 + 1.3); tl.to(gibLbl, { opacity: 1, duration: .3 }, t0 + 1.3); sfx('pop', t0 + 1.3, .5);
     const tc = pS(si, 1) - .05; dip(tc, .5); tl.set(mapS, { opacity: 0 }, tc); showSet(court, tc, null); camSet(tc, { s: 1, x: 0, y: 0 }); camTo(tc, { s: 1.08 }, sEnd(si) - tc, 'none');
-    const g = stamp(front, 540, 330, 'GIBRALTAR · DECEMBER 1872', 36, tc + .3); tl.to(g, { opacity: 0, duration: .3 }, pS(si, 3) - .2);
-    tl.set(murder, { opacity: 0 }, 0); tl.fromTo(murder, { opacity: 0, scale: 1.6, transformOrigin: '540px 600px' }, { opacity: 1, scale: 1, duration: .3, ease: 'power3.out', immediateRender: false }, pS(si, 3));
-    sfx('sting', pS(si, 3), 1); sfx('dip', pE(si, 3) + .1, 1, { dur: 1 }); sfx('heartbeat', pE(si, 3) + .2, .8);
+    const g = stamp(front, 540, 330, 'GIBRALTAR · DECEMBER 1872', 36, tc + .3); tl.to(g, { opacity: 0, duration: .3 }, pS(si, 2) - .2);
+    tl.set(murder, { opacity: 0 }, 0); tl.fromTo(murder, { opacity: 0, scale: 1.6, transformOrigin: '540px 600px' }, { opacity: 1, scale: 1, duration: .3, ease: 'power3.out', immediateRender: false }, pS(si, 2));
+    sfx('sting', pS(si, 2), 1); sfx('heartbeat', pE(si, 2) + .2, .8);
   },
   stain(si) {
     const t0 = sStart(si) - .1; dip(t0, .5); tl.set(court, { opacity: 0 }, t0); showSet(stainS, t0, pS(si, 2) - .05); camSet(t0, { s: 1.15, x: 0, y: 0 });

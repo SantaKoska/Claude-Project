@@ -42,6 +42,31 @@
 പന്ത്രണ്ട് വർഷം കഴിഞ്ഞ്, ഒരു യുവ ഡോക്ടർ, ഈ കപ്പലിനെക്കുറിച്ച് ഒരു കഥയെഴുതി. ആ കഥ, ലോകം വിശ്വസിച്ചു.
 ```
 
+## Part 2 v2 (28 Nov 2026, growth checklist; narrated with OmniVoice in one take cloned from our Part 2 narration)
+
+Hook check (virality/hookscore.py): "The court said murder. The lab said: not blood." 52 · "1,700 barrels. 10 people gone. One stain on a sword." 51 · "Ten days drifting. Ten people gone. The court said murder." 51. Chosen: the number-first line (our winners' pattern), which keeps the "not blood" twist for later.
+Title (yt-package): "Mary Celeste: a stain on a sword | Part 2" · cover "MURDER? NOT BLOOD." 85 words.
+
+```
+ആയിരത്തി എഴുനൂറ് വീപ്പ മദ്യം. പത്ത് പേർ. പിന്നെ, ഒരു വാളിൽ ഒരു കറ.
+
+കഴിഞ്ഞ ഭാഗത്ത്: കടലിനു നടുവിൽ, ആളില്ലാതെ ഒഴുകിയ മേരി സെലസ്റ്റ്.
+
+ലോഗ്ബുക്കിലെ അവസാന വരി, നവംബർ ഇരുപത്തിയഞ്ച്. അസോർസ് ദ്വീപുകൾക്കടുത്ത്. പ്രത്യേകിച്ച് ഒന്നുമില്ല. പക്ഷേ, കപ്പൽ കണ്ടെത്തിയത്, പത്ത് ദിവസം കഴിഞ്ഞ്.
+
+താഴെ, ചരക്കറയിൽ, മദ്യവീപ്പകൾ. അടിയിൽ, മൂന്നര അടി വെള്ളം.
+
+കപ്പൽ ജിബ്രാൾട്ടറിൽ എത്തിയപ്പോൾ, അന്വേഷണ ഉദ്യോഗസ്ഥൻ ഒരു ഭയങ്കര സംശയം ഉയർത്തി. കൊലപാതകം.
+
+ഡെക്കിൽ, ചുവന്ന പാടുകൾ. താഴെ ഒരു വാളിൽ, രക്തം പോലൊരു കറ.
+
+പരിശോധിച്ചു. ഫലം വന്നു... അത്, രക്തമല്ല.
+
+കൊലപാതകമല്ലെങ്കിൽ, ആ പത്ത് പേർ എങ്ങോട്ട് പോയി?
+
+പന്ത്രണ്ട് വർഷം കഴിഞ്ഞ്, ഒരു യുവ ഡോക്ടർ ഈ കപ്പലിനെക്കുറിച്ച് ഒരു കഥയെഴുതി. ആ കഥ, ലോകം വിശ്വസിച്ചു.
+```
+
 ## Part 3: the doctor (v2, 28 Nov 2026, growth checklist applied)
 
 Hook check (virality/hookscore.py, English proxies): "10 people vanished. 150 years later, still no answer" 66 (top) · "The man who invented Sherlock Holmes could not solve this ship" 54 · "A 24-year-old doctor's story fooled the world for 140 years" 50.6 · "Sherlock Holmes's creator made this mystery famous" 43. So Part 3 now opens on the number line (the series' own winning pattern: a number in frame 1 + a question everyone has), then recaps.
