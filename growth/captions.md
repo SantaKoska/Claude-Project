@@ -435,3 +435,30 @@ Mary Celeste, ghost ship, Arthur Conan Doyle, J. Habakuk Jephson's Statement, un
 Sources: Wikipedia, American Heritage, History Today, Royal Museums Greenwich.
 
 Link to Parts 1 and 2 (Instagram linked reels; YouTube related video).
+
+## 31. Split series EP 3: a ₹50 Kerala lottery ticket, split open (post 7:30 PM)
+
+Packaging from the growth checklist: hook "A ₹50 lottery ticket. ₹1 crore prize. But where does your ₹50 actually go?" (hookscore 82.3 STRONG), `yt-package` 100/100.
+
+- YouTube title: `Kerala lottery ticket: where your ₹50 goes | Split EP3`
+- Cover text: `₹14 TAX. ₹2 PROFIT.`
+- Instagram caption (English hook + Malayalam line + keywords, no calls to action):
+  ```
+  A ₹50 lottery ticket. ₹1 crore prize. Where does your ₹50 really go? 🎟️
+  ₹50 ടിക്കറ്റിൽ നികുതി ₹14, ലോട്ടറി വകുപ്പിന്റെ ലാഭം ₹2 മാത്രം.
+
+  GST 40% is inside the price: about ₹14. The man who sells it keeps about ₹7. About ₹27 goes to prizes, agents and printing. The department's own profit: about ₹2 a ticket. One Samrudhi draw sells over 1 crore tickets, for one first prize.
+
+  ഒരു രൂപയുടെ കണക്ക് · EP 3
+  Kerala lottery ticket price breakup, lottery GST 40%, lottery seller commission, Malayalam money explainer. Example, approximate figures.
+
+  #KeralaLottery #LotteryTicket #OruRupayudeKanakku #Malayalam #Kerala
+  ```
+- Exactly 5 hashtags, one job each: `#KeralaLottery #LotteryTicket #OruRupayudeKanakku #Malayalam #Kerala` (topic, second topic term, series, language, place)
+- YouTube Shorts title: `Kerala lottery ticket: where your ₹50 goes | Split EP3 #Shorts`
+
+### YouTube description
+Where does your ₹50 for a Kerala lottery ticket go? One example, a regular ₹50 daily ticket: GST at 40% is inside the price (₹50 × 40/140 ≈ ₹14.29). The seller keeps about ₹7 (₹7.35 reported in 2025 before the GST hike, less the later 1-point cut in agent discount). About ₹27 goes to prizes, agents and printing. The Lotteries Department's own profit is about ₹2 a ticket (the finance minister put it at 3-5% of revenue), so the tax is about seven times the profit. One Samrudhi draw sells about 1.08 crore tickets a week, for one ₹1 crore first prize. For a seller to make ₹700 a day at ₹7 a ticket: about 100 tickets (our example, not any seller's income). Approximate figures from news reports, Nov 2026.
+₹50 ലോട്ടറി ടിക്കറ്റിന്റെ കണക്ക്: നികുതി ₹14, ലാഭം ₹2.
+Photo: "Lottery seller in Mattancherry, Fort Kochi", SerChevalerie, CC BY-SA 4.0, Wikimedia Commons.
+Sources: Onmanorama, Kerala Kaumudi, Dhanam, South India Pulse, Asianet Newsable, ETV Bharat (links in growth/split_03_lottery_script.md).
