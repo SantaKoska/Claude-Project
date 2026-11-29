@@ -1,0 +1,16 @@
+{
+ "ep": 7,
+ "of": 14,
+ "district": "Ernakulam",
+ "next": "Thrissur",
+ "nextDir": "north",
+ "start": {"name": "Neriamangalam", "short": "NERIAMANGALAM", "lat": 10.0507, "lon": 76.7826},
+ "stops": [
+  {"n": 1, "name": "Thattekkad", "card": "THATTEKKAD BIRD SANCTUARY", "line": "Kerala's first bird sanctuary · named after Salim Ali", "chip": "KERALA'S FIRST BIRD SANCTUARY", "lat": 10.1257, "lon": 76.6942, "legs": [{"mode": "taxi"}], "photos": "Thattekad bird sanctuary"},
+  {"n": 2, "name": "Hill Palace", "card": "HILL PALACE, TRIPUNITHURA", "line": "Palace of the Kochi kings · now a museum", "chip": "1865 · KERALA'S LARGEST ARCHAEOLOGICAL MUSEUM", "lat": 9.9524, "lon": 76.3640, "legs": [{"mode": "bus"}], "photos": "Hill Palace Tripunithura"},
+  {"n": 3, "name": "Mattancherry", "card": "MATTANCHERRY", "line": "The Dutch Palace the Portuguese built · Ramayana murals", "chip": "RAMAYANA MURALS · SYNAGOGUE 1568", "lat": 9.9583, "lon": 76.2594, "legs": [{"mode": "taxi"}], "photos": "Mattancherry Palace"},
+  {"n": 4, "name": "Fort Kochi", "card": "FORT KOCHI", "line": "Chinese fishing nets leaning over the sea", "chip": "CHEENA VALA · BEST AT SUNSET", "lat": 9.9680, "lon": 76.2425, "legs": [{"mode": "auto"}], "photos": "Chinese fishing nets Fort Kochi"},
+  {"n": 5, "name": "Cherai", "card": "CHERAI BEACH", "line": "The sea on one side, the backwater on the other", "chip": "SEA + BACKWATER · DOLPHINS SOMETIMES", "lat": 10.1416, "lon": 76.1780, "legs": [{"mode": "bus"}], "photos": "Cherai beach"}
+ ],
+ "nextPoint": {"lat": 10.1890, "lon": 76.1985}
+}
