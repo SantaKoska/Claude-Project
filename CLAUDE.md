@@ -18,9 +18,10 @@ Second exception: the **split series** ("ഒരു രൂപയുടെ കണ�
 
 Run the growth checklist in `growth/growth_playbook.md` for every video: topic gate, 3 hooks scored with the `virality` skill (hookscore) and judged against our own winners (Doomsday ~36k, gold ~32k, tea 6k likes in a day), `yt-package` title + cover lint, ig-caption rules with exactly 5 hashtags by job, the best voice and a series-fitting sound mix ("audio skills"), and a 24 h / 7 d stats entry plus `yt-retention` after posting.
 
-## Workflow (owner, 28 Nov 2026)
+## Workflow (owner, 29 Nov 2026)
 
-Script first; once the owner says "approve", do everything in one go: generate the narration with **OmniVoice** (male, low pitch; setup in the session scratchpad, model k2-fsa/OmniVoice, Malayalam `language='ml'`, **the whole script in ONE continuous take** cloned from our own earlier narration as the reference (ref_audio + its exact ref_text), `num_step=64`; then sync **without re-cutting the audio** (`phraseGap`/`sentenceGap` 10, no `holdAfter`): the owner rejected every cut-and-join version as words "stacking". The video follows the voice; the voice is never re-timed), sync it, build, check frames and shake (stride check), render, verify and deliver. The owner no longer records ElevenLabs voices (from Mary Celeste Part 3 onwards).
+Script first. The owner generates the narration in **ElevenLabs** (Adam-style male narrator, as for Parts 1-2) and sends the MP3; once it arrives, do everything in one go: sync **without re-cutting the audio** (`phraseGap`/`sentenceGap` 10, no `holdAfter`; the video follows the voice, the voice is never re-timed), build, check frames and shake (stride check), render, verify and deliver. Check every phrase's synced duration against its text length (~15-20 chars/s) and fix mis-assigned islands by hand.
+OmniVoice (k2-fsa, one take, cloned) was tried on 28-29 Nov and rejected: flat, no pauses at full stops, artificial next to ElevenLabs. Don't use it for narration again unless the owner asks.
 
 ## Quality bar (owner, 19 Nov 2026)
 
