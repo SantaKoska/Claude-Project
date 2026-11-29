@@ -380,12 +380,27 @@ Sources: Onmanorama (ticket rates, entertainment tax), The News Minute (revenue 
 
 ## 28. Kerala Yatra EP 6/14: Idukki (series, Malayalam narrator, post 1:00 PM)
 
-### Short versions (100 characters max, emoji counts as 2)
-- Instagram: `Kerala Yatra EP 6/14: Idukki 🗺️ 5 സ്ഥലങ്ങൾ, എങ്ങനെ പോകാം #KeralaYatra #Idukki`
-- YouTube Shorts title: `Idukki top 5 places | Kerala Yatra EP 6 🗺️ ഇടുക്കി #KeralaYatra #Shorts`
+**v2 (29 Nov 2026, growth checklist):** hook "5 places in Idukki in one day. Here's the exact route." (hookscore 50.6; the 81.6 version ended "Which one would you pick first?", an engagement ask, so not used: no calls to action). Title `yt-package` 100/100.
+
+- YouTube Shorts title: `Idukki trip: Vagamon to Munnar in one day | Kerala Yatra EP6 #Shorts`
+- Cover text: `TIGERS · DAM · TEA`
+- Instagram caption:
+  ```
+  5 places in Idukki in one day. Here's the exact route. 🗺️
+  വാഗമൺ മുതൽ മൂന്നാർ വരെ, ഒരു ദിവസം, അഞ്ച് സ്ഥലങ്ങൾ.
+
+  Vagamon meadows → Thekkady boat ride → Idukki Arch Dam → Munnar tea gardens → Eravikulam (Nilgiri tahr). About 230 km. Eravikulam is closed in February and March for the calving season.
+
+  Kerala Yatra EP 6/14 · Next: Ernakulam
+  Idukki tourist places, Idukki one day trip, Munnar Vagamon Thekkady route, Kerala travel in Malayalam.
+  Map: EOX Sentinel-2, NASA, © OpenStreetMap. Photos: Wikimedia Commons (credits on YouTube).
+
+  #Idukki #Munnar #KeralaYatra #KeralaTourism #Malayalam
+  ```
+- Exactly 5 hashtags, one job each: `#Idukki #Munnar #KeralaYatra #KeralaTourism #Malayalam` (topic, best-known place people search, series, niche, language)
 
 ### YouTube description
-Kerala Yatra, episode 6 of 14: a one-day route through Idukki, the land of hills and mist, continuing from Illikkal Kallu. Vagamon (meadows and a pine forest, about 1,100 m; 20 min by taxi) -> Thekkady (Periyar Tiger Reserve; boat ride on the lake, elephants and gaur on the banks) -> Idukki Arch Dam (a 168 m arch between the Kuravan and Kurathi hills) -> Munnar (tea gardens as far as the eye can see) -> Eravikulam National Park (home of the endangered Nilgiri tahr; closed in February and March for the calving season). About 230 km in a day. Next episode: Ernakulam.
+5 places in Idukki in one day, here's the exact route. Kerala Yatra, episode 6 of 14: a one-day route through Idukki, the land of hills and mist, continuing from Illikkal Kallu. Vagamon (meadows and a pine forest, about 1,100 m; 20 min by taxi) -> Thekkady (Periyar Tiger Reserve; boat ride on the lake, elephants and gaur on the banks) -> Idukki Arch Dam (a 168 m arch between the Kuravan and Kurathi hills) -> Munnar (tea gardens as far as the eye can see) -> Eravikulam National Park (home of the endangered Nilgiri tahr; closed in February and March for the calving season). About 230 km in a day. Next episode: Ernakulam.
 ഇടുക്കിയിലെ അഞ്ച് സ്ഥലങ്ങൾ, എങ്ങനെ പോകാം, എന്ത് കാണാം.
 
 Map: Sentinel-2 cloudless 2016 by EOX IT Services GmbH (CC BY 4.0, contains modified Copernicus Sentinel data 2016); NASA Blue Marble (public domain); routes © OpenStreetMap contributors via OSRM; boundaries: datameet.
