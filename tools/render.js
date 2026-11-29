@@ -1,9 +1,8 @@
 // Render every frame at 30 fps with Playwright and encode H.264 (yuv420p).
 // Usage: node tools/render.js [page.html] [fps] [workers]
 const { chromium } = require('playwright');
-// Force a full re-raster before every capture: Chromium can skip repainting part of a big filtered SVG
-// after a seek, leaving a stale patch of an earlier scene in the frame (seen in Mary Celeste P2, 29 Nov 2026).
-const REPAINT = () => document.querySelectorAll('svg').forEach(s => { if (!s.parentNode.closest('svg')) s.style.transform = s.style.transform ? '' : 'translateZ(0)'; });
+// Raster on the CPU (--disable-gpu-rasterization): GPU raster under SwiftShader left unfinished or stale
+// tiles in ~1 of 3 frames (black boxes, patches of earlier scenes). WebGL still works. Found 29 Nov 2026.
 const path = require('path'), fs = require('fs');
 const { spawnSync } = require('child_process');
 const ROOT = path.resolve(__dirname, '..');
@@ -17,7 +16,7 @@ const FR = path.join(BUILD, 'frames');
   // RESUME=1 keeps frames already on disk (e.g. after a timeout) and renders only the missing ones
   if (!process.env.RESUME) fs.rmSync(FR, { recursive: true, force: true });
   fs.mkdirSync(FR, { recursive: true });
-  const browser = await chromium.launch({ args: ['--allow-file-access-from-files', '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
+  const browser = await chromium.launch({ args: ['--allow-file-access-from-files', '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--disable-gpu-rasterization', '--disable-zero-copy', '--run-all-compositor-stages-before-draw'] });
   const open = async () => {
     const p = await browser.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: 1 });
     p.on('pageerror', e => { console.error('[pageerror]', e.message); process.exit(1); });
@@ -36,9 +35,9 @@ const FR = path.join(BUILD, 'frames');
   await Promise.all(pages.map(async (p, w) => {
     for (let f = w; f < N; f += WORKERS) {
       const fp = path.join(FR, `f${String(f).padStart(5, '0')}.jpg`);
+      if (process.env.ONLY && (f < +process.env.ONLY.split('-')[0] || f > +process.env.ONLY.split('-')[1])) continue;
       if (process.env.RESUME && fs.existsSync(fp) && fs.statSync(fp).size > 0) { done++; continue; }
       await p.evaluate(t => window.seek(t), f / FPS);
-      await p.evaluate(REPAINT);
       await p.screenshot({ path: path.join(FR, `f${String(f).padStart(5, '0')}.jpg`), type: 'jpeg', quality: 95, timeout: 180000 });
       if (++done % 100 === 0) console.log(`  ${done}/${N}  ${((Date.now() - t0) / 1000).toFixed(0)}s`);
     }
@@ -49,4 +48,5 @@ const FR = path.join(BUILD, 'frames');
     path.join(BUILD, 'video.mp4')], { stdio: 'inherit' });
   if (r.status) process.exit(r.status);
   console.log('video -> build/video.mp4');
+  spawnSync('python3', [path.join(__dirname, 'glitchscan.py'), FR], { stdio: 'inherit' });  // stale-tile check
 })();
