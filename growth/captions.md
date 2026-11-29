@@ -401,7 +401,7 @@ Instagram post body line: `Map: EOX Sentinel-2, NASA, © OpenStreetMap. Photos: 
 
 ## 29. Mystery S1 · The Mary Celeste, Part 2/3 (series "ഇരുട്ടിലെ കഥകൾ", post 9:00 PM)
 
-**v2 (28 Nov 2026): new number-first hook, one-take OmniVoice narration.** Packaging from the growth checklist (`yt-package` lint 98/100, cover "MURDER? NOT BLOOD.").
+**v2 (29 Nov 2026): new number-first hook, ElevenLabs narration (Roger).** Packaging from the growth checklist (`yt-package` lint 98/100, cover "MURDER? NOT BLOOD.").
 
 - YouTube title: `Mary Celeste: a stain on a sword | Part 2`
 - Cover text: `MURDER? NOT BLOOD.`
