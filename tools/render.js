@@ -1,6 +1,9 @@
 // Render every frame at 30 fps with Playwright and encode H.264 (yuv420p).
 // Usage: node tools/render.js [page.html] [fps] [workers]
 const { chromium } = require('playwright');
+// Force a full re-raster before every capture: Chromium can skip repainting part of a big filtered SVG
+// after a seek, leaving a stale patch of an earlier scene in the frame (seen in Mary Celeste P2, 29 Nov 2026).
+const REPAINT = () => document.querySelectorAll('svg').forEach(s => { if (!s.parentNode.closest('svg')) s.style.transform = s.style.transform ? '' : 'translateZ(0)'; });
 const path = require('path'), fs = require('fs');
 const { spawnSync } = require('child_process');
 const ROOT = path.resolve(__dirname, '..');
@@ -35,6 +38,7 @@ const FR = path.join(BUILD, 'frames');
       const fp = path.join(FR, `f${String(f).padStart(5, '0')}.jpg`);
       if (process.env.RESUME && fs.existsSync(fp) && fs.statSync(fp).size > 0) { done++; continue; }
       await p.evaluate(t => window.seek(t), f / FPS);
+      await p.evaluate(REPAINT);
       await p.screenshot({ path: path.join(FR, `f${String(f).padStart(5, '0')}.jpg`), type: 'jpeg', quality: 95, timeout: 180000 });
       if (++done % 100 === 0) console.log(`  ${done}/${N}  ${((Date.now() - t0) / 1000).toFixed(0)}s`);
     }
