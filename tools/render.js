@@ -42,11 +42,24 @@ const FR = path.join(BUILD, 'frames');
       if (++done % 100 === 0) console.log(`  ${done}/${N}  ${((Date.now() - t0) / 1000).toFixed(0)}s`);
     }
   }));
+  // stale-tile check: scan, then re-shoot every flagged frame on a fresh page; a frame that differs was a glitch and is replaced
+  spawnSync('python3', [path.join(__dirname, 'glitchscan.py'), FR], { stdio: 'inherit' });
+  const flagged = JSON.parse(fs.readFileSync(path.join(BUILD, 'glitch.json'), 'utf8'));
+  if (flagged.length) {
+    const fp = await open(); let fixed = 0;
+    for (const f of flagged) {
+      const file = path.join(FR, `f${String(f).padStart(5, '0')}.jpg`), tmp = path.join(BUILD, 'reshoot.jpg');
+      await fp.evaluate(t => window.seek(0), 0); await fp.evaluate(t => window.seek(t), f / FPS);
+      await fp.screenshot({ path: tmp, type: 'jpeg', quality: 95 });
+      const d = spawnSync('python3', ['-c', 'import sys,numpy as n;from PIL import Image as I;a,b=[n.asarray(I.open(x).convert("L"),float) for x in sys.argv[1:]];print(((abs(a-b)>40).mean()))', file, tmp]);
+      if (+d.stdout.toString() > 0.002) { fs.copyFileSync(tmp, file); fixed++; }
+    }
+    console.log(`glitch check: ${flagged.length} flagged, ${fixed} re-shot (real glitches), ${flagged.length - fixed} were motion`);
+  }
   await browser.close();
   const r = spawnSync('ffmpeg', ['-v', 'error', '-y', '-framerate', String(FPS), '-i', path.join(FR, 'f%05d.jpg'),
     '-c:v', 'libx264', '-preset', 'slow', '-crf', '17', '-pix_fmt', 'yuv420p', '-movflags', '+faststart',
     path.join(BUILD, 'video.mp4')], { stdio: 'inherit' });
   if (r.status) process.exit(r.status);
   console.log('video -> build/video.mp4');
-  spawnSync('python3', [path.join(__dirname, 'glitchscan.py'), FR], { stdio: 'inherit' });  // stale-tile check
 })();

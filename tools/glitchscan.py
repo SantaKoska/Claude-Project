@@ -16,6 +16,8 @@ for i in range(1, len(fr) - 1):
     m = (np.minimum(dp, dn) > TH) & (pn < TH / 3)
     if m.sum() >= 2: bad.append((i, int(m.sum())))
     prev, cur = cur, nxt
+import json, os
+json.dump([i for i, n in bad], open(os.path.join(sys.argv[1], '..', 'glitch.json'), 'w'))
 print(f'{len(fr)} frames, {len(bad)} flagged')
 for i, n in bad[:60]: print(f'  frame {i} ({i/30:.2f}s) blocks {n}')
 sys.exit(1 if bad else 0)

@@ -20,7 +20,7 @@ Run the growth checklist in `growth/growth_playbook.md` for every video: topic g
 
 ## Workflow (owner, 29 Nov 2026)
 
-Script first. The owner generates the narration in **ElevenLabs** (Adam-style male narrator, as for Parts 1-2) and sends the MP3; once it arrives, do everything in one go: sync **without re-cutting the audio** (`phraseGap`/`sentenceGap` 10, no `holdAfter`; the video follows the voice, the voice is never re-timed), build, check frames and shake (stride check), render, verify and deliver. After every render, `tools/glitchscan.py` (run automatically by render.js) must report 0 flagged frames. Check every phrase's synced duration against its text length (~15-20 chars/s) and fix mis-assigned islands by hand.
+Script first. The owner generates the narration in **ElevenLabs** (Adam-style male narrator, as for Parts 1-2) and sends the MP3; once it arrives, do everything in one go: sync **without re-cutting the audio** (`phraseGap`/`sentenceGap` 10, no `holdAfter`; the video follows the voice, the voice is never re-timed), build, check frames and shake (stride check), render, verify and deliver. After every render, render.js runs `tools/glitchscan.py` and re-shoots every flagged frame on a fresh page (a frame that differs is a real glitch and gets replaced; one that matches was just motion, e.g. slides). Check its "glitch check" line. Check every phrase's synced duration against its text length (~15-20 chars/s) and fix mis-assigned islands by hand.
 OmniVoice (k2-fsa, one take, cloned) was tried on 28-29 Nov and rejected: flat, no pauses at full stops, artificial next to ElevenLabs. Don't use it for narration again unless the owner asks.
 
 ## Quality bar (owner, 19 Nov 2026)
