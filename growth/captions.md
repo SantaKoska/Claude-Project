@@ -477,3 +477,39 @@ Where does your ₹50 for a Kerala lottery ticket go? One example, a regular ₹
 ₹50 ലോട്ടറി ടിക്കറ്റിന്റെ കണക്ക്: നികുതി ₹14, ലാഭം ₹2.
 Photo: "Lottery seller in Mattancherry, Fort Kochi", SerChevalerie, CC BY-SA 4.0, Wikimedia Commons.
 Sources: Onmanorama, Kerala Kaumudi, Dhanam, South India Pulse, Asianet Newsable, ETV Bharat (links in growth/split_03_lottery_script.md).
+
+## 32. Kerala Yatra EP 7/14: Ernakulam (series, Malayalam narrator, post 1:00 PM)
+
+Growth checklist: hook "Kerala's first bird sanctuary, a 1568 synagogue and the Chinese nets. One district." (hookscore 59.8, best of 3); title `yt-package` 100/100.
+
+- YouTube Shorts title: `Ernakulam in one day: 5 places | Kerala Yatra EP7 #Shorts`
+- Cover text: `BIRDS · NETS · BEACH`
+- Instagram caption:
+  ```
+  Kerala's first bird sanctuary, a 1568 synagogue and the Chinese nets. One district. 🗺️
+  തട്ടേക്കാട് മുതൽ ചെറായി വരെ, ഒരു ദിവസം, അഞ്ച് സ്ഥലങ്ങൾ.
+
+  Thattekkad Bird Sanctuary → Hill Palace, Tripunithura → Mattancherry (Dutch Palace, Ramayana murals, the 1568 synagogue next door) → Fort Kochi's Chinese fishing nets at sunset → Cherai Beach, the sea on one side and the backwater on the other. About 115 km.
+
+  Kerala Yatra EP 7/14 · Next: Thrissur
+  Ernakulam tourist places, Kochi one day trip, Fort Kochi Mattancherry Cherai route, Kerala travel in Malayalam.
+  Map: EOX Sentinel-2, NASA, © OpenStreetMap. Photos: Wikimedia Commons (credits on YouTube).
+
+  #Ernakulam #Kochi #KeralaYatra #KeralaTourism #Malayalam
+  ```
+- Exactly 5 hashtags, one job each: `#Ernakulam #Kochi #KeralaYatra #KeralaTourism #Malayalam` (topic, the city people search, series, niche, language)
+
+### YouTube description
+Kerala's first bird sanctuary, a 1568 synagogue and the Chinese nets, in one district. Kerala Yatra, episode 7 of 14: a one-day route through Ernakulam, continuing from Eravikulam over the Neriamangalam bridge. Thattekkad Bird Sanctuary (Kerala's first bird sanctuary, 1983, named after Salim Ali; best Nov-Feb; 20 km by taxi) -> Hill Palace, Tripunithura (1865, the palace of the Kochi kings, now Kerala's largest archaeological museum) -> Mattancherry (the Dutch Palace the Portuguese built, Ramayana murals; next door the Paradesi Synagogue of 1568) -> Fort Kochi (the Chinese fishing nets, most beautiful at sunset) -> Cherai Beach (sea on one side, backwater on the other; dolphins sometimes). About 115 km in a day. Next episode: Thrissur.
+എറണാകുളത്തെ അഞ്ച് സ്ഥലങ്ങൾ, എങ്ങനെ പോകാം, എന്ത് കാണാം.
+
+Map: Sentinel-2 cloudless 2016 by EOX IT Services GmbH (CC BY 4.0, contains modified Copernicus Sentinel data 2016); NASA Blue Marble (public domain); routes © OpenStreetMap contributors via OSRM; boundaries: datameet.
+
+Photos (Wikimedia Commons):
+Thattekkad: Vimal Rajyaguru (CC BY-SA 4.0), Shijan Kaakkara (CC BY-SA 4.0)
+Hill Palace: NobinJose6 (CC BY-SA 4.0)
+Mattancherry: Ranjith Siji (CC BY-SA 4.0), Rainer Halama (CC BY-SA 4.0)
+Fort Kochi: Ingo Mehling (CC BY-SA 4.0)
+Cherai: Vis M (CC BY-SA 4.0)
+
+Instagram post body line: `Map: EOX Sentinel-2, NASA, © OpenStreetMap. Photos: Wikimedia Commons (credits on YouTube).`

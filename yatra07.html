@@ -872,7 +872,7 @@
  }
 }
 </script>
-<script id="photos" type="application/json">{"1": [2, 1], "2": [1, 2], "3": [2, 0], "4": [2, 1], "5": [0, 1]}</script>
+<script id="photos" type="application/json">{"1": [0, 2], "2": [0, 1], "3": [2, 1], "4": [2, 1], "5": [0, 1]}</script>
 <style>
   html, body { margin: 0; background: #071A2E; }
   #stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: radial-gradient(ellipse at 50% 40%, #12335A 0%, #071A2E 70%); }
@@ -1002,7 +1002,7 @@ function ptsView(P, pad = 1.2, tilt = 10) {
   const span = Math.max(y1 - y0, (x1 - x0) / .5625) * 1000; const h = Math.max(1.4, span / .728 * pad);
   return camAt((x0 + x1) / 2, (y0 + y1) / 2 - .17 * h / 1000, h, tilt);
 }
-const NAV = { 1: '20 km · ~30 min · TAXI · OVER NERIAMANGALAM BRIDGE', 2: '53 km · ~1.5 h · KSRTC BUS', 3: '17 km · ~30 min · TAXI', 4: '3 km · ~10 min · AUTO', 5: '23 km · ~1 h · BUS · NORTH' };
+const NAV = { 1: '20 km · ~30 min · TAXI', 2: '53 km · ~1.5 h · KSRTC BUS', 3: '17 km · ~30 min · TAXI', 4: '3 km · ~10 min · AUTO', 5: '23 km · ~1 h · BUS · NORTH' };
 // birds over the Periyar at Thattekkad: a V-shaped flock crosses the frame, wings flapping (screen space, over the map)
 const FLOCKS = [];
 function birds(t0, t1) { const g = el('g', { opacity: 0 }, UI); const B = []; for (let k = 0; k < 11; k++) B.push(el('path', { fill: '#1B1F24', opacity: .85 }, g)); FLOCKS.push({ g, B, t0, t1 }); sfx('wave', t0, .3); }
@@ -1014,9 +1014,9 @@ function drawBirds(t) { FLOCKS.forEach(F => { const u = (t - F.t0) / (F.t1 - F.t
 // Fort Kochi at sunset: the whole frame warms (a soft orange wash and a low sun glow), computed from t
 const SUNS = []; const ODO = { el: null, t0: 1e9 };
 const sunG = el('g', { opacity: 0 }, $('ov')); $('ov').insertBefore(sunG, UI);
-el('defs', {}, sunG).innerHTML = '<linearGradient id="sunWash" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF8A3D" stop-opacity=".42"/><stop offset=".55" stop-color="#FFB35C" stop-opacity=".18"/><stop offset="1" stop-color="#7A2E8C" stop-opacity=".22"/></linearGradient><radialGradient id="sunDisc"><stop offset="0" stop-color="#FFE7A8" stop-opacity=".95"/><stop offset=".25" stop-color="#FFB24A" stop-opacity=".55"/><stop offset="1" stop-color="#FF7A2E" stop-opacity="0"/></radialGradient>';
-el('rect', { width: 1080, height: 1920, fill: 'url(#sunWash)', style: 'mix-blend-mode:multiply' }, sunG);
-const sunDisc = el('circle', { cx: 160, cy: 1060, r: 360, fill: 'url(#sunDisc)', style: 'mix-blend-mode:screen' }, sunG);
+el('defs', {}, sunG).innerHTML = '<linearGradient id="sunWash" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF7A2E" stop-opacity=".62"/><stop offset=".5" stop-color="#FFA24A" stop-opacity=".34"/><stop offset="1" stop-color="#6A2A7C" stop-opacity=".40"/></linearGradient><radialGradient id="sunDisc"><stop offset="0" stop-color="#FFE7A8" stop-opacity=".95"/><stop offset=".25" stop-color="#FFB24A" stop-opacity=".55"/><stop offset="1" stop-color="#FF7A2E" stop-opacity="0"/></radialGradient>';
+el('rect', { width: 1080, height: 1920, fill: 'url(#sunWash)', style: 'mix-blend-mode:soft-light' }, sunG); el('rect', { width: 1080, height: 1920, fill: 'url(#sunWash)', opacity: .55, style: 'mix-blend-mode:multiply' }, sunG);
+const sunDisc = el('circle', { cx: 170, cy: 1040, r: 460, fill: 'url(#sunDisc)', style: 'mix-blend-mode:screen' }, sunG);
 function sunset(t0, t1) { SUNS.push([t0, t1]); sfx('shimmer', t0, .4); }
 function drawSun(t) { let a = 0; SUNS.forEach(([t0, t1]) => { if (t > t0 && t < t1 + .6) a = Math.max(a, Math.min(1, (t - t0) / 1.2, (t1 + .6 - t) / .6)); });
   sunG.setAttribute('opacity', a.toFixed(3)); sunDisc.setAttribute('cy', (1060 + (1 - a) * 80).toFixed(1)); }
@@ -1064,7 +1064,7 @@ const scenes = {
   },
   stop1(si) { stopScene(si, 0, [0], pS(si, 1), sEnd(si), [["KERALA'S FIRST BIRD SANCTUARY", pS(si, 2), '#188038'], ['NAMED AFTER SALIM ALI · NOV–FEB', pS(si, 3), '#14110C']]); birds(pS(si, 2) - .2, sEnd(si)); },
   stop2(si) { stopScene(si, 1, [1], pS(si, 1), sEnd(si), [['1865 · PALACE OF THE KOCHI KINGS', pS(si, 2), '#B06000'], ['LARGEST ARCHAEOLOGICAL MUSEUM', pS(si, 3), '#14110C']], { wide: true }); },
-  stop3(si) { stopScene(si, 2, [2], pS(si, 1), sEnd(si), [['DUTCH PALACE · BUILT BY PORTUGAL', pS(si, 2), '#B06000'], ['RAMAYANA MURALS', pS(si, 3), '#188038'], ['PARADESI SYNAGOGUE · 1568', pS(si, 4), '#1A73E8']]); },
+  stop3(si) { stopScene(si, 2, [2], pS(si, 1), sEnd(si), [['DUTCH PALACE · PORTUGUESE-BUILT', pS(si, 2), '#B06000'], ['RAMAYANA MURALS', pS(si, 3), '#188038'], ['PARADESI SYNAGOGUE · 1568', pS(si, 4), '#1A73E8']]); },
   stop4(si) { stopScene(si, 3, [3], pS(si, 1), sEnd(si), [['CHEENA VALA · FISHING NETS', pS(si, 2), '#1A73E8'], ['MOST BEAUTIFUL AT SUNSET', pS(si, 3), '#B06000']]); sunset(pS(si, 3) - .3, sEnd(si)); },
   stop5(si) { stopScene(si, 4, [4], pS(si, 1), sEnd(si), [['SEA + BACKWATER', pS(si, 2), '#1A73E8'], ['DOLPHINS · SOMETIMES', pS(si, 3), '#188038']], { wide: true }); },
   handoff(si) {
