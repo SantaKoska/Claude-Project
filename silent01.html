@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Small Steps 01</title>
+<meta name="viewport" content="width=1080, initial-scale=1">
+<!-- Silent series "SMALL STEPS" #01 (no voice, any language): 1% better vs 1% worse every day for a year.
+     Facts: 1.01^365 = 37.78, 0.99^365 = 0.0255. Seamless loop: the last frame equals the first. Build: node tools/render.js silent01.html 30 3 && python3 tools/audio.py silent01 -->
+<script id="config" type="application/json">
+{
+ "title": "Small Steps 01: 1% better vs 1% worse",
+ "silent": true,
+ "music": { "bpm": 104, "chords": ["C", "G", "Am", "F"], "level": 0.9 },
+ "palette": { "lime": "#9BE22B", "green": "#1E9E5A", "red": "#E5484D", "ink": "#15171C", "paper": "#FAF8F2", "navy": "#141A3C" }
+}
+</script>
+<style>
+  html, body { margin: 0; background: #FAF8F2; }
+  #stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #FAF8F2; }
+  svg text { font-family: Inter, sans-serif; font-weight: 900; }
+  .guide { position: absolute; background: rgba(255,0,80,.25); pointer-events: none; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <svg id="world" width="1080" height="1920" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="bgL" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF6D8"/><stop offset="1" stop-color="#E9F9D2"/></linearGradient>
+      <linearGradient id="bgR" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C9CED8"/><stop offset="1" stop-color="#8D94A3"/></linearGradient>
+      <radialGradient id="sunG"><stop offset="0" stop-color="#FFE27A" stop-opacity=".95"/><stop offset=".5" stop-color="#FFD24A" stop-opacity=".35"/><stop offset="1" stop-color="#FFD24A" stop-opacity="0"/></radialGradient>
+      <radialGradient id="shadowE"><stop offset="0" stop-color="#000" stop-opacity=".28"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+      <filter id="sh" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#15171C" flood-opacity=".22"/></filter>
+      <clipPath id="clipL"><rect x="0" y="0" width="538" height="1920"/></clipPath>
+      <clipPath id="clipR"><rect x="542" y="0" width="538" height="1920"/></clipPath>
+    </defs>
+    <g id="panL" clip-path="url(#clipL)"></g>
+    <g id="panR" clip-path="url(#clipR)"></g>
+    <rect x="537" y="0" width="6" height="1920" fill="#15171C"/>
+    <g id="ui"></g>
+    <rect id="flash" width="1080" height="1920" fill="#fff" opacity="0"/>
+  </svg>
+</div>
+<script src="vendor/gsap.min.js"></script>
+<script>
+(async function () {
+const CFG = JSON.parse(document.getElementById('config').textContent), C = CFG.palette;
+const NS = 'http://www.w3.org/2000/svg', SFX = [], $ = id => document.getElementById(id);
+const sfx = (type, t, gain = 1, extra = {}) => SFX.push(Object.assign({ type, t: +Math.max(0, t).toFixed(3), gain }, extra));
+await document.fonts.load('900 80px Inter', 'DAY 0123456789×%'); await document.fonts.load('800 80px Inter', 'A');
+function el(tag, attrs = {}, parent) { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; }
+function text(parent, x, y, str, size, fill, extra = {}) { const t = el('text', Object.assign({ x, y, 'font-size': size, fill, 'text-anchor': 'middle', 'dominant-baseline': 'central' }, extra), parent); t.textContent = str; return t; }
+
+// ---------------------------------------------------------------- timeline (seconds)
+const DUR = 24, T_RUN0 = 2.2, T_RUN1 = 13.2, T_RES = 13.4, T_MSG = 17.0, T_RW0 = 20.6, T_RW1 = 22.6;
+const tl = gsap.timeline({ paused: true }); tl.to({}, { duration: DUR }, 0);
+const S = { day: 0, res: 0, msg: 0, flash: 0 };           // every visible number is computed from these in render(t)
+const RUN_EASE = gsap.parseEase('power1.in');
+tl.to(S, { day: 365, duration: T_RUN1 - T_RUN0, ease: 'power1.in' }, T_RUN0);
+tl.to(S, { day: 0, duration: T_RW1 - T_RW0, ease: 'power2.inOut' }, T_RW0);
+tl.to(S, { res: 1, duration: .45, ease: 'back.out(1.8)' }, T_RES); tl.to(S, { res: 0, duration: .3, ease: 'power2.in' }, T_MSG - .25);
+tl.to(S, { msg: 1, duration: .45, ease: 'back.out(1.6)' }, T_MSG); tl.to(S, { msg: 0, duration: .3, ease: 'power2.in' }, T_RW0 - .1);
+tl.set($('flash'), { opacity: .45 }, T_RUN1 + .02); tl.to($('flash'), { opacity: 0, duration: .45 }, T_RUN1 + .05);
+
+// sound: a tick every 30 days on the way up (times from the same ease), hit at the year, pops, rewind whoosh
+for (let d = 30; d <= 360; d += 30) { let lo = 0, hi = 1; for (let k = 0; k < 30; k++) { const m = (lo + hi) / 2; if (RUN_EASE(m) * 365 < d) lo = m; else hi = m; } sfx('tick', T_RUN0 + lo * (T_RUN1 - T_RUN0), .55); }
+sfx('riser', T_RUN1 - 2.2, .5, { dur: 2.2 }); sfx('hit', T_RUN1, 1); sfx('coin', T_RES + .05, .7); sfx('pop', T_RES + .25, .6);
+sfx('hit', T_MSG, .8); sfx('pop', T_MSG + .5, .5); sfx('whoosh', T_RW0, .9); sfx('whoosh', T_RW0 + 1.0, .6); sfx('chime', T_RW1 + .1, .5);
+
+// ---------------------------------------------------------------- panels: background, sun, staircase, stick figure
+const W = 118, H = 62, FX = 270, FY = 1170, MS = 1.45;     // step size; the figure's feet in panel coordinates
+function panel(parentId, dx, dir) {
+  const P = $(parentId), g = el('g', { transform: `translate(${dx} 0)` }, P);
+  const bg = el('rect', { x: 0, y: 0, width: 540, height: 1920, fill: dir > 0 ? 'url(#bgL)' : 'url(#bgR)' }, g);
+  const sun = el('circle', { cx: 410, cy: 640, r: 230, fill: 'url(#sunG)', opacity: 0 }, g);
+  const stairs = el('g', {}, g); const steps = []; for (let k = 0; k < 16; k++) steps.push({ top: el('rect', { fill: dir > 0 ? '#2E3440' : '#4A505E' }, stairs), lip: el('rect', { fill: dir > 0 ? C.lime : '#7A8090' }, stairs) });
+  const shadow = el('ellipse', { cx: FX, cy: FY + 5, rx: 66, ry: 12, fill: 'url(#shadowE)' }, g);
+  const man = el('g', { transform: `translate(${FX} ${FY}) scale(${MS}) translate(${-FX} ${-FY})` }, g);
+  const L = {}; ['legA', 'legB', 'armA', 'armB', 'torso'].forEach(k => L[k] = el('polyline', { fill: 'none', stroke: C.ink, 'stroke-width': 13, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, man));
+  L.head = el('circle', { r: 30, fill: '#FFFFFF', stroke: C.ink, 'stroke-width': 11 }, man);
+  L.eyeA = el('circle', { r: 4.5, fill: C.ink }, man); L.eyeB = el('circle', { r: 4.5, fill: C.ink }, man);
+  L.mouth = el('path', { fill: 'none', stroke: C.ink, 'stroke-width': 5, 'stroke-linecap': 'round' }, man);
+  const dim = el('rect', { x: 0, y: 0, width: 540, height: 1920, fill: '#1B2030', opacity: 0 }, g);
+  return { g, bg, sun, steps, man, L, shadow, dim, dir };
+}
+const PL = panel('panL', 0, 1), PR = panel('panR', 540, -1);
+const pt = (x, y) => `${x.toFixed(1)},${y.toFixed(1)}`;
+function drawPanel(P, t, prog, mood, moving) {
+  // the staircase scrolls under the figure (up-right for +1, down-right for -1): step k sits (k - prog) steps from the feet
+  const d = P.dir, base = Math.floor(prog);
+  P.steps.forEach((s, j) => { const k = base - 7 + j, o = k - prog; const x = FX + o * W - W * .5, y = FY - d * o * H;
+    s.top.setAttribute('x', x.toFixed(1)); s.top.setAttribute('y', y.toFixed(1)); s.top.setAttribute('width', W + 1); s.top.setAttribute('height', Math.max(0, 1940 - y).toFixed(1));
+    s.lip.setAttribute('x', x.toFixed(1)); s.lip.setAttribute('y', y.toFixed(1)); s.lip.setAttribute('width', W + 1); s.lip.setAttribute('height', 9); });
+  // walk cycle from the progress (one stride per step) + idle breathing (period 2 s, so the loop is seamless)
+  const u = prog % 1;
+  const ph = 2 * Math.PI * u, br = Math.sin(t * Math.PI) * 3;
+  const slump = mood < 0 ? -mood : 0, pride = mood > 0 ? mood : 0;
+  const hipY = FY - 92 + br * .3 - Math.abs(Math.sin(ph)) * 6 * moving + slump * 10, hipX = FX;
+  const lean = d * 10 * moving + slump * 16;               // leans into the climb; slumps forward when sad
+  const neck = [hipX + lean, hipY - 92 + br + slump * 8];
+  const head = [neck[0] + lean * .35 + slump * 8, neck[1] - 40 + slump * 14];
+  const fA = [FX + Math.sin(ph) * 30 * moving, FY - Math.max(0, Math.cos(ph)) * (d > 0 ? 34 : 16) * moving];
+  const fB = [FX - Math.sin(ph) * 30 * moving, FY - Math.max(0, -Math.cos(ph)) * (d > 0 ? 34 : 16) * moving];
+  const knee = (f, s) => [(hipX + f[0]) / 2 + 12 * s * moving + 8, (hipY + f[1]) / 2 - 6];
+  P.L.legA.setAttribute('points', [pt(hipX, hipY), pt(...knee(fA, 1)), pt(...fA)].join(' '));
+  P.L.legB.setAttribute('points', [pt(hipX, hipY), pt(...knee(fB, -1)), pt(...fB)].join(' '));
+  P.L.torso.setAttribute('points', [pt(hipX, hipY), pt(...neck)].join(' '));
+  const sw = Math.sin(ph) * 34 * moving, up = pride * 70;   // arms swing; a proud figure raises them at the end
+  const hA = [neck[0] - 30 - sw * .5, neck[1] + 70 - up * 1.6 + slump * 22], hB = [neck[0] + 30 + sw * .5, neck[1] + 70 - up * 1.6 + slump * 22];
+  P.L.armA.setAttribute('points', [pt(...neck), pt(neck[0] - 22, neck[1] + 34 - up * .7), pt(...hA)].join(' '));
+  P.L.armB.setAttribute('points', [pt(...neck), pt(neck[0] + 22, neck[1] + 34 - up * .7), pt(...hB)].join(' '));
+  P.L.head.setAttribute('cx', head[0].toFixed(1)); P.L.head.setAttribute('cy', head[1].toFixed(1));
+  const ex = head[0] + 6 + slump * 4, ey = head[1] - 4 + slump * 6;
+  P.L.eyeA.setAttribute('cx', (ex - 9).toFixed(1)); P.L.eyeA.setAttribute('cy', ey.toFixed(1)); P.L.eyeB.setAttribute('cx', (ex + 9).toFixed(1)); P.L.eyeB.setAttribute('cy', ey.toFixed(1));
+  const smile = (pride - slump) * 9; P.L.mouth.setAttribute('d', `M${(ex - 10).toFixed(1)} ${(ey + 14 - smile / 2).toFixed(1)} Q${ex.toFixed(1)} ${(ey + 14 + smile).toFixed(1)} ${(ex + 10).toFixed(1)} ${(ey + 14 - smile / 2).toFixed(1)}`);
+  P.shadow.setAttribute('rx', (66 - moving * 8).toFixed(1));
+}
+
+// ---------------------------------------------------------------- UI (all text is numbers or a few simple English words)
+const UI = $('ui');
+const brand = el('g', {}, UI); el('rect', { x: 60, y: 250, width: 300, height: 58, rx: 29, fill: C.ink }, brand); text(brand, 210, 280, 'SMALL STEPS · 01', 26, '#FFFFFF', { 'letter-spacing': 2 });
+const dayG = el('g', {}, UI); el('rect', { x: 360, y: 345, width: 360, height: 130, rx: 30, fill: '#FFFFFF', stroke: C.ink, 'stroke-width': 6, filter: 'url(#sh)' }, dayG);
+const dayT = text(dayG, 540, 412, 'TODAY', 72, C.ink);
+el('rect', { x: 250, y: 492, width: 580, height: 56, rx: 28, fill: '#FFFFFF', stroke: C.ink, 'stroke-width': 4 }, UI); const sub = text(UI, 540, 521, 'EVERY DAY · FOR 1 YEAR', 32, C.ink, { 'letter-spacing': 3 });
+const mL = text(UI, 270, 640, '×1.00', 96, C.green), mR = text(UI, 810, 640, '×1.00', 96, C.red);
+const labL = el('g', {}, UI); el('rect', { x: 95, y: 1395, width: 350, height: 96, rx: 48, fill: C.green, filter: 'url(#sh)' }, labL); text(labL, 270, 1444, '1% BETTER', 46, '#FFFFFF');
+const labR = el('g', {}, UI); el('rect', { x: 635, y: 1395, width: 290, height: 96, rx: 48, fill: C.red, filter: 'url(#sh)' }, labR); text(labR, 780, 1444, '1% WORSE', 42, '#FFFFFF');
+// result cards (after 1 year) and the message card
+const resL = el('g', {}, UI); el('rect', { x: 70, y: 560, width: 400, height: 200, rx: 34, fill: C.lime, stroke: C.ink, 'stroke-width': 7, filter: 'url(#sh)' }, resL); text(resL, 270, 660, '×37.8', 120, C.ink);
+const resR = el('g', {}, UI); el('rect', { x: 610, y: 560, width: 320, height: 200, rx: 34, fill: '#FFFFFF', stroke: C.red, 'stroke-width': 7, filter: 'url(#sh)' }, resR); text(resR, 770, 660, '×0.03', 100, C.red);
+const msg = el('g', {}, UI); el('rect', { x: 120, y: 545, width: 800, height: 290, rx: 40, fill: C.navy, filter: 'url(#sh)' }, msg);
+text(msg, 520, 635, 'TINY HABITS.', 84, '#FFFFFF'); text(msg, 520, 750, 'HUGE GAP.', 96, C.lime);
+const math = el('g', {}, UI); el('rect', { x: 190, y: 1288, width: 700, height: 58, rx: 29, fill: '#FFFFFF', stroke: C.ink, 'stroke-width': 4 }, math); text(math, 540, 1318, '1.01³⁶⁵ = 37.8   ·   0.99³⁶⁵ = 0.03', 32, C.ink, { 'letter-spacing': 1 });
+
+// walking amount from t only (ramps in and out of the run and the rewind)
+const ramp = (t, a, b, r = .35) => Math.max(0, Math.min(1, (t - a) / r, (b - t) / r));
+const MOVE = t => Math.max(ramp(t, T_RUN0, T_RUN1), ramp(t, T_RW0, T_RW1));
+// ---------------------------------------------------------------- time-only render
+function render(t) {
+  const d = S.day, prog = d / 13;              // about 32 steps in a year
+  const g = Math.min(1, d / 365);
+  const mv = MOVE(t);
+  drawPanel(PL, t, prog, S.res > 0 || S.msg > 0 ? Math.max(S.res, S.msg) : 0, mv);
+  drawPanel(PR, t, prog, S.res > 0 || S.msg > 0 ? -Math.max(S.res, S.msg) : -g * .6, mv);
+  PL.sun.setAttribute('opacity', (g * .9).toFixed(3)); PR.dim.setAttribute('opacity', (g * .38).toFixed(3));
+  dayT.textContent = d < .5 ? 'TODAY' : 'DAY ' + Math.round(d);
+  mL.textContent = '×' + Math.pow(1.01, d).toFixed(2); mR.textContent = '×' + Math.pow(0.99, d).toFixed(2);
+  sub.textContent = (S.res > .01 || S.msg > .01) ? 'AFTER 1 YEAR' : 'EVERY DAY · FOR 1 YEAR';
+  const rs = S.res; [resL, resR].forEach((e, i) => { e.setAttribute('opacity', Math.min(1, rs * 1.4).toFixed(3)); e.setAttribute('transform', `translate(${i ? 770 : 270} 660) scale(${(.5 + .5 * rs).toFixed(3)}) translate(${i ? -770 : -270} -660)`); });
+  math.setAttribute('opacity', Math.min(1, rs * 1.4).toFixed(3));
+  const ms = S.msg; msg.setAttribute('opacity', Math.min(1, ms * 1.4).toFixed(3)); msg.setAttribute('transform', `translate(520 690) scale(${(.6 + .4 * ms).toFixed(3)}) translate(-520 -690)`);
+  [mL, mR].forEach(e => e.setAttribute('opacity', (1 - Math.min(1, Math.max(ms, rs) * 1.4)).toFixed(3)));
+}
+const seekTo = t => { tl.seek(Math.max(0, Math.min(DUR, t)), false); render(t); };
+tl.seek(DUR, false); tl.seek(0, false); seekTo(0);
+window.seek = seekTo;
+window.DURATION = DUR; window.SFX = SFX.sort((a, b) => a.t - b.t); window.CONFIG = CFG; window.READY = true;
+const q = new URLSearchParams(location.search);
+if (q.has('guides')) { const st = $('stage'); [['0', '0', '1080px', '230px'], ['0', '1520px', '1080px', '400px'], ['940px', '0', '140px', '1920px']].forEach(([l, tp, w, h]) => { const d = document.createElement('div'); d.className = 'guide'; Object.assign(d.style, { left: l, top: tp, width: w, height: h }); st.appendChild(d); }); }
+if (q.has('t')) window.seek(parseFloat(q.get('t')));
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+# "SMALL STEPS": the silent series (owner, 30 Nov 2026)
+
+No voice, any language: stick-figure animations about money, goals, habits and how to think. Text is only numbers and a few simple English words. Built fully in code (no MP3 needed), so an episode can ship any day.
+
+## Format rules
+- 15-30 s, 9:16, **seamless loop** (last frame = first frame; check with a pixel diff), motion from frame 1.
+- Our own stick figures (round white head, thick black lines, faces that smile / slump), one idea per episode, split screen or one scene.
+- Facts only: every number is real math or sourced (e.g. 1.01^365 = 37.8). No promises, no financial advice, no calls to action.
+- Music bed (bright, ~100-110 BPM) + an sfx on every action, mastered about -10 LUFS (tools/audio.py runs without a voice when build/<stem>/voice_cut.wav is missing).
+- Safe zones as always (top 230, bottom 400, right 140). Brand pill "SMALL STEPS · NN".
+- Checks: stride (0), loop diff (0 px), glitch check line.
+
+## Episodes
+1. **1% better vs 1% worse** (silent01.html, done): DAY counter 0 -> 365, stairs up vs down, ×37.8 vs ×0.03, "TINY HABITS. HUGE GAP.", rewind loop.
+2. **₹100 a day**: one stick man spends ₹100 a day (tea, snacks), the other saves it; counter shows ₹36,500 a year, then 10 years with and without growth (state the assumed rate on screen, e.g. "@ 8% a year · EXAMPLE").
+3. **The 2-minute rule**: a figure that waits for motivation vs one that starts for 2 minutes; progress bars.
+4. **Compounding snowball**: a snowball rolling downhill, doubling every few beats (1, 2, 4 ... 1,024 in 10 doublings).
+5. **Goals vs systems**: two figures and a mountain; one stares at the peak, one counts steps.
+6. **The marshmallow wait**: one now vs two later (keep the claim to the choice, not the study's disputed results).
+7. **Focus**: a phone pulling a figure off a path; minutes lost per day as a counter (sourced screen-time figure).
+8. **Emergency fund**: a figure with 0 vs 6 months of savings when a "storm" (a big bill) hits.
+
+## Growth
+- Titles: short English + numbers ("1% better every day for a year"), keyword first; no hashtags in the title on YouTube.
+- Hashtags (5): #SmallSteps #Motivation #Habits #SelfImprovement #Shorts (swap one for the topic: #MoneyTips #Compounding).
+- Post as an extra Shorts slot; measure replays/loop rate and views from outside India after 24 h / 7 d.

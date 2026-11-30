@@ -279,17 +279,20 @@ def loudness(path):
 def main():
     meta = json.load(open(B("sfx.json")))
     dur = meta["duration"]; N = int(dur * SR)
-    v = decode(B("voice_cut.wav"))[:N]
-    v = np.pad(v, (0, N - len(v)))
-    v = v / (np.abs(v).max() + 1e-9) * 0.7
+    silent = not os.path.exists(B("voice_cut.wav"))      # no-voice series: music + sfx only
+    if silent: v = np.zeros(N)
+    else:
+        v = decode(B("voice_cut.wav"))[:N]
+        v = np.pad(v, (0, N - len(v)))
+        v = v / (np.abs(v).max() + 1e-9) * 0.7
     voice = np.vstack([v, v])
 
     mcfg = dict(meta.get("music", {}))
     if meta.get("beat"): mcfg.update(bpm=meta["beat"]["bpm"], t0=meta["beat"]["t0"])
     m = music(dur, mcfg)
     # level: music ~13 dB under the voice (RMS of speech parts)
-    vr = np.sqrt(np.mean(v[np.abs(v) > 0.02] ** 2)); mr = np.sqrt(np.mean(m ** 2))
-    m *= (vr / mr) * 10 ** (-13 / 20) * meta.get("music", {}).get("level", 1.0)
+    vr = 0.12 if silent else np.sqrt(np.mean(v[np.abs(v) > 0.02] ** 2)); mr = np.sqrt(np.mean(m ** 2))
+    m *= (vr / mr) * 10 ** ((-5 if silent else -13) / 20) * meta.get("music", {}).get("level", 1.0)
     # ducking: smooth envelope of the voice -> gain
     win = int(0.03 * SR)
     env = np.sqrt(np.convolve(v ** 2, np.ones(win) / win, "same"))

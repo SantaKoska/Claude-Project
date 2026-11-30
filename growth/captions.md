@@ -539,3 +539,20 @@ What does "₹100 crore club" really mean? An example: say Avengers: Doomsday (i
 നൂറ് കോടി ക്ലബ്ബിന്റെ കണക്ക്: ഗ്രോസ് vs നെറ്റ് vs ഷെയർ.
 Photo: Doctor Doom cosplay, Super Festivals, CC BY 2.0, Wikimedia Commons.
 Sources: DNA India, Sacnilk, NewsX, Zee Business, Esquire India, Yahoo/Variety reports (links in growth/split_04_100crore_script.md).
+
+## 34. SMALL STEPS #01 (silent series): 1% better vs 1% worse
+
+- YouTube Shorts title: `1% better vs 1% worse every day for a year #Shorts`
+- Cover text: `×37.8 vs ×0.03`
+- Instagram caption:
+  ```
+  Same start. 1% better vs 1% worse, every day for a year. 📈📉
+  1.01³⁶⁵ = 37.8 · 0.99³⁶⁵ = 0.03
+
+  Tiny habits, huge gap.
+  Small Steps · 01
+
+  #SmallSteps #Motivation #Habits #SelfImprovement #Compounding
+  ```
+- Exactly 5 hashtags, one job each: series, broad niche, topic, second topic, the idea.
+- YouTube description: `Two stick figures, one choice: 1% better or 1% worse every day. After a year: 1.01^365 ≈ 37.8 and 0.99^365 ≈ 0.03. The math of tiny habits. No words needed. Small Steps #01.`
