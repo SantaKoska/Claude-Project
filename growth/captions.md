@@ -540,7 +540,7 @@ What does "₹100 crore club" really mean? An example: say Avengers: Doomsday (i
 Photo: Doctor Doom cosplay, Super Festivals, CC BY 2.0, Wikimedia Commons.
 Sources: DNA India, Sacnilk, NewsX, Zee Business, Esquire India, Yahoo/Variety reports (links in growth/split_04_100crore_script.md).
 
-## 34. SMALL STEPS #01 (silent series): 1% better vs 1% worse
+## 34. STICK MAN #01 (silent series): 1% better vs 1% worse
 
 - YouTube Shorts title: `1% better vs 1% worse every day for a year #Shorts`
 - Cover text: `×37.8 vs ×0.03`
@@ -550,9 +550,26 @@ Sources: DNA India, Sacnilk, NewsX, Zee Business, Esquire India, Yahoo/Variety r
   1.01³⁶⁵ = 37.8 · 0.99³⁶⁵ = 0.03
 
   Tiny habits, huge gap.
-  Small Steps · 01
+  Stick Man · 01
 
-  #SmallSteps #Motivation #Habits #SelfImprovement #Compounding
+  #StickMan #Motivation #Habits #SelfImprovement #Compounding
   ```
 - Exactly 5 hashtags, one job each: series, broad niche, topic, second topic, the idea.
-- YouTube description: `Two stick figures, one choice: 1% better or 1% worse every day. After a year: 1.01^365 ≈ 37.8 and 0.99^365 ≈ 0.03. The math of tiny habits. No words needed. Small Steps #01.`
+- YouTube description: `Two stick figures, one choice: 1% better or 1% worse every day. After a year: 1.01^365 ≈ 37.8 and 0.99^365 ≈ 0.03. The math of tiny habits. No words needed. Stick Man #01.`
+
+## 35. STICK MAN #02 (silent series): the raise trap
+
+- YouTube Shorts title: `Same salary, same raises: 0 vs 663,060 saved in 5 years #Shorts`
+- Cover text: `0 vs 663,060`
+- Instagram caption:
+  ```
+  Same job. Same salary. Same 10% raise every year. 💼
+  One spends every raise. One saves it. After 5 years: 0 vs 663,060.
+
+  Same salary, different habit.
+  Stick Man · 02
+
+  #StickMan #MoneyHabits #CorporateLife #PersonalFinance #Motivation
+  ```
+- Exactly 5 hashtags, one job each: series, topic, setting, niche, broad.
+- YouTube description: `Two colleagues start at 50,000 a month and get a 10% raise every year for 5 years (55,000, 60,500, 66,550, 73,205). One spends every raise; the other saves it. Saved after 5 years: 0 vs 12 x (5,000 + 10,500 + 16,550 + 23,205) = 663,060. An example in plain numbers, no currency, no advice. Stick Man #02.`

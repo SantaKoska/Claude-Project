@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Stick Man 02</title>
+<meta name="viewport" content="width=1080, initial-scale=1">
+<!-- Silent series "STICK MAN" #02 (no voice, any language): the raise trap. Two colleagues, same salary 50,000 a month,
+     +10% raise every year for 5 years. A spends every raise; B saves every raise.
+     Math: salaries 50,000 / 55,000 / 60,500 / 66,550 / 73,205; B saves 0 / 5,000 / 10,500 / 16,550 / 23,205 a month -> 12 x 55,255 = 663,060 in 5 years.
+     Seamless loop. Build: node tools/render.js silent02.html 30 3 && python3 tools/audio.py silent02 -->
+<script id="config" type="application/json">
+{
+ "title": "Stick Man 02: the raise trap",
+ "silent": true,
+ "music": { "bpm": 108, "chords": ["F", "C", "Dm", "Bb"], "level": 0.9 },
+ "palette": { "lime": "#9BE22B", "green": "#1E9E5A", "red": "#E5484D", "ink": "#15171C", "paper": "#FAF8F2", "navy": "#141A3C", "gold": "#F2B705" }
+}
+</script>
+<style>
+  html, body { margin: 0; background: #FAF8F2; }
+  #stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #FAF8F2; }
+  svg text { font-family: Inter, sans-serif; font-weight: 900; }
+  .guide { position: absolute; background: rgba(255,0,80,.25); pointer-events: none; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <svg id="world" width="1080" height="1920" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="wallL" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EEF1F6"/><stop offset="1" stop-color="#DDE3EC"/></linearGradient>
+      <linearGradient id="wallR" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EAF6E4"/><stop offset="1" stop-color="#D6EDCB"/></linearGradient>
+      <linearGradient id="glass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#BFE3FF" stop-opacity=".9"/><stop offset="1" stop-color="#E9F5FF" stop-opacity=".9"/></linearGradient>
+      <linearGradient id="coin" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE27A"/><stop offset="1" stop-color="#E0A100"/></linearGradient>
+      <radialGradient id="shadowE"><stop offset="0" stop-color="#000" stop-opacity=".25"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+      <filter id="sh" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#15171C" flood-opacity=".22"/></filter>
+      <clipPath id="clipL"><rect x="0" y="0" width="538" height="1920"/></clipPath>
+      <clipPath id="clipR"><rect x="542" y="0" width="538" height="1920"/></clipPath>
+      <clipPath id="jarClip"><path d="M-78 -170 L78 -170 L86 -10 Q86 10 66 10 L-66 10 Q-86 10 -86 -10 Z"/></clipPath>
+    </defs>
+    <g id="panL" clip-path="url(#clipL)"></g>
+    <g id="panR" clip-path="url(#clipR)"></g>
+    <rect x="537" y="0" width="6" height="1920" fill="#15171C"/>
+    <g id="ui"></g>
+    <rect id="flash" width="1080" height="1920" fill="#fff" opacity="0"/>
+  </svg>
+</div>
+<script src="vendor/gsap.min.js"></script>
+<script>
+(async function () {
+const CFG = JSON.parse(document.getElementById('config').textContent), C = CFG.palette;
+const NS = 'http://www.w3.org/2000/svg', SFX = [], $ = id => document.getElementById(id);
+const sfx = (type, t, gain = 1, extra = {}) => SFX.push(Object.assign({ type, t: +Math.max(0, t).toFixed(3), gain }, extra));
+await document.fonts.load('900 80px Inter', 'YEAR 0123456789+%,'); await document.fonts.load('800 80px Inter', 'A');
+function el(tag, attrs = {}, parent) { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; }
+function text(parent, x, y, str, size, fill, extra = {}) { const t = el('text', Object.assign({ x, y, 'font-size': size, fill, 'text-anchor': 'middle', 'dominant-baseline': 'central' }, extra), parent); t.textContent = str; return t; }
+const fmt = n => Math.round(n).toLocaleString('en-US');
+
+// ---------------------------------------------------------------- the model
+const SAL = [50000, 55000, 60500, 66550, 73205], SAVE = SAL.map(s => s - 50000);   // B saves each raise; A spends it
+const savedB = y => { let c = 0; for (let k = 0; k < 5; k++) c += 12 * SAVE[k] * Math.max(0, Math.min(1, y - k)); return c; };   // y = years done (0..5)
+
+// ---------------------------------------------------------------- timeline (seconds)
+const DUR = 25, T0 = 2.4, YR = 2.5, T1 = T0 + 5 * YR, T_RES = T1 + .2, T_MSG = 18.6, T_RW0 = 21.9, T_RW1 = 23.6;
+const tl = gsap.timeline({ paused: true }); tl.to({}, { duration: DUR }, 0);
+const S = { y: 0, res: 0, msg: 0 };
+tl.to(S, { y: 5, duration: T1 - T0, ease: 'none' }, T0);
+tl.to(S, { y: 0, duration: T_RW1 - T_RW0, ease: 'power2.inOut' }, T_RW0);
+tl.to(S, { res: 1, duration: .45, ease: 'back.out(1.8)' }, T_RES); tl.to(S, { res: 0, duration: .3, ease: 'power2.in' }, T_MSG - .25);
+tl.to(S, { msg: 1, duration: .45, ease: 'back.out(1.6)' }, T_MSG); tl.to(S, { msg: 0, duration: .3, ease: 'power2.in' }, T_RW0 - .1);
+tl.set($('flash'), { opacity: .4 }, T1 + .02); tl.to($('flash'), { opacity: 0, duration: .45 }, T1 + .05);
+for (let k = 1; k < 5; k++) { const t = T0 + k * YR; sfx('chime', t, .5); sfx('pop', t + .5, .5); sfx('coin', t + .9, .55); }
+for (let k = 0; k < 5; k++) for (let j = 0; j < 4; j++) sfx('type', T0 + k * YR + .3 + j * .45, .25);
+sfx('riser', T1 - 2, .45, { dur: 2 }); sfx('hit', T1, 1); sfx('coin', T_RES + .1, .8); sfx('pop', T_RES + .3, .6); sfx('hit', T_MSG, .8); sfx('whoosh', T_RW0, .9); sfx('whoosh', T_RW0 + .8, .6); sfx('chime', T_RW1 + .1, .5);
+
+// ---------------------------------------------------------------- a panel: office wall, window, desk, laptop, seated stick figure, jar or shopping pile
+const pt = (x, y) => `${x.toFixed(1)},${y.toFixed(1)}`;
+function panel(parentId, dx, side) {
+  const g = el('g', { transform: `translate(${dx} 0)` }, $(parentId));
+  el('rect', { x: 0, y: 0, width: 540, height: 1920, fill: side === 'A' ? 'url(#wallL)' : 'url(#wallR)' }, g);
+  const win = el('g', {}, g); el('rect', { x: 60, y: 610, width: 230, height: 250, rx: 10, fill: 'url(#glass)', stroke: '#9AA6B6', 'stroke-width': 8 }, win);
+  el('line', { x1: 175, y1: 610, x2: 175, y2: 860, stroke: '#9AA6B6', 'stroke-width': 6 }, win); el('line', { x1: 60, y1: 735, x2: 290, y2: 735, stroke: '#9AA6B6', 'stroke-width': 6 }, win);
+  [[80, 780, 40, 80], [130, 750, 30, 110], [200, 770, 50, 90], [255, 795, 30, 65]].forEach(([x, y, w, h]) => el('rect', { x, y, width: w, height: h, fill: '#9FB3C8', opacity: .7 }, win));
+  el('rect', { x: 0, y: 1250, width: 540, height: 670, fill: side === 'A' ? '#C8CFDA' : '#BFD9B4' }, g);           // floor
+  // chair
+  el('rect', { x: 120, y: 1120, width: 130, height: 22, rx: 10, fill: '#3A3F4B' }, g); el('rect', { x: 110, y: 980, width: 26, height: 150, rx: 10, fill: '#3A3F4B' }, g);
+  el('line', { x1: 185, y1: 1142, x2: 185, y2: 1230, stroke: '#3A3F4B', 'stroke-width': 12 }, g); el('line', { x1: 140, y1: 1240, x2: 230, y2: 1240, stroke: '#3A3F4B', 'stroke-width': 10, 'stroke-linecap': 'round' }, g);
+  // desk + laptop
+  el('rect', { x: 250, y: 1080, width: 290, height: 24, rx: 6, fill: '#8A5A36' }, g); el('rect', { x: 500, y: 1104, width: 18, height: 146, fill: '#6B4428' }, g);
+  el('path', { d: 'M300 1080 L420 1080 L432 1004 L312 1004 Z', fill: '#2E3440' }, g); el('rect', { x: 290, y: 1074, width: 150, height: 8, rx: 3, fill: '#4A505E' }, g);
+  const screen = el('rect', { x: 322, y: 1014, width: 98, height: 52, fill: '#7FD3FF', opacity: .85 }, g);
+  // the figure (seated, typing): limbs set in render
+  const man = el('g', {}, g), L = {};
+  ['legA', 'legB', 'torso', 'armA', 'armB'].forEach(k => L[k] = el('polyline', { fill: 'none', stroke: C.ink, 'stroke-width': 13, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, man));
+  L.head = el('circle', { r: 32, fill: '#FFFFFF', stroke: C.ink, 'stroke-width': 11 }, man);
+  L.eyeA = el('circle', { r: 4.5, fill: C.ink }, man); L.eyeB = el('circle', { r: 4.5, fill: C.ink }, man);
+  L.mouth = el('path', { fill: 'none', stroke: C.ink, 'stroke-width': 5, 'stroke-linecap': 'round' }, man);
+  L.tie = el('path', { d: '', fill: side === 'A' ? C.red : C.green }, man);
+  const P = { g, man, L, screen, side };
+  if (side === 'B') {   // a glass jar on the desk that fills with coins
+    const jar = el('g', { transform: 'translate(410 1076) scale(.95)' }, g); P.jar = jar;
+    el('ellipse', { cx: 0, cy: 6, rx: 90, ry: 12, fill: 'url(#shadowE)' }, jar);
+    const fillG = el('g', { 'clip-path': 'url(#jarClip)' }, jar); P.fill = el('rect', { x: -90, y: 10, width: 180, height: 0, fill: 'url(#coin)' }, fillG);
+    P.coins = []; for (let k = 0; k < 14; k++) P.coins.push(el('ellipse', { rx: 20, ry: 7, fill: '#FFD34D', stroke: '#C98F00', 'stroke-width': 3 }, fillG));
+    el('path', { d: 'M-78 -170 L78 -170 L86 -10 Q86 10 66 10 L-66 10 Q-86 10 -86 -10 Z', fill: '#DDF2FF', opacity: .35, stroke: '#5D7A8C', 'stroke-width': 6 }, jar);
+    el('rect', { x: -88, y: -196, width: 176, height: 30, rx: 8, fill: '#5D7A8C' }, jar);
+    el('path', { d: 'M-56 -150 L-62 -40', stroke: '#FFFFFF', 'stroke-width': 9, 'stroke-linecap': 'round', opacity: .6 }, jar);
+  } else {             // a pile of new things: one more after every raise (phone, bag, headphones, watch)
+    P.items = [];
+    const it = (x, y, draw) => { const e = el('g', { transform: `translate(${x} ${y})` }, g); draw(e); P.items.push(e); return e; };
+    it(470, 1030, e => { el('rect', { x: -26, y: -46, width: 52, height: 92, rx: 10, fill: '#2E3440' }, e); el('rect', { x: -20, y: -38, width: 40, height: 70, rx: 4, fill: '#7FD3FF' }, e); });
+    it(110, 1185, e => { el('path', { d: 'M-50 -40 L50 -40 L60 55 L-60 55 Z', fill: C.red }, e); el('path', { d: 'M-24 -40 Q-24 -80 0 -80 Q24 -80 24 -40', fill: 'none', stroke: C.ink, 'stroke-width': 8 }, e); text(e, 0, 10, '%', 40, '#FFFFFF'); });
+    it(440, 1190, e => { el('path', { d: 'M-46 30 L-46 0 Q-46 -50 0 -50 Q46 -50 46 0 L46 30', fill: 'none', stroke: C.ink, 'stroke-width': 10 }, e); el('rect', { x: -60, y: 8, width: 28, height: 48, rx: 10, fill: '#7A5CF0' }, e); el('rect', { x: 32, y: 8, width: 28, height: 48, rx: 10, fill: '#7A5CF0' }, e); });
+    it(300, 1200, e => { el('rect', { x: -16, y: -60, width: 32, height: 120, rx: 8, fill: '#2E3440' }, e); el('circle', { cx: 0, cy: 0, r: 36, fill: '#FFFFFF', stroke: C.ink, 'stroke-width': 9 }, e); el('line', { x1: 0, y1: 0, x2: 0, y2: -20, stroke: C.ink, 'stroke-width': 6 }, e); el('line', { x1: 0, y1: 0, x2: 14, y2: 8, stroke: C.ink, 'stroke-width': 6 }, e); });
+  }
+  return P;
+}
+const PA = panel('panL', 0, 'A'), PB = panel('panR', 540, 'B');
+function drawPanel(P, t, y, mood) {
+  // seated: hip on the chair, knees forward, feet on the floor; typing hands bounce on the keyboard (period 0.25 s)
+  const br = Math.sin(t * Math.PI) * 2.5, typing = (y > 0 && y < 5) ? 1 : 0, tap = Math.abs(Math.sin(t * Math.PI * 8)) * 7 * typing;
+  const hip = [190, 1112], neck = [205 - mood.slump * 12, 990 + br + mood.slump * 14], head = [212 - mood.slump * 6, 948 + br + mood.slump * 22];
+  P.L.legA.setAttribute('points', [pt(...hip), pt(285, 1112), pt(290, 1240)].join(' '));
+  P.L.legB.setAttribute('points', [pt(...hip), pt(272, 1118), pt(262, 1242)].join(' '));
+  P.L.torso.setAttribute('points', [pt(...hip), pt(...neck)].join(' '));
+  const up = mood.pride * 90;
+  P.L.armA.setAttribute('points', [pt(...neck), pt(270, 1040 - tap - up * .6), pt(330, 1068 - tap * .6 - up * 1.4)].join(' '));
+  P.L.armB.setAttribute('points', [pt(...neck), pt(258, 1048 + tap * .7 - up * .5), pt(345, 1070 - up * 1.3)].join(' '));
+  P.L.head.setAttribute('cx', head[0].toFixed(1)); P.L.head.setAttribute('cy', head[1].toFixed(1));
+  P.L.tie.setAttribute('d', `M${neck[0] - 1} ${neck[1] + 6} l9 0 l5 40 l-9 13 l-9 -13 Z`);
+  const ex = head[0] + 9, ey = head[1] - 3 + mood.slump * 4;
+  P.L.eyeA.setAttribute('cx', (ex - 9).toFixed(1)); P.L.eyeA.setAttribute('cy', ey.toFixed(1)); P.L.eyeB.setAttribute('cx', (ex + 9).toFixed(1)); P.L.eyeB.setAttribute('cy', ey.toFixed(1));
+  const smile = (mood.pride - mood.slump) * 10; P.L.mouth.setAttribute('d', `M${(ex - 11).toFixed(1)} ${(ey + 15 - smile / 2).toFixed(1)} Q${ex.toFixed(1)} ${(ey + 15 + smile).toFixed(1)} ${(ex + 11).toFixed(1)} ${(ey + 15 - smile / 2).toFixed(1)}`);
+  P.screen.setAttribute('opacity', (.6 + .3 * Math.abs(Math.sin(t * Math.PI * .8))).toFixed(2));
+  if (P.items) P.items.forEach((e, k) => { const a = Math.max(0, Math.min(1, (y - (k + 1)) * 4)); e.setAttribute('opacity', a.toFixed(3)); const b = e.getAttribute('transform').split(' scale')[0]; e.setAttribute('transform', `${b} scale(${(.4 + .6 * a + (a < 1 && a > 0 ? .2 * Math.sin(a * Math.PI) : 0)).toFixed(3)})`); });
+  if (P.fill) { const f = savedB(y) / 663060, h = 175 * f; P.fill.setAttribute('y', (10 - h).toFixed(1)); P.fill.setAttribute('height', h.toFixed(1));
+    P.coins.forEach((c, k) => { const ly = 10 - (k + .5) * 12.5; c.setAttribute('cx', ((k % 2 ? -1 : 1) * (14 + (k * 23) % 40)).toFixed(1)); c.setAttribute('cy', ly.toFixed(1)); c.setAttribute('opacity', ly > 10 - h ? 1 : 0); }); }
+}
+
+// ---------------------------------------------------------------- UI (numbers + a few simple English words)
+const UI = $('ui');
+const brand = el('g', {}, UI); el('rect', { x: 60, y: 250, width: 280, height: 58, rx: 29, fill: C.ink }, brand); text(brand, 200, 280, 'STICK MAN · 02', 26, '#FFFFFF', { 'letter-spacing': 2 });
+const yrG = el('g', {}, UI); el('rect', { x: 380, y: 330, width: 320, height: 120, rx: 30, fill: '#FFFFFF', stroke: C.ink, 'stroke-width': 6, filter: 'url(#sh)' }, yrG); const yrT = text(yrG, 540, 392, 'YEAR 1', 70, C.ink);
+const raise = el('g', {}, UI); el('rect', { x: 400, y: 470, width: 280, height: 74, rx: 37, fill: C.gold, stroke: C.ink, 'stroke-width': 5 }, raise); text(raise, 540, 508, '+10% RAISE', 36, C.ink);
+// per side: salary and saved-per-month cards
+function sideCards(cx, col) { const g = el('g', {}, UI);
+  el('rect', { x: cx - 205, y: 578, width: 410, height: 122, rx: 24, fill: '#FFFFFF', stroke: C.ink, 'stroke-width': 5, filter: 'url(#sh)' }, g);
+  text(g, cx, 610, 'SALARY / MONTH', 26, '#5A6070', { 'letter-spacing': 2 }); const sal = text(g, cx, 662, '50,000', 64, C.ink);
+  text(g, cx, 1330, 'SAVED SO FAR', 26, '#5A6070', { 'letter-spacing': 2 }); const sv = text(g, cx, 1386, '0', 74, col); return { sal, sv }; }
+const CA = sideCards(270, C.red), CB = sideCards(810, C.green);
+const labA = el('g', {}, UI); el('rect', { x: 40, y: 1450, width: 460, height: 64, rx: 32, fill: C.red }, labA); text(labA, 270, 1483, 'SPENDS EVERY RAISE', 30, '#FFFFFF');
+const labB = el('g', {}, UI); el('rect', { x: 580, y: 1450, width: 355, height: 64, rx: 32, fill: C.green }, labB); text(labB, 757, 1483, 'SAVES EVERY RAISE', 27, '#FFFFFF');
+const resA = el('g', {}, UI); el('rect', { x: 70, y: 712, width: 400, height: 170, rx: 34, fill: '#FFFFFF', stroke: C.red, 'stroke-width': 7, filter: 'url(#sh)' }, resA); text(resA, 270, 762, 'AFTER 5 YEARS', 26, '#5A6070', { 'letter-spacing': 2 }); text(resA, 270, 827, '0', 90, C.red);
+const resB = el('g', {}, UI); el('rect', { x: 560, y: 712, width: 370, height: 170, rx: 34, fill: C.lime, stroke: C.ink, 'stroke-width': 7, filter: 'url(#sh)' }, resB); text(resB, 745, 762, 'AFTER 5 YEARS', 26, C.ink, { 'letter-spacing': 2 }); text(resB, 745, 827, '663,060', 78, C.ink);
+const msg = el('g', {}, UI); el('rect', { x: 120, y: 700, width: 800, height: 280, rx: 40, fill: C.navy, filter: 'url(#sh)' }, msg);
+text(msg, 520, 790, 'SAME SALARY.', 84, '#FFFFFF'); text(msg, 520, 900, 'DIFFERENT HABIT.', 78, C.lime);
+
+// ---------------------------------------------------------------- time-only render
+function render(t) {
+  const y = S.y, yi = Math.min(4, Math.floor(y + 1e-6)), done = S.res > .01 || S.msg > .01;
+  const sal = SAL[yi], frac = y - Math.floor(y);
+  yrT.textContent = done ? 'YEAR 5' : 'YEAR ' + (yi + 1);
+  CA.sal.textContent = fmt(sal); CB.sal.textContent = fmt(sal); CA.sv.textContent = '0'; CB.sv.textContent = fmt(savedB(y));
+  // the raise badge pops at the start of years 2-5
+  const r = yi >= 1 && !done ? Math.max(0, 1 - Math.max(0, frac - .05) / .45) : 0; raise.setAttribute('opacity', r.toFixed(3)); raise.setAttribute('transform', `translate(540 507) scale(${(.6 + .4 * Math.min(1, r * 2)).toFixed(3)}) translate(-540 -507)`);
+  const m = Math.max(S.res, S.msg);
+  drawPanel(PA, t, y, { pride: 0, slump: m * .9 }); drawPanel(PB, t, y, { pride: m, slump: 0 });
+  [resA, resB].forEach((e, i) => { e.setAttribute('opacity', Math.min(1, S.res * 1.4).toFixed(3)); const cx = i ? 745 : 270; e.setAttribute('transform', `translate(${cx} 785) scale(${(.5 + .5 * S.res).toFixed(3)}) translate(${-cx} -785)`); });
+  msg.setAttribute('opacity', Math.min(1, S.msg * 1.4).toFixed(3)); msg.setAttribute('transform', `translate(520 840) scale(${(.6 + .4 * S.msg).toFixed(3)}) translate(-520 -840)`);
+}
+const seekTo = t => { tl.seek(Math.max(0, Math.min(DUR, t)), false); render(t); };
+tl.seek(DUR, false); tl.seek(0, false); seekTo(0);
+window.seek = seekTo; window.DURATION = DUR; window.SFX = SFX.sort((a, b) => a.t - b.t); window.CONFIG = CFG; window.READY = true;
+const q = new URLSearchParams(location.search);
+if (q.has('guides')) { const st = $('stage'); [['0', '0', '1080px', '230px'], ['0', '1520px', '1080px', '400px'], ['940px', '0', '140px', '1920px']].forEach(([l, tp, w, h]) => { const d = document.createElement('div'); d.className = 'guide'; Object.assign(d.style, { left: l, top: tp, width: w, height: h }); st.appendChild(d); }); }
+if (q.has('t')) window.seek(parseFloat(q.get('t')));
+})();
+</script>
+</body>
+</html>

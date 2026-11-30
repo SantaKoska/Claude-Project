@@ -2,9 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Small Steps 01</title>
+<title>Stick Man 01</title>
 <meta name="viewport" content="width=1080, initial-scale=1">
-<!-- Silent series "SMALL STEPS" #01 (no voice, any language): 1% better vs 1% worse every day for a year.
+<!-- Silent series "STICK MAN" #01 (no voice, any language): 1% better vs 1% worse every day for a year.
      Facts: 1.01^365 = 37.78, 0.99^365 = 0.0255. Seamless loop: the last frame equals the first. Build: node tools/render.js silent01.html 30 3 && python3 tools/audio.py silent01 -->
 <script id="config" type="application/json">
 {
@@ -117,7 +117,7 @@ function drawPanel(P, t, prog, mood, moving) {
 
 // ---------------------------------------------------------------- UI (all text is numbers or a few simple English words)
 const UI = $('ui');
-const brand = el('g', {}, UI); el('rect', { x: 60, y: 250, width: 300, height: 58, rx: 29, fill: C.ink }, brand); text(brand, 210, 280, 'SMALL STEPS · 01', 26, '#FFFFFF', { 'letter-spacing': 2 });
+const brand = el('g', {}, UI); el('rect', { x: 60, y: 250, width: 300, height: 58, rx: 29, fill: C.ink }, brand); text(brand, 210, 280, 'STICK MAN · 01', 26, '#FFFFFF', { 'letter-spacing': 2 });
 const dayG = el('g', {}, UI); el('rect', { x: 360, y: 345, width: 360, height: 130, rx: 30, fill: '#FFFFFF', stroke: C.ink, 'stroke-width': 6, filter: 'url(#sh)' }, dayG);
 const dayT = text(dayG, 540, 412, 'TODAY', 72, C.ink);
 el('rect', { x: 250, y: 492, width: 580, height: 56, rx: 28, fill: '#FFFFFF', stroke: C.ink, 'stroke-width': 4 }, UI); const sub = text(UI, 540, 521, 'EVERY DAY · FOR 1 YEAR', 32, C.ink, { 'letter-spacing': 3 });

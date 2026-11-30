@@ -1,4 +1,4 @@
-# "SMALL STEPS": the silent series (owner, 30 Nov 2026)
+# "STICK MAN": the silent series (owner named it, 30 Nov 2026)
 
 No voice, any language: stick-figure animations about money, goals, habits and how to think. Text is only numbers and a few simple English words. Built fully in code (no MP3 needed), so an episode can ship any day.
 
@@ -7,11 +7,12 @@ No voice, any language: stick-figure animations about money, goals, habits and h
 - Our own stick figures (round white head, thick black lines, faces that smile / slump), one idea per episode, split screen or one scene.
 - Facts only: every number is real math or sourced (e.g. 1.01^365 = 37.8). No promises, no financial advice, no calls to action.
 - Music bed (bright, ~100-110 BPM) + an sfx on every action, mastered about -10 LUFS (tools/audio.py runs without a voice when build/<stem>/voice_cut.wav is missing).
-- Safe zones as always (top 230, bottom 400, right 140). Brand pill "SMALL STEPS · NN".
+- Safe zones as always (top 230, bottom 400, right 140). Brand pill "STICK MAN · NN".
 - Checks: stride (0), loop diff (0 px), glitch check line.
 
 ## Episodes
-1. **1% better vs 1% worse** (silent01.html, done): DAY counter 0 -> 365, stairs up vs down, ×37.8 vs ×0.03, "TINY HABITS. HUGE GAP.", rewind loop.
+1. **1% better vs 1% worse** (silent01.html, out/stick_man_01_one_percent.mp4, done)
+1b. **The raise trap** (silent02.html, out/stick_man_02_raise_trap.mp4, done): corporate; same salary 50,000/month, +10% a year for 5 years; one spends every raise (new phone, bag, headphones, watch), one saves it (jar fills): 0 vs 663,060 (12 x (5,000 + 10,500 + 16,550 + 23,205)). "SAME SALARY. DIFFERENT HABIT.": DAY counter 0 -> 365, stairs up vs down, ×37.8 vs ×0.03, "TINY HABITS. HUGE GAP.", rewind loop.
 2. **₹100 a day**: one stick man spends ₹100 a day (tea, snacks), the other saves it; counter shows ₹36,500 a year, then 10 years with and without growth (state the assumed rate on screen, e.g. "@ 8% a year · EXAMPLE").
 3. **The 2-minute rule**: a figure that waits for motivation vs one that starts for 2 minutes; progress bars.
 4. **Compounding snowball**: a snowball rolling downhill, doubling every few beats (1, 2, 4 ... 1,024 in 10 doublings).
@@ -22,5 +23,11 @@ No voice, any language: stick-figure animations about money, goals, habits and h
 
 ## Growth
 - Titles: short English + numbers ("1% better every day for a year"), keyword first; no hashtags in the title on YouTube.
-- Hashtags (5): #SmallSteps #Motivation #Habits #SelfImprovement #Shorts (swap one for the topic: #MoneyTips #Compounding).
+- Hashtags (5): #StickMan #Motivation #Habits #SelfImprovement #Shorts (swap one for the topic: #MoneyTips #Compounding).
 - Post as an extra Shorts slot; measure replays/loop rate and views from outside India after 24 h / 7 d.
+
+## More corporate ideas (owner asked for corporate)
+- Meetings vs deep work: hours in a week (40) as blocks; show one person's calendar filling with meetings (use a sourced survey figure on screen, or keep it as an example).
+- Learning 1 hour a day after work = 365 hours a year ≈ 9 full work weeks (365 ÷ 40).
+- The 5 PM scroll: 2 hours a day on the phone = 730 hours a year ≈ 30 days (pure math).
+- Two job offers: higher salary vs shorter commute (hours per year on the road: example numbers).
