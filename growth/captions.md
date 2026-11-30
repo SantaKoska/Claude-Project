@@ -513,3 +513,29 @@ Fort Kochi: Ingo Mehling (CC BY-SA 4.0)
 Cherai: Vis M (CC BY-SA 4.0)
 
 Instagram post body line: `Map: EOX Sentinel-2, NASA, © OpenStreetMap. Photos: Wikimedia Commons (credits on YouTube).`
+
+## 33. Split series EP 4: the ₹100 crore club, split open (Avengers: Doomsday) (post 7:30 PM)
+
+Packaging from the growth checklist: hook "Avengers: Doomsday makes ₹100 crore in India. How much of it does Marvel actually get?" (hookscore 57.2), `yt-package` 100/100.
+
+- YouTube Shorts title: `₹100 crore club explained: Avengers Doomsday | Split EP4 #Shorts`
+- Cover text: `GROSS ≠ PROFIT`
+- Instagram caption:
+  ```
+  Avengers: Doomsday makes ₹100 crore in India. How much does Marvel actually get? 🎬
+  നൂറ് കോടി ക്ലബ്ബ് എന്നാൽ ഗ്രോസ് ആണ്. ലാഭമല്ല.
+
+  GST 18% takes about ₹15 crore. Of the ₹85 crore net, theatres keep about half in week one. Disney, Marvel's owner, gets about ₹42 crore: around 1% of Doomsday's reported $400 million budget. And ₹100 crore means about 24 lakh tickets at ₹420.
+
+  ഒരു രൂപയുടെ കണക്ക് · EP 4
+  100 crore club meaning, box office gross vs net, Avengers Doomsday India box office, Malayalam movie business explainer. Example, approximate figures.
+
+  #AvengersDoomsday #BoxOffice #OruRupayudeKanakku #Malayalam #Marvel
+  ```
+- Exactly 5 hashtags, one job each: `#AvengersDoomsday #BoxOffice #OruRupayudeKanakku #Malayalam #Marvel` (topic, second topic term, series, language, franchise)
+
+### YouTube description
+What does "₹100 crore club" really mean? An example: say Avengers: Doomsday (in theatres 18 Dec 2026) makes ₹100 crore gross in India. GST at 18% is inside the ticket price: about ₹15 crore, leaving about ₹85 crore "net". In week one, theatres keep about half of the net (a common multiplex benchmark; actual deals are not public), about ₹42 crore. The other ≈ ₹42 crore goes to Disney, Marvel's owner and the film's distributor in India. Doomsday's budget is reported at about $400 million (≈ ₹3,750 crore at ₹93.7/$; not confirmed by Marvel), so India's ₹100 crore brings Disney about 1% of it. ₹100 crore is about 24 lakh tickets at ₹420. State entertainment taxes (e.g. Kerala's) are left out. Our calculation, approximate.
+നൂറ് കോടി ക്ലബ്ബിന്റെ കണക്ക്: ഗ്രോസ് vs നെറ്റ് vs ഷെയർ.
+Photo: Doctor Doom cosplay, Super Festivals, CC BY 2.0, Wikimedia Commons.
+Sources: DNA India, Sacnilk, NewsX, Zee Business, Esquire India, Yahoo/Variety reports (links in growth/split_04_100crore_script.md).
