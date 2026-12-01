@@ -35,7 +35,7 @@ await document.fonts.load('900 80px Inter', 'BALLS ARENA px 0123456789 →'); aw
 const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), lerp = (a, b, u) => a + (b - a) * u, sm = u => { u = clamp(u); return u * u * (3 - 2 * u); };
 const FPS = SIM.fps, NF = SIM.frames.length, TS = NF / FPS, CX = SIM.cx, CY = SIM.cy, BR = SIM.br, DUR = +(TS + 3.6).toFixed(2);
 const frames = SIM.frames.map(b => { const bin = atob(b), a = new Int16Array(bin.length / 2); for (let i = 0; i < a.length; i++) a[i] = (bin.charCodeAt(2 * i) | (bin.charCodeAt(2 * i + 1) << 8)) << 16 >> 16; return a; });
-const born = SIM.born.map((b, i) => i === 0 ? -1 : b), hueOf = i => (born[i] / (SIM.tFull || TS)) * 300;
+const born = SIM.born.map((b, i) => i === 0 ? -1 : b), hueOf = i => (Math.max(0, born[i]) / (SIM.tFull || TS)) * 300;
 const rnd = (i, k) => { const x = Math.sin(i * 127.1 + k * 311.7) * 43758.5453; return x - Math.floor(x); };
 // ball sprites (one per 10° of hue): glossy neon balls
 const SPR = []; for (let h = 0; h < 36; h++) { const c = document.createElement('canvas'); c.width = c.height = 64; const g = c.getContext('2d'), gr = g.createRadialGradient(24, 22, 2, 32, 32, 30);
