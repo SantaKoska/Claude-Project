@@ -745,12 +745,12 @@
   @font-face { font-family: 'Anek'; src: url(fonts/anek-malayalam-latin-800-normal.woff2) format('woff2'); font-weight: 800; unicode-range: U+0000-00FF, U+20B9, U+2013-2014, U+2018-201D, U+2026, U+2248, U+00B7; }
   @font-face { font-family: 'Baloo'; src: url(fonts/baloo-chettan-2-malayalam-800-normal.woff2) format('woff2'); font-weight: 800; unicode-range: U+0D00-0D7F, U+200C-200D, U+25CC; }
   @font-face { font-family: 'Baloo'; src: url(fonts/baloo-chettan-2-latin-800-normal.woff2) format('woff2'); font-weight: 800; unicode-range: U+0000-00FF, U+20B9, U+2013-2014, U+2018-201D, U+2026, U+00B7; }
-  html, body { margin: 0; background: #0B2A4A; }
-  #stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #0B2A4A; }
-  #gl, #ui { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+  html, body { margin: 0; background: #050B16; }
+  #stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #050B16; }
+  #gl, #globe, #ui { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
   #captions { position: absolute; left: 70px; width: 860px; top: 1350px; height: 160px; }
   .page { position: absolute; left: 0; right: 0; top: 0; bottom: 0; display: flex; align-items: center; justify-content: center; opacity: 0; }
-  .box { background: #141A3C; border-radius: 30px; padding: 6px 34px 10px; text-align: center; max-width: 820px; box-shadow: 0 14px 34px rgba(20,26,60,.28); }
+  .box { background: rgba(10,16,34,.86); border: 2px solid rgba(255,255,255,.12); border-radius: 30px; padding: 6px 34px 10px; text-align: center; max-width: 820px; box-shadow: 0 14px 34px rgba(0,0,0,.4); }
   .w { display: inline-block; font-family: Baloo, sans-serif; font-weight: 800; font-size: 64px; line-height: 1.32; color: #FFFFFF; margin: 0 9px; opacity: 0; position: relative; }
   .w.num::after { content: ''; position: absolute; left: 4px; right: 4px; bottom: 8px; height: 7px; border-radius: 4px; background: #C8F53A; }
   svg text { font-family: Anek, Inter, sans-serif; font-weight: 800; }
@@ -760,12 +760,14 @@
 <body>
 <div id="stage">
   <canvas id="gl" width="1080" height="1920"></canvas>
+  <canvas id="globe" width="1080" height="1920"></canvas>
   <svg id="ui" width="1080" height="1920" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
     <defs>
-      <filter id="sh" x="-20%" y="-30%" width="140%" height="170%"><feDropShadow dx="0" dy="12" stdDeviation="14" flood-color="#141A3C" flood-opacity=".25"/></filter>
-      <radialGradient id="vig" cx=".5" cy=".45" r=".75"><stop offset=".62" stop-color="#1A1A2A" stop-opacity="0"/><stop offset="1" stop-color="#1A1A2A" stop-opacity=".2"/></radialGradient>
+      <filter id="sh" x="-20%" y="-30%" width="140%" height="170%"><feDropShadow dx="0" dy="12" stdDeviation="16" flood-color="#000" flood-opacity=".45"/></filter>
+      <radialGradient id="vig" cx=".5" cy=".45" r=".78"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".55"/></radialGradient>
+      <linearGradient id="bars" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".55"/><stop offset=".14" stop-color="#000" stop-opacity="0"/><stop offset=".86" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".6"/></linearGradient>
     </defs>
-    <rect width="1080" height="1920" fill="url(#vig)"/>
+    <rect width="1080" height="1920" fill="url(#vig)"/><rect width="1080" height="1920" fill="url(#bars)"/>
     <g id="L"></g>
     <rect id="flash" width="1080" height="1920" fill="#fff" opacity="0"/>
   </svg>
@@ -777,7 +779,10 @@
 <script type="module">
 import * as THREE from 'three';
 import { SVGLoader } from 'three/addons/loaders/SVGLoader.js';
-import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 (async function () {
 const CFG = JSON.parse(document.getElementById('config').textContent), TIM = JSON.parse(document.getElementById('timings').textContent), C = CFG.palette;
 const NS = 'http://www.w3.org/2000/svg', SFX = [], $ = id => document.getElementById(id), DUR = TIM.duration;
@@ -787,126 +792,151 @@ function el(tag, attrs = {}, parent) { const e = document.createElementNS(NS, ta
 function text(parent, x, y, str, size, fill, extra = {}) { const t = el('text', Object.assign({ x, y, 'font-size': size, fill, 'text-anchor': 'middle', 'dominant-baseline': 'central' }, extra), parent); t.textContent = str; return t; }
 const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), lerp = (a, b, u) => a + (b - a) * u, sm = u => { u = clamp(u); return u * u * (3 - 2 * u); };
 const easeBack = u => { u = clamp(u); const c = 1.6; return 1 + (c + 1) * Math.pow(u - 1, 3) + c * Math.pow(u - 1, 2); };
+const eio = u => { u = clamp(u); return u < .5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2; };
 const fade = (t, a, b, k = .3) => sm((t - a) / k) * (1 - sm((t - b + k) / k));
-// scene + phrase times from the voice sync
-const SC = {}; CFG.sentences.forEach((s, si) => { const ph = TIM.phrases.filter(p => p.sentence === si); SC[s.scene] = { t0: ph[0].start, t1: ph[ph.length - 1].end, ph }; });
-const P = i => TIM.phrases[i];                                  // phrase i (0..21)
-const W = (pi, k) => TIM.phrases[pi].words[Math.min(k, TIM.phrases[pi].words.length - 1)].t;   // word k of phrase pi
+const SC = {}; CFG.sentences.forEach((s, si) => { const ph = TIM.phrases.filter(p => p.sentence === si); SC[s.scene] = { t0: ph[0].start, t1: ph[ph.length - 1].end }; });
+const P = i => TIM.phrases[i], W = (pi, k) => TIM.phrases[pi].words[Math.min(k, TIM.phrases[pi].words.length - 1)].t;
+const T = { vote: SC.vote.t0, yes: P(4).start, no: P(5).start, what: SC.what.t0, frz: P(7).start, prob: SC.problem.t0, est: P(10).start, ker15: W(11, 2), apr: SC.april.t0, tw: SC.twist.t0, kerUp: P(14).start, upUp: P(15).start, cap: P(16).start, wom: SC.women.t0, pend: P(18).start, cb: SC.callback.t0, share: P(20).start };
+// which scene the 3D shows: 'globe' (hook dive), 'map' (India), 'hall' (Lok Sabha seats)
+const HALL = [[T.vote - .15, T.what - .15], [T.apr - .15, T.tw - .15], [T.cap - .15, T.cb - .15]];
+const inHall = t => HALL.some(([a, b]) => t >= a && t < b);
 
-// ================================================================= seats (Lok Sabha, current allocation; 543)
-const SEATS = { 'Andaman & Nicobar Island': 1, 'Andhra Pradesh': 25, 'Arunanchal Pradesh': 2, 'Assam': 14, 'Bihar': 40, 'Chandigarh': 1, 'Chhattisgarh': 11, 'Dadara & Nagar Havelli': 1, 'Daman & Diu': 1, 'Goa': 2, 'Gujarat': 26, 'Haryana': 10, 'Himachal Pradesh': 4, 'Jammu & Kashmir': 6, 'Jharkhand': 14, 'Karnataka': 28, 'Kerala': 20, 'Lakshadweep': 1, 'Madhya Pradesh': 29, 'Maharashtra': 48, 'Manipur': 2, 'Meghalaya': 2, 'Mizoram': 1, 'Nagaland': 1, 'NCT of Delhi': 7, 'Puducherry': 1, 'Punjab': 13, 'Rajasthan': 25, 'Sikkim': 1, 'Tamil Nadu': 39, 'Telangana': 17, 'Tripura': 2, 'Uttar Pradesh': 80, 'Uttarakhand': 5, 'West Bengal': 42, 'Odisha': 21 };
-const SOUTH = new Set(['Kerala', 'Tamil Nadu', 'Karnataka', 'Andhra Pradesh', 'Telangana', 'Puducherry']);
+// ================================================================= renderer + bloom
+const R = new THREE.WebGLRenderer({ canvas: $('gl'), antialias: true, preserveDrawingBuffer: true }); R.setPixelRatio(1); R.setSize(1080, 1920, false);
+R.outputColorSpace = THREE.SRGBColorSpace; R.toneMapping = THREE.ACESFilmicToneMapping; R.toneMappingExposure = 1.05;
+const cam = new THREE.PerspectiveCamera(30, 1080 / 1920, .5, 3000);
+const loadTex = url => new Promise(ok => new THREE.TextureLoader().load(url, t => { t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; ok(t); }));
+const feather = (f) => { const c = document.createElement('canvas'); c.width = c.height = 256; const x = c.getContext('2d'), im = x.createImageData(256, 256); for (let j = 0; j < 256; j++) for (let i = 0; i < 256; i++) { const u = i / 255, v = j / 255, e = Math.min(u, 1 - u, v, 1 - v), a = Math.round(255 * sm(clamp(e / f))); im.data.set([a, a, a, 255], (j * 256 + i) * 4); } x.putImageData(im, 0, 0); return new THREE.CanvasTexture(c); };
 
-// ================================================================= 3D: an extruded India, each state's height = its seats
-const canvas = $('gl'), R = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true });
-R.setPixelRatio(1); R.setSize(1080, 1920, false); R.toneMapping = THREE.ACESFilmicToneMapping; R.toneMappingExposure = 1.0; R.outputColorSpace = THREE.SRGBColorSpace;
-R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFShadowMap;
-const scene = new THREE.Scene(); scene.background = new THREE.Color('#0B2A4A'); scene.fog = new THREE.Fog('#0B2A4A', 520, 1100);
-scene.environment = new THREE.PMREMGenerator(R).fromScene(new RoomEnvironment(), .04).texture; scene.environmentIntensity = .55;
-const cam = new THREE.PerspectiveCamera(32, 1080 / 1920, 1, 2000);
-const key = new THREE.DirectionalLight('#FFF6EA', 2.6); key.position.set(-80, 160, 90); key.castShadow = false; key.shadow.mapSize.set(2048, 2048); Object.assign(key.shadow.camera, { left: -90, right: 90, top: 90, bottom: -90, near: 10, far: 400 }); key.shadow.bias = -.0005; key.shadow.normalBias = .4; scene.add(key);
-scene.add(new THREE.HemisphereLight('#FFFFFF', '#B8B0A2', .6)); const rim = new THREE.DirectionalLight('#BFD8FF', .8); rim.position.set(90, 60, -120); scene.add(rim);
-const U = .1, OX = 540, OZ = 930, HK = .22, BASE = .8;                  // map px -> world, seat -> height
-// NASA Blue Marble (same image as the Kerala Yatra series: tools/yatra_data.py, GIBS), Mercator bounds X0..X1, Y0..Y1
+// ---------------- MAP scene: satellite India (NASA Blue Marble, as in Kerala Yatra), glowing state lines, light pillars = seats
+const mapS = new THREE.Scene(); mapS.background = new THREE.Color('#050B16'); mapS.fog = new THREE.FogExp2('#050B16', .0016);
+const U = .1, OX = 540, OZ = 930;
 const SAT = { X0: 0.6833333333333333, Y0: 0.38713486123796337, X1: 0.7763888888888889, Y1: 0.4860934491519468 };
 const MK = window.MAP, mx = X => MK.tx + MK.k * (X * 2 * Math.PI - Math.PI), my = Y => MK.ty - MK.k * Math.PI * (1 - 2 * Y);
 const PX0 = mx(SAT.X0), PX1 = mx(SAT.X1), PY0 = my(SAT.Y0), PY1 = my(SAT.Y1);
-const satTex = await new Promise(ok => new THREE.TextureLoader().load('assets/news03/india_bluemarble.jpg', t => { t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; ok(t); }));
-const groundM = new THREE.Mesh(new THREE.PlaneGeometry((PX1 - PX0) * U, (PY1 - PY0) * U), new THREE.MeshBasicMaterial({ map: satTex, color: '#7F90A8', transparent: true, alphaMap: (() => { const c = document.createElement('canvas'); c.width = c.height = 256; const x = c.getContext('2d'), im = x.createImageData(256, 256); for (let j = 0; j < 256; j++) for (let i = 0; i < 256; i++) { const u = i / 255, v = j / 255, e = Math.min(u, 1 - u, v, 1 - v), a = Math.round(255 * sm(clamp(e / .12))); im.data.set([a, a, a, 255], (j * 256 + i) * 4); } x.putImageData(im, 0, 0); return new THREE.CanvasTexture(c); })() }));
-groundM.rotation.x = -Math.PI / 2; groundM.position.set(((PX0 + PX1) / 2 - OX) * U, -.05, ((PY0 + PY1) / 2 - OZ) * U); scene.add(groundM);
-const capTex = satTex.clone(); capTex.needsUpdate = true; capTex.wrapS = capTex.wrapT = THREE.ClampToEdgeWrapping;
-capTex.repeat.set(1 / (PX1 - PX0), -1 / (PY1 - PY0)); capTex.offset.set(-PX0 / (PX1 - PX0), 1 + PY0 / (PY1 - PY0));   // the cap UVs are the raw map pixels
-const map = new THREE.Group(); scene.add(map); const loader = new SVGLoader(), ST = {};
-const baseCol = new THREE.Color('#FFFFFF'), sideCol = new THREE.Color('#203A57');
-window.MAP.states.forEach(s => {
-  const data = loader.parse(`<svg xmlns="http://www.w3.org/2000/svg"><path d="${s.d}"/></svg>`); const shapes = [];
-  data.paths.forEach(p => p.toShapes(true).forEach(sh => shapes.push(sh)));
-  const geo = new THREE.ExtrudeGeometry(shapes, { depth: 1, bevelEnabled: false, curveSegments: 1 });
-  geo.applyMatrix4(new THREE.Matrix4().makeScale(U, -U, 1)); geo.applyMatrix4(new THREE.Matrix4().makeTranslation(-OX * U, OZ * U, 0)); geo.rotateX(-Math.PI / 2);   // (x, -y) -> XZ, extrusion -> +Y
-  const top = new THREE.MeshBasicMaterial({ map: capTex, color: baseCol.clone() }), side = new THREE.MeshBasicMaterial({ color: sideCol.clone() });
-  const m = new THREE.Mesh(geo, [top, side]); m.castShadow = true; m.receiveShadow = true; map.add(m);
-  shapes.forEach(sh => { const pts = sh.getPoints().map(v => new THREE.Vector3((v.x - OX) * U, 1.002, (v.y - OZ) * U)); pts.push(pts[0].clone()); m.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineBasicMaterial({ color: '#FFFFFF', transparent: true, opacity: .8 }))); });
-  ST[s.name] = { m, top, side, seats: SEATS[s.name] || 1, cx: (s.cx - OX) * U, cz: (s.cy - OZ) * U, h: 1 };
+const satTex = await loadTex('assets/news03/india_bluemarble.jpg');
+const satMat = new THREE.MeshBasicMaterial({ map: satTex, transparent: true, alphaMap: feather(.1), color: '#9AA9BE' });
+const sat = new THREE.Mesh(new THREE.PlaneGeometry((PX1 - PX0) * U, (PY1 - PY0) * U), satMat); sat.rotation.x = -Math.PI / 2; sat.position.set(((PX0 + PX1) / 2 - OX) * U, 0, ((PY0 + PY1) / 2 - OZ) * U); mapS.add(sat);
+const SEATS = { 'Andaman & Nicobar Island': 1, 'Andhra Pradesh': 25, 'Arunanchal Pradesh': 2, 'Assam': 14, 'Bihar': 40, 'Chandigarh': 1, 'Chhattisgarh': 11, 'Dadara & Nagar Havelli': 1, 'Daman & Diu': 1, 'Goa': 2, 'Gujarat': 26, 'Haryana': 10, 'Himachal Pradesh': 4, 'Jammu & Kashmir': 6, 'Jharkhand': 14, 'Karnataka': 28, 'Kerala': 20, 'Lakshadweep': 1, 'Madhya Pradesh': 29, 'Maharashtra': 48, 'Manipur': 2, 'Meghalaya': 2, 'Mizoram': 1, 'Nagaland': 1, 'NCT of Delhi': 7, 'Puducherry': 1, 'Punjab': 13, 'Rajasthan': 25, 'Sikkim': 1, 'Tamil Nadu': 39, 'Telangana': 17, 'Tripura': 2, 'Uttar Pradesh': 80, 'Uttarakhand': 5, 'West Bengal': 42, 'Odisha': 21 };
+const SOUTH = new Set(['Kerala', 'Tamil Nadu', 'Karnataka', 'Andhra Pradesh', 'Telangana', 'Puducherry']);
+const loader = new SVGLoader(), ST = {}, lineMat = new THREE.LineBasicMaterial({ color: '#BFE6FF', transparent: true, opacity: .55 });
+const HK = .55, PR = .75;                                    // pillar height per seat, pillar radius
+// pillar: a solid glowing core + a soft additive halo, both with a vertical gradient
+const pillarGeo = new THREE.CylinderGeometry(1, 1, 1, 40, 1, true); pillarGeo.translate(0, .5, 0);
+const capGeo = new THREE.CircleGeometry(1, 40); capGeo.rotateX(-Math.PI / 2);
+const pillarShader = (core) => new THREE.ShaderMaterial({ transparent: true, depthWrite: core, blending: core ? THREE.NormalBlending : THREE.AdditiveBlending, side: THREE.DoubleSide,
+  uniforms: { uC: { value: new THREE.Color('#FFFFFF') }, uA: { value: 1 } },
+  vertexShader: 'varying float vY; varying vec3 vN; varying vec3 vV; void main(){ vY=uv.y; vN=normalize(normalMatrix*normal); vec4 p=modelViewMatrix*vec4(position,1.); vV=normalize(-p.xyz); gl_Position=projectionMatrix*p; }',
+  fragmentShader: core ? 'uniform vec3 uC; uniform float uA; varying float vY; varying vec3 vN; varying vec3 vV; void main(){ float f=pow(1.-abs(dot(vN,vV)),2.); vec3 c=uC*(.45+.4*vY)+f*.35; gl_FragColor=vec4(c*.95,uA); }'
+                       : 'uniform vec3 uC; uniform float uA; varying float vY; varying vec3 vN; varying vec3 vV; void main(){ float f=pow(1.-abs(dot(vN,vV)),1.5); gl_FragColor=vec4(uC*f*(1.-vY*.7)*.45*uA,1.); }' });
+MK.states.forEach(s => {
+  const data = loader.parse(`<svg xmlns="http://www.w3.org/2000/svg"><path d="${s.d}"/></svg>`), shapes = []; data.paths.forEach(p => p.toShapes(true).forEach(sh => shapes.push(sh)));
+  const g = new THREE.Group(); mapS.add(g);
+  shapes.forEach(sh => { const pts = sh.getPoints().map(v => new THREE.Vector3((v.x - OX) * U, .05, (v.y - OZ) * U)); pts.push(pts[0].clone()); g.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), lineMat)); });
+  const fillGeo = new THREE.ShapeGeometry(shapes); fillGeo.applyMatrix4(new THREE.Matrix4().makeTranslation(-OX, -OZ, 0)); fillGeo.applyMatrix4(new THREE.Matrix4().makeScale(U, U, 1)); fillGeo.rotateX(Math.PI / 2);
+  const fill = new THREE.Mesh(fillGeo, new THREE.MeshBasicMaterial({ color: '#FFFFFF', transparent: true, opacity: 0, depthWrite: false, side: THREE.DoubleSide })); fill.position.y = .03; g.add(fill);
+  const seats = SEATS[s.name] || 1, core = new THREE.Mesh(pillarGeo, pillarShader(true)), halo = new THREE.Mesh(pillarGeo, pillarShader(false)), cap = new THREE.Mesh(capGeo, new THREE.MeshBasicMaterial({ color: '#FFFFFF' }));
+  const x = (s.cx - OX) * U, z = (s.cy - OZ) * U, r = PR * (seats > 5 ? 1 : .6); [core, halo, cap].forEach(m => { m.position.set(x, 0, z); mapS.add(m); });
+  core.scale.set(r, 1, r); halo.scale.set(r * 1.8, 1, r * 1.8); cap.scale.set(r, 1, r);
+  ST[s.name] = { seats, x, z, r, core, halo, cap, fill, h: 1 };
 });
-const setH = (name, seats) => { const st = ST[name]; st.h = BASE + seats * HK; st.m.scale.y = st.h; };
-const proj = (x, y, z) => { const v = new THREE.Vector3(x, y, z).project(cam); return [(v.x + 1) * 540, (1 - v.y) * 960, v.z]; };
+const setPillar = (n, seats, col, a = 1) => { const s = ST[n], h = Math.max(.05, seats * HK); s.h = h; s.core.scale.y = h; s.halo.scale.y = h * 1.02; s.cap.position.y = h + .02;
+  s.core.material.uniforms.uC.value.copy(col); s.halo.material.uniforms.uC.value.copy(col); s.cap.material.color.copy(col).multiplyScalar(1.05); s.core.material.uniforms.uA.value = a; s.halo.material.uniforms.uA.value = a; [s.core, s.halo, s.cap].forEach(m => m.visible = a > .01 && seats > .05); };
+
+// ---------------- HALL scene: the Lok Sabha as seats in a horseshoe (543 -> up to 850)
+const hallS = new THREE.Scene(); hallS.background = new THREE.Color('#060A14'); hallS.fog = new THREE.FogExp2('#060A14', .0012);
+const floor = new THREE.Mesh(new THREE.CircleGeometry(400, 64), new THREE.MeshStandardMaterial({ color: '#0C1424', roughness: .35, metalness: .6 })); floor.rotation.x = -Math.PI / 2; hallS.add(floor);
+hallS.add(new THREE.HemisphereLight('#9FB8FF', '#0A0F1A', .7)); const spot = new THREE.SpotLight('#FFF1D6', 900, 0, .5, .8, 1.2); spot.position.set(0, 160, 40); hallS.add(spot, spot.target);
+const NMAX = 850, seatGeo = new THREE.SphereGeometry(1.15, 16, 12), seatMat = new THREE.MeshBasicMaterial({ color: '#FFFFFF' });
+const seatsM = new THREE.InstancedMesh(seatGeo, seatMat, NMAX); seatsM.instanceColor = new THREE.InstancedBufferAttribute(new Float32Array(NMAX * 3), 3); hallS.add(seatsM);
+function layout(N) { // rows of a semicircle opening to the camera (+z); seats per row proportional to the radius
+  const rows = N > 600 ? 17 : 14, r0 = 18, dr = 3.4, rs = [...Array(rows)].map((_, i) => r0 + i * dr), tot = rs.reduce((a, b) => a + b, 0), out = [];
+  let left = N; rs.forEach((r, i) => { const n = i === rows - 1 ? left : Math.round(N * r / tot); left -= n; for (let k = 0; k < n; k++) { const a = Math.PI * (n === 1 ? .5 : k / (n - 1)); out.push({ x: -Math.cos(a) * r, z: -Math.sin(a) * r + 10, y: i * .9, a }); } });
+  return out.sort((p, q) => p.a - q.a || p.x - q.x);             // sweep from left to right
+}
+const L543 = layout(543), L850 = layout(850);
+const hallTitle = new THREE.Mesh(new THREE.RingGeometry(13, 13.6, 96, 1, 0, Math.PI), new THREE.MeshBasicMaterial({ color: '#C8F53A', side: THREE.DoubleSide })); hallTitle.rotation.x = -Math.PI / 2; hallTitle.position.set(0, .1, 10); hallS.add(hallTitle);
+
+// ---------------- GLOBE (hook): Blue Marble from space, diving to India
+const RG = new THREE.WebGLRenderer({ canvas: $('globe'), antialias: true, alpha: true, preserveDrawingBuffer: true }); RG.setPixelRatio(1); RG.setSize(1080, 1920, false); RG.outputColorSpace = THREE.SRGBColorSpace;
+const gS = new THREE.Scene(), gC = new THREE.PerspectiveCamera(30, 1080 / 1920, .01, 100);
+const earth = new THREE.Mesh(new THREE.SphereGeometry(1, 192, 128), new THREE.MeshStandardMaterial({ map: await loadTex('assets/news03/globe_bluemarble.jpg'), roughness: .9 })); gS.add(earth);
+const atmo = new THREE.Mesh(new THREE.SphereGeometry(1.06, 96, 64), new THREE.ShaderMaterial({ transparent: true, side: THREE.BackSide, depthWrite: false, blending: THREE.AdditiveBlending,
+  vertexShader: 'varying vec3 vN; varying vec3 vP; void main(){ vN = normalize(normalMatrix * normal); vec4 p = modelViewMatrix * vec4(position,1.); vP = p.xyz; gl_Position = projectionMatrix * p; }',
+  fragmentShader: 'varying vec3 vN; varying vec3 vP; void main(){ float r = dot(normalize(-vP), vN); float a = pow(clamp(1.0 + r * 1.6, 0., 1.), 3.0); gl_FragColor = vec4(.35,.6,1.,1.) * a * .9; }' })); gS.add(atmo);
+const sun = new THREE.DirectionalLight('#FFFFFF', 2.8); gS.add(sun, new THREE.AmbientLight('#8FA8C8', .5));
+{ const sp = []; let s = 7; const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647; for (let i = 0; i < 2500; i++) { const v = new THREE.Vector3(rnd() - .5, rnd() - .5, rnd() - .5).normalize().multiplyScalar(40); sp.push(v.x, v.y, v.z); }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(sp, 3)); gS.add(new THREE.Points(g, new THREE.PointsMaterial({ color: '#DDE6FF', size: .06 }))); }
+const gv = (lat, lon, r = 1) => { const ph = (lon + 180) * Math.PI / 180, th = (90 - lat) * Math.PI / 180; return new THREE.Vector3(-r * Math.cos(ph) * Math.sin(th), r * Math.cos(th), r * Math.sin(ph) * Math.sin(th)); };
+
+// composer per scene (bloom on the glowing pillars / seats)
+const mkComp = sc => { const c = new EffectComposer(R, new THREE.WebGLRenderTarget(1080, 1920, { type: THREE.HalfFloatType, samples: 4 })); c.setPixelRatio(1); c.setSize(1080, 1920); c.addPass(new RenderPass(sc, cam)); const b = new UnrealBloomPass(new THREE.Vector2(1080, 1920), .42, .45, .86); c.addPass(b); c.addPass(new OutputPass()); c.bloom = b; return c; };
+const compMap = mkComp(mapS), compHall = mkComp(hallS);
 
 // ================================================================= story state (all from t)
-const T = { hookEnd: SC.vote.t0, vote: SC.vote.t0, what: SC.what.t0, frz: P(7).start, prob: SC.problem.t0, est: P(10).start, ker15: W(11, 2), apr: SC.april.t0, tw: SC.twist.t0, kerUp: P(14).start, upUp: P(15).start, cap: P(16).start, wom: SC.women.t0, pend: P(18).start, cb: SC.callback.t0, share: P(20).start };
-function seatsAt(name, t) {
-  const s0 = SEATS[name] || 1;
-  let v = s0 * sm((t - .0) / 1.2 + 1);                                   // standing from frame 0
-  if (t >= T.prob && t < T.apr + .6) { const u = sm((t - T.ker15 + .3) / .9) * (1 - sm((t - T.apr) / .6)); if (name === 'Kerala') v = lerp(20, 15, u); if (name === 'Uttar Pradesh') v = lerp(80, 89, u); }
-  if (t >= T.tw) { const delay = (ST[name].cz + 60) / 120 * 1.6, u = sm((t - T.tw - .4 - delay * .5) / 1.4); v = s0 * (1 + .5 * u); }
+const COL = { base: new THREE.Color('#EAF4FF'), kerala: new THREE.Color('#2EE88A'), up: new THREE.Color('#4F8CFF'), ice: new THREE.Color('#9FDCFF'), red: new THREE.Color('#FF4D4D'), lime: new THREE.Color('#D4FF4A'), south: new THREE.Color('#7FF2C8'), yes: new THREE.Color('#2EE88A'), no: new THREE.Color('#FF4D4D'), idle: new THREE.Color('#6A7C9C'), women: new THREE.Color('#FF4FB0') };
+function seatsAt(n, t) {
+  const s0 = SEATS[n] || 1; let v = s0 * eio((t - 5.6 - (ST[n].z + 60) / 120 * 1.2) / 1.3);          // rise after the globe dive, north to south
+  if (t >= T.prob && t < T.apr + .8) { const u = sm((t - T.ker15 + .3) / .9) * (1 - sm((t - T.apr) / .6)); if (n === 'Kerala') v = lerp(20, 15, u); if (n === 'Uttar Pradesh') v = lerp(80, 89, u); }
+  if (t >= T.tw) { const d = (ST[n].z + 60) / 120 * 1.4, u = eio((t - T.tw - .3 - d) / 1.1); v = s0 * (1 + .5 * u); }
   return v;
 }
-const TINT = { kerala: new THREE.Color('#3CF08E'), up: new THREE.Color('#5E95FF'), south: new THREE.Color('#9FF5D0'), ice: new THREE.Color('#9FD8FF'), red: new THREE.Color('#FF4D4D'), lime: new THREE.Color('#E2FF6A') };
-function colorAt(name, t, top, side) {
-  const c = baseCol.clone(), sc = sideCol.clone();
-  const frz = fade(t, T.frz, T.prob + .8, .5); c.lerp(TINT.ice, frz * .8); sc.lerp(TINT.ice, frz * .6);
-  const south = fade(t, T.prob, T.apr + .3, .5) * (SOUTH.has(name) ? 1 : 0); c.lerp(TINT.south, south * .7);
-  if (name === 'Kerala') { const red = fade(t, T.ker15, T.apr + .2, .3); c.lerp(TINT.kerala, .7).lerp(TINT.red, red * .8); sc.lerp(new THREE.Color('#1F8F55'), .9).lerp(new THREE.Color('#B3262B'), red); }
-  if (name === 'Uttar Pradesh') { c.lerp(TINT.up, .65); sc.lerp(new THREE.Color('#2753B8'), .9); }
-  const tw = fade(t, T.tw + .3, T.wom + .5, .6) * (name !== 'Kerala' && name !== 'Uttar Pradesh' ? 1 : 0); c.lerp(TINT.lime, tw * .45);
-  top.color.copy(c); side.color.copy(sc);
+function colAt(n, t) {
+  const c = COL.base.clone(); c.lerp(COL.ice, fade(t, T.frz, T.prob + .6, .5) * .9);
+  c.lerp(COL.south, fade(t, T.prob, T.apr + .3, .5) * (SOUTH.has(n) ? .8 : 0)); c.lerp(COL.lime, fade(t, T.tw + .3, T.cb + .5, .6) * .55);
+  if (n === 'Kerala') { c.copy(COL.kerala).lerp(COL.red, fade(t, T.ker15, T.apr + .2, .3)); } if (n === 'Uttar Pradesh') c.copy(COL.up);
+  return c;
 }
-function camAt(t) { // [t, az°, dist, elev°, tx, tz]
-  const K = [[0, -12, 330, 66, -4, 10], [T.vote - .2, -4, 315, 70, -2, 8], [T.vote + .3, 0, 360, 80, 0, 4], [T.what - .2, 4, 352, 78, 0, 4],
-    [T.what + .4, -16, 330, 64, -2, 10], [T.prob - .2, -6, 318, 66, -2, 10], [T.prob + .5, -26, 205, 50, -10, 30], [T.apr - .2, -20, 190, 52, -10, 28],
-    [T.apr + .4, 0, 360, 78, 0, 6], [T.tw - .1, 0, 366, 80, 0, 6], [T.tw + .5, -22, 330, 50, -2, 12], [T.wom - .2, 8, 325, 52, 0, 12],
-    [T.wom + .4, 0, 370, 74, 0, 4], [T.cb - .2, 4, 370, 74, 0, 4], [T.cb + .5, -16, 335, 60, -2, 12], [DUR, -10, 320, 62, -2, 12]];
-  let i = 0; while (i + 1 < K.length && t >= K[i + 1][0]) i++; const a = K[i], b = K[Math.min(i + 1, K.length - 1)], u = b[0] > a[0] ? clamp((t - a[0]) / (b[0] - a[0])) : 0, e = .5 - .5 * Math.cos(Math.PI * u);
-  const v = a.map((x, k) => lerp(x, b[k], e)), az = v[1] * Math.PI / 180, el2 = v[3] * Math.PI / 180;
-  return [v[4] + v[2] * Math.cos(el2) * Math.sin(az), v[2] * Math.sin(el2), v[5] + v[2] * Math.cos(el2) * Math.cos(az), v[4], 0, v[5]];
-}
+// cameras (orbit form: az°, dist, elev°, target x, y, z) - slow drone moves, eased between beats, never static
+const MAPK = [[5.2, -8, 240, 86, 0, 0, 0], [7.5, -14, 255, 62, -2, 8, 8], [T.vote, -22, 240, 52, -4, 8, 12],
+  [T.what - .15, -20, 270, 58, -2, 6, 8], [T.frz, -10, 280, 66, 0, 6, 6], [T.prob - .3, 4, 260, 58, 0, 8, 10], [T.prob + .6, -34, 150, 36, -10, 6, 32], [T.est + 1.5, -24, 120, 30, -12, 5, 38], [T.apr - .15, -18, 115, 28, -12, 5, 40],
+  [T.tw - .15, -30, 280, 50, 0, 10, 6], [T.tw + .8, -22, 250, 42, 0, 14, 8], [T.kerUp, -36, 150, 30, -12, 6, 34], [T.upUp, -10, 170, 34, -2, 12, -4], [T.cap - .15, -4, 210, 40, 0, 12, 4],
+  [T.cb - .15, -18, 300, 56, 0, 8, 6], [T.share, -10, 280, 62, 0, 8, 8], [DUR, 2, 250, 66, 0, 6, 8]];
+const HALLK = [[T.vote - .15, -16, 520, 52, 0, 0, -18], [T.what, -4, 470, 60, 0, 0, -18], [T.apr - .15, 14, 510, 50, 0, 0, -18], [T.tw, 4, 470, 60, 0, 0, -18], [T.cap - .15, -12, 540, 52, 0, 0, -22], [T.wom, -4, 560, 58, 0, 0, -26], [T.cb, 8, 550, 62, 0, 0, -26]];
+function keyCam(K, t) { let i = 0; while (i + 1 < K.length && t >= K[i + 1][0]) i++; const a = K[i], b = K[Math.min(i + 1, K.length - 1)], u = b[0] > a[0] ? clamp((t - a[0]) / (b[0] - a[0])) : 0, e = .5 - .5 * Math.cos(Math.PI * u);
+  const v = a.map((x, k) => lerp(x, b[k], e)), az = v[1] * Math.PI / 180, el2 = v[3] * Math.PI / 180; cam.position.set(v[4] + v[2] * Math.cos(el2) * Math.sin(az), v[5] + v[2] * Math.sin(el2), v[6] + v[2] * Math.cos(el2) * Math.cos(az)); cam.lookAt(v[4], v[5], v[6]); cam.updateMatrixWorld(); }
+const proj = (x, y, z) => { const v = new THREE.Vector3(x, y, z).project(cam); return [(v.x + 1) * 540, (1 - v.y) * 960, v.z]; };
 
-// ================================================================= UI
-const L = $('L'), card = o => { const g = el('g', { opacity: 0 }, L); if (o && o.bg) el('rect', { x: o.x, y: o.y, width: o.w, height: o.h, rx: o.r ?? 34, fill: o.bg, filter: 'url(#sh)' }, g); return g; };
-const series = card(); el('rect', { x: 60, y: 250, width: 300, height: 58, rx: 29, fill: C.red }, series); text(series, 210, 280, 'NEWS · വാർത്ത', 26, '#FFFFFF', { 'letter-spacing': 1 });
-// hook: 1971
-const hook = card({ x: 70, y: 340, w: 860, h: 330, bg: '#FFFFFF' });
-text(hook, 500, 445, '1971', 150, C.navy, { 'letter-spacing': 4 }); text(hook, 500, 545, 'ലെ കണക്ക് ഇന്നും തീരുമാനിക്കുന്നു', 44, C.ink);
-el('rect', { x: 150, y: 588, width: 700, height: 58, rx: 29, fill: C.lime }, hook); text(hook, 500, 618, '1971 CENSUS STILL DECIDES YOUR MPs', 28, C.navy, { 'letter-spacing': 1 });
-const yrs = card({ x: 300, y: 700, w: 400, h: 70, r: 35, bg: C.navy }); const yrsT = text(yrs, 500, 736, '55 വർഷം · 55 YEARS', 32, '#FFFFFF');
-// vote board
-const vote = card({ x: 70, y: 330, w: 860, h: 330, bg: '#FFFFFF' }); text(vote, 500, 380, 'LOK SABHA · 1 DEC 2026', 30, '#6B7488', { 'letter-spacing': 2 }); text(vote, 500, 425, 'ഡീലിമിറ്റേഷൻ ബില്ലുകൾ', 40, C.ink);
-el('rect', { x: 130, y: 470, width: 740, height: 54, rx: 27, fill: '#EDF0F4' }, vote); const yesB = el('rect', { x: 130, y: 470, width: 0, height: 54, rx: 27, fill: '#2FA36B' }, vote); const yesT = text(vote, 220, 497, '0', 34, '#FFFFFF');
-el('rect', { x: 130, y: 545, width: 740, height: 54, rx: 27, fill: '#EDF0F4' }, vote); const noB = el('rect', { x: 130, y: 545, width: 0, height: 54, rx: 27, fill: C.red }, vote); const noT = text(vote, 220, 572, '0', 34, '#FFFFFF');
-text(vote, 820, 497, 'YES', 26, '#2FA36B', { 'text-anchor': 'end' }); text(vote, 820, 572, 'NO', 26, C.red, { 'text-anchor': 'end' }); const passed = text(vote, 500, 630, 'PASSED · പാസായി ✓', 30, '#2FA36B', { opacity: 0 });
-// what: delimitation + frozen
-const what = card({ x: 70, y: 330, w: 860, h: 200, bg: '#FFFFFF' }); text(what, 500, 395, 'ഡീലിമിറ്റേഷൻ = സീറ്റ് പുനർവിഭജനം', 44, C.navy); text(what, 500, 465, 'SEATS SHARED AGAIN BY POPULATION', 30, '#6B7488', { 'letter-spacing': 1 });
-const frz = card({ x: 110, y: 560, w: 780, h: 150, bg: '#1B4F7A' }); text(frz, 500, 612, '🔒  1976 മുതൽ മരവിപ്പിച്ചു', 44, '#FFFFFF'); text(frz, 500, 670, 'FROZEN SINCE 1976 · BASED ON THE 1971 CENSUS', 26, '#BFE3F7', { 'letter-spacing': 1 });
-// problem: estimate
-const prob = card({ x: 70, y: 330, w: 860, h: 190, bg: C.navy }); text(prob, 500, 392, 'ജനസംഖ്യ നിയന്ത്രിച്ചവർക്ക് നഷ്ടം?', 46, '#FFFFFF'); text(prob, 500, 460, 'STATES THAT CONTROLLED POPULATION LOSE SEATS', 26, C.lime, { 'letter-spacing': 1 });
-const est = card({ x: 150, y: 545, w: 700, h: 60, r: 30, bg: '#FFFFFF' }); text(est, 500, 576, 'ESTIMATE (PRS) · 543 SEATS BY POPULATION ONLY', 24, '#6B7488', { 'letter-spacing': 1 });
-// april
-const apr = card({ x: 110, y: 340, w: 780, h: 260, bg: '#FFFFFF' }); text(apr, 500, 400, '17 APRIL 2026', 34, '#6B7488', { 'letter-spacing': 2 }); text(apr, 500, 470, '298 – 230', 84, C.ink); text(apr, 500, 540, 'NEEDED 352 (TWO-THIRDS)', 28, '#6B7488', { 'letter-spacing': 1 });
-const stamp = el('g', { opacity: 0 }, apr); el('rect', { x: 600, y: 395, width: 270, height: 92, rx: 12, fill: 'none', stroke: C.red, 'stroke-width': 8 }, stamp); text(stamp, 735, 442, 'FAILED', 52, C.red, { 'letter-spacing': 3 });
-// twist
-const tw = card({ x: 70, y: 300, w: 860, h: 190, bg: C.lime }); text(tw, 500, 365, '+50% എല്ലാ സംസ്ഥാനങ്ങൾക്കും', 52, C.navy); text(tw, 500, 435, 'EVERY STATE GETS 50% MORE SEATS', 32, C.navy, { 'letter-spacing': 1 });
-const total = card({ x: 250, y: 515, w: 500, h: 90, r: 45, bg: C.navy }); const totalT = text(total, 500, 562, 'LOK SABHA 543', 40, '#FFFFFF', { 'letter-spacing': 1 });
-// women + pending
-const wom = card({ x: 70, y: 330, w: 860, h: 190, bg: '#FFFFFF' }); text(wom, 500, 395, 'സ്ത്രീകൾക്ക് 33% സംവരണം', 52, '#C2185B'); text(wom, 500, 462, 'WOMEN’S RESERVATION NEEDS THIS FIRST', 30, '#6B7488', { 'letter-spacing': 1 });
-const chk = card({ x: 150, y: 545, w: 700, h: 250, bg: C.navy }); const CK = [['LOK SABHA · ലോക്സഭ', 1], ['RAJYA SABHA · രാജ്യസഭ', 0], ['HALF THE STATES · പകുതി സംസ്ഥാനങ്ങൾ', 0]];
-const ckItems = CK.map(([s, ok], i) => { const g = el('g', { opacity: 0 }, chk); const y = 600 + i * 70; el('rect', { x: 190, y: y - 22, width: 44, height: 44, rx: 10, fill: ok ? '#2FA36B' : 'none', stroke: ok ? '#2FA36B' : '#FFFFFF', 'stroke-width': 4 }, g); if (ok) text(g, 212, y + 1, '✓', 32, '#FFFFFF'); text(g, 260, y + 1, s, 30, ok ? '#FFFFFF' : '#C9CFDC', { 'text-anchor': 'start' }); if (!ok) text(g, 820, y + 1, 'PENDING', 22, C.saffron, { 'text-anchor': 'end', 'letter-spacing': 1 }); return g; });
-// callback: share
-const cb = card({ x: 70, y: 330, w: 860, h: 300, bg: '#FFFFFF' }); text(cb, 500, 385, 'കേരളത്തിന്റെ പങ്ക് · KERALA’S SHARE', 34, '#6B7488');
-const shareRow = (y, lab, seats, tot) => { text(cb, 150, y, lab, 30, C.ink, { 'text-anchor': 'start' }); el('rect', { x: 380, y: y - 20, width: 400, height: 40, rx: 20, fill: '#EDF0F4' }, cb); el('rect', { x: 380, y: y - 20, width: 400 * seats / tot * 10, height: 40, rx: 20, fill: '#2FA36B' }, cb); text(cb, 850, y, (100 * seats / tot).toFixed(1) + '%', 32, C.ink, { 'text-anchor': 'end' }); };
-shareRow(455, `NOW · 20 / 543`, 20, 543); shareRow(530, `NEW · 30 / ≈815`, 30, 814.5); text(cb, 500, 595, 'SEATS GROW · SHARE STAYS · പങ്ക് അതേപടി', 26, '#2FA36B', { 'letter-spacing': 1 });
-const stamp71 = card(); el('rect', { x: 330, y: 660, width: 340, height: 120, rx: 16, fill: 'none', stroke: C.navy, 'stroke-width': 9 }, stamp71); text(stamp71, 500, 722, '1971', 86, C.navy, { 'letter-spacing': 6 });
-// 3D labels for Kerala and UP
-const mkTag = (col, name) => { const g = card(); el('line', { x1: 0, y1: 0, x2: 0, y2: 60, stroke: col, 'stroke-width': 5 }, g); el('rect', { x: -110, y: -92, width: 220, height: 92, rx: 22, fill: col, filter: 'url(#sh)' }, g); text(g, 0, -64, name, 24, '#FFFFFF'); const n = text(g, 0, -28, '20', 44, '#FFFFFF'); return { g, n }; };
-const tagK = mkTag('#2FA36B', 'കേരളം · KERALA'), tagU = mkTag(C.blue, 'UTTAR PRADESH');
-const src = card(); text(src, 500, 1300, 'SOURCES: LOK SABHA VOTE REPORTS (1 DEC 2026) · PRS · LIVELAW · MAP: NASA BLUE MARBLE, SURVEY OF INDIA (DATAMEET)', 15, '#AEB6C6', { 'letter-spacing': 1 });
+// ================================================================= UI (glass lower-thirds, kept to the top band so the 3D stays clear)
+const L = $('L'), G = () => el('g', { opacity: 0 }, L);
+const glass = (g, x, y, w, h, accent = C.lime) => { el('rect', { x, y, width: w, height: h, rx: 26, fill: '#0A1222', 'fill-opacity': .82, stroke: '#FFFFFF', 'stroke-opacity': .14, 'stroke-width': 2, filter: 'url(#sh)' }, g); el('rect', { x: x + 22, y: y + 22, width: 8, height: h - 44, rx: 4, fill: accent }, g); };
+const lt = (title, sub, accent, y = 270, h = 170) => { const g = G(); glass(g, 70, y, 860, h, accent); text(g, 112, y + h * .38, title, 50, '#FFFFFF', { 'text-anchor': 'start' }); text(g, 112, y + h * .72, sub, 26, '#AEB9CC', { 'text-anchor': 'start', 'letter-spacing': 2 }); return g; };
+const series = G(); el('rect', { x: 70, y: 250, width: 250, height: 52, rx: 26, fill: '#E5484D' }, series); text(series, 195, 277, 'NEWS · വാർത്ത', 24, '#FFFFFF', { 'letter-spacing': 2 });
+// hook card (bright, big, 0-3 s)
+const hook = G(); el('rect', { x: 70, y: 330, width: 860, height: 360, rx: 36, fill: '#FFFFFF', filter: 'url(#sh)' }, hook);
+text(hook, 500, 450, '1971', 170, '#0B1B3A', { 'letter-spacing': 6 }); text(hook, 500, 560, 'ലെ കണക്ക് ഇന്നും തീരുമാനിക്കുന്നു', 44, '#10131F');
+el('rect', { x: 150, y: 604, width: 700, height: 60, rx: 30, fill: C.lime }, hook); text(hook, 500, 635, 'A 1971 CENSUS STILL DECIDES YOUR MPs', 27, '#0B1B3A', { 'letter-spacing': 1 });
+const yrs = lt('55 വർഷം', '1971 → 2026 · STILL COUNTING', C.lime, 300, 150);
+const voteT = lt('ലോക്സഭ · 1 DEC 2026', 'DELIMITATION BILLS · VOTE', C.lime, 270, 150);
+const voteN = G(); glass(voteN, 70, 450, 860, 130, '#2EE88A'); const yesT = text(voteN, 140, 516, '0', 78, '#2EE88A', { 'text-anchor': 'start' }); text(voteN, 360, 516, 'YES', 30, '#AEB9CC', { 'text-anchor': 'start', 'letter-spacing': 3 });
+const noT = text(voteN, 760, 516, '0', 78, '#FF4D4D', { 'text-anchor': 'end' }); text(voteN, 890, 516, 'NO', 30, '#AEB9CC', { 'text-anchor': 'end', 'letter-spacing': 3 }); const passT = text(voteN, 500, 610, 'PASSED · പാസായി', 30, '#2EE88A', { 'letter-spacing': 3, opacity: 0 });
+const what = lt('ഡീലിമിറ്റേഷൻ', 'SEATS SHARED AGAIN BY POPULATION', C.lime);
+const frz = lt('1976 മുതൽ മരവിപ്പിച്ചു', 'FROZEN ON THE 1971 CENSUS', '#9FDCFF');
+const prob = lt('ജനസംഖ്യ നിയന്ത്രിച്ചവർക്ക് നഷ്ടം?', 'STATES THAT CONTROLLED POPULATION LOSE SEATS', '#FF4D4D');
+const est = G(); el('rect', { x: 70, y: 460, width: 560, height: 50, rx: 25, fill: '#0A1222', 'fill-opacity': .82, stroke: '#FFFFFF', 'stroke-opacity': .14 }, est); text(est, 350, 486, 'ESTIMATE · PRS · 543 SEATS BY POPULATION', 21, '#AEB9CC', { 'letter-spacing': 1 });
+const apr = lt('17 APRIL 2026 · 298 – 230', 'NEEDED 352 (TWO-THIRDS) · ആദ്യ ബിൽ പരാജയപ്പെട്ടു', '#FF4D4D');
+const stamp = G(); el('rect', { x: 600, y: 470, width: 300, height: 100, rx: 14, fill: 'none', stroke: '#FF4D4D', 'stroke-width': 9 }, stamp); text(stamp, 750, 521, 'FAILED', 58, '#FF4D4D', { 'letter-spacing': 4 });
+const tw = lt('+50% എല്ലാ സംസ്ഥാനങ്ങൾക്കും', 'EVERY STATE GETS 50% MORE SEATS', C.lime);
+const total = G(); glass(total, 70, 460, 520, 110, C.lime); const totalT = text(total, 112, 516, 'LOK SABHA 543', 46, '#FFFFFF', { 'text-anchor': 'start' });
+const wom = lt('സ്ത്രീകൾക്ക് മൂന്നിലൊന്ന് സീറ്റ്', 'WOMEN’S RESERVATION NEEDS THIS FIRST', '#FF4FB0');
+const chk = G(); glass(chk, 70, 460, 860, 230, '#FFB547'); const CK = [['LOK SABHA · ലോക്സഭ', 1], ['RAJYA SABHA · രാജ്യസഭ', 0], ['HALF THE STATES · പകുതി സംസ്ഥാനങ്ങൾ', 0]];
+const ckI = CK.map(([s, ok], i) => { const g = el('g', { opacity: 0 }, chk), y = 515 + i * 62; el('circle', { cx: 132, cy: y, r: 20, fill: ok ? '#2EE88A' : 'none', stroke: ok ? '#2EE88A' : '#AEB9CC', 'stroke-width': 4 }, g); if (ok) text(g, 132, y + 1, '✓', 26, '#0A1222'); text(g, 170, y + 1, s, 28, ok ? '#FFFFFF' : '#AEB9CC', { 'text-anchor': 'start' }); if (!ok) text(g, 900, y + 1, 'PENDING', 20, '#FFB547', { 'text-anchor': 'end', 'letter-spacing': 2 }); return g; });
+const cb = G(); glass(cb, 70, 270, 860, 250, C.lime); text(cb, 112, 320, 'കേരളത്തിന്റെ പങ്ക് · KERALA’S SHARE', 30, '#AEB9CC', { 'text-anchor': 'start', 'letter-spacing': 1 });
+[[392, 'NOW · 20 / 543', 20 / 543], [452, 'NEW · 30 / ≈815', 30 / 814.5]].forEach(([y, lab, f]) => { text(cb, 112, y, lab, 28, '#FFFFFF', { 'text-anchor': 'start' }); el('rect', { x: 420, y: y - 16, width: 360, height: 32, rx: 16, fill: '#22314D' }, cb); el('rect', { x: 420, y: y - 16, width: 360 * f * 10, height: 32, rx: 16, fill: '#2EE88A' }, cb); text(cb, 900, y, (100 * f).toFixed(1) + '%', 30, '#FFFFFF', { 'text-anchor': 'end' }); });
+text(cb, 112, 498, 'SEATS GROW · SHARE STAYS · പങ്ക് അതേപടി', 22, '#2EE88A', { 'text-anchor': 'start', 'letter-spacing': 2 });
+const st71 = G(); el('rect', { x: 330, y: 570, width: 340, height: 120, rx: 16, fill: 'none', stroke: '#FFFFFF', 'stroke-width': 9 }, st71); text(st71, 500, 632, '1971', 86, '#FFFFFF', { 'letter-spacing': 8 });
+const src = G(); text(src, 505, 1318, 'SOURCES: LOK SABHA VOTE REPORTS (1 DEC 2026) · PRS · LIVELAW · MAP: NASA BLUE MARBLE · SURVEY OF INDIA (DATAMEET)', 15, '#8592A8', { 'letter-spacing': 1 });
+const mkTag = (col, name) => { const g = G(); el('line', { x1: 0, y1: 0, x2: 0, y2: 46, stroke: col, 'stroke-width': 4 }, g); el('rect', { x: -112, y: -88, width: 224, height: 88, rx: 22, fill: '#0A1222', 'fill-opacity': .88, stroke: col, 'stroke-width': 4 }, g); text(g, 0, -62, name, 22, '#FFFFFF', { 'letter-spacing': 1 }); const n = text(g, 0, -26, '20', 44, col); return { g, n }; };
+const tagK = mkTag('#2EE88A', 'കേരളം · KERALA'), tagU = mkTag('#4F8CFF', 'UTTAR PRADESH');
 
 // ================================================================= sound
-sfx('whoosh', T.vote - .1, .7); for (let k = 0; k < 14; k++) sfx('tick', T.vote + 4.4 + k * .1, .5); sfx('pop', P(4).end - .2, .9); sfx('chime', P(5).end, .5);
-sfx('whoosh', T.what - .1, .6); sfx('shimmer', T.frz + .2, .7); sfx('click', T.frz + .6, .8); sfx('whoosh', T.prob - .1, .6); sfx('thud', T.ker15 + .2, .8);
-sfx('whoosh', T.apr - .1, .6); sfx('hit', T.apr + 1.6, .9); sfx('dip', T.apr + 2.4, 1); sfx('riser', T.tw - 1.2, .6); sfx('hit', T.tw + .2, 1); sfx('pop', T.kerUp + .3, .8); sfx('pop', T.upUp + .3, .8); sfx('coin', T.cap + .4, .6);
-sfx('whoosh', T.wom - .1, .6); [0, 1, 2].forEach(i => sfx('pop', T.pend + .25 + i * .45, .7)); sfx('whoosh', T.cb - .1, .6); sfx('thud', T.share + 2.0, .9); sfx('chime', DUR - 2.2, .6);
-SFX.forEach(e => { if (e.type === 'dip') e.dur = .6; });
+sfx('shimmer', 3.0, .6); sfx('whoosh', 4.6, .7); sfx('riser', 4.0, .4); sfx('hit', 5.6, .7);
+sfx('whoosh', T.vote - .2, .8); for (let k = 0; k < 18; k++) sfx('tick', T.yes + k * .11, .45); for (let k = 0; k < 10; k++) sfx('tick', T.no + k * .15, .4); sfx('chime', P(5).end + .05, .6);
+sfx('whoosh', T.what - .2, .8); sfx('shimmer', T.frz + .2, .7); sfx('whoosh', T.prob + .3, .6); sfx('thud', T.ker15 + .2, .8);
+sfx('whoosh', T.apr - .2, .8); sfx('hit', T.apr + 1.6, .9); sfx('riser', T.tw - 1.0, .55); sfx('whoosh', T.tw - .2, .8); sfx('hit', T.tw + .3, 1); sfx('pop', T.kerUp + .3, .7); sfx('pop', T.upUp + .3, .7);
+sfx('whoosh', T.cap - .2, .7); sfx('shimmer', T.cap + .4, .6); sfx('shimmer', T.wom + .6, .5); [0, 1, 2].forEach(i => sfx('pop', T.pend + .25 + i * .45, .7)); sfx('whoosh', T.cb - .2, .7); sfx('thud', T.share + 2.0, .9); sfx('chime', DUR - 2.0, .6);
 
-// ================================================================= captions (navy box, lime karaoke) - same as the split pages
+// ================================================================= captions (glass box, lime karaoke)
 const tl = gsap.timeline({ paused: true }); tl.to({}, { duration: DUR }, 0);
 const capBox = $('captions'), MAXCH = 22, isNum = w => /[0-9]|ശതമാനം|സീറ്റ്|ഇരുപത്|മുപ്പത്|പതിനഞ്ച്|എൺപത്|നൂറ്റി|എണ്ണൂറ്റി|മുന്നൂറ്റി|എഴുപത്/.test(w);
 TIM.phrases.forEach((ph, pi) => {
@@ -921,27 +951,50 @@ TIM.phrases.forEach((ph, pi) => {
 
 // ================================================================= render
 const op = (g, v) => g.setAttribute('opacity', clamp(v).toFixed(3)), place = (g, x, y, k = 1) => g.setAttribute('transform', `translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${k.toFixed(3)})`);
+const M4 = new THREE.Matrix4(), Q = new THREE.Quaternion(), V = new THREE.Vector3(), SV = new THREE.Vector3(), CC = new THREE.Color();
 function render(t) {
-  const c = camAt(t); cam.position.set(c[0], c[1], c[2]); cam.lookAt(c[3], c[4], c[5]); cam.updateMatrixWorld();
-  for (const n in ST) { setH(n, seatsAt(n, t)); colorAt(n, t, ST[n].top, ST[n].side); }
-  R.render(scene, cam);
-  // UI
-  op(series, 1); op(hook, 1 - sm((t - T.hookEnd + .35) / .3)); op(yrs, fade(t, P(1).start - .1, T.hookEnd, .25));
-  op(vote, fade(t, T.vote, T.what, .3)); const vu = sm((t - P(4).start) / (P(4).end - P(4).start)), nu = sm((t - P(5).start) / (P(5).end - P(5).start));
-  yesB.setAttribute('width', (740 * 363 / 543 * vu).toFixed(1)); yesT.textContent = Math.round(363 * vu); noB.setAttribute('width', (740 * 166 / 543 * nu).toFixed(1)); noT.textContent = Math.round(166 * nu); op(passed, sm((t - P(5).end) / .3));
-  op(what, fade(t, T.what, T.prob, .3)); op(frz, fade(t, T.frz, T.prob, .3)); frz.setAttribute('transform', `translate(500 635) scale(${(.85 + .15 * easeBack((t - T.frz) / .35)).toFixed(3)}) translate(-500 -635)`);
-  op(prob, fade(t, T.prob, T.apr, .3)); op(est, fade(t, T.est, T.apr, .3));
-  op(apr, fade(t, T.apr, T.tw, .3)); op(stamp, sm((t - T.apr - 1.6) / .12)); stamp.setAttribute('transform', `rotate(-8 735 442) translate(735 442) scale(${(1 + 1.2 * (1 - sm((t - T.apr - 1.6) / .18))).toFixed(3)}) translate(-735 -442)`);
-  op(tw, fade(t, T.tw, T.wom, .3)); op(total, fade(t, T.cap - .1, T.wom, .3)); totalT.textContent = 'LOK SABHA ' + (t < T.cap ? 543 : Math.round(lerp(543, 850, sm((t - T.cap) / 1.6)))) + (t > T.cap + 1.6 ? ' (MAX)' : '');
-  op(wom, fade(t, T.wom, T.cb, .3)); op(chk, fade(t, T.pend, T.cb, .3)); ckItems.forEach((g, i) => op(g, sm((t - T.pend - .25 - i * .45) / .2)));
-  op(cb, fade(t, T.share - .2, DUR + 5, .3)); op(stamp71, sm((t - T.share - 2.0) / .15)); stamp71.setAttribute('transform', `rotate(-6 500 720) translate(500 720) scale(${(1 + 1.4 * (1 - sm((t - T.share - 2.0) / .2))).toFixed(3)}) translate(-500 -720)`);
+  // ---- globe (0-6.2 s): India rotates in, the camera dives
+  const gA = 1 - sm((t - 5.2) / 1.0); $('globe').style.opacity = gA.toFixed(3);
+  if (gA > .001) { const u = eio(t / 5.6), lat = lerp(10, 22, u), lon = lerp(52, 80, u), d = lerp(3.4, 1.18, eio((t - 1.2) / 4.4));
+    gC.position.copy(gv(lat, lon, d)); gC.up.set(0, 1, 0); gC.lookAt(0, 0, 0); sun.position.copy(gv(lat + 18, lon - 35, 10)); earth.rotation.y = 0; RG.render(gS, gC); }
+  // ---- 3D: map or hall
+  const hall = inHall(t);
+  if (hall) {
+    keyCam(HALLK, t);
+    // which layout and how many seats; colours by the vote
+    const toBig = clamp((t - T.cap - .3) / 1.4), N = t >= T.cap ? Math.round(lerp(543, 850, eio(toBig))) : 543;
+    for (let i = 0; i < NMAX; i++) {
+      const a = L543[Math.min(i, 542)], b = L850[i], e = eio(toBig); V.set(lerp(a.x, b.x, e), lerp(a.y, b.y, e) + 1.2, lerp(a.z, b.z, e));
+      const on = i < N, born = i >= 543 ? clamp((t - T.cap - .3 - (i - 543) / 307 * 1.2) / .25) : 1; SV.setScalar(on ? born : 0); M4.compose(V, Q, SV); seatsM.setMatrixAt(i, M4);
+      CC.copy(COL.idle);
+      if (t < T.what) { if (i < 363 && t >= T.yes + (i / 363) * (P(4).end - P(4).start)) CC.copy(COL.yes); if (i >= 543 - 166 && t >= T.no + ((542 - i) / 166) * (P(5).end - P(5).start)) CC.copy(COL.no); }
+      else if (t < T.tw) { const k = clamp((t - T.apr - .2) / 1.2); if (i < 298 && i / 298 < k) CC.copy(COL.yes); if (i >= 543 - 230 && (542 - i) / 230 < k) CC.copy(COL.no); }
+      else { CC.copy(i >= 543 ? COL.lime : COL.base); if (t >= T.wom + .3 && (i % 3 === 0) && i / NMAX < clamp((t - T.wom - .3) / 1.6)) CC.copy(COL.women); }
+      seatsM.setColorAt(i, CC);
+    }
+    seatsM.instanceMatrix.needsUpdate = true; seatsM.instanceColor.needsUpdate = true;
+    // the two-thirds line in April: a lime arc at the 352nd seat
+    hallTitle.visible = t >= T.apr && t < T.tw; if (hallTitle.visible) { const a = 352 / 543 * Math.PI; hallTitle.geometry.dispose(); hallTitle.geometry = new THREE.RingGeometry(13, 13.8, 96, 1, Math.PI - a, a); }
+    compHall.render();
+  } else {
+    keyCam(MAPK, Math.max(t, 5.2));
+    for (const n in ST) { const s = ST[n]; setPillar(n, seatsAt(n, t), colAt(n, t), 1); const hi = n === 'Kerala' ? 1 : n === 'Uttar Pradesh' ? 1 : 0; s.fill.material.color.copy(colAt(n, t)); s.fill.material.opacity = hi * .28 * sm((t - 6) / 1); }
+    satMat.color.set('#9AA9BE').lerp(new THREE.Color('#C6E8FF'), fade(t, T.frz, T.prob + .6, .5) * .5);
+    lineMat.color.set('#BFE6FF').lerp(new THREE.Color('#FFFFFF'), fade(t, T.frz, T.prob + .6, .5)); lineMat.opacity = .55 * sm((t - 4.8) / 1.2) + .25 * fade(t, T.frz, T.prob + .6, .5);
+    compMap.render();
+  }
+  // ---- UI
+  op(series, 1 - sm((t - 2.8) / .35)); op(hook, 1 - sm((t - 2.8) / .35)); op(yrs, fade(t, P(1).start - .1, T.vote - .1, .3));
+  op(voteT, fade(t, T.vote, T.what - .1, .3)); op(voteN, fade(t, T.yes - .3, T.what - .1, .3)); yesT.textContent = Math.round(363 * sm((t - T.yes) / (P(4).end - T.yes))); noT.textContent = Math.round(166 * sm((t - T.no) / (P(5).end - T.no))); op(passT, sm((t - P(5).end) / .3));
+  op(what, fade(t, T.what, T.frz - .05, .3)); op(frz, fade(t, T.frz, T.prob - .05, .3)); op(prob, fade(t, T.prob, T.apr - .1, .3)); op(est, fade(t, T.est, T.apr - .1, .3));
+  op(apr, fade(t, T.apr, T.tw - .1, .3)); op(stamp, sm((t - T.apr - 1.6) / .12) * (1 - sm((t - T.tw + .4) / .3))); stamp.setAttribute('transform', `rotate(-8 750 520) translate(750 520) scale(${(1 + 1.2 * (1 - sm((t - T.apr - 1.6) / .18))).toFixed(3)}) translate(-750 -520)`);
+  op(tw, fade(t, T.tw, T.wom - .1, .3)); op(total, fade(t, T.cap - .1, T.wom - .1, .3)); totalT.textContent = 'LOK SABHA ' + (t < T.cap + .3 ? 543 : Math.round(lerp(543, 850, eio(clamp((t - T.cap - .3) / 1.4))))) + (t > T.cap + 1.8 ? ' (MAX)' : '');
+  op(wom, fade(t, T.wom, T.cb - .1, .3)); op(chk, fade(t, T.pend, T.cb - .1, .3)); ckI.forEach((g, i) => op(g, sm((t - T.pend - .25 - i * .45) / .2)));
+  op(cb, fade(t, T.share - .2, DUR + 5, .3)); op(st71, sm((t - T.share - 2.0) / .15)); st71.setAttribute('transform', `rotate(-6 500 630) translate(500 630) scale(${(1 + 1.4 * (1 - sm((t - T.share - 2.0) / .2))).toFixed(3)}) translate(-500 -630)`);
   op(src, fade(t, T.cb, DUR + 5));
-  // tags on the 3D towers (Kerala always; UP from the vote scene; hidden on the top-down shots where the cards sit)
-  const tagOn = !(t >= T.vote && t < T.what + .2) && !(t >= T.apr && t < T.tw + .2) && !(t >= T.wom - .1 && t < T.cb + .3) && t < T.share + 1.6;
-  [['Kerala', tagK], ['Uttar Pradesh', tagU]].forEach(([n, tg]) => { const st = ST[n], p = proj(st.cx, st.h + 1, st.cz); op(tg.g, tagOn ? 1 : 0); place(tg.g, clamp(p[0], 130, 830), clamp(p[1] - 60, 830, 1290)); tg.n.textContent = Math.round(seatsAt(n, t)); });
-  if (t >= T.prob && t < T.apr) op(tagU.g, fade(t, T.est, T.apr, .3));
-  if (t < T.vote) op(tagU.g, 0);
-  op($('flash'), t >= T.tw + .2 && t < T.tw + .4 ? .45 * (1 - (t - T.tw - .2) / .2) : 0);
+  const tagOn = !hall && t > 6.4 && t < T.share + 1.8;
+  [['Kerala', tagK], ['Uttar Pradesh', tagU]].forEach(([n, tg]) => { const s = ST[n], p = proj(s.x, s.h + .5, s.z), vis = tagOn && p[1] > 640 && p[1] < 1330 && p[0] > 100 && p[0] < 860; op(tg.g, vis ? 1 : 0); place(tg.g, p[0], p[1] - 50); tg.n.textContent = Math.round(seatsAt(n, t)); });
+  op($('flash'), [5.6, T.tw + .3].reduce((a, x) => Math.max(a, t >= x && t < x + .25 ? .5 * (1 - (t - x) / .25) : 0), 0));
 }
 tl.seek(DUR, false); tl.seek(0, false); render(0);
 window.seek = t => { tl.seek(Math.max(0, Math.min(DUR, t)), false); render(t); };
