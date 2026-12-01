@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Stick Man 04</title>
+<meta name="viewport" content="width=1080, initial-scale=1">
+<!-- Silent series "STICK MAN" #04 (no voice, any language): START SMALL. A stick office worker flicks a 1 cm domino; each domino
+     knocks over one 1.5x bigger (a domino can topple one about 1.5 times its size: L. A. Whitehead, Am. J. Phys. 51, 182 (1983)).
+     25 dominoes: 1 cm x 1.5^24 = 168 m. The camera pulls back from a macro shot to a city at sunrise. Seamless loop (rewind).
+     Build: node tools/render.js silent04.html 30 3 && python3 tools/audio.py silent04 -->
+<script id="config" type="application/json">
+{
+ "title": "Stick Man 04: start small",
+ "silent": true,
+ "music": { "style": "rise", "bpm": 92, "chords": ["Am", "F", "C", "G"], "fadeOut": 1.0 },
+ "palette": { "lime": "#9BE22B", "ink": "#15171C", "paper": "#FAF8F2", "navy": "#141A3C", "gold": "#F2B705" }
+}
+</script>
+<style>
+  html, body { margin: 0; background: #1E1B3A; }
+  #stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #1E1B3A; }
+  svg text { font-family: Inter, sans-serif; font-weight: 900; }
+  .guide { position: absolute; background: rgba(255,0,80,.25); pointer-events: none; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <svg id="world" width="1080" height="1920" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="skyN" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1E1B3A"/><stop offset=".55" stop-color="#4A3B6B"/><stop offset="1" stop-color="#C9707A"/></linearGradient>
+      <linearGradient id="skyD" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6FB7E8"/><stop offset=".55" stop-color="#FFD49A"/><stop offset="1" stop-color="#FF9F6B"/></linearGradient>
+      <radialGradient id="sunG"><stop offset="0" stop-color="#FFF4C2"/><stop offset=".35" stop-color="#FFD25E" stop-opacity=".95"/><stop offset="1" stop-color="#FF9F45" stop-opacity="0"/></radialGradient>
+      <radialGradient id="dustG"><stop offset="0" stop-color="#E8D8C4" stop-opacity=".9"/><stop offset="1" stop-color="#E8D8C4" stop-opacity="0"/></radialGradient>
+      <linearGradient id="dom" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFFDF6"/><stop offset="1" stop-color="#E9E2D2"/></linearGradient>
+      <filter id="sh" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#000" flood-opacity=".3"/></filter>
+    </defs>
+    <rect width="1080" height="1920" fill="url(#skyN)"/>
+    <rect id="day" width="1080" height="1920" fill="url(#skyD)" opacity="0"/>
+    <circle id="sun" cx="760" cy="1500" r="260" fill="url(#sunG)" opacity="0"/>
+    <g id="city"></g>
+    <g id="trees"></g>
+    <rect id="ground" x="0" y="1480" width="1080" height="440" fill="#2A2440"/>
+    <g id="dominoes"></g>
+    <g id="man"></g>
+    <g id="dust"></g>
+    <g id="ui"></g>
+    <rect id="flash" width="1080" height="1920" fill="#fff" opacity="0"/>
+  </svg>
+</div>
+<script src="vendor/gsap.min.js"></script>
+<script>
+(async function () {
+const CFG = JSON.parse(document.getElementById('config').textContent), C = CFG.palette;
+const NS = 'http://www.w3.org/2000/svg', SFX = [], $ = id => document.getElementById(id);
+const sfx = (type, t, gain = 1, extra = {}) => SFX.push(Object.assign({ type, t: +Math.max(0, t).toFixed(3), gain }, extra));
+await document.fonts.load('900 80px Inter', 'CAN 1 CM TOPPLE A SKYSCRAPER? 0123456789×²⁴≈'); await document.fonts.load('800 80px Inter', 'A');
+function el(tag, attrs = {}, parent) { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; }
+function text(parent, x, y, str, size, fill, extra = {}) { const t = el('text', Object.assign({ x, y, 'font-size': size, fill, 'text-anchor': 'middle', 'dominant-baseline': 'central' }, extra), parent); t.textContent = str; return t; }
+
+// ---------------------------------------------------------------- the chain (metres): 25 dominoes, each 1.5x the last
+const ND = 25, H = [...Array(ND)].map((_, n) => 0.01 * Math.pow(1.5, n)), TH = H.map(h => h / 5), GAP = H.map(h => .6 * h);
+const X = [0.35]; for (let n = 1; n < ND; n++) X.push(X[n - 1] + TH[n - 1] + GAP[n - 1]);
+const THIT = Math.asin(.6), REST = 75 * Math.PI / 180, FLAT = 88 * Math.PI / 180;
+const FD = H.map((_, n) => n < ND - 1 ? .25 + .022 * n : 1.9);            // fall durations (bigger falls slower)
+const T_FLICK = 1.55, T0 = T_FLICK + .2, START = [T0]; for (let n = 1; n < ND; n++) START.push(START[n - 1] + FD[n - 1]);
+const T_IMPACT = START[ND - 1] + FD[ND - 1], DUR = 24, T_MSG = T_IMPACT + .7, T_RW0 = 21.2, T_RW1 = 23.0;
+const CEND = T_IMPACT - T0;                                               // chain clock: 0 .. CEND
+CFG.music.climax = +T_IMPACT.toFixed(2);
+CFG.music.curve = [[0, .12], [T0, .2], [T0 + 4, .38], [T0 + 8, .62], [T_IMPACT - 1.5, .95], [T_IMPACT + .5, 1], [T_IMPACT + 2.5, .55], [T_RW0, .35], [DUR, .2]];
+// angle of domino n at chain time c (seconds since T0)
+const angAt = (n, c) => { const s = START[n] - T0, f = FD[n];
+  if (c <= s) return 0;
+  if (n === ND - 1) { const u = Math.min(1, (c - s) / f); return FLAT * u * u; }
+  if (c < s + f) { const u = (c - s) / f; return THIT * u * u; }
+  const nxt = angAt(n + 1, c) / (n + 1 === ND - 1 ? FLAT : REST); return THIT + (REST - THIT) * Math.min(1, nxt); };
+// how far along the chain the camera is (a fractional domino index)
+const nfAt = c => { for (let n = ND - 1; n >= 0; n--) if (c >= START[n] - T0) return Math.min(ND - 1, n + Math.min(1, (c - (START[n] - T0)) / FD[n]) * (n < ND - 1 ? 1 : 0)); return 0; };
+
+// ---------------------------------------------------------------- timeline
+const tl = gsap.timeline({ paused: true }); tl.to({}, { duration: DUR }, 0);
+const S = { c: 0, hook: 1, msg: 0, dawn: 0, zoom: 1, flick: 0 };
+tl.to(S, { flick: 1, duration: .2, ease: 'power2.in' }, T_FLICK); tl.to(S, { flick: 0, duration: .3 }, T_FLICK + .35);
+tl.to(S, { hook: 0, duration: .35 }, T0 + .4);
+tl.to(S, { c: CEND, duration: CEND, ease: 'none' }, T0);
+tl.to(S, { dawn: 1, duration: 2.2, ease: 'power1.out' }, T_IMPACT - .4); tl.to(S, { zoom: .72, duration: 2.6, ease: 'power2.out' }, T_IMPACT);
+tl.to(S, { msg: 1, duration: .5, ease: 'back.out(1.6)' }, T_MSG);
+// rewind: everything runs back to the first frame (the hook card returns)
+tl.to(S, { msg: 0, duration: .3 }, T_RW0 - .3); tl.to(S, { c: 0, duration: T_RW1 - T_RW0, ease: 'power2.inOut' }, T_RW0);
+tl.to(S, { dawn: 0, zoom: 1, duration: T_RW1 - T_RW0, ease: 'power2.inOut' }, T_RW0); tl.to(S, { hook: 1, duration: .4 }, T_RW1 - .2);
+tl.set($('flash'), { opacity: .55 }, T_IMPACT); tl.to($('flash'), { opacity: 0, duration: .6 }, T_IMPACT + .03);
+// sound: a clack per domino that deepens with size, the boom, the rewind
+sfx('tick', T_FLICK + .18, .5); for (let n = 1; n < ND; n++) sfx('domino', START[n], .5 + .7 * n / ND, { size: +(n / (ND - 1)).toFixed(3) });
+sfx('boom', T_IMPACT, 1); sfx('shimmer', T_IMPACT + .9, .6); sfx('pop', T_MSG, .6); sfx('whoosh', T_RW0, .9); sfx('whoosh', T_RW0 + .7, .7); sfx('chime', T_RW1, .45);
+
+// ---------------------------------------------------------------- world objects
+const DG = $('dominoes'); const DOM = H.map(() => { const g = el('g', {}, DG); return { face: el('polygon', { fill: 'url(#dom)', stroke: C.ink, 'stroke-linejoin': 'round' }, g), pip: el('circle', { fill: C.ink }, g), pip2: el('circle', { fill: C.ink }, g), line: el('line', { stroke: C.ink }, g) }; });
+const BLD = [[-60, 55, 34], [-20, 120, 42], [40, 80, 30], [95, 150, 44], [160, 95, 36], [230, 200, 48], [300, 70, 30], [350, 130, 40], [420, 175, 46], [500, 60, 30], [560, 110, 38], [640, 90, 34], [700, 140, 42]].map(([x, h, w]) => ({ x, h, w, e: el('rect', { fill: '#141126' }, $('city')), win: el('g', {}, $('city')) }));
+BLD.forEach(b => { for (let r = 0; r < 8; r++) for (let q = 0; q < 2; q++) el('rect', { fill: '#FFD98A', opacity: .55, 'data-r': r, 'data-q': q }, b.win); });
+const TREES = [[-6, 6], [-2.5, 4], [3.2, 5], [6.8, 7.5], [11, 5.5], [16, 8], [22, 6]].map(([x, h]) => ({ x, h, trunk: el('rect', { fill: '#2B2238' }, $('trees')), crown: el('ellipse', { fill: '#3E7A4A' }, $('trees')) }));
+const MAN = {}; ['legA', 'legB', 'torso', 'armA', 'armB'].forEach(k => MAN[k] = el('polyline', { fill: 'none', stroke: C.ink, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, $('man')));
+MAN.head = el('circle', { fill: '#FFFFFF', stroke: C.ink }, $('man')); MAN.tie = el('polygon', { fill: '#E5484D' }, $('man'));
+const DUST = [...Array(9)].map(() => el('circle', { fill: 'url(#dustG)', opacity: 0 }, $('dust')));
+
+// ---------------------------------------------------------------- UI
+const UI = $('ui');
+const brand = el('g', {}, UI); el('rect', { x: 60, y: 250, width: 280, height: 58, rx: 29, fill: '#FFFFFF' }, brand); text(brand, 200, 280, 'STICK MAN · 04', 26, C.ink, { 'letter-spacing': 2 });
+const hook = el('g', {}, UI); el('rect', { x: 70, y: 360, width: 870, height: 250, rx: 40, fill: '#FFFFFF', filter: 'url(#sh)' }, hook);
+text(hook, 505, 440, 'CAN 1 CM TOPPLE', 74, C.ink); text(hook, 505, 535, 'A SKYSCRAPER?', 86, C.ink);
+const readG = el('g', {}, UI); el('rect', { x: 330, y: 340, width: 420, height: 140, rx: 36, fill: '#FFFFFF', filter: 'url(#sh)' }, readG);
+const readT = text(readG, 540, 412, '1 cm', 88, C.ink);
+const chip = el('g', {}, UI); el('rect', { x: 400, y: 500, width: 280, height: 64, rx: 32, fill: C.lime }, chip); const chipT = text(chip, 540, 533, '×1.5 EACH', 32, C.ink, { 'letter-spacing': 1 });
+const cntT = text(UI, 540, 600, 'DOMINO 1 / 25', 28, '#FFFFFF', { 'letter-spacing': 3 });
+const taller = el('g', {}, UI); el('rect', { x: 330, y: 650, width: 420, height: 64, rx: 32, fill: C.gold }, taller); text(taller, 540, 683, 'TALLER THAN HIM', 32, C.ink);
+const msg = el('g', {}, UI); el('rect', { x: 110, y: 640, width: 860, height: 330, rx: 44, fill: C.navy, filter: 'url(#sh)' }, msg);
+text(msg, 540, 750, 'START', 110, '#FFFFFF'); text(msg, 540, 865, 'SMALL.', 120, C.lime);
+const math = el('g', {}, UI); el('rect', { x: 200, y: 1000, width: 680, height: 66, rx: 33, fill: '#FFFFFF' }, math); text(math, 540, 1034, '1 cm × 1.5²⁴ ≈ 168 m', 40, C.ink);
+el('rect', { x: 150, y: 1080, width: 780, height: 44, rx: 22, fill: '#FFFFFF', opacity: .85, id: 'srcbg' }, UI); const src = text(UI, 540, 1102, 'A DOMINO CAN TOPPLE ONE ≈1.5× ITS SIZE (WHITEHEAD, 1983)', 21, C.ink, { 'letter-spacing': 1 });
+// the stick man, in the foreground at the end: a silhouette watching the sunrise, arms up
+const fg = el('g', { stroke: C.ink, 'stroke-width': 16, 'stroke-linecap': 'round', fill: 'none' }, UI);
+el('polyline', { points: '210,1478 240,1390 270,1478' }, fg); el('line', { x1: 240, y1: 1390, x2: 240, y2: 1270 }, fg); el('polyline', { points: '240,1285 195,1215 180,1165' }, fg); el('polyline', { points: '240,1285 290,1215 305,1165' }, fg); el('circle', { cx: 240, cy: 1228, r: 34, fill: C.ink }, fg);
+
+// ---------------------------------------------------------------- time-only render
+const GY = 1480, fmtH = h => h < .1 ? (h * 100).toFixed(h < .02 ? 0 : 1).replace('.0', '') + ' cm' : h < 1 ? Math.round(h * 100) + ' cm' : h < 10 ? h.toFixed(1) + ' m' : Math.round(h) + ' m';
+const pts = a => a.map(([x, y]) => `${x.toFixed(1)},${y.toFixed(1)}`).join(' ');
+function render(t) {
+  const c = S.c, nf = nfAt(c), i0 = Math.floor(nf), fr = nf - i0;
+  const hc = .01 * Math.pow(1.5, nf);                                     // current domino height (m)
+  const P = (120 + 780 * Math.pow(Math.min(1, nf / 24), 1.15)) * S.zoom;   // its height on screen (px)
+  const s = P / hc;                                                       // px per metre
+  const front = X[i0] + (i0 + 1 < ND ? (X[i0 + 1] - X[i0]) * fr : 0) + .9 * hc, kb = Math.min(1, nf / 3);
+  const xc = (X[0] - .008) * (1 - kb) + front * kb;                     // starts on the finger + first domino, then follows the wave front
+  const SX = x => 540 + (x - xc) * s, SY = y => GY - y * s, W = m => Math.max(2.5, Math.min(26, m * s));
+  // dominoes
+  DOM.forEach((d, n) => { const h = H[n], th = TH[n], a = angAt(n, c), px = X[n] + th; const ca = Math.cos(a), sa = Math.sin(a);
+    const R = ([lx, ly]) => { const dx = lx - th, dy = ly; return [SX(px + dx * ca + dy * sa), SY(-dx * sa + dy * ca)]; };
+    const scr = h * s; if (scr < .4 || SX(px + h) < -200 || SX(X[n]) > 1300) { d.face.setAttribute('points', ''); d.pip.setAttribute('r', 0); d.pip2.setAttribute('r', 0); d.line.setAttribute('stroke-width', 0); return; }
+    d.face.setAttribute('points', pts([R([0, 0]), R([th, 0]), R([th, h]), R([0, h])])); d.face.setAttribute('stroke-width', Math.max(1.5, Math.min(10, th * s * .12)).toFixed(1));
+    const m1 = R([th, h * .5]), q1 = R([th * .5, h * .75]), q2 = R([th * .5, h * .25]);
+    d.line.setAttribute('x1', R([0, h * .5])[0]); d.line.setAttribute('y1', R([0, h * .5])[1]); d.line.setAttribute('x2', m1[0]); d.line.setAttribute('y2', m1[1]); d.line.setAttribute('stroke-width', Math.max(1, Math.min(8, th * s * .08)).toFixed(1));
+    d.pip.setAttribute('cx', q1[0]); d.pip.setAttribute('cy', q1[1]); d.pip.setAttribute('r', (th * s * .14).toFixed(1)); d.pip2.setAttribute('cx', q2[0]); d.pip2.setAttribute('cy', q2[1]); d.pip2.setAttribute('r', (th * s * .14).toFixed(1)); });
+  // the kneeling stick man at x = 0 (metres); his finger flicks the first domino
+  const f = S.flick, hand = [0.318 + f * .03, 0.012];
+  const hip = [-0.2, .48], neck = [-0.06, .98], head = [0.0, 1.13], knee = [-0.02, .02], foot = [-0.5, .02];
+  const M = ([x, y]) => [SX(x), SY(y)], sw = W(.04);
+  ['legA', 'legB', 'torso', 'armA', 'armB'].forEach(k => MAN[k].setAttribute('stroke-width', sw.toFixed(1)));
+  MAN.legA.setAttribute('points', pts([M(hip), M(knee), M([0.12, .02])])); MAN.legB.setAttribute('points', pts([M(hip), M([-0.3, .1]), M(foot)]));
+  MAN.torso.setAttribute('points', pts([M(hip), M(neck)]));
+  MAN.armA.setAttribute('points', pts([M(neck), M([0.1, .55]), M(hand)])); MAN.armB.setAttribute('points', pts([M(neck), M([-0.15, .6]), M([-0.12, .42])]));
+  const hp = M(head); MAN.head.setAttribute('cx', hp[0].toFixed(1)); MAN.head.setAttribute('cy', hp[1].toFixed(1)); MAN.head.setAttribute('r', (0.13 * s).toFixed(1)); MAN.head.setAttribute('stroke-width', (sw * .85).toFixed(1));
+  MAN.tie.setAttribute('points', pts([M([-0.06, .95]), M([-0.02, .95]), M([0.0, .78]), M([-0.04, .74]), M([-0.08, .78])]));
+  // trees (visible in medium shots) and the city (wide shots)
+  const tv = Math.max(0, Math.min(1, (420 - s) / 200, (s - 4) / 20));
+  TREES.forEach(tr => { const x0 = SX(tr.x), w = tr.h * .12 * s; tr.trunk.setAttribute('x', (x0 - w / 2).toFixed(1)); tr.trunk.setAttribute('y', SY(tr.h * .55).toFixed(1)); tr.trunk.setAttribute('width', w.toFixed(1)); tr.trunk.setAttribute('height', (tr.h * .55 * s).toFixed(1));
+    tr.crown.setAttribute('cx', x0.toFixed(1)); tr.crown.setAttribute('cy', SY(tr.h * .7).toFixed(1)); tr.crown.setAttribute('rx', (tr.h * .32 * s).toFixed(1)); tr.crown.setAttribute('ry', (tr.h * .36 * s).toFixed(1)); tr.trunk.setAttribute('opacity', tv.toFixed(3)); tr.crown.setAttribute('opacity', tv.toFixed(3)); });
+  const cv = Math.max(0, Math.min(1, (40 - s) / 25));
+  BLD.forEach(b => { const x0 = SX(b.x + 140), w = b.w * s, h = b.h * s; b.e.setAttribute('x', x0.toFixed(1)); b.e.setAttribute('y', (GY - h).toFixed(1)); b.e.setAttribute('width', w.toFixed(1)); b.e.setAttribute('height', h.toFixed(1)); b.e.setAttribute('opacity', (cv * (1 - .35 * S.dawn)).toFixed(3));
+    b.win.setAttribute('opacity', (cv * (1 - S.dawn)).toFixed(3)); [...b.win.children].forEach(r => { const rr = +r.dataset.r, qq = +r.dataset.q; r.setAttribute('x', (x0 + w * (.2 + qq * .4)).toFixed(1)); r.setAttribute('y', (GY - h + h * (.08 + rr * .11)).toFixed(1)); r.setAttribute('width', (w * .2).toFixed(1)); r.setAttribute('height', (h * .05).toFixed(1)); }); });
+  // dawn: the sky warms and the sun rises behind the fallen tower
+  $('day').setAttribute('opacity', S.dawn.toFixed(3)); $('sun').setAttribute('opacity', S.dawn.toFixed(3)); $('sun').setAttribute('cy', (1560 - 380 * S.dawn).toFixed(1));
+  $('ground').setAttribute('fill', S.dawn > .01 ? '#3A2F45' : '#2A2440');
+  // dust at the impact
+  const du = Math.max(0, Math.min(1, (t - T_IMPACT) / 2.4)), on = t > T_IMPACT && t < T_RW0 ? 1 : 0;
+  DUST.forEach((d, k) => { const x = SX(X[ND - 1] + TH[ND - 1] + H[ND - 1] * (.15 + k * .11)), r = (60 + 160 * du) * (.7 + (k % 3) * .2);
+    d.setAttribute('cx', x.toFixed(1)); d.setAttribute('cy', (GY - 30 - du * 40 * (k % 2)).toFixed(1)); d.setAttribute('r', r.toFixed(1)); d.setAttribute('opacity', (on * (1 - du) * .9).toFixed(3)); });
+  // UI values
+  readT.textContent = fmtH(hc); cntT.textContent = `DOMINO ${Math.min(ND, Math.floor(nf + 1e-6) + 1)} / ${ND}`;
+  const live = 1 - S.hook; [readG, chip, cntT].forEach(e => e.setAttribute('opacity', (live * (1 - S.msg)).toFixed(3)));
+  hook.setAttribute('opacity', S.hook.toFixed(3));
+  taller.setAttribute('opacity', 0);
+  msg.setAttribute('opacity', Math.min(1, S.msg * 1.4).toFixed(3)); msg.setAttribute('transform', `translate(540 805) scale(${(.6 + .4 * S.msg).toFixed(3)}) translate(-540 -805)`);
+  math.setAttribute('opacity', S.msg.toFixed(3)); src.setAttribute('opacity', S.msg.toFixed(3)); $('srcbg').setAttribute('opacity', (S.msg * .85).toFixed(3)); fg.setAttribute('opacity', Math.min(1, S.msg * 1.5).toFixed(3));
+  brand.setAttribute('opacity', 1);
+}
+const seekTo = t => { tl.seek(Math.max(0, Math.min(DUR, t)), false); render(t); };
+tl.seek(DUR, false); tl.seek(0, false); seekTo(0);
+window.seek = seekTo; window.DURATION = DUR; window.SFX = SFX.sort((a, b) => a.t - b.t); window.CONFIG = CFG; window.READY = true;
+const q = new URLSearchParams(location.search);
+if (q.has('guides')) { const st = $('stage'); [['0', '0', '1080px', '230px'], ['0', '1520px', '1080px', '400px'], ['940px', '0', '140px', '1920px']].forEach(([l, tp, w, h]) => { const d = document.createElement('div'); d.className = 'guide'; Object.assign(d.style, { left: l, top: tp, width: w, height: h }); st.appendChild(d); }); }
+if (q.has('t')) window.seek(parseFloat(q.get('t')));
+})();
+</script>
+</body>
+</html>

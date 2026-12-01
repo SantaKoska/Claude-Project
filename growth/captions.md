@@ -590,3 +590,22 @@ Sources: DNA India, Sacnilk, NewsX, Zee Business, Esquire India, Yahoo/Variety r
   ```
 - Exactly 5 hashtags, one job each: series, setting, topic, niche, broad.
 - YouTube description: `Two colleagues, the same 2 free hours after work every day. One scrolls, one learns. After a year both spent 730 hours (2 x 365): about 30 full days (730 / 24) or about 18 forty-hour work weeks (730 / 40). Plain math, no words needed. Stick Man #03.`
+
+## 37. STICK MAN #04 (silent series): start small (the domino chain)
+
+Growth checklist: on-screen hook at frame 0 "CAN 1 CM TOPPLE A SKYSCRAPER?" (an open question + a giant finger on a tiny domino); hookscore of the text hooks was low for all (best 50.6 "1 cm. 24 dominoes. 168 metres."), so the visual question carries it, like our winners. Title `yt-package` 100/100 with a cover that says something different.
+
+- YouTube Shorts title: `Can a 1 cm domino knock down a skyscraper? #Shorts`
+- Cover text: `START SMALL`
+- Instagram caption:
+  ```
+  Can a 1 cm domino knock down a skyscraper? 🁢
+  Each domino can topple one about 1.5× its size. 1 cm × 1.5²⁴ ≈ 168 m.
+
+  Start small.
+  Stick Man · 04
+
+  #StickMan #Motivation #StartSmall #Physics #Dominoes
+  ```
+- Exactly 5 hashtags, one job each: series, broad niche, message, topic, object.
+- YouTube description: `One flick of a 1 cm domino. A domino can knock over another about 1.5 times its size (L. A. Whitehead, American Journal of Physics, 1983), so 25 dominoes, each 1.5x the last, end at 1 cm x 1.5^24 ≈ 168 m: the height of a skyscraper. Start small. Stick Man #04.`

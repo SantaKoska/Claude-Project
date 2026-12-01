@@ -96,8 +96,59 @@ def dark_music(dur, cfg):
     return out * fade
 
 
+def rise_music(dur, cfg):
+    """Cinematic build (silent series): soft piano + warm pad that grow with an intensity curve, a heartbeat pulse
+    that joins in, a big hit at cfg['climax'] and a calm resolve. cfg['curve'] = [[t, 0..1], ...]."""
+    N = int(dur * SR); t = np.arange(N) / SR; dry = np.zeros((2, N)); low = np.zeros((2, N))
+    cv = np.array(cfg.get("curve", [[0, .3], [dur, .3]]), float); inten = np.interp(t, cv[:, 0], cv[:, 1])
+    I = lambda x: float(np.interp(x, cv[:, 0], cv[:, 1]))
+    bpm = cfg.get("bpm", 96); beat = 60 / bpm; bar = beat * 4; chords = cfg.get("chords", ["C", "G", "Am", "F"])
+    climax = cfg.get("climax", dur * .7)
+    for b in range(int(np.ceil(dur / bar)) + 1):
+        t0 = b * bar; root, tri = chord(chords[b % len(chords)]); lv = I(t0)
+        # pad: three stacked voices, detuned, slow swell (louder with intensity)
+        for n in tri + [tri[0] + 12]:
+            note = 48 + n if 48 + n <= 57 else 36 + n
+            f = midi(note + 12); tn = tt(bar + 1.5); env = np.minimum(tn / .8, 1) * np.where(tn > bar, np.exp(-(tn - bar) / .7), 1)
+            for det, pan in ((-6, -.7), (6, .7)):
+                ff = f * 2 ** (det / 1200); sig = np.sin(2 * np.pi * ff * tn) + .3 * np.sin(4 * np.pi * ff * tn) + .12 * np.sin(6 * np.pi * ff * tn)
+                add(dry, sig * env, t0, pan, .022 * (.4 + 1.1 * lv))
+        # piano: an arpeggio whose density follows the intensity (quarters -> eighths -> sixteenths)
+        step = beat if lv < .35 else beat / 2 if lv < .75 else beat / 4
+        pat = [0, 1, 2, 1, 2, 3, 2, 1]; k = 0; tk = t0
+        while tk < t0 + bar - 1e-6:
+            n = 60 + ([*tri, tri[0] + 12])[pat[k % 8]]
+            f = midi(n + (12 if lv > .6 and k % 4 == 3 else 0)); tn = tt(1.6)
+            sig = sum(a * np.sin(2 * np.pi * f * r * tn) * np.exp(-tn * d) for r, a, d in ((1, 1, 2.2), (2, .4, 4), (3, .15, 6), (4.01, .06, 9))) * np.minimum(tn / .003, 1)
+            add(dry, sig, tk, -.3 if k % 2 else .3, .045 * (.6 + .5 * I(tk))); k += 1; tk += step
+        # bass + heartbeat pulse once the build starts
+        bf = midi(36 + root if 36 + root <= 43 else 24 + root); tn = tt(bar)
+        add(low, (np.sin(2 * np.pi * bf * tn) + .3 * np.sin(4 * np.pi * bf * tn)) * np.minimum(tn / .02, 1) * np.exp(-tn * .9), t0, 0, .12 * lv)
+        for q in range(4):
+            tq = t0 + q * beat
+            if I(tq) < .45 or abs(tq - climax) < bar * .5 or tq > climax + 1.5 * bar: continue
+            tn = tt(.35); f = 42 + 60 * np.exp(-tn * 26); kick = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-tn * 8)
+            add(low, kick, tq, 0, .32 * I(tq)); add(low, kick * .6, tq + beat * .28, 0, .18 * I(tq))
+    # string-like riser into the climax, then the hit (sub boom + cymbal wash)
+    rd = 3.0; tn = tt(rd); n = onepole_lp(rng.standard_normal(len(tn)), 2500) * (tn / rd) ** 2
+    add(dry, n * .35, climax - rd, 0, 1)
+    tn = tt(4.0); boom = np.sin(2 * np.pi * np.cumsum(38 + 50 * np.exp(-tn * 6)) / SR) * np.exp(-tn * 1.3)
+    wash = onepole_lp(rng.standard_normal(len(tn)), 7000) * np.exp(-tn * 1.1) * .25
+    add(low, boom * .9, climax, 0, 1); add(dry, wash, climax, 0, 1)
+    ir_t = tt(3.0)
+    for c in range(2):
+        ir = rng.standard_normal(len(ir_t)) * np.exp(-ir_t / .9); ir[:int(.02 * SR)] = 0; ir /= np.sqrt((ir ** 2).sum())
+        L = 1 << int(np.ceil(np.log2(N + len(ir))))
+        dry[c] = dry[c] * .75 + .55 * np.fft.irfft(np.fft.rfft(dry[c], L) * np.fft.rfft(ir, L), L)[:N]
+    m = dry + low
+    fade = np.ones(N); fi = int(.4 * SR); fo = int(cfg.get("fadeOut", 1.2) * SR)
+    fade[:fi] = np.linspace(0, 1, fi); fade[-fo:] = np.linspace(1, 0, fo) ** 1.4
+    return m * fade
+
+
 def music(dur, cfg):
     if cfg.get("style") == "dark": return dark_music(dur, cfg)
+    if cfg.get("style") == "rise": return rise_music(dur, cfg)
     bpm = cfg.get("bpm", 96); beat = 60 / bpm; bar = beat * 4
     chords = cfg.get("chords", ["D", "A", "Bm", "G"])
     N = int(dur * SR); dry = np.zeros((2, N)); drums = np.zeros((2, N))
@@ -156,7 +207,17 @@ def music(dur, cfg):
 
 
 # --------------------------------------------------------------- sfx
-def sfx_sig(kind):
+def sfx_sig(kind, size=0.0):
+    if kind == "domino":                   # wooden clack; bigger dominoes knock lower and longer (size 0..1)
+        d = .12 + .9 * size; t = tt(d); f0 = 2400 * (1 - .85 * size) + 120
+        tone = np.sin(2 * np.pi * f0 * t) * np.exp(-t * (90 - 80 * size)) + .5 * np.sin(2 * np.pi * f0 * 1.7 * t) * np.exp(-t * (140 - 120 * size))
+        knock = onepole_lp(rng.standard_normal(len(t)), 4000 - 3500 * size) * np.exp(-t * (200 - 185 * size))
+        body = np.sin(2 * np.pi * np.cumsum(60 + 140 * np.exp(-t * 20)) / SR) * np.exp(-t * (30 - 26 * size)) * size * 1.6
+        return (tone * .6 + knock + body), 0.1
+    if kind == "boom":                     # a huge fall: sub drop + rumble
+        t = tt(3.0); sub = np.sin(2 * np.pi * np.cumsum(30 + 60 * np.exp(-t * 4)) / SR) * np.exp(-t * 1.2)
+        rum = onepole_lp(rng.standard_normal(len(t)), 300) * np.exp(-t * 1.5) * 2
+        return (sub + rum) * np.minimum(t / .01, 1), 0
     if kind == "hiss":                     # cold-gas jet: a sharp burst of bright noise that tails off
         t = tt(1.1); n = rng.standard_normal(len(t)); n = n - onepole_lp(n, 1800)
         return onepole_lp(n, 9000) * np.minimum(t / .015, 1) * np.exp(-t * 2.6) * 1.6, 0.1
@@ -263,7 +324,7 @@ def sfx_sig(kind):
     raise ValueError(kind)
 
 
-SFX_GAIN = {"whoosh": .10, "pop": .13, "tick": .05, "thud": .16, "chime": .10, "shimmer": .07, "fire": .09,
+SFX_GAIN = {"domino": .12, "boom": .30, "whoosh": .10, "pop": .13, "tick": .05, "thud": .16, "chime": .10, "shimmer": .07, "fire": .09,
             "ping": .10, "door": .10, "shutter": .13, "hit": .22, "coin": .12, "wave": .08, "siren": .07, "type": .06,
             "hiss": .10, "click": .09, "hum": .06, "creak": .10, "heartbeat": .20, "riser": .10, "sting": .20, "drip": .08}
 
@@ -319,8 +380,10 @@ def main():
     for e in meta["sfx"]:
         k = e["type"]
         if k == "dip": continue
-        if k not in cache: cache[k] = sfx_sig(k)
-        sig, pan = cache[k]
+        if k == "domino": sig, pan = sfx_sig(k, e.get("size", 0.0))
+        else:
+            if k not in cache: cache[k] = sfx_sig(k)
+            sig, pan = cache[k]
         g = SFX_GAIN[k] * e.get("gain", 1) * vr / 0.12
         if pan == "sweep":
             i = int(e["t"] * SR); n = len(sig)
