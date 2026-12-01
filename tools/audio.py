@@ -126,7 +126,7 @@ def rise_music(dur, cfg):
         add(low, (np.sin(2 * np.pi * bf * tn) + .3 * np.sin(4 * np.pi * bf * tn)) * np.minimum(tn / .02, 1) * np.exp(-tn * .9), t0, 0, .12 * lv)
         for q in range(4):
             tq = t0 + q * beat
-            if I(tq) < .45 or abs(tq - climax) < bar * .5 or tq > climax + 1.5 * bar: continue
+            if not cfg.get("pulse", True) or I(tq) < .45 or abs(tq - climax) < bar * .5 or tq > climax + 1.5 * bar: continue
             tn = tt(.35); f = 42 + 60 * np.exp(-tn * 26); kick = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-tn * 8)
             add(low, kick, tq, 0, .32 * I(tq)); add(low, kick * .6, tq + beat * .28, 0, .18 * I(tq))
     # string-like riser into the climax, then the hit (sub boom + cymbal wash)

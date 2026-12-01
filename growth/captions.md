@@ -609,3 +609,22 @@ Growth checklist: on-screen hook at frame 0 "CAN 1 CM TOPPLE A SKYSCRAPER?" (an 
   ```
 - Exactly 5 hashtags, one job each: series, broad niche, message, topic, object.
 - YouTube description: `One flick of a 1 cm domino. A domino can knock over another about 1.5 times its size (L. A. Whitehead, American Journal of Physics, 1983), so 25 dominoes, each 1.5x the last, end at 1 cm x 1.5^24 ≈ 168 m: the height of a skyscraper. Start small. Stick Man #04.`
+
+## 38. STICK MAN #05 (silent series): the 5%
+
+Growth checklist: hook (first frame + title) "By 18, you've already spent 95% of your days with your parents." hookscore **83.0 STRONG** (our best); title `yt-package` 98/100. Emotional, shareable; the loop is the circle of life (the son holding his own baby = frame 1).
+
+- YouTube Shorts title: `By 18, 95% of your time with your parents is gone #Shorts`
+- Cover text: `MAKE THE 5% COUNT`
+- Instagram caption:
+  ```
+  By 18, you've already spent 95% of your days with your parents. 🤍
+  Example: 18 years together ≈ 6,570 days. Then 10 days a year for 30 years = 300.
+
+  Make the 5% count.
+  Stick Man · 05
+
+  #StickMan #Parents #Family #LifeLessons #Motivation
+  ```
+- Exactly 5 hashtags, one job each: series, topic, theme, niche, broad.
+- YouTube description: `A life with your parents in 30 seconds. Example: living together until 18 is about 6,570 days (18 x 365); after moving away for work, 10 days a year for 30 years is 300 days. So about 95% (6,570 / 6,870) of all the days together are used by 18. Idea from Tim Urban's essay "The Tail End" (Wait But Why, 2015); our own art and numbers. Make the 5% count. Stick Man #05.`

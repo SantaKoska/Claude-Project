@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Stick Man 05</title>
+<meta name="viewport" content="width=1080, initial-scale=1">
+<!-- Silent series "STICK MAN" #05 (no voice, any language): THE 5%. A life with your parents in 30 seconds.
+     Example math (on screen as EXAMPLE): living together until 18 = 18 x 365 = 6,570 days; then 10 days a year for 30 years = 300 days;
+     6,570 / 6,870 = 95.6% of all days together are used by 18. Idea credit: Tim Urban, "The Tail End" (Wait But Why, 2015); our own art and numbers.
+     Loop: the last shot (the son holding his own baby) is the first frame. Build: node tools/render.js silent05.html 30 3 && python3 tools/audio.py silent05 -->
+<script id="config" type="application/json">
+{
+ "title": "Stick Man 05: the 5%",
+ "silent": true,
+ "music": { "style": "rise", "pulse": false, "bpm": 72, "chords": ["C", "G", "Am", "F"], "fadeOut": 1.0,
+   "curve": [[0, 0.15], [3, 0.22], [12, 0.42], [14.8, 0.26], [19.6, 0.5], [22.8, 0.7], [25.2, 1], [27.2, 0.55], [30, 0.2]], "climax": 25.2 },
+ "palette": { "lime": "#9BE22B", "ink": "#15171C", "paper": "#FBF6EC", "navy": "#141A3C", "gold": "#F2B705", "warm": "#FFB65C", "red": "#E5484D" }
+}
+</script>
+<style>
+  html, body { margin: 0; background: #FBF6EC; }
+  #stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #FBF6EC; }
+  svg text { font-family: Inter, sans-serif; font-weight: 900; }
+  .guide { position: absolute; background: rgba(255,0,80,.25); pointer-events: none; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <svg id="world" width="1080" height="1920" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="room" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF3DD"/><stop offset="1" stop-color="#F6DFB8"/></linearGradient>
+      <linearGradient id="city" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#DCE3EE"/><stop offset="1" stop-color="#B9C4D6"/></linearGradient>
+      <linearGradient id="dusk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F7C59F"/><stop offset="1" stop-color="#F3E3C8"/></linearGradient>
+      <radialGradient id="glow"><stop offset="0" stop-color="#FFD58A" stop-opacity=".9"/><stop offset="1" stop-color="#FFD58A" stop-opacity="0"/></radialGradient>
+      <radialGradient id="vig" cx=".5" cy=".5" r=".75"><stop offset=".6" stop-color="#3A2A10" stop-opacity="0"/><stop offset="1" stop-color="#3A2A10" stop-opacity=".18"/></radialGradient>
+      <filter id="sh" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#15171C" flood-opacity=".22"/></filter>
+    </defs>
+    <rect width="1080" height="1920" fill="#FBF6EC"/>
+    <g id="scenes"></g>
+    <rect width="1080" height="1920" fill="url(#vig)" pointer-events="none"/>
+    <g id="ui"></g>
+    <rect id="flash" width="1080" height="1920" fill="#fff" opacity="0"/>
+  </svg>
+</div>
+<script src="vendor/gsap.min.js"></script>
+<script>
+(async function () {
+const CFG = JSON.parse(document.getElementById('config').textContent), C = CFG.palette;
+const NS = 'http://www.w3.org/2000/svg', SFX = [], $ = id => document.getElementById(id);
+const sfx = (type, t, gain = 1, extra = {}) => SFX.push(Object.assign({ type, t: +Math.max(0, t).toFixed(3), gain }, extra));
+await document.fonts.load('900 80px Inter', 'BY 18 YOUVE SPENT 95% AGE 0123456789'); await document.fonts.load('800 80px Inter', 'A');
+function el(tag, attrs = {}, parent) { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; }
+function text(parent, x, y, str, size, fill, extra = {}) { const t = el('text', Object.assign({ x, y, 'font-size': size, fill, 'text-anchor': 'middle', 'dominant-baseline': 'central' }, extra), parent); t.textContent = str; return t; }
+const P2 = (x, y) => `${x.toFixed(1)},${y.toFixed(1)}`;
+
+// ---------------------------------------------------------------- stick figures (joints in units of the figure height; y up is negative)
+function fig(parent, o = {}) {
+  const g = el('g', {}, parent), sw = o.sw || 13, col = C.ink, L = {};
+  if (o.dress) L.dress = el('polygon', { fill: o.dress, stroke: col, 'stroke-width': 6, 'stroke-linejoin': 'round' }, g);
+  ['legA', 'legB', 'torso', 'armA', 'armB'].forEach(k => L[k] = el('polyline', { fill: 'none', stroke: col, 'stroke-width': sw, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, g));
+  if (o.tie) L.tie = el('polygon', { fill: o.tie }, g);
+  L.head = el('circle', { fill: '#FFFFFF', stroke: col, 'stroke-width': sw * .85 }, g);
+  L.hair = el('path', { fill: 'none', stroke: o.hair || col, 'stroke-width': sw * .9, 'stroke-linecap': 'round' }, g);
+  L.eyeA = el('circle', { r: 4, fill: col }, g); L.eyeB = el('circle', { r: 4, fill: col }, g); L.mouth = el('path', { fill: 'none', stroke: col, 'stroke-width': 4.5, 'stroke-linecap': 'round' }, g);
+  if (o.cane) L.cane = el('path', { fill: 'none', stroke: '#6B4428', 'stroke-width': 8, 'stroke-linecap': 'round' }, g);
+  const F = { g, L, o };
+  F.set = (J, x, y, h, extra = {}) => { const p = ([a, b]) => [x + a * h, y + b * h];
+    L.legA.setAttribute('points', [J.hip, J.kneeA, J.footA].map(q => P2(...p(q))).join(' ')); L.legB.setAttribute('points', [J.hip, J.kneeB, J.footB].map(q => P2(...p(q))).join(' '));
+    L.torso.setAttribute('points', [J.hip, J.neck].map(q => P2(...p(q))).join(' '));
+    L.armA.setAttribute('points', [J.neck, J.elbA, J.handA].map(q => P2(...p(q))).join(' ')); L.armB.setAttribute('points', [J.neck, J.elbB, J.handB].map(q => P2(...p(q))).join(' '));
+    const hd = p(J.head), r = .11 * h; L.head.setAttribute('cx', hd[0].toFixed(1)); L.head.setAttribute('cy', hd[1].toFixed(1)); L.head.setAttribute('r', r.toFixed(1));
+    const lk = extra.look ?? 1; L.eyeA.setAttribute('cx', (hd[0] + lk * r * .2 - r * .28).toFixed(1)); L.eyeA.setAttribute('cy', (hd[1] - r * .08).toFixed(1)); L.eyeB.setAttribute('cx', (hd[0] + lk * r * .2 + r * .28).toFixed(1)); L.eyeB.setAttribute('cy', (hd[1] - r * .08).toFixed(1));
+    const sm = (extra.smile ?? .6) * r * .35, mx = hd[0] + lk * r * .2, my = hd[1] + r * .38;
+    L.mouth.setAttribute('d', `M${(mx - r * .32).toFixed(1)} ${(my - sm / 2).toFixed(1)} Q${mx.toFixed(1)} ${(my + sm).toFixed(1)} ${(mx + r * .32).toFixed(1)} ${(my - sm / 2).toFixed(1)}`);
+    const grey = extra.grey ?? 0; L.hair.setAttribute('stroke', grey > .5 ? '#B8BCC6' : (o.hair || col));
+    L.hair.setAttribute('d', o.bun ? `M${(hd[0] - r * .9).toFixed(1)} ${(hd[1] - r * .3).toFixed(1)} Q${hd[0].toFixed(1)} ${(hd[1] - r * 1.5).toFixed(1)} ${(hd[0] + r * .9).toFixed(1)} ${(hd[1] - r * .3).toFixed(1)} M${(hd[0] - r * .95).toFixed(1)} ${(hd[1] - r * .9).toFixed(1)} a${(r * .35).toFixed(1)} ${(r * .35).toFixed(1)} 0 1 0 .1 0` : (grey > .5 ? `M${(hd[0] - r * .85).toFixed(1)} ${(hd[1] - r * .45).toFixed(1)} Q${hd[0].toFixed(1)} ${(hd[1] - r * 1.4).toFixed(1)} ${(hd[0] + r * .85).toFixed(1)} ${(hd[1] - r * .45).toFixed(1)}` : ''));
+    if (L.dress) { const hp = p(J.hip), nk = p(J.neck); L.dress.setAttribute('points', [P2(nk[0] - h * .05, nk[1] + h * .08), P2(nk[0] + h * .05, nk[1] + h * .08), P2(hp[0] + h * .15, hp[1] + h * .2), P2(hp[0] - h * .15, hp[1] + h * .2)].join(' ')); }
+    if (L.tie) { const nk = p(J.neck); L.tie.setAttribute('points', [P2(nk[0] - 6, nk[1] + 6), P2(nk[0] + 6, nk[1] + 6), P2(nk[0] + 4, nk[1] + h * .17), P2(nk[0], nk[1] + h * .2), P2(nk[0] - 4, nk[1] + h * .17)].join(' ')); }
+    if (L.cane) { const hb = p(J.handB); L.cane.setAttribute('d', `M${hb[0].toFixed(1)} ${hb[1].toFixed(1)} L${(hb[0] + h * .05).toFixed(1)} ${y.toFixed(1)} M${hb[0].toFixed(1)} ${hb[1].toFixed(1)} q${(-h * .04).toFixed(1)} ${(-h * .04).toFixed(1)} ${(-h * .07).toFixed(1)} 0`); L.cane.setAttribute('opacity', extra.cane ?? 1); }
+  };
+  return F;
+}
+// poses
+const STAND = { head: [0, -.89], neck: [0, -.76], hip: [0, -.44], kneeA: [-.04, -.22], footA: [-.09, 0], kneeB: [.04, -.22], footB: [.09, 0], elbA: [-.12, -.6], handA: [-.14, -.44], elbB: [.12, -.6], handB: [.14, -.44] };
+const HOLD = Object.assign({}, STAND, { elbA: [-.1, -.55], handA: [.08, -.55], elbB: [.13, -.58], handB: [.1, -.62] });   // cradling
+const lerpJ = (A, B, u) => { const o = {}; for (const k in A) o[k] = [A[k][0] + (B[k][0] - A[k][0]) * u, A[k][1] + (B[k][1] - A[k][1]) * u]; return o; };
+const walkJ = (ph, sw = 1) => { const s = Math.sin(ph) * sw, c = Math.cos(ph) * sw; return Object.assign({}, STAND, { kneeA: [-.03 + .08 * s, -.22], footA: [.12 * s, -Math.max(0, c) * .05], kneeB: [.03 - .08 * s, -.22], footB: [-.12 * s, -Math.max(0, -c) * .05], elbA: [-.1 - .06 * s, -.6], handA: [-.08 - .12 * s, -.46], elbB: [.1 + .06 * s, -.6], handB: [.08 + .12 * s, -.46] }); };
+const waveJ = ph => Object.assign({}, STAND, { elbB: [.16, -.82], handB: [.2 + .05 * Math.sin(ph), -1.0] });
+function baby(parent) { const g = el('g', {}, parent); el('ellipse', { cx: 0, cy: 0, rx: 34, ry: 20, fill: '#FFFFFF', stroke: C.ink, 'stroke-width': 7 }, g); el('circle', { cx: 32, cy: -10, r: 16, fill: '#FFFFFF', stroke: C.ink, 'stroke-width': 7 }, g); el('path', { d: 'M28 -6 q4 3 8 0', fill: 'none', stroke: C.ink, 'stroke-width': 3 }, g); return g; }
+
+// ---------------------------------------------------------------- scenes (each a full-frame group; crossfaded in render)
+const SC = $('scenes'), scene = (bg) => { const g = el('g', { opacity: 0 }, SC); el('rect', { x: 0, y: 0, width: 1080, height: 1920, fill: bg }, g); return g; };
+const GROUND = 1440;
+function floor(g, col) { el('rect', { x: 0, y: GROUND, width: 1080, height: 480, fill: col }, g); }
+function window_(g, x, y) { el('rect', { x, y, width: 200, height: 220, rx: 10, fill: '#BFE3FF', stroke: '#B08A5A', 'stroke-width': 10 }, g); el('line', { x1: x + 100, y1: y, x2: x + 100, y2: y + 220, stroke: '#B08A5A', 'stroke-width': 7 }, g); el('line', { x1: x, y1: y + 110, x2: x + 200, y2: y + 110, stroke: '#B08A5A', 'stroke-width': 7 }, g); }
+// S0: home, a parent holding a baby (also the last shot: the son with his own baby)
+const S0 = scene('url(#room)'); floor(S0, '#E8C894'); window_(S0, 140, 760); el('circle', { cx: 760, cy: 980, r: 220, fill: 'url(#glow)' }, S0);
+el('line', { x1: 820, y1: GROUND, x2: 820, y2: 1080, stroke: C.ink, 'stroke-width': 8 }, S0); el('path', { d: 'M760 1080 L880 1080 L850 1010 L790 1010 Z', fill: C.gold, stroke: C.ink, 'stroke-width': 6 }, S0);
+const f0 = fig(S0, { tie: '#2B6BE0' }); f0.set(HOLD, 540, GROUND, 470, { smile: 1, look: 1 }); const b0 = baby(S0); b0.setAttribute('transform', `translate(${540 + .0 * 470} ${GROUND - .6 * 470}) scale(1.45)`);
+// S1: first steps (parent + toddler holding hands, walking)
+const S1 = scene('url(#room)'); floor(S1, '#E8C894'); window_(S1, 720, 760);
+const p1 = fig(S1, { dress: '#E5484D', bun: true }), k1 = fig(S1, { sw: 10 });
+// S2: the bicycle (parent running behind, holding the seat)
+const S2 = scene('#DDF0FA'); floor(S2, '#9CCB7A'); el('circle', { cx: 860, cy: 760, r: 70, fill: '#FFE08A' }, S2);
+[[120, 980, 90], [300, 1010, 70], [930, 1000, 80]].forEach(([x, y, r]) => { el('rect', { x: x - 10, y, width: 20, height: GROUND - y, fill: '#6B4428' }, S2); el('circle', { cx: x, cy: y, r, fill: '#5BAA55' }, S2); });
+const bike = el('g', {}, S2); const wA = el('circle', { r: 60, fill: 'none', stroke: C.ink, 'stroke-width': 9 }, bike), wB = el('circle', { r: 60, fill: 'none', stroke: C.ink, 'stroke-width': 9 }, bike);
+const frame2 = el('polyline', { fill: 'none', stroke: C.red, 'stroke-width': 11, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }, bike);
+const p2 = fig(S2, {}), k2 = fig(S2, { sw: 10 });
+// S3: birthday cake
+const S3 = scene('url(#room)'); floor(S3, '#E8C894'); el('circle', { cx: 540, cy: 1120, r: 300, fill: 'url(#glow)' }, S3);
+el('rect', { x: 380, y: 1260, width: 320, height: 26, rx: 6, fill: '#8A5A36' }, S3); el('rect', { x: 420, y: 1286, width: 18, height: 154, fill: '#6B4428' }, S3); el('rect', { x: 642, y: 1286, width: 18, height: 154, fill: '#6B4428' }, S3);
+el('rect', { x: 460, y: 1180, width: 160, height: 80, rx: 12, fill: '#FFFFFF', stroke: C.ink, 'stroke-width': 7 }, S3); el('path', { d: 'M460 1205 q20 15 40 0 t40 0 t40 0 t40 0', fill: 'none', stroke: '#F48FB1', 'stroke-width': 8 }, S3);
+const flames = [0, 1, 2].map(k => { el('rect', { x: 490 + k * 45, y: 1140, width: 10, height: 40, fill: '#7FD3FF' }, S3); return el('ellipse', { cx: 495 + k * 45, cy: 1130, rx: 9, ry: 14, fill: '#FFB020' }, S3); });
+const p3 = fig(S3, { dress: '#E5484D', bun: true }), k3 = fig(S3, { sw: 11 });
+// S4: graduation
+const S4 = scene('#E8EEF8'); floor(S4, '#C9D3E2'); el('rect', { x: 0, y: 760, width: 1080, height: 40, fill: '#2B3A5C', opacity: .25 }, S4);
+const p4 = fig(S4, {}), m4 = fig(S4, { dress: '#E5484D', bun: true }), k4 = fig(S4, {}); const cap = el('g', {}, S4); el('polygon', { points: '-60,0 0,-26 60,0 0,26', fill: C.ink }, cap); el('line', { x1: 40, y1: 4, x2: 52, y2: 46, stroke: C.gold, 'stroke-width': 5 }, cap);
+// S5: leaving at 18 (door, parents wave, son walks off with a suitcase)
+const S5 = scene('url(#dusk)'); floor(S5, '#C9A27A'); el('rect', { x: 90, y: 860, width: 360, height: 580, fill: '#E9D3B0', stroke: C.ink, 'stroke-width': 8 }, S5); el('polygon', { points: '60,870 270,720 480,870', fill: '#B5533C', stroke: C.ink, 'stroke-width': 8 }, S5);
+el('rect', { x: 200, y: 1110, width: 140, height: 330, fill: '#7A4E2E', stroke: C.ink, 'stroke-width': 7 }, S5); el('circle', { cx: 320, cy: 1280, r: 7, fill: C.gold }, S5);
+const fa5 = fig(S5, {}), mo5 = fig(S5, { dress: '#E5484D', bun: true }), so5 = fig(S5, { tie: '#2B6BE0' }); const suit5 = el('rect', { width: 70, height: 56, rx: 8, fill: '#2B6BE0', stroke: C.ink, 'stroke-width': 6 }, S5);
+// S6: adult years: city office (left) vs home (right), parents getting older
+const S6 = scene('#FFFFFF');
+const left6 = el('g', {}, S6); el('rect', { x: 0, y: 0, width: 538, height: 1920, fill: 'url(#city)' }, left6); [[40, 700, 90, 300], [150, 620, 110, 380], [290, 760, 80, 240], [390, 660, 120, 340]].forEach(([x, y, w, h]) => el('rect', { x, y, width: w, height: h, fill: '#9AA8BE' }, left6));
+el('rect', { x: 0, y: GROUND, width: 538, height: 480, fill: '#A7B2C4' }, left6); el('rect', { x: 230, y: 1220, width: 280, height: 22, rx: 6, fill: '#5A4636' }, left6); el('path', { d: 'M290 1220 L410 1220 L420 1150 L300 1150 Z', fill: '#2E3440' }, left6);
+const so6 = fig(left6, { tie: '#2B6BE0' });
+const right6 = el('g', {}, S6); el('rect', { x: 542, y: 0, width: 538, height: 1920, fill: 'url(#room)' }, right6); el('rect', { x: 542, y: GROUND, width: 538, height: 480, fill: '#E8C894' }, right6);
+el('rect', { x: 700, y: 900, width: 180, height: 130, rx: 8, fill: '#FFFFFF', stroke: '#B08A5A', 'stroke-width': 8 }, right6); const photo6 = baby(right6); photo6.setAttribute('transform', 'translate(780 965) scale(.9)');
+const fa6 = fig(right6, { cane: true }), mo6 = fig(right6, { dress: '#E5484D', bun: true });
+el('rect', { x: 537, y: 0, width: 6, height: 1920, fill: C.ink }, S6);
+// S8: coming home, the hug
+const S8 = scene('url(#dusk)'); floor(S8, '#C9A27A'); el('rect', { x: 90, y: 860, width: 360, height: 580, fill: '#E9D3B0', stroke: C.ink, 'stroke-width': 8 }, S8); el('polygon', { points: '60,870 270,720 480,870', fill: '#B5533C', stroke: C.ink, 'stroke-width': 8 }, S8);
+const door8 = el('rect', { x: 200, y: 1110, width: 140, height: 330, fill: '#7A4E2E', stroke: C.ink, 'stroke-width': 7 }, S8); el('rect', { x: 200, y: 1110, width: 140, height: 330, fill: '#FFD58A', opacity: .9 }, S8).id = 'doorlight'; S8.appendChild(door8);
+const hugGlow = el('circle', { cx: 470, cy: 1180, r: 320, fill: 'url(#glow)', opacity: 0 }, S8);
+const fa8 = fig(S8, { cane: true }), mo8 = fig(S8, { dress: '#E5484D', bun: true }), so8 = fig(S8, { tie: '#2B6BE0' }); const suit8 = el('rect', { width: 70, height: 56, rx: 8, fill: '#2B6BE0', stroke: C.ink, 'stroke-width': 6 }, S8);
+
+// ---------------------------------------------------------------- UI: hook card, the 100-dot grid, age chip, reveal, message
+const UI = $('ui');
+const revBg = el('rect', { x: 0, y: 0, width: 1080, height: 1920, fill: '#FBF6EC', opacity: 0 }, UI);
+const brand = el('g', {}, UI); el('rect', { x: 60, y: 250, width: 280, height: 58, rx: 29, fill: C.ink }, brand); text(brand, 200, 280, 'STICK MAN · 05', 26, '#FFFFFF', { 'letter-spacing': 2 });
+const hook = el('g', {}, UI); el('rect', { x: 70, y: 340, width: 870, height: 300, rx: 40, fill: '#FFFFFF', filter: 'url(#sh)' }, hook);
+text(hook, 505, 420, 'BY 18, YOU’VE SPENT', 60, C.ink); text(hook, 505, 500, '95% OF YOUR DAYS', 76, C.red); text(hook, 505, 580, 'WITH YOUR PARENTS', 60, C.ink);
+const grid = el('g', {}, UI); const gbg = el('rect', { x: -26, y: -26, width: 492, height: 492, rx: 30, fill: '#FFFFFF', filter: 'url(#sh)' }, grid);
+const DOTS = []; for (let r = 0; r < 10; r++) for (let c = 0; c < 10; c++) DOTS.push(el('circle', { cx: 20 + c * 44, cy: 20 + r * 44, r: 16, fill: '#E7E1D6' }, grid));
+const ageG = el('g', {}, UI); el('rect', { x: 0, y: 0, width: 200, height: 64, rx: 32, fill: C.ink }, ageG); const ageT = text(ageG, 100, 33, 'AGE 0', 32, '#FFFFFF', { 'letter-spacing': 1 });
+const daysChip = el('g', {}, UI); el('rect', { x: 330, y: 760, width: 420, height: 64, rx: 32, fill: C.gold }, daysChip); text(daysChip, 540, 793, '+10 DAYS A YEAR', 32, C.ink);
+const reveal = el('g', {}, UI); text(reveal, 540, 1250, '95%', 150, C.red); text(reveal, 540, 1345, 'USED BY AGE 18', 52, C.ink);
+el('rect', { x: 110, y: 1395, width: 860, height: 70, rx: 35, fill: '#FFFFFF', stroke: C.ink, 'stroke-width': 4 }, reveal); text(reveal, 540, 1431, '18 YRS × 365 = 6,570 DAYS  ·  THEN 10 × 30 YRS = 300', 28, C.ink);
+text(reveal, 540, 1495, 'EXAMPLE · IDEA: TIM URBAN, “THE TAIL END”', 22, '#5A6070', { 'letter-spacing': 1 });
+const msg = el('g', {}, UI); el('rect', { x: 110, y: 380, width: 860, height: 260, rx: 44, fill: C.navy, filter: 'url(#sh)' }, msg); text(msg, 540, 470, 'MAKE THE', 76, '#FFFFFF'); text(msg, 540, 565, '5% COUNT.', 100, C.lime);
+
+// ---------------------------------------------------------------- timeline
+const DUR = 30, T_H = 2.6, T_18 = 12.0, T_LEAVE1 = 14.8, T_ADULT1 = 19.6, T_REV1 = 22.8, T_HUG = 25.2, T_BACK = 27.2;
+const tl = gsap.timeline({ paused: true }); tl.to({}, { duration: DUR }, 0);
+const S = { age: 0, hook: 1, grid: 0, rev: 0, msg: 0, sc: [1, 0, 0, 0, 0, 0, 0, 0] };
+const SCN = [S0, S1, S2, S3, S4, S5, S6, S8];
+const cut = (from, to, t, d = .45) => { tl.to(S.sc, { [from]: 0, duration: d }, t); tl.to(S.sc, { [to]: 1, duration: d }, t); };
+tl.to(S, { hook: 0, duration: .4 }, T_H - .4);
+tl.to(S, { age: 18, duration: T_18 - T_H, ease: 'none' }, T_H);
+cut(0, 1, T_H - .2); cut(1, 2, 4.8); cut(2, 3, 7.2); cut(3, 4, 9.6); cut(4, 5, T_18); cut(5, 6, T_LEAVE1); cut(6, 7, T_REV1 - .1);
+tl.to(S, { age: 48, duration: T_ADULT1 - T_LEAVE1 - .4, ease: 'none' }, T_LEAVE1 + .2);
+tl.to(S, { rev: 1, duration: .6, ease: 'power2.out' }, T_ADULT1); tl.to(S, { rev: 0, duration: .4 }, T_REV1 - .3);
+tl.to(S, { msg: 1, duration: .5, ease: 'back.out(1.6)' }, T_HUG + .3); tl.to(S, { msg: 0, duration: .4 }, T_BACK + .6);
+// back to the first frame: the son, now a father, holding his own baby; the grid empties and the hook returns
+cut(7, 0, T_BACK, 1.2); tl.to(S, { age: 0, duration: 1.2, ease: 'power2.inOut' }, T_BACK + .4); tl.to(S, { hook: 1, duration: .6 }, DUR - .9);
+[T_H - .2, 4.8, 7.2, 9.6].forEach(t => { tl.set($('flash'), { opacity: .5 }, t + .02); tl.to($('flash'), { opacity: 0, duration: .35 }, t + .04); sfx('shutter', t, .7); });
+sfx('whoosh', T_18, .5); sfx('creak', T_18 + .4, .5); sfx('tick', T_LEAVE1, .4); sfx('chime', T_ADULT1 + .2, .6); sfx('heartbeat', T_ADULT1 + 1.2, .5); sfx('creak', T_REV1 + .6, .5); sfx('shimmer', T_HUG, .6); sfx('chime', T_BACK + .8, .4);
+
+// ---------------------------------------------------------------- time-only render (all loops use periods that divide 30 s)
+const dotsAt = age => age <= 18 ? 95.63 * age / 18 : 95.63 + (age - 18) * 10 / 6870 * 100;
+function render(t) {
+  const a = S.age, back = t > T_BACK;
+  SCN.forEach((g, i) => g.setAttribute('opacity', S.sc[i].toFixed(3)));
+  // hook, grid (small top-right during the story, big at the reveal), age chip
+  hook.setAttribute('opacity', S.hook.toFixed(3));
+  const story = 1 - S.hook, gs = .42 + (.9 - .42) * S.rev, gx = 940 - 466 * gs + (540 - 233 * .9 - (940 - 466 * .9)) * S.rev, gy = 340 + (520 - 340) * S.rev;
+  grid.setAttribute('transform', `translate(${gx.toFixed(1)} ${gy.toFixed(1)}) scale(${gs.toFixed(3)})`); grid.setAttribute('opacity', Math.min(1, story * 1.5 + S.rev).toFixed(3));
+  const nd = dotsAt(a), full = Math.floor(nd + 1e-6);
+  DOTS.forEach((d, k) => { const lit = k < full; const last5 = k >= 95; d.setAttribute('fill', lit ? (k < 95 ? C.warm : C.lime) : (S.rev > .01 && last5 ? (Math.sin(t * Math.PI * 2) > 0 ? '#D9F3A8' : '#E7E1D6') : '#E7E1D6')); });
+  ageG.setAttribute('transform', `translate(${(gx + 466 * gs / 2 - 100).toFixed(1)} ${(gy + 466 * gs + 18).toFixed(1)})`); ageG.setAttribute('opacity', (story * (1 - S.rev) * (t > T_REV1 ? 0 : 1)).toFixed(3));
+  ageT.textContent = 'AGE ' + Math.round(a);
+  daysChip.setAttribute('opacity', (S.sc[6] * (1 - S.rev)).toFixed(3));
+  reveal.setAttribute('opacity', S.rev.toFixed(3)); revBg.setAttribute('opacity', (S.rev * .9).toFixed(3)); msg.setAttribute('opacity', Math.min(1, S.msg * 1.4).toFixed(3));
+  brand.setAttribute('opacity', 1);
+  // S0: breathing (period 2 s)
+  const br = Math.sin(t * Math.PI) * .006; f0.set(lerpJ(HOLD, HOLD, 0), 540, GROUND - br * 470, 470, { smile: 1 });
+  // S1: walking together left -> right (toddler ~ age 2)
+  const u1 = (t - 2.2) / 2.8, x1 = 300 + 380 * Math.max(0, Math.min(1, u1)), ph1 = t * Math.PI * 4;
+  const J1 = walkJ(ph1, .8); J1.handB = [.17, -.42]; p1.set(J1, x1, GROUND, 470, { smile: 1 });
+  const K1 = walkJ(ph1 + 1, .9); K1.handA = [-.2, -.75]; K1.elbA = [-.12, -.7]; k1.set(K1, x1 + 110, GROUND, 190, { smile: 1, look: -.6 });
+  // S2: the bicycle rolling, parent running behind holding the seat
+  const x2 = 260 + 420 * Math.max(0, Math.min(1, (t - 4.6) / 2.6)), rot = t * 360;
+  wA.setAttribute('cx', x2 - 70); wA.setAttribute('cy', GROUND - 60); wB.setAttribute('cx', x2 + 80); wB.setAttribute('cy', GROUND - 60);
+  frame2.setAttribute('points', [P2(x2 - 70, GROUND - 60), P2(x2 - 10, GROUND - 160), P2(x2 + 60, GROUND - 160), P2(x2 + 80, GROUND - 60), P2(x2 + 5, GROUND - 60), P2(x2 - 10, GROUND - 160)].join(' '));
+  const K2 = Object.assign({}, STAND, { hip: [0, -.62], kneeA: [.16, -.5], footA: [.1 + .08 * Math.sin(rot / 57), -.22], kneeB: [.12, -.48], footB: [.1 - .08 * Math.sin(rot / 57), -.2], neck: [.06, -.96], head: [.1, -1.08], elbA: [.2, -.88], handA: [.32, -.84], elbB: [.22, -.9], handB: [.34, -.86] });
+  k2.set(K2, x2 - 10, GROUND - 0, 260, { smile: 1 }); const J2 = walkJ(t * Math.PI * 6, 1); J2.handB = [.22, -.5]; J2.elbB = [.16, -.6]; p2.set(J2, x2 - 190, GROUND, 470, { smile: .9 });
+  // S3: candles flicker; parent and child behind the cake
+  flames.forEach((f, k) => f.setAttribute('ry', (14 + 3 * Math.sin(t * Math.PI * 8 + k)).toFixed(1)));
+  p3.set(Object.assign({}, STAND, { elbB: [.14, -.6], handB: [.2, -.7] }), 330, GROUND, 470, { smile: 1, look: 1 }); k3.set(Object.assign({}, STAND, { elbA: [-.18, -.85], handA: [-.12, -1.05], elbB: [.18, -.85], handB: [.12, -1.05] }), 760, GROUND, 330, { smile: 1, look: -1 });
+  // S4: graduation: cap thrown up, parents clap
+  const cp = (t - 9.6) / 2.4, capY = GROUND - 470 * 1.0 - Math.max(0, Math.sin(Math.max(0, Math.min(1, cp)) * Math.PI)) * 260;
+  cap.setAttribute('transform', `translate(540 ${capY.toFixed(1)}) rotate(${(cp * 200).toFixed(1)})`);
+  k4.set(Object.assign({}, STAND, { elbA: [-.16, -.85], handA: [-.1, -1.05], elbB: [.16, -.85], handB: [.1, -1.05] }), 540, GROUND, 450, { smile: 1 });
+  const clap = Math.abs(Math.sin(t * Math.PI * 4)) * .04; p4.set(Object.assign({}, STAND, { elbA: [-.1, -.6], handA: [.02 - clap, -.66], elbB: [.1, -.6], handB: [.04 + clap, -.66] }), 220, GROUND, 470, { smile: 1 }); m4.set(Object.assign({}, STAND, { elbA: [-.1, -.6], handA: [-.04 - clap, -.66], elbB: [.1, -.6], handB: [-.02 + clap, -.66] }), 860, GROUND, 440, { smile: 1, look: -1 });
+  // S5: leaving: the son walks right with a suitcase; parents wave by the door
+  const u5 = Math.max(0, Math.min(1, (t - 12.4) / 2.2)), x5 = 520 + 520 * u5;
+  so5.set(walkJ(t * Math.PI * 4, .9), x5, GROUND, 460, { smile: .2, look: -1 }); suit5.setAttribute('x', x5 + 30); suit5.setAttribute('y', GROUND - 230);
+  fa5.set(waveJ(t * Math.PI * 4), 110, GROUND, 450, { smile: .3 }); mo5.set(waveJ(t * Math.PI * 4 + 1), 420, GROUND, 420, { smile: .3 });
+  // S6: adult years: the son types in the city; at home the parents get older (grey hair, the cane)
+  const ag = Math.max(0, Math.min(1, (a - 18) / 30)), tap = Math.abs(Math.sin(t * Math.PI * 8)) * .02;
+  so6.set(Object.assign({}, STAND, { hip: [-.02, -.46], kneeA: [.12, -.46], footA: [.14, 0], kneeB: [.1, -.44], footB: [.08, 0], elbA: [.1, -.58], handA: [.24, -.62 - tap], elbB: [.12, -.6], handB: [.28, -.62 + tap] }), 230, GROUND, 470, { smile: .2 });
+  const stoop = ag * .06; const old = Object.assign({}, STAND, { neck: [stoop, -.76 + stoop * .5], head: [stoop * 1.5, -.88 + stoop * .8] });
+  fa6.set(Object.assign({}, old, { elbB: [.14, -.55], handB: [.18, -.48] }), 700, GROUND, 430, { smile: .4 - ag * .4, grey: ag, cane: ag > .5 ? 1 : 0 }); mo6.set(old, 920, GROUND, 400, { smile: .4 - ag * .4, grey: ag, look: -1 });
+  // S8: coming home: walks in from the right, the door opens, the hug
+  const u8 = Math.max(0, Math.min(1, (t - 22.9) / 1.8)), x8 = 1100 - 560 * u8, hug = Math.max(0, Math.min(1, (t - 24.7) / .5));
+  $('doorlight').setAttribute('opacity', Math.min(1, u8 * 1.5).toFixed(3)); hugGlow.setAttribute('opacity', hug.toFixed(3));
+  const HUG = Object.assign({}, STAND, { elbA: [-.18, -.62], handA: [-.3, -.6], elbB: [-.12, -.58], handB: [-.26, -.56] });
+  so8.set(hug > 0 ? lerpJ(walkJ(0, 0), HUG, hug) : walkJ(t * Math.PI * 4, .9), x8, GROUND, 460, { smile: .3 + .7 * hug, look: -1 }); suit8.setAttribute('x', x8 + 40 + hug * 60); suit8.setAttribute('y', GROUND - 56); suit8.setAttribute('opacity', 1);
+  const HUGP = Object.assign({}, STAND, { elbB: [.18, -.62], handB: [.3, -.6], elbA: [.12, -.58], handA: [.26, -.56] });
+  fa8.set(lerpJ(Object.assign({}, old, { elbB: [.14, -.55], handB: [.18, -.48] }), HUGP, hug), 300 + 40 * hug, GROUND, 430, { smile: .2 + .8 * hug, grey: 1, cane: 1 - hug });
+  mo8.set(lerpJ(old, HUGP, hug), 180 + 90 * hug, GROUND, 400, { smile: .2 + .8 * hug, grey: 1 });
+}
+const seekTo = t => { tl.seek(Math.max(0, Math.min(DUR, t)), false); render(t); };
+tl.seek(DUR, false); tl.seek(0, false); seekTo(0);
+window.seek = seekTo; window.DURATION = DUR; window.SFX = SFX.sort((a, b) => a.t - b.t); window.CONFIG = CFG; window.READY = true;
+const q = new URLSearchParams(location.search);
+if (q.has('guides')) { const st = $('stage'); [['0', '0', '1080px', '230px'], ['0', '1520px', '1080px', '400px'], ['940px', '0', '140px', '1920px']].forEach(([l, tp, w, h]) => { const d = document.createElement('div'); d.className = 'guide'; Object.assign(d.style, { left: l, top: tp, width: w, height: h }); st.appendChild(d); }); }
+if (q.has('t')) window.seek(parseFloat(q.get('t')));
+})();
+</script>
+</body>
+</html>
