@@ -133,3 +133,4 @@ Numbers from the owner's Instagram and YouTube insights. Add a row after every p
 ## 2 Dec 2026: satisfying series rule (owner)
 - No title or explanation on screen at the start ("ONE SEED. WATCH IT BLOOM" gives the meaning away). Curiosity first: let the viewer wonder what is happening; counters are fine; reveal the meaning only at the end (e.g. "THE BELL CURVE", "ESCAPED", "ONE SEED. 3,409 FLOWERS.").
 - Direction sheet before every build (science_in_8bit's point: directed beats described).
+- Satisfying formula (from codecraftedphysics, 10.3M / 4M views): one simple rule that escalates (calm start -> chaos -> payoff), live stats (counters, a balls-over-time graph), clean white arena on black, real collisions. #04 "the squeeze" uses our own rule (wall hits spawn balls while the arena shrinks). Heavy physics runs offline in node (tools/sim_squeeze.js) and the page only draws the saved frames.

@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Satisfying 04: the squeeze</title>
+<meta name="viewport" content="width=1080, initial-scale=1">
+<!-- Satisfying series #04 (silent channel, 2 Dec 2026), inspired by the escalating-rule format: every wall hit spawns a new ball
+     while the arena shrinks; real ball-ball physics run offline (tools/sim_squeeze.js -> build/satis04/sim.js); at full the wall
+     shatters and everything bursts out. No title while it plays (curiosity first); the rule is revealed at the end.
+     Build: node tools/sim_squeeze.js && node tools/render.js satis04.html 30 4 && python3 tools/audio.py satis04 -->
+<script id="config" type="application/json">
+{
+ "title": "Satisfying 04: the squeeze",
+ "silent": true,
+ "music": { "style": "rise", "pulse": true, "bpm": 100, "chords": ["Am", "F", "C", "G"], "level": 0.38, "fadeOut": 1.4,
+   "curve": [[0, 0.15], [6, 0.25], [14, 0.45], [22, 0.7], [28.6, 0.95], [30.2, 1.0], [32, 0.4], [33.8, 0.2]], "climax": 30.2 }
+}
+</script>
+<style>
+  html, body { margin: 0; background: #000; }
+  #stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+  #c { position: absolute; left: 0; top: 0; }
+  .guide { position: absolute; background: rgba(255,0,80,.25); pointer-events: none; }
+</style>
+</head>
+<body>
+<div id="stage"><canvas id="c" width="1080" height="1920"></canvas></div>
+<script src="vendor/gsap.min.js"></script>
+<script src="build/satis04/sim.js"></script>
+<script>
+(async function () {
+const CFG = JSON.parse(document.getElementById('config').textContent), SIM = window.SIM, SFX = [];
+const sfx = (type, t, gain = 1, extra = {}) => SFX.push(Object.assign({ type, t: +Math.max(0, t).toFixed(3), gain }, extra));
+await document.fonts.load('900 80px Inter', 'BALLS ARENA px 0123456789 →'); await document.fonts.load('600 30px Inter', 'every wall hit');
+const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), lerp = (a, b, u) => a + (b - a) * u, sm = u => { u = clamp(u); return u * u * (3 - 2 * u); };
+const FPS = SIM.fps, NF = SIM.frames.length, TS = NF / FPS, CX = SIM.cx, CY = SIM.cy, BR = SIM.br, DUR = +(TS + 3.6).toFixed(2);
+const frames = SIM.frames.map(b => { const bin = atob(b), a = new Int16Array(bin.length / 2); for (let i = 0; i < a.length; i++) a[i] = (bin.charCodeAt(2 * i) | (bin.charCodeAt(2 * i + 1) << 8)) << 16 >> 16; return a; });
+const born = SIM.born.map((b, i) => i === 0 ? -1 : b), hueOf = i => (born[i] / (SIM.tFull || TS)) * 300;
+const rnd = (i, k) => { const x = Math.sin(i * 127.1 + k * 311.7) * 43758.5453; return x - Math.floor(x); };
+// ball sprites (one per 10° of hue): glossy neon balls
+const SPR = []; for (let h = 0; h < 36; h++) { const c = document.createElement('canvas'); c.width = c.height = 64; const g = c.getContext('2d'), gr = g.createRadialGradient(24, 22, 2, 32, 32, 30);
+  gr.addColorStop(0, `hsl(${h * 10},100%,88%)`); gr.addColorStop(.45, `hsl(${h * 10},95%,58%)`); gr.addColorStop(1, `hsl(${h * 10},90%,32%)`); g.fillStyle = gr; g.beginPath(); g.arc(32, 32, 30, 0, 7); g.fill(); SPR.push(c); }
+const spr = i => SPR[Math.round(hueOf(i) / 10) % 36];
+// ---------------- sound: a rising note on each birth (throttled), a riser into the full arena, the burst
+const PENT = [0, 2, 4, 7, 9]; let last = -1, k = 0;
+SIM.events.forEach(([t, , i]) => { if (t - last < .075) return; last = t; const step = Math.min(14, Math.floor(i / 30)); sfx('note', t, Math.max(.22, .7 - i / 900), { size: 60 + PENT[(k++) % 5] + 12 * Math.floor(step / 5) + [0, 2, 4, 5, 7][step % 5] }); });
+sfx('riser', TS - 2.2, .8); sfx('boom', TS, 1); sfx('shatter', TS + .02, 1, { size: 72 }); sfx('shatter', TS + .12, .8, { size: 79 }); sfx('shimmer', TS + .2, .9); sfx('chime', TS + 1.3, .8);
+// counts per frame for the graph
+const counts = frames.map(a => a[0]);
+const cv = document.getElementById('c'), x = cv.getContext('2d');
+function render(t) {
+  const fi = Math.min(NF - 1, Math.floor(t * FPS)), fb = Math.min(NF - 1, fi + 1), u = t * FPS - fi, A = frames[fi], B = frames[fb], n = A[0], R = lerp(SIM.R[fi], SIM.R[fb], u);
+  const end = t >= TS, dtE = t - TS, press = sm((counts[fi] / SIM.n - .55) / .45);
+  // background: dark grid + a pressure glow
+  x.fillStyle = '#05060A'; x.fillRect(0, 0, 1080, 1920);
+  x.strokeStyle = 'rgba(255,255,255,.035)'; x.lineWidth = 1; for (let gx = 0; gx <= 1080; gx += 60) { x.beginPath(); x.moveTo(gx, 0); x.lineTo(gx, 1920); x.stroke(); } for (let gy = 0; gy <= 1920; gy += 60) { x.beginPath(); x.moveTo(0, gy); x.lineTo(1080, gy); x.stroke(); }
+  const pg = x.createRadialGradient(CX, CY, 50, CX, CY, 700); pg.addColorStop(0, `rgba(255,${lerp(120, 40, press) | 0},${lerp(200, 60, press) | 0},${.08 + .14 * press})`); pg.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = pg; x.fillRect(0, 0, 1080, 1920);
+  // arena wall (pulses red under pressure; shatters at the end)
+  const shake = press > .6 && !end ? Math.sin(t * 70) * 3 * (press - .6) / .4 : 0;
+  if (!end) { x.save(); x.translate(shake, 0); x.lineWidth = 7 + 4 * press; x.strokeStyle = `rgba(255,${lerp(255, 90, press) | 0},${lerp(255, 90, press) | 0},1)`; x.shadowColor = x.strokeStyle; x.shadowBlur = 14 + 20 * press; x.beginPath(); x.arc(CX, CY, R + 4, 0, 7); x.stroke(); x.shadowBlur = 0; x.restore(); }
+  else { for (let s = 0; s < 40; s++) { const a0 = s / 40 * Math.PI * 2, am = a0 + Math.PI / 40, sp = 500 + 600 * rnd(s, 1), ox = Math.cos(am) * sp * dtE, oy = Math.sin(am) * sp * dtE + 600 * dtE * dtE;
+      x.save(); x.globalAlpha = clamp(1 - dtE / 2.2); x.translate(CX + Math.cos(am) * (R + 4) + ox, CY + Math.sin(am) * (R + 4) + oy); x.rotate((rnd(s, 2) - .5) * 6 * dtE);
+      x.beginPath(); x.arc(-Math.cos(am) * (R + 4), -Math.sin(am) * (R + 4), R + 4, a0 + .01, a0 + Math.PI / 20 - .01); x.strokeStyle = '#FFFFFF'; x.lineWidth = 9; x.stroke(); x.restore(); } }
+  // balls
+  const sz = BR * 2 + 1;
+  for (let i = 0; i < n; i++) {
+    let px, py; const ia = 1 + i * 2;
+    if (!end) { const bx = i < B[0] ? B[ia] : A[ia], by = i < B[0] ? B[ia + 1] : A[ia + 1]; px = CX + lerp(A[ia], bx, u) / 4 + shake; py = CY + lerp(A[ia + 1], by, u) / 4; }
+    else { const L = frames[NF - 1], v = SIM.vEnd[i], ox = L[ia] / 4, oy = L[ia + 1] / 4, d = Math.hypot(ox, oy) || 1, burst = 900 + 700 * rnd(i, 3);
+      px = CX + ox + (v[0] * .4 + ox / d * burst) * dtE; py = CY + oy + (v[1] * .4 + oy / d * burst) * dtE + 900 * dtE * dtE; }
+    const age = t - born[i], pop = age < .22 ? Math.sin(clamp(age / .22) * Math.PI * .5) * 1.25 : age < .4 ? 1.25 - .25 * sm((age - .22) / .18) : 1, s = sz * pop;
+    x.globalAlpha = end ? clamp(1 - dtE / 2.6) : 1; x.drawImage(spr(i), px - s / 2, py - s / 2, s, s);
+    if (age < .3 && age >= 0) { x.globalAlpha = 1 - age / .3; x.strokeStyle = `hsl(${hueOf(i)},100%,75%)`; x.lineWidth = 3; x.beginPath(); x.arc(px, py, BR + 30 * age / .3 * 2, 0, 7); x.stroke(); }
+  }
+  x.globalAlpha = 1;
+  if (end && dtE < .35) { x.globalAlpha = .75 * (1 - dtE / .35); x.fillStyle = '#FFFFFF'; x.fillRect(0, 0, 1080, 1920); x.globalAlpha = 1; }
+  // stats (bottom band, inside the safe area) + balls-over-time graph
+  x.textAlign = 'center'; x.textBaseline = 'middle';
+  const shown = end ? SIM.n : n;
+  x.font = '600 24px Inter'; x.fillStyle = 'rgba(255,255,255,.5)'; x.fillText('BALLS', 200, 1400); x.fillText('ARENA', 800 - 20, 1400);
+  x.font = '900 60px Inter'; x.fillStyle = `hsl(${hueOf(Math.max(0, shown - 1))},100%,70%)`; x.fillText(String(shown), 200, 1452); x.fillStyle = '#FFFFFF'; x.fillText(end ? '0 px' : Math.round(R) + ' px', 780, 1452);
+  const GX0 = 360, GX1 = 640, GY0 = 1490, GY1 = 1390; x.strokeStyle = 'rgba(255,255,255,.15)'; x.lineWidth = 2; x.beginPath(); x.moveTo(GX0, GY0); x.lineTo(GX1, GY0); x.stroke();
+  x.strokeStyle = '#FFD24A'; x.lineWidth = 4; x.beginPath(); for (let j = 0; j <= fi; j += 3) { const gx = GX0 + (GX1 - GX0) * j / NF, gy = GY0 - (GY0 - GY1) * counts[j] / SIM.n; j ? x.lineTo(gx, gy) : x.moveTo(gx, gy); } x.stroke();
+  x.font = '600 18px Inter'; x.fillStyle = 'rgba(255,255,255,.4)'; x.fillText('BALLS OVER TIME', 500, GY0 + 16);
+  // the reveal (only at the end): the rule
+  if (end) { const k2 = sm((dtE - .7) / .5); x.globalAlpha = k2; x.fillStyle = '#FFFFFF'; x.font = '900 110px Inter'; x.fillText(`1 → ${SIM.n}`, 500, 760); x.fillStyle = '#FFD24A'; x.font = '700 38px Inter'; x.fillText('EVERY WALL HIT MADE A NEW BALL', 500, 850); x.fillStyle = 'rgba(255,255,255,.7)'; x.font = '600 32px Inter'; x.fillText('…while the wall kept closing in', 500, 905); x.globalAlpha = 1; }
+}
+const tl = gsap.timeline({ paused: true }); tl.to({}, { duration: DUR }, 0);
+window.seek = t => { t = Math.max(0, Math.min(DUR, t)); tl.seek(t, false); render(t); };
+render(0); window.DURATION = DUR; window.SFX = SFX.sort((a, b) => a.t - b.t); window.CONFIG = CFG; window.READY = true;
+const q = new URLSearchParams(location.search);
+if (q.has('guides')) { const st = document.getElementById('stage'); [['0', '0', '1080px', '230px'], ['0', '1520px', '1080px', '400px'], ['940px', '0', '140px', '1920px']].forEach(([l, tp, w, h]) => { const d = document.createElement('div'); d.className = 'guide'; Object.assign(d.style, { left: l, top: tp, width: w, height: h }); st.appendChild(d); }); }
+if (q.has('t')) window.seek(parseFloat(q.get('t')));
+})();
+</script>
+</body>
+</html>

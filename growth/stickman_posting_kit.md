@@ -328,3 +328,21 @@ cherry blossom · sakura · oddly satisfying · relaxing animation
 #satisfying #cherryblossom #sakura #relaxing #oddlysatisfying
 
 **Tags:** cherry blossom, sakura, tree growing, satisfying, oddly satisfying, relaxing, blooming flowers, animation, calm, asmr
+
+---
+
+## SATISFYING #04: the squeeze (escalating rule, inspired by codecraftedphysics' format, our own rule) · 2 Dec 2026
+
+File: `out/satisfying_04_the_squeeze.mp4` (34 s). One ball in a shrinking arena; every wall hit spawns a new ball (real ball-ball physics, offline sim: tools/sim_squeeze.js). 1 -> 420 balls while the wall closes from 470 px to 300 px and glows red; the wall shatters, everything bursts out; reveal: "1 → 420 · EVERY WALL HIT MADE A NEW BALL". No title while it plays.
+
+**YouTube title:** It started with one ball…
+**Description:**
+Every wall hit makes a new ball, and the wall keeps closing in.
+#shorts #satisfying #physics #simulation #oddlysatisfying
+
+**Instagram caption:**
+It started with one ball… 🔴
+physics simulation · chain reaction · oddly satisfying
+#satisfying #oddlysatisfying #physics #simulation #satisfyingvideos
+
+**Tags:** satisfying, physics simulation, bouncing balls, chain reaction, exponential, oddly satisfying, ball simulation, asmr, relaxing, neon
