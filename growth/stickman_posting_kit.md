@@ -346,3 +346,22 @@ physics simulation · chain reaction · oddly satisfying
 #satisfying #oddlysatisfying #physics #simulation #satisfyingvideos
 
 **Tags:** satisfying, physics simulation, bouncing balls, chain reaction, exponential, oddly satisfying, ball simulation, asmr, relaxing, neon
+
+---
+
+## DOOMSDAY COUNTDOWN (daily satisfying series until the India release, 17 Dec 2026)
+
+Rule: one ring per day left; post one each day with one ring fewer (15 on 2 Dec, 14 on 3 Dec ... 1 on 16 Dec, release day special on 17 Dec). Page: `satis05.html` (change `rings` and `firstDay` in the config, re-tune the gaps with lib/ringsim.js). No Marvel logos, characters, footage or music: the title and date as plain text only. Release date: India 17 Dec, US 18 Dec (Deccan Chronicle, Sacnilk, Khaleej Times).
+
+### Episode 1: 15 days (post 2 Dec) · `out/doomsday_countdown_15.mp4` (23 s)
+**YouTube title:** Avengers: Doomsday in 15 days… the last ring decides
+**Description:**
+One ring for every day left. The last ring is 17 December.
+#shorts #avengersdoomsday #doomsday #satisfying #marvel
+
+**Instagram caption:**
+15 rings. 15 days. The last one is Doomsday. 💚
+Avengers: Doomsday · India release 17 Dec · countdown
+#avengersdoomsday #doomsday #marvel #satisfying #countdown
+
+**Tags:** avengers doomsday, doomsday, avengers, marvel, december 17, countdown, satisfying, physics simulation, rdj, doom
