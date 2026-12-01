@@ -628,3 +628,28 @@ Growth checklist: hook (first frame + title) "By 18, you've already spent 95% of
   ```
 - Exactly 5 hashtags, one job each: series, topic, theme, niche, broad.
 - YouTube description: `A life with your parents in 30 seconds. Example: living together until 18 is about 6,570 days (18 x 365); after moving away for work, 10 days a year for 30 years is 300 days. So about 95% (6,570 / 6,870) of all the days together are used by 18. Idea from Tim Urban's essay "The Tail End" (Wait But Why, 2015); our own art and numbers. Make the 5% count. Stick Man #05.`
+
+## 39. Split series EP 5: one pavan of gold, split open (post 7:30 PM)
+
+Growth checklist: hook "1 pavan gold costs ₹92,400. So why is your bill over ₹1 lakh?" (hookscore 81.6 STRONG); title `yt-package` 100/100. Mass topic (our #1 views) in our #1 subscribe format.
+
+- YouTube Shorts title: `1 pavan gold: why your bill crosses ₹1 lakh | Split EP5 #Shorts`
+- Cover text: `₹12,000 GONE`
+- Instagram caption:
+  ```
+  1 pavan gold costs ₹92,400. So why is your bill over ₹1 lakh? 💛
+  പണിക്കൂലിയും ജിഎസ്ടിയും: വിൽക്കുമ്പോൾ ഏകദേശം ₹12,000 തിരിച്ചു കിട്ടില്ല.
+
+  Gold ₹92,400 + making charge (10%, example) ₹9,240 + hallmark ₹45 + GST 3% ≈ ₹3,051 = about ₹1,04,736. Sell it back and you get the gold's value.
+
+  ഒരു രൂപയുടെ കണക്ക് · EP 5
+  Kerala gold rate today, 1 pavan gold price, gold making charges, GST on gold jewellery, Malayalam money explainer. Example, approximate figures (Kerala rate 1 Dec 2026).
+
+  #GoldRate #KeralaGold #OruRupayudeKanakku #Malayalam #Gold
+  ```
+- Exactly 5 hashtags, one job each: search term, regional term, series, language, topic.
+
+### YouTube description
+Why does one pavan (8 g) of 22K gold cost ₹92,400 but the bill for a plain chain cross ₹1 lakh? One example at the Kerala rate on 1 Dec 2026 (₹11,550/g): gold ₹92,400 + making charge at 10% (plain gold at big chains is often about 7-14%; every shop differs) ₹9,240 + HUID hallmark ₹45 + GST at 3% on the whole bill ≈ ₹3,051 = about ₹1,04,736. If you sell it back, you get the gold's value (often with a deduction); the making charge and GST (≈ ₹12,336) don't come back. The jeweller's main margin is the making charge, since gold is priced at the day's market rate. Our calculation, approximate; rates change through the day.
+ഒരു പവൻ സ്വർണത്തിന്റെ കണക്ക്: പണിക്കൂലി, ഹാൾമാർക്ക്, ജിഎസ്ടി.
+Sources: Kerala9, TimesKerala (rate); Razorpay, TaxGarden (GST); ClearTax, IPOMarket (making charges) — links in growth/split_05_gold_script.md.
