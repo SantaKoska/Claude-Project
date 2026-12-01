@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Stick Man 06</title>
+<meta name="viewport" content="width=1080, initial-scale=1">
+<!-- Silent series "STICK MAN" #06 (no voice, any language): THE ICEBERG. You see the trophy on top; the camera dives into the ice:
+     late nights, failing (the boulder), rejections, practice, doubt, day 1. Pull back: "YOU ONLY SEE 10%".
+     Fact on screen: about 90% of an iceberg is below the surface (ice ~0.92 g/cm3 vs sea water ~1.03 g/cm3). Seamless loop (the camera rises back to the top).
+     Build: node tools/render.js silent06.html 30 3 && python3 tools/audio.py silent06 -->
+<script id="config" type="application/json">
+{
+ "title": "Stick Man 06: the iceberg",
+ "silent": true,
+ "music": { "style": "rise", "pulse": false, "bpm": 80, "chords": ["Dm", "Bb", "F", "C"], "fadeOut": 1.0,
+   "curve": [[0, 0.2], [2.6, 0.25], [8, 0.45], [14, 0.7], [16.4, 1], [19, 0.7], [22, 0.45], [26, 0.2]], "climax": 16.4 },
+ "palette": { "lime": "#9BE22B", "ink": "#15171C", "navy": "#141A3C", "gold": "#F2B705", "red": "#E5484D" }
+}
+</script>
+<style>
+  html, body { margin: 0; background: #0B2A4A; }
+  #stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #0B2A4A; }
+  svg text { font-family: Inter, sans-serif; font-weight: 900; }
+  .guide { position: absolute; background: rgba(255,0,80,.25); pointer-events: none; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <svg id="world" width="1080" height="1920" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7EC8F2"/><stop offset="1" stop-color="#CFEAF8"/></linearGradient>
+      <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1F8FC9"/><stop offset=".25" stop-color="#11618F"/><stop offset=".7" stop-color="#0A3557"/><stop offset="1" stop-color="#061A2E"/></linearGradient>
+      <linearGradient id="ice" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F4FCFF"/><stop offset=".5" stop-color="#D2EEFA"/><stop offset="1" stop-color="#A9D8EF"/></linearGradient>
+      <linearGradient id="iceDeep" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#BFE6F7"/><stop offset="1" stop-color="#5E9DC2"/></linearGradient>
+      <linearGradient id="ray" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".35"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></linearGradient>
+      <radialGradient id="lampG"><stop offset="0" stop-color="#FFE08A" stop-opacity=".9"/><stop offset="1" stop-color="#FFE08A" stop-opacity="0"/></radialGradient>
+      <filter id="sh" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#000" flood-opacity=".3"/></filter>
+    </defs>
+    <g id="wg"></g>
+    <g id="ui"></g>
+    <rect id="flash" width="1080" height="1920" fill="#fff" opacity="0"/>
+  </svg>
+</div>
+<script src="vendor/gsap.min.js"></script>
+<script>
+(async function () {
+const CFG = JSON.parse(document.getElementById('config').textContent), C = CFG.palette;
+const NS = 'http://www.w3.org/2000/svg', SFX = [], $ = id => document.getElementById(id);
+const sfx = (type, t, gain = 1, extra = {}) => SFX.push(Object.assign({ type, t: +Math.max(0, t).toFixed(3), gain }, extra));
+await document.fonts.load('900 80px Inter', 'YOU ONLY SEE 10% 90 LATE NIGHTS'); await document.fonts.load('800 80px Inter', 'A');
+function el(tag, attrs = {}, parent) { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; }
+function text(parent, x, y, str, size, fill, extra = {}) { const t = el('text', Object.assign({ x, y, 'font-size': size, fill, 'text-anchor': 'middle', 'dominant-baseline': 'central' }, extra), parent); t.textContent = str; return t; }
+const P2 = (x, y) => `${x.toFixed(1)},${y.toFixed(1)}`;
+// ---------------------------------------------------------------- stick figures (joints in units of the figure height; y up is negative)
+function fig(parent, o = {}) {
+  const g = el('g', {}, parent), sw = o.sw || 13, col = C.ink, L = {};
+  if (o.dress) L.dress = el('polygon', { fill: o.dress, stroke: col, 'stroke-width': 6, 'stroke-linejoin': 'round' }, g);
+  ['legA', 'legB', 'torso', 'armA', 'armB'].forEach(k => L[k] = el('polyline', { fill: 'none', stroke: col, 'stroke-width': sw, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, g));
+  if (o.tie) L.tie = el('polygon', { fill: o.tie }, g);
+  L.head = el('circle', { fill: '#FFFFFF', stroke: col, 'stroke-width': sw * .85 }, g);
+  L.hair = el('path', { fill: 'none', stroke: o.hair || col, 'stroke-width': sw * .9, 'stroke-linecap': 'round' }, g);
+  L.eyeA = el('circle', { r: 4, fill: col }, g); L.eyeB = el('circle', { r: 4, fill: col }, g); L.mouth = el('path', { fill: 'none', stroke: col, 'stroke-width': 4.5, 'stroke-linecap': 'round' }, g);
+  if (o.cane) L.cane = el('path', { fill: 'none', stroke: '#6B4428', 'stroke-width': 8, 'stroke-linecap': 'round' }, g);
+  const F = { g, L, o };
+  F.set = (J, x, y, h, extra = {}) => { const p = ([a, b]) => [x + a * h, y + b * h];
+    L.legA.setAttribute('points', [J.hip, J.kneeA, J.footA].map(q => P2(...p(q))).join(' ')); L.legB.setAttribute('points', [J.hip, J.kneeB, J.footB].map(q => P2(...p(q))).join(' '));
+    L.torso.setAttribute('points', [J.hip, J.neck].map(q => P2(...p(q))).join(' '));
+    L.armA.setAttribute('points', [J.neck, J.elbA, J.handA].map(q => P2(...p(q))).join(' ')); L.armB.setAttribute('points', [J.neck, J.elbB, J.handB].map(q => P2(...p(q))).join(' '));
+    const hd = p(J.head), r = .11 * h; L.head.setAttribute('cx', hd[0].toFixed(1)); L.head.setAttribute('cy', hd[1].toFixed(1)); L.head.setAttribute('r', r.toFixed(1));
+    const lk = extra.look ?? 1; L.eyeA.setAttribute('cx', (hd[0] + lk * r * .2 - r * .28).toFixed(1)); L.eyeA.setAttribute('cy', (hd[1] - r * .08).toFixed(1)); L.eyeB.setAttribute('cx', (hd[0] + lk * r * .2 + r * .28).toFixed(1)); L.eyeB.setAttribute('cy', (hd[1] - r * .08).toFixed(1));
+    const sm = (extra.smile ?? .6) * r * .35, mx = hd[0] + lk * r * .2, my = hd[1] + r * .38;
+    L.mouth.setAttribute('d', `M${(mx - r * .32).toFixed(1)} ${(my - sm / 2).toFixed(1)} Q${mx.toFixed(1)} ${(my + sm).toFixed(1)} ${(mx + r * .32).toFixed(1)} ${(my - sm / 2).toFixed(1)}`);
+    const grey = extra.grey ?? 0; L.hair.setAttribute('stroke', grey > .5 ? '#B8BCC6' : (o.hair || col));
+    L.hair.setAttribute('d', o.bun ? `M${(hd[0] - r * .9).toFixed(1)} ${(hd[1] - r * .3).toFixed(1)} Q${hd[0].toFixed(1)} ${(hd[1] - r * 1.5).toFixed(1)} ${(hd[0] + r * .9).toFixed(1)} ${(hd[1] - r * .3).toFixed(1)} M${(hd[0] - r * .95).toFixed(1)} ${(hd[1] - r * .9).toFixed(1)} a${(r * .35).toFixed(1)} ${(r * .35).toFixed(1)} 0 1 0 .1 0` : (grey > .5 ? `M${(hd[0] - r * .85).toFixed(1)} ${(hd[1] - r * .45).toFixed(1)} Q${hd[0].toFixed(1)} ${(hd[1] - r * 1.4).toFixed(1)} ${(hd[0] + r * .85).toFixed(1)} ${(hd[1] - r * .45).toFixed(1)}` : ''));
+    if (L.dress) { const hp = p(J.hip), nk = p(J.neck); L.dress.setAttribute('points', [P2(nk[0] - h * .05, nk[1] + h * .08), P2(nk[0] + h * .05, nk[1] + h * .08), P2(hp[0] + h * .15, hp[1] + h * .2), P2(hp[0] - h * .15, hp[1] + h * .2)].join(' ')); }
+    if (L.tie) { const nk = p(J.neck); L.tie.setAttribute('points', [P2(nk[0] - 6, nk[1] + 6), P2(nk[0] + 6, nk[1] + 6), P2(nk[0] + 4, nk[1] + h * .17), P2(nk[0], nk[1] + h * .2), P2(nk[0] - 4, nk[1] + h * .17)].join(' ')); }
+    if (L.cane) { const hb = p(J.handB); L.cane.setAttribute('d', `M${hb[0].toFixed(1)} ${hb[1].toFixed(1)} L${(hb[0] + h * .05).toFixed(1)} ${y.toFixed(1)} M${hb[0].toFixed(1)} ${hb[1].toFixed(1)} q${(-h * .04).toFixed(1)} ${(-h * .04).toFixed(1)} ${(-h * .07).toFixed(1)} 0`); L.cane.setAttribute('opacity', extra.cane ?? 1); }
+  };
+  return F;
+}
+// poses
+const STAND = { head: [0, -.89], neck: [0, -.76], hip: [0, -.44], kneeA: [-.04, -.22], footA: [-.09, 0], kneeB: [.04, -.22], footB: [.09, 0], elbA: [-.12, -.6], handA: [-.14, -.44], elbB: [.12, -.6], handB: [.14, -.44] };
+const HOLD = Object.assign({}, STAND, { elbA: [-.1, -.55], handA: [.08, -.55], elbB: [.13, -.58], handB: [.1, -.62] });   // cradling
+const lerpJ = (A, B, u) => { const o = {}; for (const k in A) o[k] = [A[k][0] + (B[k][0] - A[k][0]) * u, A[k][1] + (B[k][1] - A[k][1]) * u]; return o; };
+const walkJ = (ph, sw = 1) => { const s = Math.sin(ph) * sw, c = Math.cos(ph) * sw; return Object.assign({}, STAND, { kneeA: [-.03 + .08 * s, -.22], footA: [.12 * s, -Math.max(0, c) * .05], kneeB: [.03 - .08 * s, -.22], footB: [-.12 * s, -Math.max(0, -c) * .05], elbA: [-.1 - .06 * s, -.6], handA: [-.08 - .12 * s, -.46], elbB: [.1 + .06 * s, -.6], handB: [.08 + .12 * s, -.46] }); };
+const waveJ = ph => Object.assign({}, STAND, { elbB: [.16, -.82], handB: [.2 + .05 * Math.sin(ph), -1.0] });
+
+
+// ---------------------------------------------------------------- the world (tall): sky, sea, the iceberg, frozen scenes
+const W = $('wg'), WL = 1000;              // waterline (world y)
+el('rect', { x: -2000, y: -1500, width: 5080, height: 2500, fill: 'url(#sky)' }, W);
+el('rect', { x: -2000, y: WL, width: 5080, height: 4600, fill: 'url(#sea)' }, W);
+const rays = [...Array(6)].map((_, k) => el('polygon', { points: `${-200 + k * 260},${WL} ${-120 + k * 260},${WL} ${200 + k * 300},${WL + 1500} ${60 + k * 300},${WL + 1500}`, fill: 'url(#ray)' }, W));
+// iceberg: the small tip above, the huge body below (about 10% / 90% by area, like real ice)
+el('path', { d: `M330 ${WL} L430 840 L500 760 L540 700 L600 780 L690 860 L760 ${WL} Z`, fill: 'url(#ice)', stroke: '#8CC6E3', 'stroke-width': 8, 'stroke-linejoin': 'round' }, W);
+el('path', { d: `M330 ${WL} L760 ${WL} L980 1400 L1080 2100 L1010 2900 L1120 3600 L900 4300 L640 4760 L380 4700 L120 4200 L-20 3500 L60 2700 L-40 2000 L90 1400 Z`, fill: 'url(#iceDeep)', stroke: '#9FD3EC', 'stroke-width': 10, 'stroke-linejoin': 'round', opacity: .96 }, W);
+el('path', { d: `M330 ${WL} L760 ${WL}`, stroke: '#FFFFFF', 'stroke-width': 10, opacity: .8 }, W);
+// waves on the waterline
+const waves = el('path', { fill: 'none', stroke: '#FFFFFF', 'stroke-width': 6, opacity: .7 }, W);
+// the top: the stick man with a trophy, confetti
+const top = el('g', {}, W);
+const champ = fig(top, { tie: C.red }); const trophy = el('g', {}, top);
+el('path', { d: 'M-34 -60 L34 -60 L28 -10 Q0 10 -28 -10 Z', fill: C.gold, stroke: C.ink, 'stroke-width': 6 }, trophy); el('rect', { x: -8, y: 4, width: 16, height: 26, fill: C.gold, stroke: C.ink, 'stroke-width': 5 }, trophy); el('rect', { x: -26, y: 28, width: 52, height: 14, rx: 3, fill: C.ink }, trophy);
+const conf = [...Array(22)].map((_, k) => el('rect', { width: 12, height: 18, rx: 2, fill: ['#E5484D', '#F2B705', '#9BE22B', '#2B6BE0', '#FF7AC6'][k % 5] }, top));
+// frozen scenes inside the ice
+const SCN = [];
+function scene(y, label, side) { const g = el('g', { transform: `translate(0 ${y})` }, W); const lb = el('g', {}, g); const x = side < 0 ? 300 : 760;
+  const pw = label.length * 27 + 70; el('rect', { x: x - pw / 2, y: -470, width: pw, height: 76, rx: 38, fill: C.navy, filter: 'url(#sh)' }, lb); text(lb, x, -431, label, 40, '#FFFFFF', { 'letter-spacing': 2 }); SCN.push({ g, y }); return g; }
+// 1 LATE NIGHTS
+const s1 = scene(1700, 'LATE NIGHTS', 1); el('circle', { cx: 760, cy: -220, r: 170, fill: 'url(#lampG)' }, s1);
+el('rect', { x: 430, y: -120, width: 360, height: 20, rx: 5, fill: '#5A4636' }, s1); el('path', { d: 'M500 -120 L640 -120 L652 -200 L512 -200 Z', fill: '#2E3440' }, s1); el('line', { x1: 760, y1: -120, x2: 760, y2: -260, stroke: C.ink, 'stroke-width': 7 }, s1); el('path', { d: 'M760 -260 L700 -235 L716 -205 L770 -228 Z', fill: C.gold, stroke: C.ink, 'stroke-width': 4 }, s1);
+el('path', { d: 'M260 -300 a40 40 0 1 0 40 50 a32 32 0 1 1 -40 -50 Z', fill: '#FFF2B0' }, s1); const clk = el('g', { transform: 'translate(250 -150)' }, s1); el('circle', { r: 46, fill: '#FFFFFF', stroke: C.ink, 'stroke-width': 6 }, clk); el('line', { x1: 0, y1: 0, x2: 0, y2: -30, stroke: C.ink, 'stroke-width': 6 }, clk); el('line', { x1: 0, y1: 0, x2: 22, y2: 10, stroke: C.ink, 'stroke-width': 6 }, clk); text(clk, 0, 70, '2 AM', 30, C.ink);
+const f1 = fig(s1, {});
+// 2 FAILING: the boulder rolls back
+const s2 = scene(2300, 'FAIL · TRY AGAIN', -1); el('path', { d: 'M180 0 L860 -300', stroke: '#6E8FA6', 'stroke-width': 14, 'stroke-linecap': 'round' }, s2);
+const rock = el('circle', { r: 70, fill: '#8C8C99', stroke: C.ink, 'stroke-width': 7 }, s2); const f2 = fig(s2, {});
+// 3 REJECTED
+const s3 = scene(2900, 'REJECTED', 1); const papers = [...Array(5)].map((_, k) => { const g = el('g', { transform: `translate(${620 + k * 34} ${-230 + k * 10}) rotate(${-10 + k * 6})` }, s3); el('rect', { x: -70, y: -90, width: 140, height: 180, fill: '#FFFFFF', stroke: C.ink, 'stroke-width': 5 }, g); for (let r = 0; r < 4; r++) el('line', { x1: -50, y1: -60 + r * 26, x2: 50, y2: -60 + r * 26, stroke: '#9AA6B6', 'stroke-width': 5 }, g); const st = el('g', {}, g); el('rect', { x: -56, y: 10, width: 112, height: 56, rx: 8, fill: 'none', stroke: C.red, 'stroke-width': 6 }, st); text(st, 0, 39, 'NO', 40, C.red); return st; });
+const f3 = fig(s3, {});
+// 4 PRACTICE: reps + tally marks
+const s4 = scene(3500, 'PRACTICE', -1); const tallies = [...Array(20)].map((_, k) => el('line', { x1: 620 + (k % 5 === 4 ? -60 : (k % 5) * 18) + Math.floor(k / 5) * 110, y1: -260 + (k % 5 === 4 ? 30 : 0), x2: 620 + (k % 5 === 4 ? 20 : (k % 5) * 18) + Math.floor(k / 5) * 110, y2: -180 + (k % 5 === 4 ? -30 : 0), stroke: C.ink, 'stroke-width': 7, 'stroke-linecap': 'round' }, s4));
+const bell = el('g', {}, s4); el('rect', { x: -60, y: -6, width: 120, height: 12, rx: 6, fill: C.ink }, bell); el('rect', { x: -70, y: -26, width: 22, height: 52, rx: 6, fill: C.ink }, bell); el('rect', { x: 48, y: -26, width: 22, height: 52, rx: 6, fill: C.ink }, bell);
+const f4 = fig(s4, {});
+// 5 DOUBT: rain cloud
+const s5 = scene(4050, 'DOUBT', 1); const cloud = el('g', { transform: 'translate(460 -330)' }, s5); [[-60, 0, 50], [0, -20, 64], [60, 0, 50], [0, 20, 50]].forEach(([x, y, r]) => el('circle', { cx: x, cy: y, r, fill: '#6E7686' }, cloud));
+const rain = [...Array(10)].map(() => el('line', { stroke: '#7FB8E0', 'stroke-width': 5, 'stroke-linecap': 'round' }, s5)); const f5 = fig(s5, {});
+// 6 DAY 1: a first step + a sprout
+const s6 = scene(4560, 'DAY 1', -1); const cal = el('g', { transform: 'translate(700 -230)' }, s6); el('rect', { x: -60, y: -70, width: 120, height: 130, rx: 10, fill: '#FFFFFF', stroke: C.ink, 'stroke-width': 6 }, cal); el('rect', { x: -60, y: -70, width: 120, height: 34, rx: 8, fill: C.red }, cal); text(cal, 0, 10, '1', 70, C.ink);
+const sprout = el('g', { transform: 'translate(560 -20)' }, s6); el('path', { d: 'M0 0 Q-4 -40 0 -70', stroke: '#3E9B4F', 'stroke-width': 8, fill: 'none' }, sprout); el('path', { d: 'M0 -50 Q-40 -70 -50 -40 Q-20 -30 0 -50 Z', fill: '#5BB85F' }, sprout); el('path', { d: 'M0 -62 Q40 -84 52 -54 Q22 -42 0 -62 Z', fill: '#5BB85F' }, sprout);
+const f6 = fig(s6, {});
+// bubbles
+const BUB = [...Array(26)].map((_, k) => el('circle', { r: 6 + (k % 4) * 3, fill: 'none', stroke: '#CFEFFF', 'stroke-width': 3, opacity: .6 }, W));
+
+// ---------------------------------------------------------------- UI
+const UI = $('ui');
+const brand = el('g', {}, UI); el('rect', { x: 60, y: 250, width: 280, height: 58, rx: 29, fill: '#FFFFFF' }, brand); text(brand, 200, 280, 'STICK MAN · 06', 26, C.ink, { 'letter-spacing': 2 });
+const hook = el('g', {}, UI); el('rect', { x: 120, y: 360, width: 840, height: 200, rx: 40, fill: '#FFFFFF', filter: 'url(#sh)' }, hook); text(hook, 540, 425, 'YOU ONLY SEE', 62, C.ink); text(hook, 540, 505, '10%', 84, C.red);
+const rev = el('g', {}, UI); el('rect', { x: 90, y: 330, width: 900, height: 250, rx: 40, fill: '#FFFFFF', filter: 'url(#sh)' }, rev); text(rev, 540, 410, 'THE OTHER 90%', 78, C.ink); text(rev, 540, 500, 'NOBODY SEES.', 64, C.red);
+const fact = el('g', {}, UI); el('rect', { x: 150, y: 1380, width: 780, height: 56, rx: 28, fill: '#FFFFFF', opacity: .92 }, fact); text(fact, 540, 1409, '≈ 90% OF AN ICEBERG IS BELOW THE SURFACE', 26, C.ink, { 'letter-spacing': 1 });
+const msg = el('g', {}, UI); el('rect', { x: 110, y: 330, width: 860, height: 250, rx: 44, fill: C.navy, filter: 'url(#sh)' }, msg); text(msg, 540, 412, 'KEEP BUILDING', 76, '#FFFFFF'); text(msg, 540, 505, 'THE 90%.', 92, C.lime);
+
+// ---------------------------------------------------------------- timeline: hold on top, dive scene by scene, pull back, message, rise
+const DUR = 26, T_DIVE = 2.6, HOLDS = 1.25, MOVE = .85, YS = [630, ...SCN.map(s => s.y - 200)];
+const T_REV = T_DIVE + SCN.length * (HOLDS + MOVE) + .1, T_MSG = 19.6, T_UP0 = 22.2, T_UP1 = 25.2;
+const tl = gsap.timeline({ paused: true }); tl.to({}, { duration: DUR }, 0);
+const CAM = { y: 630, s: 1 }, S = { hook: 1, rev: 0, msg: 0 };
+SCN.forEach((_, k) => { const t = T_DIVE + k * (HOLDS + MOVE); tl.to(CAM, { y: YS[k + 1], duration: MOVE, ease: 'power2.inOut' }, t); sfx(k === 0 ? 'wave' : 'drip', t + .1, .5); });
+tl.to(CAM, { y: 2760, s: .37, duration: 1.6, ease: 'power2.inOut' }, T_REV); tl.to(CAM, { y: 630, s: 1, duration: T_UP1 - T_UP0, ease: 'power2.inOut' }, T_UP0);
+tl.to(S, { hook: 0, duration: .3 }, T_DIVE - .2); tl.to(S, { rev: 1, duration: .5, ease: 'back.out(1.6)' }, T_REV + 1.1); tl.to(S, { rev: 0, duration: .3 }, T_MSG - .3);
+tl.to(S, { msg: 1, duration: .5, ease: 'back.out(1.6)' }, T_MSG); tl.to(S, { msg: 0, duration: .3 }, T_UP0); tl.to(S, { hook: 1, duration: .4 }, T_UP1 + .2);
+tl.set($('flash'), { opacity: .35 }, T_REV + 1.1); tl.to($('flash'), { opacity: 0, duration: .5 }, T_REV + 1.13);
+sfx('heartbeat', T_DIVE + 4 * (HOLDS + MOVE) + .3, .5); sfx('riser', T_REV - 1.5, .5, { dur: 1.6 }); sfx('hit', T_REV + 1.1, .9); sfx('pop', T_MSG, .6); sfx('whoosh', T_UP0, .9); sfx('whoosh', T_UP0 + 1.2, .6); sfx('shimmer', T_UP1, .5); sfx('pop', .3, .3);
+
+// ---------------------------------------------------------------- time-only render (periods divide 26 s)
+const P = Math.PI;
+function render(t) {
+  W.setAttribute('transform', `translate(540 960) scale(${CAM.s.toFixed(4)}) translate(-540 ${(-CAM.y).toFixed(1)})`);
+  let d = 'M-1000 ' + WL; for (let x = -1000; x <= 2100; x += 40) d += ` L${x} ${(WL + Math.sin(x / 70 + t * P) * 7).toFixed(1)}`; waves.setAttribute('d', d);
+  // the champion on the tip, arms up with the trophy; confetti falling (period 2 s)
+  const br = Math.sin(t * P) * .01; champ.set(Object.assign({}, STAND, { elbA: [-.14, -.86], handA: [-.06, -1.02 - br], elbB: [.16, -.86], handB: [.08, -1.02 - br] }), 540, 700, 300, { smile: 1 });
+  trophy.setAttribute('transform', `translate(540 ${(700 - 300 * 1.16 - br * 300).toFixed(1)})`);
+  conf.forEach((c, k) => { const ph = ((t / 2 + k / 22) % 1), x = 300 + (k * 97) % 480 + Math.sin(t * P * 2 + k) * 20, y = 280 + ph * 520; c.setAttribute('x', x.toFixed(1)); c.setAttribute('y', y.toFixed(1)); c.setAttribute('transform', `rotate(${((t * 180 + k * 40) % 360).toFixed(0)} ${(x + 6).toFixed(1)} ${(y + 9).toFixed(1)})`); });
+  // 1 late nights: typing (period .25 s)
+  const tap = Math.abs(Math.sin(t * P * 8)) * .02;
+  f1.set(Object.assign({}, STAND, { hip: [-.02, -.46], kneeA: [.12, -.46], footA: [.14, 0], kneeB: [.1, -.44], footB: [.08, 0], elbA: [.1, -.58], handA: [.26, -.62 - tap], elbB: [.12, -.6], handB: [.3, -.62 + tap] }), 420, 0, 330, { smile: .1 });
+  // 2 the boulder: pushed up the slope, rolls back (period 2.6 s)
+  const u2 = (t % 2.6) / 2.6, up = u2 < .7 ? u2 / .7 : 1 - (u2 - .7) / .3, rx = 300 + up * 400, ry = -((rx - 180) * 300 / 680) - 62;
+  rock.setAttribute('cx', rx.toFixed(1)); rock.setAttribute('cy', ry.toFixed(1));
+  const push = Object.assign({}, STAND, { neck: [.12, -.7], head: [.2, -.8], hip: [0, -.44], elbA: [.22, -.66], handA: [.36, -.66], elbB: [.22, -.6], handB: [.36, -.58], kneeA: [.08, -.24], footA: [.02, 0], kneeB: [-.08, -.2], footB: [-.18, 0] });
+  f2.set(push, rx - 150, ry + 62 + 30 * (300 / 680) * 0, 300, { smile: u2 < .7 ? 0 : -.6 });
+  // 3 rejected: the NO stamps land one by one (period 2.6 s)
+  const u3 = (t % 2.6) / 2.6; papers.forEach((p, k) => p.setAttribute('opacity', u3 > k * .16 ? 1 : 0));
+  f3.set(Object.assign({}, STAND, { neck: [.03, -.74], head: [.06, -.85] }), 380, 0, 320, { smile: -.6, look: 1 });
+  // 4 practice: reps (period 1.3 s); tally marks grow over the hold
+  const rep = (1 - Math.cos(t * P * 2 / 1.3)) / 2, hy = -.5 - rep * .45;
+  f4.set(Object.assign({}, STAND, { elbA: [-.16, -.7 + rep * -.1], handA: [-.12, hy], elbB: [.16, -.7 + rep * -.1], handB: [.12, hy] }), 360, 0, 320, { smile: .3 });
+  bell.setAttribute('transform', `translate(360 ${(hy * 320).toFixed(1)})`);
+  const n4 = Math.floor(((t % 2.6) / 2.6) * 20) + 1; tallies.forEach((l, k) => l.setAttribute('opacity', k < n4 ? 1 : 0));
+  // 5 doubt: sitting, rain (period .65 s)
+  f5.set(Object.assign({}, STAND, { hip: [0, -.18], kneeA: [.16, -.36], footA: [.2, 0], kneeB: [.12, -.34], footB: [.14, 0], neck: [.06, -.5], head: [.14, -.58], elbA: [.14, -.36], handA: [.18, -.3], elbB: [.1, -.34], handB: [.16, -.3] }), 440, 0, 320, { smile: -.8, look: 1 });
+  rain.forEach((r, k) => { const ph = ((t / .65 + k / 10) % 1), x = 400 + k * 13, y = -280 + ph * 220; r.setAttribute('x1', x); r.setAttribute('x2', x - 4); r.setAttribute('y1', y.toFixed(1)); r.setAttribute('y2', (y + 30).toFixed(1)); });
+  // 6 day 1: a first step (period 2 s), the sprout sways
+  const st = (1 - Math.cos(t * P)) / 2; f6.set(Object.assign({}, STAND, { kneeA: [.08 + st * .06, -.24], footA: [.14 + st * .08, -st * .04] }), 380, 0, 320, { smile: .6, look: 1 });
+  sprout.setAttribute('transform', `translate(560 -20) rotate(${(Math.sin(t * P) * 5).toFixed(2)})`);
+  // bubbles rise near the camera (period 2.6 s)
+  BUB.forEach((b, k) => { const ph = ((t / 2.6 + k / 26) % 1), x = 120 + (k * 137) % 860, y = CAM.y + 900 - ph * 1800; b.setAttribute('cx', x); b.setAttribute('cy', y.toFixed(1)); b.setAttribute('opacity', (y > WL + 20 ? .55 * (1 - ph) : 0).toFixed(3)); });
+  hook.setAttribute('opacity', S.hook.toFixed(3)); rev.setAttribute('opacity', S.rev.toFixed(3)); fact.setAttribute('opacity', S.rev.toFixed(3)); msg.setAttribute('opacity', Math.min(1, S.msg * 1.4).toFixed(3));
+  [rev, msg].forEach((e, i) => { const v = i ? S.msg : S.rev; e.setAttribute('transform', `translate(540 455) scale(${(.6 + .4 * v).toFixed(3)}) translate(-540 -455)`); });
+}
+const seekTo = t => { tl.seek(Math.max(0, Math.min(DUR, t)), false); render(t); };
+tl.seek(DUR, false); tl.seek(0, false); seekTo(0);
+window.seek = seekTo; window.DURATION = DUR; window.SFX = SFX.sort((a, b) => a.t - b.t); window.CONFIG = CFG; window.READY = true;
+const q = new URLSearchParams(location.search);
+if (q.has('guides')) { const st = $('stage'); [['0', '0', '1080px', '230px'], ['0', '1520px', '1080px', '400px'], ['940px', '0', '140px', '1920px']].forEach(([l, tp, w, h]) => { const d = document.createElement('div'); d.className = 'guide'; Object.assign(d.style, { left: l, top: tp, width: w, height: h }); st.appendChild(d); }); }
+if (q.has('t')) window.seek(parseFloat(q.get('t')));
+})();
+</script>
+</body>
+</html>

@@ -689,3 +689,22 @@ Guruvayur: Ms Sarah Welch (CC0), RanjithSiji (CC BY 3.0)
 Kerala Kalamandalam: Arayilpdas (CC BY-SA 3.0), Kathakaliconnoisseur (CC BY-SA 4.0)
 
 Instagram post body line: `Map: EOX Sentinel-2, NASA, © OpenStreetMap. Photos: Wikimedia Commons (credits on YouTube).`
+
+## 41. STICK MAN #06 (silent series): the iceberg
+
+Growth checklist: hook (first frame + title) "You only see 10% of anyone's success. Here's the other 90%." hookscore **80.8 STRONG**; title `yt-package` 98/100. Fact on screen: about 90% of an iceberg is below the surface.
+
+- YouTube Shorts title: `You only see 10% of anyone's success #Shorts`
+- Cover text: `LOOK BELOW`
+- Instagram caption:
+  ```
+  You only see 10% of anyone's success. Here's the other 90%. 🧊
+  Late nights. Failing. Rejections. Practice. Doubt. Day 1.
+
+  Keep building the 90%.
+  Stick Man · 06
+
+  #StickMan #Success #Motivation #Discipline #SelfImprovement
+  ```
+- Exactly 5 hashtags, one job each: series, topic, broad niche, theme, niche.
+- YouTube description: `What you see: the trophy. What you don't: late nights, failing and trying again, rejections, practice, doubt, and day 1. About 90% of an iceberg sits below the surface (ice is about 0.92 g/cm3, sea water about 1.03). Keep building the 90%. Stick Man #06.`
