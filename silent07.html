@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Stick Man 07</title>
+<meta name="viewport" content="width=1080, initial-scale=1">
+<!-- Silent series "STICK MAN" #07 (no voice, any language): THE ICE CUBE. He warms the room 1 degree a day: -7 -> -1, nothing happens;
+     he nearly quits at -1, turns the dial once more: 0 C, the ice melts. "THE WORK WASN'T WASTED. IT WAS STORED."
+     Physics: ice melts at 0 C. Idea: James Clear, Atomic Habits (the ice cube story). Rig v2: IK limbs, curved strokes, blinking eyes,
+     eyebrows, mouth shapes, squash & stretch, camera push-ins and shake. Seamless loop (refreeze). Build: node tools/render.js silent07.html 30 3 && python3 tools/audio.py silent07 -->
+<script id="config" type="application/json">
+{
+ "title": "Stick Man 07: the ice cube",
+ "silent": true,
+ "music": { "style": "rise", "pulse": true, "bpm": 96, "chords": ["Am", "F", "C", "G"], "fadeOut": 1.0,
+   "curve": [[0, 0.15], [2.2, 0.25], [8, 0.4], [13, 0.62], [14.6, 0.3], [16.3, 0.5], [17.0, 1], [19.5, 0.7], [22.2, 0.4], [25, 0.15]], "climax": 17.0 },
+ "palette": { "lime": "#9BE22B", "ink": "#15171C", "navy": "#141A3C", "gold": "#F2B705", "red": "#E5484D", "blue": "#2B6BE0" }
+}
+</script>
+<style>
+  html, body { margin: 0; background: #E9EEF5; }
+  #stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #E9EEF5; }
+  svg text { font-family: Inter, sans-serif; font-weight: 900; }
+  .guide { position: absolute; background: rgba(255,0,80,.25); pointer-events: none; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <svg id="svg" width="1080" height="1920" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="wallCold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#DCE7F3"/><stop offset="1" stop-color="#BCCDE0"/></linearGradient>
+      <linearGradient id="wallWarm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF1DA"/><stop offset="1" stop-color="#F6D9AE"/></linearGradient>
+      <linearGradient id="beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF4C8" stop-opacity=".75"/><stop offset="1" stop-color="#FFF4C8" stop-opacity="0"/></linearGradient>
+      <linearGradient id="iceTop" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#CDEBFA"/></linearGradient>
+      <linearGradient id="iceFront" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D7F0FC"/><stop offset="1" stop-color="#8FC9E6"/></linearGradient>
+      <linearGradient id="iceSide" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9BD0EA"/><stop offset="1" stop-color="#6AAED3"/></linearGradient>
+      <radialGradient id="puddle"><stop offset="0" stop-color="#BFE6FA" stop-opacity=".95"/><stop offset="1" stop-color="#7FC0E3" stop-opacity=".85"/></radialGradient>
+      <radialGradient id="glow"><stop offset="0" stop-color="#FFD58A" stop-opacity=".8"/><stop offset="1" stop-color="#FFD58A" stop-opacity="0"/></radialGradient>
+      <radialGradient id="shadowE"><stop offset="0" stop-color="#000" stop-opacity=".28"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+      <radialGradient id="vig" cx=".5" cy=".5" r=".75"><stop offset=".62" stop-color="#1A2030" stop-opacity="0"/><stop offset="1" stop-color="#1A2030" stop-opacity=".22"/></radialGradient>
+      <filter id="sh" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#15171C" flood-opacity=".25"/></filter>
+      <filter id="soft"><feGaussianBlur stdDeviation="8"/></filter>
+    </defs>
+    <g id="cam"></g>
+    <rect width="1080" height="1920" fill="url(#vig)" pointer-events="none"/>
+    <g id="ui"></g>
+    <rect id="flash" width="1080" height="1920" fill="#fff" opacity="0"/>
+  </svg>
+</div>
+<script src="vendor/gsap.min.js"></script>
+<script>
+(async function () {
+const CFG = JSON.parse(document.getElementById('config').textContent), C = CFG.palette;
+const NS = 'http://www.w3.org/2000/svg', SFX = [], $ = id => document.getElementById(id);
+const sfx = (type, t, gain = 1, extra = {}) => SFX.push(Object.assign({ type, t: +Math.max(0, t).toFixed(3), gain }, extra));
+await document.fonts.load('900 80px Inter', 'QUIT AT -1°C DAY 0123456789'); await document.fonts.load('800 80px Inter', 'A');
+function el(tag, attrs = {}, parent) { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; }
+function text(parent, x, y, str, size, fill, extra = {}) { const t = el('text', Object.assign({ x, y, 'font-size': size, fill, 'text-anchor': 'middle', 'dominant-baseline': 'central' }, extra), parent); t.textContent = str; return t; }
+const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), lerp = (a, b, u) => a + (b - a) * u, sm = u => { u = clamp(u); return u * u * (3 - 2 * u); };
+const easeBack = u => { u = clamp(u); const c = 1.7; return 1 + (c + 1) * Math.pow(u - 1, 3) + c * Math.pow(u - 1, 2); };
+
+// ================================================================= RIG v2: IK limbs, curved strokes, an expressive face
+// pose: { x, y (feet), h, face: -1|1, hip:[dx,dy], neck:[dx,dy], handL:[x,y], handR:[x,y], footL:[x,y], footR:[x,y] } (all absolute px except offsets in h)
+function ik(ax, ay, tx, ty, l1, l2, bend) { let dx = tx - ax, dy = ty - ay, d = Math.hypot(dx, dy); const m = l1 + l2 - .5; if (d > m) { dx *= m / d; dy *= m / d; d = m; }
+  const a = Math.atan2(dy, dx), c = clamp((l1 * l1 + d * d - l2 * l2) / (2 * l1 * d), -1, 1), b = Math.acos(c) * bend;
+  return [ax + Math.cos(a + b) * l1, ay + Math.sin(a + b) * l1, ax + dx, ay + dy]; }
+function rig(parent, o = {}) {
+  const g = el('g', {}, parent), ink = C.ink, sw = o.sw || 15, L = {};
+  L.shadow = el('ellipse', { fill: 'url(#shadowE)' }, g);
+  ['legL', 'legR', 'armB', 'torso', 'armF'].forEach(k => L[k] = el('path', { fill: 'none', stroke: ink, 'stroke-width': sw, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, g));
+  L.tie = el('path', { fill: o.tie || C.blue }, g);
+  L.headG = el('g', {}, g); L.head = el('ellipse', { fill: '#FFFFFF', stroke: ink, 'stroke-width': sw * .85 }, L.headG);
+  L.eyeL = el('ellipse', { fill: ink }, L.headG); L.eyeR = el('ellipse', { fill: ink }, L.headG);
+  L.lidL = el('path', { fill: 'none', stroke: ink, 'stroke-width': 5, 'stroke-linecap': 'round' }, L.headG); L.lidR = el('path', { fill: 'none', stroke: ink, 'stroke-width': 5, 'stroke-linecap': 'round' }, L.headG);
+  L.browL = el('path', { fill: 'none', stroke: ink, 'stroke-width': 6, 'stroke-linecap': 'round' }, L.headG); L.browR = el('path', { fill: 'none', stroke: ink, 'stroke-width': 6, 'stroke-linecap': 'round' }, L.headG);
+  L.mouth = el('path', { fill: 'none', stroke: ink, 'stroke-width': 5.5, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, L.headG);
+  L.sweat = el('path', { fill: '#7FC8F2', stroke: '#3A8FC4', 'stroke-width': 3 }, L.headG);
+  const R = { g, L };
+  // e = { smile -1..1, open 0..1, brow -1 (angry) .. 1 (worried), happyEyes 0..1, blink 0..1, sweat 0..1, look -1..1, squash 0..1 }
+  R.set = (p, e) => { const h = p.h, f = p.face || 1, sq = e.squash || 0;
+    g.setAttribute('transform', `translate(${p.x.toFixed(1)} ${p.y.toFixed(1)}) scale(${(1 + sq * .14).toFixed(3)} ${(1 - sq * .18).toFixed(3)}) translate(${(-p.x).toFixed(1)} ${(-p.y).toFixed(1)})`);
+    const hip = [p.x + p.hip[0] * h, p.y + p.hip[1] * h], neck = [p.x + p.neck[0] * h, p.y + p.neck[1] * h];
+    const cur = (a, m, b) => `M${a[0].toFixed(1)} ${a[1].toFixed(1)} Q${m[0].toFixed(1)} ${m[1].toFixed(1)} ${b[0].toFixed(1)} ${b[1].toFixed(1)}`;
+    const leg = (foot, bend) => { const [kx, ky, fx, fy] = ik(hip[0], hip[1], foot[0], foot[1], .25 * h, .25 * h, bend); return cur(hip, [kx * 2 - (hip[0] + fx) / 2, ky * 2 - (hip[1] + fy) / 2].map((v, i) => v * .5 + [kx, ky][i] * .5), [fx, fy]); };
+    L.legL.setAttribute('d', leg(p.footL, -f)); L.legR.setAttribute('d', leg(p.footR, -f));
+    const sh = [neck[0], neck[1] + .05 * h];
+    const arm = (hand, bend) => { const [ex, ey, hx, hy] = ik(sh[0], sh[1], hand[0], hand[1], .2 * h, .2 * h, bend); return cur(sh, [ex * 2 - (sh[0] + hx) / 2, ey * 2 - (sh[1] + hy) / 2].map((v, i) => v * .5 + [ex, ey][i] * .5), [hx, hy]); };
+    L.armB.setAttribute('d', arm(p.handB, f)); L.armF.setAttribute('d', arm(p.handF, f));
+    L.torso.setAttribute('d', cur(hip, [(hip[0] + neck[0]) / 2 + f * .02 * h, (hip[1] + neck[1]) / 2], neck));
+    L.tie.setAttribute('d', `M${neck[0] - 6} ${neck[1] + 8} L${neck[0] + 6} ${neck[1] + 8} L${neck[0] + 5} ${neck[1] + .2 * h} L${neck[0]} ${neck[1] + .23 * h} L${neck[0] - 5} ${neck[1] + .2 * h} Z`);
+    L.shadow.setAttribute('cx', p.x.toFixed(1)); L.shadow.setAttribute('cy', (p.y + 6).toFixed(1)); L.shadow.setAttribute('rx', (.16 * h * (1 - clamp((p.air || 0) / (.3 * h)) * .5)).toFixed(1)); L.shadow.setAttribute('ry', (.03 * h).toFixed(1));
+    // head + face
+    const r = .12 * h, hx = neck[0] + (p.headDx || 0) * h, hy = neck[1] - r * 1.08 + (p.headDy || 0) * h;
+    L.head.setAttribute('cx', hx.toFixed(1)); L.head.setAttribute('cy', hy.toFixed(1)); L.head.setAttribute('rx', (r * (1 + sq * .1)).toFixed(1)); L.head.setAttribute('ry', (r * (1 - sq * .08)).toFixed(1));
+    const lk = (e.look ?? f) * r * .22, ey = hy - r * .1, sep = r * .34, bl = clamp(e.blink || 0), he = clamp(e.happyEyes || 0);
+    [[L.eyeL, L.lidL, -1], [L.eyeR, L.lidR, 1]].forEach(([eye, lid, s]) => { const cx = hx + lk + s * sep;
+      eye.setAttribute('cx', cx.toFixed(1)); eye.setAttribute('cy', ey.toFixed(1)); eye.setAttribute('rx', (r * .1).toFixed(1)); eye.setAttribute('ry', (r * .14 * (1 - bl) * (1 - he) + .01).toFixed(2));
+      lid.setAttribute('d', he > .01 ? `M${(cx - r * .14).toFixed(1)} ${(ey + r * .04).toFixed(1)} Q${cx.toFixed(1)} ${(ey - r * .16 * he).toFixed(1)} ${(cx + r * .14).toFixed(1)} ${(ey + r * .04).toFixed(1)}` : '');
+      const b = e.brow || 0, by = ey - r * .34, inner = by - b * r * .12, outer = by + b * r * .06;
+      const bx0 = cx - s * r * .16, bx1 = cx + s * r * .16;   // s=-1: left brow (inner end at bx1)
+      (s < 0 ? L.browL : L.browR).setAttribute('d', `M${(s < 0 ? bx0 : bx1).toFixed(1)} ${outer.toFixed(1)} L${(s < 0 ? bx1 : bx0).toFixed(1)} ${inner.toFixed(1)}`); });
+    const mx = hx + lk, my = hy + r * .42, w = r * .34, smv = (e.smile || 0) * r * .26, op = clamp(e.open || 0) * r * .3;
+    L.mouth.setAttribute('d', op > .5 ? `M${(mx - w * .5).toFixed(1)} ${my.toFixed(1)} Q${mx.toFixed(1)} ${(my - op * .6).toFixed(1)} ${(mx + w * .5).toFixed(1)} ${my.toFixed(1)} Q${mx.toFixed(1)} ${(my + op * 1.2).toFixed(1)} ${(mx - w * .5).toFixed(1)} ${my.toFixed(1)} Z` : `M${(mx - w).toFixed(1)} ${(my - smv * .4).toFixed(1)} Q${mx.toFixed(1)} ${(my + smv).toFixed(1)} ${(mx + w).toFixed(1)} ${(my - smv * .4).toFixed(1)}`);
+    L.mouth.setAttribute('fill', op > .5 ? '#3A1F24' : 'none');
+    const sw2 = clamp(e.sweat || 0); L.sweat.setAttribute('opacity', sw2.toFixed(2)); const sx = hx + r * 1.0 * f, sy = hy - r * .5 + sw2 * 10;
+    L.sweat.setAttribute('d', `M${sx.toFixed(1)} ${(sy - 12).toFixed(1)} Q${(sx + 8).toFixed(1)} ${(sy + 2).toFixed(1)} ${sx.toFixed(1)} ${(sy + 6).toFixed(1)} Q${(sx - 8).toFixed(1)} ${(sy + 2).toFixed(1)} ${sx.toFixed(1)} ${(sy - 12).toFixed(1)} Z`);
+  };
+  return R;
+}
+
+// ================================================================= the room
+const CAM = $('cam'), GROUND = 1440;
+const wallC = el('rect', { x: -200, y: -200, width: 1480, height: GROUND + 200, fill: 'url(#wallCold)' }, CAM), wallW = el('rect', { x: -200, y: -200, width: 1480, height: GROUND + 200, fill: 'url(#wallWarm)', opacity: 0 }, CAM);
+el('rect', { x: -200, y: GROUND, width: 1480, height: 700, fill: '#B9A27E' }, CAM); for (let k = 0; k < 9; k++) el('line', { x1: -200 + k * 190, y1: GROUND, x2: -400 + k * 240, y2: 2100, stroke: '#A58E6A', 'stroke-width': 4 }, CAM);
+el('rect', { x: -200, y: GROUND - 14, width: 1480, height: 14, fill: '#8F7A5A' }, CAM);
+// window with frost + light beam
+const win = el('g', {}, CAM); el('rect', { x: 640, y: 420, width: 300, height: 340, rx: 14, fill: '#9FD0F2', stroke: '#8A6A44', 'stroke-width': 14 }, win);
+const sun = el('circle', { cx: 860, cy: 520, r: 46, fill: '#FFE27A', opacity: .3 }, win); el('line', { x1: 790, y1: 420, x2: 790, y2: 760, stroke: '#8A6A44', 'stroke-width': 10 }, win); el('line', { x1: 640, y1: 590, x2: 940, y2: 590, stroke: '#8A6A44', 'stroke-width': 10 }, win);
+const frost = el('g', {}, win); [[660, 440, 120], [820, 600, 110], [660, 620, 90], [830, 440, 80]].forEach(([x, y, w]) => { for (let k = 0; k < 5; k++) el('path', { d: `M${x + k * w / 5} ${y} l${w / 10} ${w / 3} l${w / 10} ${-w / 4}`, fill: 'none', stroke: '#FFFFFF', 'stroke-width': 3, opacity: .8 }, frost); el('rect', { x, y, width: w, height: w * .9, fill: '#FFFFFF', opacity: .35, rx: 8 }, frost); });
+const beam = el('polygon', { points: '640,760 940,760 700,1440 300,1440', fill: 'url(#beam)', opacity: 0 }, CAM);
+// thermometer (left wall)
+const th = el('g', {}, CAM); el('rect', { x: 120, y: 480, width: 70, height: 520, rx: 35, fill: '#FFFFFF', stroke: C.ink, 'stroke-width': 7 }, th); el('circle', { cx: 155, cy: 1020, r: 56, fill: C.red, stroke: C.ink, 'stroke-width': 7 }, th);
+const merc = el('rect', { x: 140, y: 900, width: 30, height: 120, rx: 15, fill: C.red }, th); for (let k = 0; k <= 8; k++) el('line', { x1: 196, y1: 940 - k * 52, x2: 220, y2: 940 - k * 52, stroke: C.ink, 'stroke-width': 4 }, th);
+const zeroMark = el('g', {}, th); el('line', { x1: 190, y1: 940 - 7 * 52, x2: 240, y2: 940 - 7 * 52, stroke: C.blue, 'stroke-width': 6 }, zeroMark); text(zeroMark, 278, 940 - 7 * 52, '0°', 40, C.blue);
+// heater dial (right wall)
+const DX = 965, DY = 1170; const dial = el('g', { transform: `translate(${DX} ${DY}) scale(.8)` }, CAM); el('circle', { r: 88, fill: '#FFFFFF', stroke: C.ink, 'stroke-width': 7, filter: 'url(#sh)' }, dial);
+for (let k = 0; k < 8; k++) { const a = (-150 + k * 300 / 7) * Math.PI / 180; el('line', { x1: Math.cos(a) * 64, y1: Math.sin(a) * 64, x2: Math.cos(a) * 80, y2: Math.sin(a) * 80, stroke: k === 7 ? C.red : C.ink, 'stroke-width': 6 }, dial); }
+const knob = el('g', {}, dial); el('circle', { r: 46, fill: '#2E3440' }, knob); el('rect', { x: -6, y: -50, width: 12, height: 36, rx: 6, fill: C.gold }, knob);
+// table + the ice cube + the puddle
+el('rect', { x: 250, y: 1190, width: 420, height: 28, rx: 8, fill: '#8A5A36' }, CAM); el('rect', { x: 280, y: 1218, width: 22, height: 222, fill: '#6B4428' }, CAM); el('rect', { x: 618, y: 1218, width: 22, height: 222, fill: '#6B4428' }, CAM);
+const iceGlow = el('circle', { cx: 460, cy: 1110, r: 230, fill: 'url(#glow)', opacity: 0 }, CAM);
+const puddle = el('ellipse', { cx: 460, cy: 1192, rx: 0, ry: 0, fill: 'url(#puddle)' }, CAM);
+const ice = el('g', {}, CAM); const iTop = el('polygon', { fill: 'url(#iceTop)', stroke: '#6FB2D6', 'stroke-width': 4, 'stroke-linejoin': 'round' }, ice), iFront = el('polygon', { fill: 'url(#iceFront)', stroke: '#6FB2D6', 'stroke-width': 4, 'stroke-linejoin': 'round' }, ice), iSide = el('polygon', { fill: 'url(#iceSide)', stroke: '#6FB2D6', 'stroke-width': 4, 'stroke-linejoin': 'round' }, ice);
+const iShine = el('path', { fill: 'none', stroke: '#FFFFFF', 'stroke-width': 8, 'stroke-linecap': 'round', opacity: .85 }, ice);
+const drips = [...Array(6)].map(() => el('path', { fill: '#9FD8F6', stroke: '#4FA3D3', 'stroke-width': 2 }, CAM));
+const sparks = [...Array(10)].map(() => el('path', { fill: C.gold }, CAM));
+// the stick man
+const man = rig(CAM, { tie: C.blue });
+
+// ================================================================= UI
+const UI = $('ui');
+const brand = el('g', {}, UI); el('rect', { x: 60, y: 250, width: 280, height: 58, rx: 29, fill: C.ink }, brand); text(brand, 200, 280, 'STICK MAN · 07', 26, '#FFFFFF', { 'letter-spacing': 2 });
+const hook = el('g', {}, UI); el('rect', { x: 80, y: 340, width: 920, height: 220, rx: 40, fill: '#FFFFFF', filter: 'url(#sh)' }, hook); text(hook, 540, 410, 'QUIT AT −1°C', 82, C.ink); text(hook, 540, 500, 'AND YOU’LL NEVER SEE IT MELT', 44, C.blue);
+const dayG = el('g', {}, UI); el('rect', { x: 400, y: 340, width: 280, height: 100, rx: 28, fill: '#FFFFFF', stroke: C.ink, 'stroke-width': 6, filter: 'url(#sh)' }, dayG); const dayT = text(dayG, 540, 391, 'DAY 1', 58, C.ink);
+const tempG = el('g', {}, UI); el('rect', { x: 250, y: 860, width: 230, height: 100, rx: 28, fill: C.ink, filter: 'url(#sh)' }, tempG); const tempT = text(tempG, 365, 911, '−7°C', 58, '#FFFFFF');
+const nope = el('g', {}, UI); el('rect', { x: 350, y: 1250, width: 220, height: 64, rx: 32, fill: '#FFFFFF', stroke: C.ink, 'stroke-width': 4 }, nope); const nopeT = text(nope, 460, 1283, 'NO CHANGE', 28, C.ink, { 'letter-spacing': 1 });
+const msg = el('g', {}, UI); el('rect', { x: 90, y: 330, width: 900, height: 280, rx: 44, fill: C.navy, filter: 'url(#sh)' }, msg); text(msg, 540, 420, 'THE WORK WASN’T WASTED.', 54, '#FFFFFF'); text(msg, 540, 520, 'IT WAS STORED.', 86, C.lime);
+const fact = el('g', {}, UI); el('rect', { x: 150, y: 1520 - 110, width: 780, height: 56, rx: 28, fill: '#FFFFFF', opacity: .94 }, fact); text(fact, 540, 1438, 'ICE MELTS AT 0°C · IDEA: JAMES CLEAR, ATOMIC HABITS', 24, C.ink, { 'letter-spacing': 1 });
+
+// ================================================================= timeline (everything computed from t; cards via tweens)
+const DUR = 25, T0 = 2.2, DAY = 2.0, T_LEAVE = T0 + 6 * DAY, T_BACK = T_LEAVE + 1.4, T_TURN7 = T_BACK + .8, T_MELT = T_TURN7 + .55, T_MSG = 19.4, T_RW0 = 22.2, T_RW1 = 24.3;
+const tl = gsap.timeline({ paused: true }); tl.to({}, { duration: DUR }, 0);
+const S = { hook: 1, msg: 0 };
+tl.to(S, { hook: 0, duration: .35 }, T0 - .3); tl.to(S, { msg: 1, duration: .5, ease: 'back.out(1.6)' }, T_MSG); tl.to(S, { msg: 0, duration: .35 }, T_RW0 - .1); tl.to(S, { hook: 1, duration: .45 }, T_RW1 + .1);
+tl.set($('flash'), { opacity: .4 }, T_MELT); tl.to($('flash'), { opacity: 0, duration: .5 }, T_MELT + .03);
+for (let d = 0; d < 6; d++) { sfx('click', T0 + d * DAY + .75, .7); sfx('tick', T0 + d * DAY + .95, .4); }
+sfx('whoosh', T_LEAVE + .2, .3); sfx('click', T_TURN7 + .4, .9); sfx('hit', T_MELT, 1); sfx('shimmer', T_MELT + .1, .7); for (let k = 0; k < 6; k++) sfx('drip', T_MELT + .3 + k * .28, .5); sfx('pop', T_MELT + 1.3, .7); sfx('pop', T_MSG, .6); sfx('whoosh', T_RW0, .8); sfx('chime', T_RW1, .4);
+
+// temperature, dial, melt from t
+const turnAt = t => { if (t < T0) return 0; if (t >= T_RW0) return lerp(7, 0, sm((t - T_RW0) / (T_RW1 - T_RW0)));
+  let n = Math.min(5, Math.floor((t - T0) / DAY)); const u = (t - T0 - n * DAY - .5) / .4; let v = n + clamp(u);
+  if (t >= T_TURN7) v = 6 + sm((t - T_TURN7 - .25) / .35); return Math.min(7, v); };
+const meltAt = t => t < T_MELT ? 0 : t < T_RW0 ? sm((t - T_MELT) / 1.6) : 1 - sm((t - T_RW0) / (T_RW1 - T_RW0 - .3));
+const STARTX = 790;
+function manState(t) {
+  const p = { x: STARTX, y: GROUND, h: 430, face: -1, hip: [0, -.5], neck: [0, -.86], handB: [0, 0], handF: [0, 0], footL: [0, 0], footR: [0, 0] };
+  const e = { smile: .2, open: 0, brow: .1, happyEyes: 0, blink: 0, sweat: 0, look: -1, squash: 0 };
+  const stand = () => { p.footL = [p.x - 30, p.y]; p.footR = [p.x + 30, p.y]; const sx = p.x, sy = p.y - .82 * p.h; p.handB = [sx - .12 * p.h, p.y - .44 * p.h]; p.handF = [sx + .12 * p.h, p.y - .44 * p.h]; };
+  // breathing + blink (periods divide 25: 2.5 s and 5 s)
+  const br = Math.sin(t * Math.PI * .8) * .006; p.neck = [0, -.86 + br]; p.hip = [0, -.5 + br * .4];
+  const bph = (t % 5) / 5; e.blink = bph > .96 ? Math.sin((bph - .96) / .04 * Math.PI) : 0;
+  stand();
+  if (t >= T0 && t < T_LEAVE) {
+    const d = Math.floor((t - T0) / DAY), u = (t - T0 - d * DAY) / DAY;           // one day
+    // turn to the dial (face right), reach, twist, turn back to the ice and watch
+    const reach = sm(u / .22) * (1 - sm((u - .5) / .12)), watch = sm((u - .55) / .15);
+    p.face = reach > .5 ? 1 : -1; e.look = p.face;
+    if (reach > .01) { p.handF = [lerp(p.x + .12 * p.h, DX - 20 + Math.cos((-120 + 30 * clamp((u - .25) / .2)) * Math.PI / 180) * 24, reach), lerp(p.y - .44 * p.h, DY - 8, reach)]; }
+    const mood = [ .9, .55, .2, -.2, -.6, -.9 ][d];                                 // hope fades day by day
+    e.smile = lerp(.5, mood, watch); e.brow = watch * (d >= 4 ? -.8 : d >= 2 ? .7 : .3) + (1 - watch) * .2;
+    if (watch > .1) { p.neck = [-.04 * watch, -.86 + br]; p.headDx = -.03 * watch; e.look = -1; }
+    if (d >= 3 && watch > .5) { p.neck = [-.02, -.82]; p.handB = [p.x - .1 * p.h, p.y - .4 * p.h]; p.handF = [p.x + .08 * p.h, p.y - .4 * p.h]; }   // shoulders drop
+    if (d === 4 && watch > .5) { p.handB = [p.x - .22 * p.h, p.y - .5 * p.h]; p.handF = [p.x + .22 * p.h, p.y - .5 * p.h]; e.sweat = 1; e.brow = -1; }   // fists, frustration
+    if (d === 5 && watch > .4) { e.smile = -1; e.brow = .9; e.sweat = .7; }
+  } else if (t >= T_LEAVE && t < T_TURN7) {
+    // walks away to the right... stops... looks back... returns
+    const out = sm((t - T_LEAVE) / .9), back = sm((t - T_BACK) / .7), wx = lerp(STARTX, 1000, out) - (1000 - STARTX) * back;
+    const walking = (t < T_LEAVE + .9) || (t > T_BACK && t < T_BACK + .7), ph = t * Math.PI * 4;
+    p.x = wx; p.face = t < T_BACK ? 1 : -1; e.look = t > T_LEAVE + .9 ? -1 : 1;
+    p.footL = [p.x - 30 + (walking ? Math.sin(ph) * 40 : 0), p.y - (walking ? Math.max(0, Math.cos(ph)) * 18 : 0)]; p.footR = [p.x + 30 - (walking ? Math.sin(ph) * 40 : 0), p.y - (walking ? Math.max(0, -Math.cos(ph)) * 18 : 0)];
+    p.handB = [p.x - .12 * p.h - (walking ? Math.sin(ph) * 30 : 0), p.y - .44 * p.h]; p.handF = [p.x + .12 * p.h + (walking ? Math.sin(ph) * 30 : 0), p.y - .44 * p.h];
+    e.smile = t < T_LEAVE + .9 ? -.9 : -.2; e.brow = t < T_LEAVE + .9 ? .9 : .4;
+    if (t > T_LEAVE + .9 && t < T_BACK) { p.headDx = -.05; e.look = -1; e.brow = -.3; e.smile = 0; }      // stops, looks back: one more try
+  } else if (t >= T_TURN7 && t < T_RW0) {
+    const u = (t - T_TURN7) / .55; p.face = u < 1 ? 1 : -1;
+    if (u < 1) { const r = sm(u / .5); p.handF = [lerp(p.x + .12 * p.h, DX - 15, r), lerp(p.y - .44 * p.h, DY - 5, r)]; e.brow = -.5; e.smile = .1; }
+    const m = t - T_MELT;
+    if (m > 0) { e.look = -1; e.open = clamp(m / .2) * (1 - clamp((m - .9) / .3)); e.brow = .6; e.smile = m > 1 ? 1 : .2;     // shock -> joy
+      const j = (m - 1.1) / .7; if (j > 0 && j < 1) { const air = Math.sin(j * Math.PI) * .28 * p.h; p.y = GROUND - air; p.air = air; p.handB = [p.x - .22 * p.h, p.y - 1.0 * p.h]; p.handF = [p.x + .22 * p.h, p.y - 1.0 * p.h]; p.footL = [p.x - 40, p.y - 20]; p.footR = [p.x + 40, p.y - 20]; e.happyEyes = 1; }
+      if (j >= 1 && j < 1.3) e.squash = Math.sin((j - 1) / .3 * Math.PI) * .9;
+      if (j >= 1) { e.happyEyes = 1; e.smile = 1; p.handB = [p.x - .2 * p.h, p.y - .92 * p.h]; p.handF = [p.x + .2 * p.h, p.y - .92 * p.h]; }
+      if (j < 0) { p.footL = [p.x - 30, p.y]; p.footR = [p.x + 30, p.y]; } }
+  } else if (t >= T_RW0 && t < T_RW1) {
+    const u = sm((t - T_RW0) / (T_RW1 - T_RW0)); e.happyEyes = 1 - u; e.smile = lerp(1, .2, u); e.brow = lerp(.3, .1, u);
+    p.handB = [p.x - lerp(.2, .12, u) * p.h, p.y - lerp(.92, .44, u) * p.h]; p.handF = [p.x + lerp(.2, .12, u) * p.h, p.y - lerp(.92, .44, u) * p.h];
+  }
+  return [p, e];
+}
+
+// ================================================================= render
+function render(t) {
+  const turns = turnAt(t), temp = -7 + turns, melt = meltAt(t), warm = clamp(turns / 7);
+  // camera: gentle push-in during the days, a punch-in + shake on the melt, back out for the message
+  let s = 1 + .04 * clamp((t - T0) / (T_LEAVE - T0)), fx = 540, fy = 1000;
+  const pin = sm((t - T_MELT + .2) / .6) * (1 - sm((t - T_MSG + .3) / .8)); s += .22 * pin; fx = lerp(540, 470, pin); fy = lerp(1000, 1120, pin);
+  if (t >= T_RW0) { const u = sm((t - T_RW0) / (T_RW1 - T_RW0)); s = lerp(1.0, 1, u); }
+  const shk = t > T_MELT && t < T_MELT + .45 ? Math.sin((t - T_MELT) * 90) * 10 * (1 - (t - T_MELT) / .45) : 0;
+  CAM.setAttribute('transform', `translate(${(540 + shk).toFixed(1)} 1000) scale(${s.toFixed(4)}) translate(${(-fx).toFixed(1)} ${(-fy).toFixed(1)})`);
+  // room warms with the temperature (but the ice only reacts at 0)
+  wallW.setAttribute('opacity', (warm * .85).toFixed(3)); beam.setAttribute('opacity', (warm * .9).toFixed(3)); sun.setAttribute('opacity', (.3 + .7 * warm).toFixed(3)); frost.setAttribute('opacity', (1 - warm).toFixed(3));
+  // thermometer mercury: -7 -> 0 maps 940 -> 940-7*52
+  const top = 940 - turns * 52; merc.setAttribute('y', top.toFixed(1)); merc.setAttribute('height', (1020 - top).toFixed(1));
+  knob.setAttribute('transform', `rotate(${(-150 + turns * 300 / 7 + 90).toFixed(1)})`);
+  // the ice cube: an iso cube that slumps into a puddle
+  const S0 = 150, hh = S0 * (1 - .92 * melt), w = S0 * (1 + .25 * melt), cx = 460, by = 1190, d = 44 * (1 + .2 * melt);
+  iFront.setAttribute('points', `${cx - w / 2},${by - hh} ${cx + w / 2},${by - hh} ${cx + w / 2},${by} ${cx - w / 2},${by}`);
+  iSide.setAttribute('points', `${cx + w / 2},${by - hh} ${cx + w / 2 + d},${by - hh - d * .6} ${cx + w / 2 + d},${by - d * .6} ${cx + w / 2},${by}`);
+  iTop.setAttribute('points', `${cx - w / 2},${by - hh} ${cx - w / 2 + d},${by - hh - d * .6} ${cx + w / 2 + d},${by - hh - d * .6} ${cx + w / 2},${by - hh}`);
+  iShine.setAttribute('d', `M${cx - w / 2 + 16} ${by - hh + 18} L${cx - w / 2 + 16} ${by - hh + Math.max(20, hh * .55)}`); ice.setAttribute('opacity', (1 - .85 * clamp((melt - .85) / .15)).toFixed(3));
+  puddle.setAttribute('rx', (40 + 210 * melt).toFixed(1)); puddle.setAttribute('ry', (6 + 22 * melt).toFixed(1)); puddle.setAttribute('opacity', clamp(melt * 3).toFixed(3));
+  iceGlow.setAttribute('opacity', (sm((t - T_MELT) / .3) * (1 - sm((t - T_MSG) / .8)) * (t < T_RW0 ? 1 : 0)).toFixed(3));
+  drips.forEach((dp, k) => { const ph = ((t - T_MELT) / .55 + k / 6) % 1, on = t > T_MELT && t < T_RW0 && melt < .95; const x = cx - w / 2 + (k + .5) * w / 6, y = by - hh * .3 + ph * 60;
+    dp.setAttribute('d', `M${x.toFixed(1)} ${(y - 10).toFixed(1)} Q${(x + 7).toFixed(1)} ${(y + 4).toFixed(1)} ${x.toFixed(1)} ${(y + 8).toFixed(1)} Q${(x - 7).toFixed(1)} ${(y + 4).toFixed(1)} ${x.toFixed(1)} ${(y - 10).toFixed(1)} Z`); dp.setAttribute('opacity', on ? (1 - ph).toFixed(3) : 0); });
+  sparks.forEach((sp, k) => { const m = t - T_MELT, a = k / 10 * Math.PI * 2, r = 60 + m * 260, on = m > 0 && m < .9; const x = cx + Math.cos(a) * r, y = by - 90 + Math.sin(a) * r * .6, z = 14 * (1 - m / .9);
+    sp.setAttribute('d', `M${x} ${y - z} L${x + z * .3} ${y - z * .3} L${x + z} ${y} L${x + z * .3} ${y + z * .3} L${x} ${y + z} L${x - z * .3} ${y + z * .3} L${x - z} ${y} L${x - z * .3} ${y - z * .3} Z`); sp.setAttribute('opacity', on ? 1 : 0); });
+  // the man
+  const [p, e] = manState(t); man.set(p, e);
+  // UI
+  hook.setAttribute('opacity', S.hook.toFixed(3));
+  const live = (1 - S.hook) * (1 - S.msg); dayG.setAttribute('opacity', live.toFixed(3)); tempG.setAttribute('opacity', (1 - S.hook * .0).toFixed(3));
+  const day = t < T0 ? 1 : t < T_TURN7 ? Math.min(6, Math.floor((t - T0) / DAY) + 1) : 7; dayT.textContent = 'DAY ' + (t >= T_RW0 ? 1 : day);
+  tempT.textContent = (Math.round(temp) < 0 ? '−' : '') + Math.abs(Math.round(temp)) + '°C'; tempG.querySelector('rect').setAttribute('fill', Math.round(temp) >= 0 ? C.red : C.ink);
+  const nv = t > T0 + .9 && t < T_TURN7 ? 1 : 0; nope.setAttribute('opacity', (nv * live).toFixed(3));
+  msg.setAttribute('opacity', Math.min(1, S.msg * 1.4).toFixed(3)); msg.setAttribute('transform', `translate(540 470) scale(${(.6 + .4 * S.msg).toFixed(3)}) translate(-540 -470)`); fact.setAttribute('opacity', S.msg.toFixed(3));
+}
+const seekTo = t => { tl.seek(Math.max(0, Math.min(DUR, t)), false); render(t); };
+tl.seek(DUR, false); tl.seek(0, false); seekTo(0);
+window.seek = seekTo; window.DURATION = DUR; window.SFX = SFX.sort((a, b) => a.t - b.t); window.CONFIG = CFG; window.READY = true;
+const q = new URLSearchParams(location.search);
+if (q.has('guides')) { const st = $('stage'); [['0', '0', '1080px', '230px'], ['0', '1520px', '1080px', '400px'], ['940px', '0', '140px', '1920px']].forEach(([l, tp, w, h]) => { const d = document.createElement('div'); d.className = 'guide'; Object.assign(d.style, { left: l, top: tp, width: w, height: h }); st.appendChild(d); }); }
+if (q.has('t')) window.seek(parseFloat(q.get('t')));
+})();
+</script>
+</body>
+</html>

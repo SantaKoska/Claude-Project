@@ -217,3 +217,38 @@ Cover frame: "×37.8" vs "×0.03" (about 0:14).
 - YouTube Shorts: Audience "No, not made for kids" (these are for adults/teens); Category "People & Blogs" or "Education"; add all Stick Man Shorts to a playlist "STICK MAN"; set each Short's **Related video** to the next episode.
 - Instagram: share as a Reel, turn on "Also share to Facebook", pick the cover frame noted above, and add the Reel to the profile grid; no music needed (the video has its own soundtrack), but keep "Original audio" so it can be reused (more reach).
 - No calls to action in captions (our rule); the loop and the numbers do the work.
+
+---
+
+## #07 · The Ice Cube   (out/stick_man_07_ice_cube.mp4)  ← new rig v2 (IK limbs, eyebrows, blinks, squash & stretch, camera shake)
+
+YouTube TITLE
+```
+Quit at -1°C and you'll never see the ice melt #Shorts
+```
+YouTube DESCRIPTION
+```
+He warmed the room one degree a day: −7, −6, −5 … −1°C. The ice didn't change at all. 🧊
+He almost quit. One more degree: 0°C. It melted.
+The work wasn't wasted. It was stored.
+
+Ice melts at 0°C. Idea: James Clear, Atomic Habits (the ice cube story).
+Stick Man #07
+
+#StickMan #NeverGiveUp #Motivation
+```
+YouTube TAGS
+```
+stick man, ice cube, atomic habits, plateau of latent potential, never give up, patience, consistency, motivation, success, animation, no words
+```
+Instagram CAPTION
+```
+Quit at −1°C and you'll never see the ice melt. 🧊
+6 days. 6 degrees. No change. Then 1 more degree.
+
+The work wasn't wasted. It was stored.
+Stick Man · 07
+
+#StickMan #NeverGiveUp #Motivation #Patience #Consistency
+```
+Cover frame: day 6 at "−1°C · NO CHANGE" (about 0:13) or the melt with sparkles (about 0:17).
