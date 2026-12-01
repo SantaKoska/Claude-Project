@@ -146,9 +146,72 @@ def rise_music(dur, cfg):
     return m * fade
 
 
+def comic_music(dur, cfg):
+    """Cartoon score (silent comedy): sections [[t0, t1, mode], ...]; modes:
+    bouncy (marimba + pizzicato + claps), drag (slow tuba + lazy clock, the endless meeting),
+    chase (fast marimba gallop), dream (music box), none."""
+    N = int(dur * SR); dry = np.zeros((2, N))
+    def marimba(f, d=.6):
+        t = tt(d); return (np.sin(2*np.pi*f*t)*np.exp(-t*7) + .35*np.sin(2*np.pi*4*f*t)*np.exp(-t*28) + .15*np.sin(2*np.pi*10*f*t)*np.exp(-t*60)) * np.minimum(t/.002, 1)
+    def pizz(f):
+        t = tt(.5); return (np.sin(2*np.pi*f*t) + .5*np.sin(4*np.pi*f*t)*np.exp(-t*10)) * np.exp(-t*8) * np.minimum(t/.004, 1)
+    def tuba(f, d):
+        t = tt(d + .2); v = 1 + .006*np.sin(2*np.pi*5*t); ph = np.cumsum(f*v)/SR
+        env = np.minimum(t/.06, 1) * np.where(t > d, np.exp(-(t-d)/.08), 1)
+        return (np.sin(2*np.pi*ph) + .55*np.sin(4*np.pi*ph) + .3*np.sin(6*np.pi*ph) + .12*np.sin(8*np.pi*ph)) * env
+    def box(f):
+        t = tt(1.4); return (np.sin(2*np.pi*f*t) + .3*np.sin(2*np.pi*3.01*f*t)*np.exp(-t*6)) * np.exp(-t*2.5) * np.minimum(t/.003, 1)
+    def clap():
+        t = tt(.18); n = rng.standard_normal(len(t)); n = n - onepole_lp(n, 900); return onepole_lp(n, 5000) * np.exp(-t*30)
+    def kick():
+        t = tt(.25); return np.sin(2*np.pi*np.cumsum(50+120*np.exp(-t*30))/SR) * np.exp(-t*14)
+    def put(sig, t0, t1, pan, g):
+        if t0 >= t1 - .01: return
+        n = min(len(sig), int((t1 + .12 - t0) * SR))
+        s = sig[:n].copy(); r = int(.03*SR)
+        if n > r and t0 + len(sig)/SR > t1 + .12: s[-r:] *= np.linspace(1, 0, r)
+        add(dry, s, t0, pan, g)
+    PROG = {"bouncy": ["C", "Am", "F", "G"], "chase": ["Am", "F", "G", "E"], "dream": ["F", "C", "Dm", "C"]}
+    for t0, t1, mode in cfg.get("sections", []):
+        if mode == "bouncy" or mode == "chase":
+            bpm = 118 if mode == "bouncy" else 168; beat = 60/bpm; prog = PROG[mode]
+            pat = [0, None, 1, 2, None, 2, 1, 3] if mode == "bouncy" else [0, 2, 1, 2, 0, 2, 1, 3]
+            k = 0; tk = t0
+            while tk < t1 - 1e-6:
+                bar = int((tk - t0) / (4*beat)); root, tri = chord(prog[bar % 4]); tones = [*tri, tri[0]+12]
+                step = beat/2 if mode == "bouncy" else beat/4
+                d = pat[k % 8]
+                if d is not None: put(marimba(midi(72 + tones[d])), tk, t1, .25 if k % 2 else -.25, .05)
+                if k % (2 if mode == "bouncy" else 4) == 0:
+                    q = int(round((tk - t0)/beat)); bn = 36 + root if 36 + root <= 43 else 24 + root
+                    put(pizz(midi(bn + (7 if q % 2 else 0))), tk, t1, 0, .16)
+                    if q % 2 == 1: put(clap(), tk, t1, .1, .07)
+                    if q % 2 == 0: put(kick(), tk, t1, 0, .10)
+                k += 1; tk = t0 + k*step
+        elif mode == "drag":
+            beat = 60/62; notes = [43, 42, 41, 40, 39, 38]; k = 0; tk = t0
+            while tk < t1 - 1e-6:
+                put(tuba(midi(notes[k % len(notes)]), beat*.9), tk, t1, -.1, .042)
+                put(marimba(midi(84), .25), tk, t1, .5, .012); put(marimba(midi(79), .25), tk + beat/2, t1, -.5, .010)
+                k += 1; tk = t0 + k*beat
+        elif mode == "dream":
+            beat = 60/80; k = 0; tk = t0
+            while tk < t1 - 1e-6:
+                root, tri = chord(PROG["dream"][int((tk-t0)/(4*beat)) % 4]); tones = [*tri, tri[0]+12]
+                put(box(midi(84 + tones[[0, 1, 2, 3, 2, 1][k % 6]])), tk, t1, .3 if k % 2 else -.3, .035)
+                k += 1; tk = t0 + k*beat/2
+    for c in range(2):
+        ir_t = tt(.9); ir = rng.standard_normal(len(ir_t)) * np.exp(-ir_t/.3); ir[:int(.01*SR)] = 0; ir /= np.sqrt((ir**2).sum())
+        L = 1 << int(np.ceil(np.log2(N + len(ir))))
+        dry[c] = dry[c] + .25 * np.fft.irfft(np.fft.rfft(dry[c], L) * np.fft.rfft(ir, L), L)[:N]
+    fade = np.ones(N); fo = int(cfg.get("fadeOut", .3) * SR); fade[-fo:] = np.linspace(1, 0, fo)
+    return dry * fade
+
+
 def music(dur, cfg):
     if cfg.get("style") == "dark": return dark_music(dur, cfg)
     if cfg.get("style") == "rise": return rise_music(dur, cfg)
+    if cfg.get("style") == "comic": return comic_music(dur, cfg)
     bpm = cfg.get("bpm", 96); beat = 60 / bpm; bar = beat * 4
     chords = cfg.get("chords", ["D", "A", "Bm", "G"])
     N = int(dur * SR); dry = np.zeros((2, N)); drums = np.zeros((2, N))
@@ -321,12 +384,38 @@ def sfx_sig(kind, size=0.0):
     if kind == "drip":                     # a single drop in a dark room
         t = tt(0.35); f = 900 + 1400 * np.exp(-t * 40)
         return np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t * 18) * .8, 0.3
+    if kind == "scratch":                  # record scratch: noise through a fast resonant up-down sweep
+        d = .38; t = tt(d); u = t / d
+        cut = 600 + 5200 * np.abs(np.sin(np.pi * u * 2.2)) ** 1.5
+        n = onepole_lp(onepole_lp(rng.standard_normal(len(t)), cut), cut) * 2.4
+        tone = np.sin(2 * np.pi * np.cumsum(300 + 900 * np.abs(np.sin(np.pi * u * 2.2))) / SR) * .35
+        return (n + tone) * np.sin(np.pi * u) ** .5 * np.exp(-u * 1.5), 0
+    if kind == "boing":                    # cartoon spring
+        t = tt(.55); f = 190 * (1 + .45 * np.sin(2 * np.pi * 11 * t) * np.exp(-t * 5)) * (1 + .6 * np.exp(-t * 14))
+        return (np.sin(2 * np.pi * np.cumsum(f) / SR) + .25 * np.sin(4 * np.pi * np.cumsum(f) / SR)) * np.exp(-t * 5.5) * np.minimum(t / .004, 1), 0
+    if kind == "alarm":                    # bedside alarm: four bright double beeps
+        t = tt(1.2); g = ((t % .3) < .07) | (((t % .3) > .1) & ((t % .3) < .17))
+        sq = np.sign(np.sin(2 * np.pi * 2100 * t)) * .35 + np.sin(2 * np.pi * 2100 * t) * .4
+        return onepole_lp(sq * g, 6000) * 1.2, .35
+    if kind == "zip":                      # fast cartoon zip-away
+        d = .3; t = tt(d); u = t / d; cut = 1500 + 7000 * u
+        n = onepole_lp(rng.standard_normal(len(t)), cut)
+        tone = np.sin(2 * np.pi * np.cumsum(500 + 2500 * u ** 2) / SR) * .4
+        return (n * 1.8 + tone) * np.sin(np.pi * u) ** 1.5, "sweep"
+    if kind == "ghost":                    # soul leaving the body: a wobbly falling "wooo"
+        t = tt(1.1); f = 700 * np.exp(-t * .9) * (1 + .04 * np.sin(2 * np.pi * 6 * t))
+        sig = np.sin(2 * np.pi * np.cumsum(f) / SR) + .3 * np.sin(4 * np.pi * np.cumsum(f) / SR)
+        return sig * np.minimum(t / .15, 1) * np.exp(-np.maximum(t - .6, 0) * 6) * .7, -.2
+    if kind == "gulp":                     # nervous swallow
+        t = tt(.22); f = 420 - 260 * t / .22
+        return np.sin(2 * np.pi * np.cumsum(f) / SR) * np.sin(np.pi * t / .22) ** 2 * .9, 0
     raise ValueError(kind)
 
 
 SFX_GAIN = {"domino": .12, "boom": .30, "whoosh": .10, "pop": .13, "tick": .05, "thud": .16, "chime": .10, "shimmer": .07, "fire": .09,
             "ping": .10, "door": .10, "shutter": .13, "hit": .22, "coin": .12, "wave": .08, "siren": .07, "type": .06,
-            "hiss": .10, "click": .09, "hum": .06, "creak": .10, "heartbeat": .20, "riser": .10, "sting": .20, "drip": .08}
+            "hiss": .10, "click": .09, "hum": .06, "creak": .10, "heartbeat": .20, "riser": .10, "sting": .20, "drip": .08,
+            "scratch": .14, "boing": .11, "alarm": .06, "zip": .11, "ghost": .09, "gulp": .12}
 
 
 def loudness(path):

@@ -1,0 +1,442 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Stick Man 08</title>
+<meta name="viewport" content="width=1080, initial-scale=1">
+<!-- STICK MAN #08 "QUICK MEETING?" (new format, 2 Dec 2026: character comedy, comic bubbles, no voice).
+     4:55 PM, bag packed. The boss leans in: "QUICK MEETING?" -> "JUST 5 MIN" -> the clock spins, the sky goes dark, slide 87,
+     the coffee runs out, "ONE MORE THING..." -> a colleague: "ONE QUESTION!" -> Stick's soul leaves his body -> "OK, THANKS!" -> he
+     blasts out the door, falls into bed, alarm, the next day flies by... 4:55 PM, bag packed, the boss leans in. Seamless loop.
+     Rules: growth/stickman_reset_plan.md (frame 0 mid-action, <= 4 words per bubble, one bubble at a time).
+     Build: node tools/render.js silent08.html 30 3 && python3 tools/audio.py silent08 -->
+<script id="config" type="application/json">
+{
+ "title": "Stick Man 08: quick meeting",
+ "silent": true,
+ "music": { "style": "comic", "level": 1.0, "fadeOut": 0.25,
+   "sections": [[0, 3.8, "bouncy"], [3.8, 9.55, "drag"], [10.45, 11.7, "dream"], [11.7, 12.6, "chase"], [12.9, 14.15, "dream"], [14.8, 21, "bouncy"]] },
+ "palette": { "lime": "#9BE22B", "ink": "#15171C", "navy": "#141A3C", "gold": "#F2B705", "red": "#E5484D", "blue": "#2B6BE0", "green": "#2FA36B" }
+}
+</script>
+<style>
+  @font-face { font-family: 'Baloo'; src: url(fonts/baloo-chettan-2-latin-800-normal.woff2) format('woff2'); font-weight: 800; }
+  html, body { margin: 0; background: #E4ECF2; }
+  #stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #E4ECF2; }
+  svg text { font-family: Inter, sans-serif; font-weight: 900; }
+  .guide { position: absolute; background: rgba(255,0,80,.25); pointer-events: none; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <svg id="svg" width="1080" height="1920" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="wallDesk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EAF1F6"/><stop offset="1" stop-color="#C9D6E2"/></linearGradient>
+      <linearGradient id="wallMeet" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F1E9DD"/><stop offset="1" stop-color="#D9CBB6"/></linearGradient>
+      <linearGradient id="wallBed" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E9E2F2"/><stop offset="1" stop-color="#C9BEDB"/></linearGradient>
+      <linearGradient id="deskTop" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E9C79B"/><stop offset="1" stop-color="#D4A974"/></linearGradient>
+      <linearGradient id="deskFront" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F4F1EC"/><stop offset="1" stop-color="#D8D2C8"/></linearGradient>
+      <linearGradient id="tableTop" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5B4636"/><stop offset="1" stop-color="#3F2F24"/></linearGradient>
+      <linearGradient id="screenG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#EEF3FA"/></linearGradient>
+      <linearGradient id="monG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2A3550"/><stop offset="1" stop-color="#1A2236"/></linearGradient>
+      <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".35"/><stop offset=".5" stop-color="#FFFFFF" stop-opacity="0"/><stop offset="1" stop-color="#FFFFFF" stop-opacity=".12"/></linearGradient>
+      <radialGradient id="shadowE"><stop offset="0" stop-color="#000" stop-opacity=".28"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+      <radialGradient id="lampG"><stop offset="0" stop-color="#FFE3A3" stop-opacity=".85"/><stop offset="1" stop-color="#FFE3A3" stop-opacity="0"/></radialGradient>
+      <radialGradient id="vig" cx=".5" cy=".5" r=".75"><stop offset=".6" stop-color="#1A2030" stop-opacity="0"/><stop offset="1" stop-color="#1A2030" stop-opacity=".25"/></radialGradient>
+      <filter id="sh" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#15171C" flood-opacity=".22"/></filter>
+      <filter id="glowG" x="-40%" y="-40%" width="180%" height="180%"><feDropShadow dx="0" dy="0" stdDeviation="10" flood-color="#5AA9FF" flood-opacity=".9"/></filter>
+      <filter id="shS" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#15171C" flood-opacity=".25"/></filter>
+    </defs>
+    <g id="cam"></g>
+    <rect width="1080" height="1920" fill="url(#vig)" pointer-events="none"/>
+    <g id="ui"></g>
+    <rect id="flash" width="1080" height="1920" fill="#fff" opacity="0"/>
+  </svg>
+</div>
+<script src="vendor/gsap.min.js"></script>
+<script>
+(async function () {
+const CFG = JSON.parse(document.getElementById('config').textContent), C = CFG.palette;
+const NS = 'http://www.w3.org/2000/svg', SFX = [], $ = id => document.getElementById(id);
+const sfx = (type, t, gain = 1, extra = {}) => SFX.push(Object.assign({ type, t: +Math.max(0, t).toFixed(3), gain }, extra));
+await document.fonts.load('800 80px Baloo', 'QUICK MEETING? JUST 5 MIN ONE MORE THING... QUESTION! OK, THANKS!'); await document.fonts.load('900 80px Inter', 'STICK MAN 0123456789');
+function el(tag, attrs = {}, parent) { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; }
+function text(parent, x, y, str, size, fill, extra = {}) { const t = el('text', Object.assign({ x, y, 'font-size': size, fill, 'text-anchor': 'middle', 'dominant-baseline': 'central' }, extra), parent); t.textContent = str; return t; }
+const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), lerp = (a, b, u) => a + (b - a) * u, sm = u => { u = clamp(u); return u * u * (3 - 2 * u); };
+const easeBack = u => { u = clamp(u); const c = 1.9; return 1 + (c + 1) * Math.pow(u - 1, 3) + c * Math.pow(u - 1, 2); };
+const win = (t, a, b) => t >= a && t < b;
+const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)), rgb = a => '#' + a.map(v => Math.round(v).toString(16).padStart(2, '0')).join('');
+const mixC = (a, b, u) => { const A = hex(a), B = hex(b); return rgb(A.map((v, i) => lerp(v, B[i], clamp(u)))); };
+const ramp = (stops, x) => { if (x <= stops[0][0]) return stops[0][1]; for (let i = 1; i < stops.length; i++) if (x <= stops[i][0]) return mixC(stops[i - 1][1], stops[i][1], (x - stops[i - 1][0]) / (stops[i][0] - stops[i - 1][0])); return stops[stops.length - 1][1]; };
+
+// ================================================================= RIG v2.1 (from #07): IK limbs, curved strokes, expressive face + character extras
+function ik(ax, ay, tx, ty, l1, l2, bend) { let dx = tx - ax, dy = ty - ay, d = Math.hypot(dx, dy); const m = l1 + l2 - .5; if (d > m) { dx *= m / d; dy *= m / d; d = m; }
+  const a = Math.atan2(dy, dx), c = clamp((l1 * l1 + d * d - l2 * l2) / (2 * l1 * d), -1, 1), b = Math.acos(c) * bend;
+  return [ax + Math.cos(a + b) * l1, ay + Math.sin(a + b) * l1, ax + dx, ay + dy]; }
+function rig(parent, o = {}) {
+  const g = el('g', {}, parent), ink = o.color || C.ink, sw = o.sw || 15, L = {};
+  if (!o.noShadow) L.shadow = el('ellipse', { fill: 'url(#shadowE)' }, g);
+  ['legL', 'legR', 'armB', 'torso', 'armF'].forEach(k => L[k] = el('path', { fill: 'none', stroke: ink, 'stroke-width': sw, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, g));
+  L.tie = el('path', { fill: o.tie || C.blue }, g);
+  L.headG = el('g', {}, g);
+  if (o.tuft) L.tuft = el('path', { fill: 'none', stroke: ink, 'stroke-width': sw * .55, 'stroke-linecap': 'round' }, L.headG);
+  L.head = el('ellipse', { fill: o.headFill || '#FFFFFF', stroke: ink, 'stroke-width': sw * .85 }, L.headG);
+  if (o.boss) L.hair = el('path', { fill: 'none', stroke: ink, 'stroke-width': sw * .45, 'stroke-linecap': 'round' }, L.headG);
+  L.eyeL = el('ellipse', { fill: ink }, L.headG); L.eyeR = el('ellipse', { fill: ink }, L.headG);
+  L.lidL = el('path', { fill: 'none', stroke: ink, 'stroke-width': 5, 'stroke-linecap': 'round' }, L.headG); L.lidR = el('path', { fill: 'none', stroke: ink, 'stroke-width': 5, 'stroke-linecap': 'round' }, L.headG);
+  L.browL = el('path', { fill: 'none', stroke: ink, 'stroke-width': o.boss ? 10 : 6, 'stroke-linecap': 'round' }, L.headG); L.browR = el('path', { fill: 'none', stroke: ink, 'stroke-width': o.boss ? 10 : 6, 'stroke-linecap': 'round' }, L.headG);
+  if (o.glasses) { L.glL = el('circle', { fill: 'none', stroke: ink, 'stroke-width': 5 }, L.headG); L.glR = el('circle', { fill: 'none', stroke: ink, 'stroke-width': 5 }, L.headG); L.glB = el('path', { fill: 'none', stroke: ink, 'stroke-width': 5 }, L.headG); }
+  L.mouth = el('path', { fill: 'none', stroke: ink, 'stroke-width': 5.5, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, L.headG);
+  if (o.boss) L.must = el('path', { fill: ink }, L.headG);
+  L.sweat = el('path', { fill: '#7FC8F2', stroke: '#3A8FC4', 'stroke-width': 3 }, L.headG);
+  const R = { g, L, head: [0, 0, 1] };
+  // e = { smile -1..1, open 0..1, brow -1 (angry) .. 1 (worried), happyEyes 0..1, blink 0..1, sweat 0..1, look -1..1, squash 0..1, eyeBig 0..1 }
+  R.set = (p, e) => { const h = p.h, f = p.face || 1, sq = e.squash || 0;
+    g.setAttribute('transform', `translate(${p.x.toFixed(1)} ${p.y.toFixed(1)}) scale(${(1 + sq * .14).toFixed(3)} ${(1 - sq * .18).toFixed(3)}) translate(${(-p.x).toFixed(1)} ${(-p.y).toFixed(1)})`);
+    const hip = [p.x + p.hip[0] * h, p.y + p.hip[1] * h], neck = [p.x + p.neck[0] * h, p.y + p.neck[1] * h];
+    const cur = (a, m, b) => `M${a[0].toFixed(1)} ${a[1].toFixed(1)} Q${m[0].toFixed(1)} ${m[1].toFixed(1)} ${b[0].toFixed(1)} ${b[1].toFixed(1)}`;
+    const leg = (foot, bend) => { const [kx, ky, fx, fy] = ik(hip[0], hip[1], foot[0], foot[1], .25 * h, .25 * h, bend); return cur(hip, [kx * 2 - (hip[0] + fx) / 2, ky * 2 - (hip[1] + fy) / 2].map((v, i) => v * .5 + [kx, ky][i] * .5), [fx, fy]); };
+    L.legL.setAttribute('d', leg(p.footL, -f)); L.legR.setAttribute('d', leg(p.footR, -f));
+    const sh = [neck[0], neck[1] + .05 * h];
+    const arm = (hand, bend) => { const [ex, ey, hx, hy] = ik(sh[0], sh[1], hand[0], hand[1], .2 * h, .2 * h, bend); return cur(sh, [ex * 2 - (sh[0] + hx) / 2, ey * 2 - (sh[1] + hy) / 2].map((v, i) => v * .5 + [ex, ey][i] * .5), [hx, hy]); };
+    L.armB.setAttribute('d', arm(p.handB, p.bendB ?? f)); L.armF.setAttribute('d', arm(p.handF, p.bendF ?? f));
+    L.torso.setAttribute('d', cur(hip, [(hip[0] + neck[0]) / 2 + f * .02 * h, (hip[1] + neck[1]) / 2], neck));
+    L.tie.setAttribute('d', `M${neck[0] - 7} ${neck[1] + 8} L${neck[0] + 7} ${neck[1] + 8} L${neck[0] + 6} ${neck[1] + .2 * h} L${neck[0]} ${neck[1] + .23 * h} L${neck[0] - 6} ${neck[1] + .2 * h} Z`);
+    if (L.shadow) { L.shadow.setAttribute('cx', p.x.toFixed(1)); L.shadow.setAttribute('cy', (p.y + 6).toFixed(1)); L.shadow.setAttribute('rx', (.16 * h * (1 - clamp((p.air || 0) / (.3 * h)) * .5)).toFixed(1)); L.shadow.setAttribute('ry', (.03 * h).toFixed(1)); }
+    // head + face
+    const r = .12 * h, hx = neck[0] + (p.headDx || 0) * h, hy = neck[1] - r * 1.08 + (p.headDy || 0) * h; R.head = [hx, hy, r];
+    L.head.setAttribute('cx', hx.toFixed(1)); L.head.setAttribute('cy', hy.toFixed(1)); L.head.setAttribute('rx', (r * (1 + sq * .1)).toFixed(1)); L.head.setAttribute('ry', (r * (1 - sq * .08)).toFixed(1));
+    if (L.tuft) { const tx = hx + f * r * .1, ty = hy - r * .95; L.tuft.setAttribute('d', `M${tx - 10} ${ty + 4} Q${tx - 18} ${ty - 22} ${tx - 30} ${ty - 30} M${tx} ${ty} Q${tx + 2} ${ty - 30} ${tx - 6} ${ty - 44} M${tx + 10} ${ty + 4} Q${tx + 22} ${ty - 20} ${tx + 34} ${ty - 24}`); }
+    if (L.hair) L.hair.setAttribute('d', `M${hx - r * .7} ${hy - r * .55} Q${hx} ${hy - r * 1.05} ${hx + r * .75} ${hy - r * .5} M${hx - r * .6} ${hy - r * .72} Q${hx + r * .1} ${hy - r * 1.12} ${hx + r * .7} ${hy - r * .68}`);
+    const big = 1 + (e.eyeBig || 0) * .7;
+    const lk = (e.look ?? f) * r * .22, ey = hy - r * .1, sep = r * .34, bl = clamp(e.blink || 0), he = clamp(e.happyEyes || 0);
+    [[L.eyeL, L.lidL, -1], [L.eyeR, L.lidR, 1]].forEach(([eye, lid, s]) => { const cx = hx + lk + s * sep;
+      eye.setAttribute('cx', cx.toFixed(1)); eye.setAttribute('cy', ey.toFixed(1)); eye.setAttribute('rx', (r * .1 * big).toFixed(1)); eye.setAttribute('ry', (r * .14 * big * (1 - bl) * (1 - he) + .01).toFixed(2));
+      lid.setAttribute('d', he > .01 ? `M${(cx - r * .14).toFixed(1)} ${(ey + r * .04).toFixed(1)} Q${cx.toFixed(1)} ${(ey - r * .16 * he).toFixed(1)} ${(cx + r * .14).toFixed(1)} ${(ey + r * .04).toFixed(1)}` : (bl > .3 && bl < .97 ? `M${(cx - r * .13).toFixed(1)} ${(ey - r * .14 * (1 - bl) * 0 - r * .02).toFixed(1)} L${(cx + r * .13).toFixed(1)} ${(ey - r * .02).toFixed(1)}` : ''));
+      const b = e.brow || 0, by = ey - r * .34 * (1 + (e.eyeBig || 0) * .3), inner = by - b * r * .12, outer = by + b * r * .06;
+      const bx0 = cx - s * r * .16, bx1 = cx + s * r * .16;
+      (s < 0 ? L.browL : L.browR).setAttribute('d', `M${(s < 0 ? bx0 : bx1).toFixed(1)} ${outer.toFixed(1)} L${(s < 0 ? bx1 : bx0).toFixed(1)} ${inner.toFixed(1)}`);
+      if (L.glL) (s < 0 ? L.glL : L.glR).setAttribute('cx', cx.toFixed(1)), (s < 0 ? L.glL : L.glR).setAttribute('cy', ey.toFixed(1)), (s < 0 ? L.glL : L.glR).setAttribute('r', (r * .25).toFixed(1)); });
+    if (L.glB) L.glB.setAttribute('d', `M${(hx + lk - sep + r * .25).toFixed(1)} ${ey.toFixed(1)} L${(hx + lk + sep - r * .25).toFixed(1)} ${ey.toFixed(1)}`);
+    const mx = hx + lk, my = hy + r * .45, w = r * .34, smv = (e.smile || 0) * r * .26, op = clamp(e.open || 0) * r * .3;
+    L.mouth.setAttribute('d', op > .5 ? `M${(mx - w * .5).toFixed(1)} ${my.toFixed(1)} Q${mx.toFixed(1)} ${(my - op * .6).toFixed(1)} ${(mx + w * .5).toFixed(1)} ${my.toFixed(1)} Q${mx.toFixed(1)} ${(my + op * 1.2).toFixed(1)} ${(mx - w * .5).toFixed(1)} ${my.toFixed(1)} Z` : `M${(mx - w).toFixed(1)} ${(my - smv * .4).toFixed(1)} Q${mx.toFixed(1)} ${(my + smv).toFixed(1)} ${(mx + w).toFixed(1)} ${(my - smv * .4).toFixed(1)}`);
+    L.mouth.setAttribute('fill', op > .5 ? '#3A1F24' : 'none');
+    if (L.must) { const my2 = my - r * .17, mw = r * .42; L.must.setAttribute('d', `M${mx} ${my2 - 6} Q${mx - mw * .6} ${my2 - 12} ${mx - mw} ${my2 + 8} Q${mx - mw * .5} ${my2 + 2} ${mx} ${my2 + 4} Q${mx + mw * .5} ${my2 + 2} ${mx + mw} ${my2 + 8} Q${mx + mw * .6} ${my2 - 12} ${mx} ${my2 - 6} Z`); }
+    const sw2 = clamp(e.sweat || 0); L.sweat.setAttribute('opacity', sw2.toFixed(2)); const sx = hx + r * 1.0 * f, sy = hy - r * .5 + sw2 * 10;
+    L.sweat.setAttribute('d', `M${sx.toFixed(1)} ${(sy - 12).toFixed(1)} Q${(sx + 8).toFixed(1)} ${(sy + 2).toFixed(1)} ${sx.toFixed(1)} ${(sy + 6).toFixed(1)} Q${(sx - 8).toFixed(1)} ${(sy + 2).toFixed(1)} ${sx.toFixed(1)} ${(sy - 12).toFixed(1)} Z`);
+  };
+  return R;
+}
+const pose = (x, y, h, face) => ({ x, y, h, face, hip: [0, -.5], neck: [0, -.86], handB: [x - .12 * h, y - .44 * h], handF: [x + .12 * h, y - .44 * h], footL: [x - 30, y], footR: [x + 30, y] });
+const seat = p => { p.hip = [0, -.38]; p.neck = [0, -.82]; p.footL = [p.x + p.face * .22 * p.h - 20, p.y]; p.footR = [p.x + p.face * .22 * p.h + 20, p.y]; return p; };
+const face0 = () => ({ smile: .3, open: 0, brow: .1, happyEyes: 0, blink: 0, sweat: 0, look: null, squash: 0, eyeBig: 0 });
+const blinkAt = (t, off) => { const ph = ((t + off) % 3.5) / 3.5; return ph > .95 ? Math.sin((ph - .95) / .05 * Math.PI) : 0; };   // 3.5 s divides 21
+
+// ================================================================= clock + sky (story time in minutes since midnight)
+const DUR = 21;
+function storyMin(t) {
+  if (t < 2.4) return 1015; if (t < 3.8) return 1020; if (t < 5.0) return lerp(1020, 1120, sm((t - 3.8) / 1.2));
+  if (t < 12.6) return lerp(1120, 1305, (t - 5.0) / 7.6); if (t < 14.8) return t < 14.05 ? 1390 : 420;
+  if (t < 16.2) return lerp(540, 750, (t - 14.8) / 1.4); if (t < 17.4) return lerp(750, 1015, sm((t - 16.2) / 1.2)); return 1015; }
+const spinning = t => win(t, 3.8, 5.0) || win(t, 16.2, 17.4);
+const SKY = [[400, '#2A2F5A'], [430, '#FFC89A'], [480, '#BFE0F7'], [600, '#9ED3F4'], [900, '#A3D3F2'], [1015, '#C6DDEF'], [1060, '#F7C27E'], [1110, '#F39A62'], [1160, '#B85E73'], [1205, '#4A3C78'], [1260, '#1B2242'], [1440, '#141A33']];
+const nightAt = m => clamp((m - 1150) / 100) * (m > 600 ? 1 : 0);
+function makeClock(parent, x, y, r) {
+  const g = el('g', { transform: `translate(${x} ${y})` }, parent);
+  el('circle', { r: r + 10, fill: '#2E3440', filter: 'url(#shS)' }, g); el('circle', { r, fill: '#FFFFFF' }, g);
+  for (let k = 0; k < 12; k++) { const a = k * Math.PI / 6; el('line', { x1: Math.sin(a) * r * .78, y1: -Math.cos(a) * r * .78, x2: Math.sin(a) * r * .92, y2: -Math.cos(a) * r * .92, stroke: C.ink, 'stroke-width': k % 3 ? 4 : 8, 'stroke-linecap': 'round' }, g); }
+  const hr = el('line', { x1: 0, y1: 0, x2: 0, y2: -r * .5, stroke: C.ink, 'stroke-width': 11, 'stroke-linecap': 'round' }, g);
+  const mn = el('line', { x1: 0, y1: 0, x2: 0, y2: -r * .74, stroke: C.ink, 'stroke-width': 7, 'stroke-linecap': 'round' }, g);
+  const sc = el('line', { x1: 0, y1: r * .15, x2: 0, y2: -r * .8, stroke: C.red, 'stroke-width': 3.5, 'stroke-linecap': 'round' }, g);
+  el('circle', { r: 9, fill: C.red }, g); el('circle', { r, fill: 'url(#glass)' }, g);
+  return t => { const m = storyMin(t); hr.setAttribute('transform', `rotate(${((m / 60) % 12 * 30).toFixed(2)})`); mn.setAttribute('transform', `rotate(${((m % 60) * 6).toFixed(2)})`);
+    sc.setAttribute('transform', `rotate(${(spinning(t) ? (t * 2400) % 360 : Math.floor(t) * 360 / 21 % 360).toFixed(1)})`); };
+}
+function makeWindow(parent, x, y, w, h, city) {
+  const g = el('g', {}, parent); const clipId = 'wc' + x + y; const cp = el('clipPath', { id: clipId }, el('defs', {}, g)); el('rect', { x, y, width: w, height: h, rx: 10 }, cp);
+  const inner = el('g', { 'clip-path': `url(#${clipId})` }, g); const sky = el('rect', { x, y, width: w, height: h, fill: '#9ED3F4' }, inner);
+  const sun = el('circle', { r: 46, fill: '#FFE07A' }, inner), moon = el('g', {}, inner); el('circle', { r: 34, fill: '#F4F1DE' }, moon); el('circle', { cx: 14, cy: -8, r: 30, fill: '#1B2242', class: 'moonCut' }, moon);
+  const stars = [...Array(9)].map((_, k) => el('circle', { cx: x + 30 + (k * 97) % (w - 60), cy: y + 30 + (k * 53) % (h * .45), r: 3, fill: '#FFFFFF' }, inner));
+  const lights = [];
+  if (city) { const bs = [[0, .42, .18], [.16, .30, .16], [.3, .5, .2], [.48, .36, .15], [.62, .56, .2], [.8, .4, .22]];
+    bs.forEach(([bx, bh, bw], i) => { const X = x + bx * w, H = bh * h, W = bw * w; el('rect', { x: X, y: y + h - H, width: W, height: H, fill: i % 2 ? '#5E6E88' : '#4E5C76' }, inner);
+      for (let r = 0; r < Math.floor(H / 34); r++) for (let c = 0; c < Math.floor(W / 26); c++) if ((r * 7 + c * 3 + i) % 3) lights.push(el('rect', { x: X + 8 + c * 26, y: y + h - H + 12 + r * 34, width: 12, height: 16, fill: '#FFE08A', opacity: 0 }, inner)); }); }
+  el('rect', { x, y, width: w, height: h, fill: 'url(#glass)' }, inner);
+  el('rect', { x, y, width: w, height: h, rx: 10, fill: 'none', stroke: '#FFFFFF', 'stroke-width': 18 }, g); el('rect', { x: x - 9, y: y - 9, width: w + 18, height: h + 18, rx: 14, fill: 'none', stroke: '#B8C2CE', 'stroke-width': 3 }, g);
+  el('line', { x1: x + w / 2, y1: y, x2: x + w / 2, y2: y + h, stroke: '#FFFFFF', 'stroke-width': 12 }, g);
+  return (m, override) => { const col = override || ramp(SKY, m), n = override ? 0 : nightAt(m); sky.setAttribute('fill', col);
+    const dayU = clamp((m - 420) / (1140 - 420)), sx = x + w * (.15 + .7 * dayU), sy = y + h * (.75 - .55 * Math.sin(Math.PI * dayU));
+    sun.setAttribute('cx', sx.toFixed(1)); sun.setAttribute('cy', (sy + n * 300).toFixed(1)); sun.setAttribute('fill', mixC('#FFE07A', '#FF9A4A', clamp((m - 1000) / 140)));
+    moon.setAttribute('transform', `translate(${x + w * .72} ${y + h * .22 + (1 - n) * (h + 120)})`); moon.querySelector('.moonCut').setAttribute('fill', col);
+    stars.forEach(s => s.setAttribute('opacity', (n * .9).toFixed(2))); lights.forEach(l => l.setAttribute('opacity', n.toFixed(2))); };
+}
+
+// ================================================================= SET 1: Stick's desk (4:55 PM)
+const CAM = $('cam');
+const DESK = el('g', {}, CAM);
+el('rect', { x: -400, y: -300, width: 1880, height: 1900, fill: 'url(#wallDesk)' }, DESK);
+el('rect', { x: -400, y: 1600, width: 1880, height: 900, fill: '#9AA6B6' }, DESK); el('rect', { x: -400, y: 1586, width: 1880, height: 18, fill: '#7D8A9C' }, DESK);
+const deskWin = makeWindow(DESK, 90, 380, 380, 440, true);
+el('rect', { x: 560, y: 360, width: 150, height: 190, rx: 6, fill: '#FFFFFF', stroke: '#C2CCD8', 'stroke-width': 4, filter: 'url(#shS)' }, DESK);   // a framed picture
+el('path', { d: 'M575 535 L615 470 L640 505 L665 455 L697 535 Z', fill: '#8FB7D9' }, DESK); el('circle', { cx: 600, cy: 420, r: 16, fill: C.gold }, DESK);
+const deskClock = makeClock(DESK, 820, 640, 95);
+const deskChair = el('rect', { x: 540, y: 1135, width: 170, height: 230, rx: 40, fill: '#2E3A52' }, DESK);
+const stickD = rig(DESK, { tuft: true, tie: C.blue, noShadow: true });
+// the desk (in front of Stick)
+el('rect', { x: 230, y: 1330, width: 900, height: 34, rx: 10, fill: 'url(#deskTop)' }, DESK); el('rect', { x: 260, y: 1364, width: 840, height: 250, fill: 'url(#deskFront)' }, DESK);
+el('rect', { x: 260, y: 1364, width: 840, height: 12, fill: '#000', opacity: .08 }, DESK); el('rect', { x: 300, y: 1410, width: 300, height: 150, rx: 10, fill: 'none', stroke: '#CFC7BA', 'stroke-width': 4 }, DESK);
+el('circle', { cx: 450, cy: 1485, r: 8, fill: '#B9AF9F' }, DESK);
+// monitor + keyboard
+el('rect', { x: 880, y: 1260, width: 30, height: 72, fill: '#3A4458' }, DESK); el('rect', { x: 840, y: 1322, width: 110, height: 12, rx: 6, fill: '#3A4458' }, DESK);
+el('rect', { x: 770, y: 1030, width: 290, height: 235, rx: 16, fill: 'url(#monG)', filter: 'url(#shS)' }, DESK);
+const monLines = el('g', {}, DESK); for (let k = 0; k < 7; k++) el('rect', { x: 800 + (k % 3) * 18, y: 1062 + k * 26, width: 120 + ((k * 37) % 90), height: 10, rx: 5, fill: [C.lime, '#7FB8FF', '#FFFFFF'][k % 3], opacity: .8 }, monLines);
+el('rect', { x: 640, y: 1318, width: 190, height: 16, rx: 6, fill: '#D9DEE6', stroke: '#9AA4B2', 'stroke-width': 3 }, DESK);
+// the backpack (packed at 4:55)
+const bag = el('g', {}, DESK); el('rect', { x: 715, y: 1205, width: 150, height: 128, rx: 34, fill: C.blue, filter: 'url(#shS)' }, bag); el('rect', { x: 735, y: 1262, width: 110, height: 58, rx: 16, fill: '#2457B8' }, bag);
+el('path', { d: 'M760 1210 Q790 1170 820 1210', fill: 'none', stroke: '#1C4596', 'stroke-width': 9 }, bag);
+const zipLine = el('line', { x1: 733, y1: 1240, x2: 733, y2: 1240, stroke: '#FFFFFF', 'stroke-width': 5, 'stroke-dasharray': '6 5' }, bag); const zipPull = el('rect', { x: 0, y: 1236, width: 14, height: 18, rx: 4, fill: C.gold }, bag);
+// mug + plant
+el('rect', { x: 405, y: 1272, width: 58, height: 62, rx: 10, fill: '#FFFFFF', stroke: C.ink, 'stroke-width': 5 }, DESK); el('path', { d: 'M463 1286 q24 4 0 30', fill: 'none', stroke: C.ink, 'stroke-width': 5 }, DESK); el('rect', { x: 405, y: 1290, width: 58, height: 12, fill: C.red }, DESK);
+el('path', { d: 'M300 1334 L292 1270 L352 1270 L344 1334 Z', fill: '#C97B4A' }, DESK); [[-30, -70], [-5, -95], [22, -80], [36, -55], [-40, -40]].forEach(([dx, dy]) => el('path', { d: `M322 1272 Q${322 + dx * .3} ${1272 + dy * .6} ${322 + dx} ${1272 + dy}`, fill: 'none', stroke: C.green, 'stroke-width': 12, 'stroke-linecap': 'round' }, DESK));
+const bossD = rig(DESK, { boss: true, tie: C.red, sw: 17 });
+
+// ================================================================= SET 2: the meeting room
+const MEET = el('g', {}, CAM);
+el('rect', { x: -400, y: -300, width: 1880, height: 1900, fill: 'url(#wallMeet)' }, MEET);
+el('rect', { x: -400, y: 1560, width: 1880, height: 900, fill: '#8C7B6A' }, MEET); el('rect', { x: -400, y: 1548, width: 1880, height: 16, fill: '#6F5F50' }, MEET);
+const meetWin = makeWindow(MEET, 640, 340, 330, 440, true);
+const meetClock = makeClock(MEET, 805, 885, 72);
+// the TV with slides
+el('rect', { x: 62, y: 352, width: 486, height: 306, rx: 18, fill: '#1F2633', filter: 'url(#sh)' }, MEET); el('rect', { x: 78, y: 368, width: 454, height: 274, rx: 8, fill: 'url(#screenG)' }, MEET);
+const slideG = el('g', {}, MEET); let slideN = -1;
+const slideTag = el('g', {}, MEET); el('rect', { x: 360, y: 600, width: 160, height: 34, rx: 17, fill: C.ink }, slideTag); const slideT = text(slideTag, 440, 618, 'SLIDE 1', 20, '#FFFFFF', { 'letter-spacing': 1 });
+function drawSlide(n) { if (n === slideN) return; slideN = n; while (slideG.firstChild) slideG.removeChild(slideG.firstChild);
+  const hsh = k => ((Math.sin(n * 12.9898 + k * 78.233) * 43758.5453) % 1 + 1) % 1;
+  el('rect', { x: 100, y: 390, width: 200 + hsh(9) * 160, height: 22, rx: 11, fill: C.navy }, slideG); el('rect', { x: 100, y: 422, width: 120 + hsh(8) * 120, height: 12, rx: 6, fill: '#9AA6B6' }, slideG);
+  const kind = n % 3;
+  if (kind === 0) for (let k = 0; k < 6; k++) { const hh = 40 + hsh(k) * 120; el('rect', { x: 112 + k * 64, y: 590 - hh, width: 42, height: hh, rx: 6, fill: k === 5 ? C.lime : '#7FA6D9' }, slideG); }
+  else if (kind === 1) { let d = 'M110 570'; for (let k = 1; k < 8; k++) d += ` L${110 + k * 52} ${570 - hsh(k) * 120 - k * 4}`; el('path', { d, fill: 'none', stroke: C.blue, 'stroke-width': 7, 'stroke-linejoin': 'round' }, slideG); el('line', { x1: 105, y1: 585, x2: 500, y2: 585, stroke: '#C8D0DA', 'stroke-width': 3 }, slideG); }
+  else { el('circle', { cx: 200, cy: 520, r: 70, fill: '#7FA6D9' }, slideG); el('path', { d: `M200 520 L200 450 A70 70 0 0 1 ${200 + 70 * Math.sin(hsh(3) * 5)} ${520 - 70 * Math.cos(hsh(3) * 5)} Z`, fill: C.gold }, slideG); for (let k = 0; k < 4; k++) el('rect', { x: 300, y: 470 + k * 30, width: 150 + hsh(k) * 60, height: 12, rx: 6, fill: '#B7C1CE' }, slideG); }
+  slideT.textContent = 'SLIDE ' + n; }
+const slideAt = t => t < 2.4 ? 1 : t < 5 ? 1 + Math.floor(sm((t - 2.4) / 2.6) * 11) : Math.min(87, 12 + Math.floor((t - 5) / 6.6 * 75));
+const meetChairS = el('rect', { x: 700, y: 1120, width: 130, height: 200, rx: 34, fill: '#2B2F3A' }, MEET);
+const meetChairC = el('rect', { x: 480, y: 1150, width: 120, height: 180, rx: 32, fill: '#2B2F3A' }, MEET);
+const ghost = rig(MEET, { color: '#F4F9FF', headFill: 'rgba(220,235,255,.55)', tie: 'rgba(255,255,255,.6)', noShadow: true, tuft: true }); ghost.g.setAttribute('opacity', 0); ghost.g.setAttribute('filter', 'url(#glowG)');
+const stickM = rig(MEET, { tuft: true, tie: C.blue, noShadow: true });
+const cowork = rig(MEET, { glasses: true, tie: C.green, noShadow: true });
+// mug (follows Stick's hand)
+const mug = el('g', {}, MEET); el('rect', { x: -26, y: -32, width: 52, height: 60, rx: 9, fill: '#FFFFFF', stroke: C.ink, 'stroke-width': 5 }, mug); el('path', { d: 'M26 -18 q22 4 0 28', fill: 'none', stroke: C.ink, 'stroke-width': 5 }, mug);
+const coffee = el('rect', { x: -21, y: -27, width: 42, height: 10, rx: 4, fill: '#6B3E22' }, mug); el('rect', { x: -26, y: -8, width: 52, height: 10, fill: C.gold }, mug);
+const steam = el('path', { d: 'M-8 -40 q-10 -16 0 -30 q10 -14 0 -28 M10 -42 q-10 -14 0 -26', fill: 'none', stroke: '#FFFFFF', 'stroke-width': 5, 'stroke-linecap': 'round', opacity: .8 }, mug);
+const drop = el('path', { fill: '#6B3E22' }, MEET);
+// the table (in front of the seated people)
+el('path', { d: 'M420 1272 L1180 1272 L1180 1330 L400 1330 Z', fill: 'url(#tableTop)' }, MEET); el('rect', { x: 400, y: 1330, width: 780, height: 26, fill: '#2C2019' }, MEET);
+el('rect', { x: 410, y: 1356, width: 760, height: 200, fill: '#3A2B21' }, MEET); el('rect', { x: 410, y: 1356, width: 760, height: 14, fill: '#000', opacity: .18 }, MEET); for (let k = 0; k < 4; k++) el('rect', { x: 450 + k * 180, y: 1395, width: 150, height: 130, rx: 8, fill: 'none', stroke: '#4A382B', 'stroke-width': 4 }, MEET);
+const notebook = el('g', {}, MEET); el('rect', { x: 500, y: 1282, width: 90, height: 30, rx: 4, fill: '#FFFFFF', transform: 'skewX(-20)' }, notebook);
+const papers = [...Array(7)].map(() => el('rect', { x: -26, y: -18, width: 52, height: 36, rx: 3, fill: '#FFFFFF', stroke: '#C9CED6', 'stroke-width': 2 }, MEET));
+const bossM = rig(MEET, { boss: true, tie: C.red, sw: 17 });
+const pointer = el('line', { stroke: '#6B4428', 'stroke-width': 7, 'stroke-linecap': 'round' }, MEET);
+const nightTint = el('rect', { x: -400, y: -300, width: 1880, height: 2800, fill: '#1A2450', opacity: 0, 'pointer-events': 'none' }, MEET);
+const speed = el('g', {}, MEET); for (let k = 0; k < 9; k++) el('line', { x1: 700 + (k * 53) % 260, y1: 1000 + k * 34, x2: 1250, y2: 1000 + k * 34, stroke: C.ink, 'stroke-width': k % 2 ? 6 : 10, 'stroke-linecap': 'round', opacity: .7 }, speed);
+const dust = [...Array(7)].map(() => el('circle', { fill: '#FFFFFF', stroke: '#C9CED6', 'stroke-width': 4 }, MEET));
+
+// ================================================================= SET 3: the bedroom
+const BED = el('g', {}, CAM);
+el('rect', { x: -400, y: -300, width: 1880, height: 1900, fill: 'url(#wallBed)' }, BED); el('rect', { x: -400, y: 1500, width: 1880, height: 900, fill: '#7A6A8C' }, BED);
+const bedWin = makeWindow(BED, 560, 430, 360, 400, false);
+el('rect', { x: 110, y: 1060, width: 44, height: 420, rx: 16, fill: '#7B4E31' }, BED); el('rect', { x: 150, y: 1300, width: 720, height: 110, rx: 22, fill: '#FFFFFF', stroke: '#C9BEDB', 'stroke-width': 4 }, BED);
+el('rect', { x: 140, y: 1400, width: 750, height: 40, rx: 12, fill: '#7B4E31' }, BED); el('ellipse', { cx: 250, cy: 1288, rx: 95, ry: 34, fill: '#F7F4FF', stroke: '#C9BEDB', 'stroke-width': 4 }, BED);
+const lieG = el('g', {}, BED); const stickB = rig(lieG, { tuft: true, tie: C.blue, noShadow: true });
+const blanket = el('path', { fill: '#5B7BD6', stroke: '#3F5DB3', 'stroke-width': 5 }, BED);
+el('rect', { x: 900, y: 1230, width: 150, height: 270, rx: 10, fill: '#8A5A36' }, BED);
+const alarm = el('g', {}, BED); el('rect', { x: 915, y: 1150, width: 120, height: 80, rx: 16, fill: C.red, stroke: C.ink, 'stroke-width': 5 }, alarm); el('rect', { x: 930, y: 1165, width: 90, height: 50, rx: 8, fill: '#1A1F2B' }, alarm);
+const alarmT = text(alarm, 975, 1191, '23:00', 30, '#FF6B6B'); const rings = el('path', { d: 'M905 1150 l-26 -22 M975 1135 l0 -32 M1045 1150 l26 -22 M900 1195 l-34 0 M1050 1195 l34 0', stroke: C.ink, 'stroke-width': 7, 'stroke-linecap': 'round', fill: 'none' }, alarm);
+const darkB = el('rect', { x: -400, y: -300, width: 1880, height: 2800, fill: '#0D1230', opacity: 0, 'pointer-events': 'none' }, BED);
+const zz = [0, 1, 2].map(k => text(BED, 0, 0, 'Z', 54 + k * 14, '#FFFFFF', { stroke: C.ink, 'stroke-width': 4, 'paint-order': 'stroke' }));
+const SETS = { desk: DESK, meet: MEET, bed: BED };
+
+// ================================================================= UI: brand, comic bubbles, thought cloud
+const UI = $('ui');
+const brand = el('g', {}, UI); el('rect', { x: 60, y: 250, width: 280, height: 58, rx: 29, fill: C.ink }, brand); text(brand, 200, 280, 'STICK MAN · 08', 26, '#FFFFFF', { 'letter-spacing': 2 });
+function bubble(str, size) {
+  const g = el('g', { opacity: 0 }, UI), box = el('rect', { fill: '#FFFFFF', stroke: C.ink, 'stroke-width': 8, rx: 52, filter: 'url(#sh)' }, g), tail = el('path', { fill: '#FFFFFF', stroke: C.ink, 'stroke-width': 8, 'stroke-linejoin': 'round' }, g);
+  const tx = text(g, 0, 0, str, size, C.ink, { style: 'font-family:Baloo;font-weight:800' }); const w = tx.getComputedTextLength() + 100, h = size * 1.25 + 56;
+  return { g, box, tail, tx, w, h, size };
+}
+const BUB = { quick: bubble('QUICK MEETING?', 76), five: bubble('JUST 5 MIN', 80), more: bubble('ONE MORE THING...', 70), q: bubble('ONE QUESTION!', 74), thanks: bubble('OK, THANKS!', 80) };
+const LINES = [ // [bubble, in, out, speaker]
+  ['quick', -1, 1.25, 'bossD'], ['quick', 20.25, 99, 'bossD'], ['five', 2.62, 3.72, 'bossM'], ['more', 6.55, 7.72, 'bossM'], ['q', 9.28, 10.36, 'cowork'], ['thanks', 11.45, 12.5, 'bossM'] ];
+function placeBubble(b, k, hx, hy, hr) {
+  if (k <= .001) { b.g.setAttribute('opacity', 0); return; }
+  const w = b.w, h = b.h, cx = clamp(hx + 40, 60 + w / 2, 925 - w / 2), cy = Math.max(330 + h / 2, hy - hr - 110 - h / 2), yb = cy + h / 2;
+  b.box.setAttribute('x', (cx - w / 2).toFixed(1)); b.box.setAttribute('y', (cy - h / 2).toFixed(1)); b.box.setAttribute('width', w.toFixed(1)); b.box.setAttribute('height', h.toFixed(1));
+  const bx = clamp(hx, cx - w / 2 + 70, cx + w / 2 - 70), dx = hx - bx, dy = (hy - hr - 18) - yb, d = Math.hypot(dx, dy), L = Math.min(Math.max(d, 40), 105), tx = bx + dx / d * L, ty = yb + dy / d * L;
+  b.tail.setAttribute('d', `M${(bx - 30).toFixed(1)} ${(yb - 4).toFixed(1)} L${tx.toFixed(1)} ${ty.toFixed(1)} L${(bx + 30).toFixed(1)} ${(yb - 4).toFixed(1)}`);
+  b.tx.setAttribute('x', cx.toFixed(1)); b.tx.setAttribute('y', (cy + 4).toFixed(1));
+  b.g.setAttribute('opacity', Math.min(1, k * 3).toFixed(3)); b.g.setAttribute('transform', `translate(${bx.toFixed(1)} ${yb.toFixed(1)}) scale(${k.toFixed(3)}) translate(${(-bx).toFixed(1)} ${(-yb).toFixed(1)})`);
+}
+// thought cloud: home + heart (what 5 PM means to him)
+const cloud = el('g', { opacity: 0 }, UI);
+const CL = [[0, 0, 95], [-110, 20, 70], [110, 20, 72], [-60, -60, 72], [60, -66, 76], [0, 58, 70], [-150, -20, 50], [150, -24, 52]];
+CL.forEach(([x, y, r]) => el('circle', { cx: x, cy: y, r: r + 8, fill: C.ink }, cloud)); CL.forEach(([x, y, r]) => el('circle', { cx: x, cy: y, r, fill: '#FFFFFF' }, cloud));
+const house = el('g', {}, cloud); el('rect', { x: -60, y: -10, width: 120, height: 90, rx: 6, fill: '#FFD27A', stroke: C.ink, 'stroke-width': 6 }, house); el('path', { d: 'M-80 -6 L0 -76 L80 -6 Z', fill: C.red, stroke: C.ink, 'stroke-width': 6, 'stroke-linejoin': 'round' }, house);
+el('rect', { x: -16, y: 30, width: 32, height: 50, rx: 4, fill: '#8A5A36' }, house); el('rect', { x: 26, y: 8, width: 24, height: 24, fill: '#9FD0F2', stroke: C.ink, 'stroke-width': 4 }, house); el('rect', { x: -50, y: 8, width: 24, height: 24, fill: '#9FD0F2', stroke: C.ink, 'stroke-width': 4 }, house);
+const heart = el('path', { d: 'M0 -84 C-12 -104 -44 -96 -36 -70 C-30 -54 0 -40 0 -40 C0 -40 30 -54 36 -70 C44 -96 12 -104 0 -84 Z', fill: C.red, stroke: C.ink, 'stroke-width': 5, transform: 'translate(70 -40) scale(.8)' }, cloud);
+const dots = [0, 1, 2].map(k => { const g = el('g', {}, UI); el('circle', { r: 16 - k * 4 + 6, fill: C.ink }, g); el('circle', { r: 16 - k * 4, fill: '#FFFFFF' }, g); return g; });
+
+// ================================================================= shots (camera per cut): [t, set, from [fx, fy, s], to [fx, fy, s], settle]
+const SHOTS = [
+  [0, 'desk', [520, 1170, 1.28], [510, 1160, 1.36], 0], [2.4, 'meet', [560, 1080, 1.2], [560, 1080, 1.25], 1], [3.8, 'meet', [805, 900, 2.7], [805, 900, 2.95], 1],
+  [5.0, 'meet', [600, 1090, 1.22], [600, 1090, 1.28], 1], [6.4, 'meet', [350, 1020, 1.7], [340, 1030, 1.8], 1], [7.8, 'meet', [765, 1080, 2.45], [765, 1080, 2.7], 1],
+  [9.0, 'meet', [610, 1090, 1.3], [610, 1090, 1.36], 1], [10.4, 'meet', [700, 980, 1.8], [690, 960, 1.9], 1], [11.4, 'meet', [600, 1080, 1.2], [600, 1080, 1.2], 1],
+  [12.6, 'bed', [590, 1230, 1.2], [590, 1220, 1.26], 1], [14.8, 'desk', [540, 1150, 1.2], [540, 1150, 1.24], 1], [16.2, 'desk', [820, 650, 2.5], [820, 650, 2.7], 1],
+  [17.4, 'desk', [520, 1170, 1.2], [520, 1170, 1.28], 1] ];
+function shotAt(t) { let i = 0; while (i + 1 < SHOTS.length && t >= SHOTS[i + 1][0]) i++; const s = SHOTS[i], t1 = i + 1 < SHOTS.length ? SHOTS[i + 1][0] : DUR, u = (t - s[0]) / (t1 - s[0]), e = .5 - .5 * Math.cos(Math.PI * clamp(u));
+  let fx = lerp(s[2][0], s[3][0], e), fy = lerp(s[2][1], s[3][1], e), sc = lerp(s[2][2], s[3][2], e); if (s[4]) sc *= 1 + .06 * (1 - sm((t - s[0]) / .28)); return { i, set: s[1], fx, fy, sc }; }
+
+// ================================================================= sound
+[1.3].forEach(t => { sfx('pop', t, .8); sfx('chime', t + .05, .45); });
+SHOTS.slice(1).forEach(s => { if (s[0] !== 10.4) sfx('whoosh', s[0] - .06, .55); });
+LINES.forEach(([, a]) => { if (a > 0 && a < DUR) sfx('pop', a, 1); });
+for (let t = 3.85; t < 4.95; t += .09) sfx('tick', t, .55); for (let t = 16.25; t < 17.35; t += .09) sfx('tick', t, .55);
+[5.3, 5.9, 8.6, 9.95].forEach(t => sfx('click', t, .5)); sfx('drip', 5.75, .8); sfx('gulp', 3.1, .7);
+sfx('tick', 8.12, .8); sfx('tick', 8.32, .8); sfx('scratch', 9.55, 1); sfx('hit', 9.57, .6);
+sfx('ghost', 10.5, 1); sfx('boing', 11.68, .8); sfx('zip', 11.95, 1); sfx('whoosh', 12.0, .8); sfx('thud', 12.98, 1); sfx('boing', 13.0, .5); sfx('click', 13.45, .6); sfx('alarm', 14.15, 1);
+for (let t = 14.88; t < 16.15; t += .13) sfx('type', t, .7); sfx('zip', 17.6, .45); sfx('chime', 18.85, .55); sfx('whoosh', 19.72, .8);
+
+// ================================================================= characters
+const SX = 620, SY = 1590, SH = 480;           // Stick at his desk
+function stickDesk(t) {
+  const p = seat(pose(SX, SY, SH, -1)), e = face0(); e.blink = blinkAt(t, .7); const br = Math.sin(t * Math.PI * 2 / 3) * .006; p.neck = [0, -.82 + br];
+  p.handB = [SX - 70, 1322]; p.handF = [868, 1240]; p.bendF = 1; p.bendB = -1; e.smile = .6; e.look = -1; e.brow = .1;
+  if (t < 2.4) {                                   // the start of the loop: nods "sure!", dreams of home
+    const nod = t > .3 && t < 1.1 ? Math.max(0, Math.sin((t - .3) / .4 * Math.PI)) : 0; p.headDy = .03 * nod; e.smile = .7;
+    if (t > 1.3) { e.happyEyes = sm((t - 1.3) / .2); e.smile = 1; e.look = 1; p.headDy = -.012; p.headDx = .01; }
+  } else if (t < 16.2) {                           // the next morning: typing at the monitor
+    p.face = 1; e.look = 1; const ph = t * 16; p.handB = [700 + Math.sin(ph) * 12, 1316 - Math.max(0, Math.sin(ph)) * 10]; p.handF = [770 + Math.sin(ph + 2) * 12, 1316 - Math.max(0, Math.sin(ph + 2)) * 10]; p.bendF = -1; p.bendB = -1;
+    e.smile = .25; e.brow = -.25; p.neck = [.03, -.82 + br];
+  } else if (t < 19.95) {                          // 4:55: zips the bag, humming, checks the clock
+    p.face = 1; e.look = 1; const z = sm((t - 17.5) / .7); p.handF = [lerp(745, 868, z), 1240]; p.bendF = 1; e.smile = 1; e.happyEyes = .7; p.headDx = Math.sin(t * Math.PI * 2) * .012;
+    if (t > 18.6) { e.happyEyes = 1; p.headDy = -.02; const b = (t - 18.6) % .5; e.squash = b < .2 ? Math.sin(b / .2 * Math.PI) * .25 : 0; }
+  } else { const u = sm((t - 19.95) / .3); e.smile = lerp(1, .7, u); e.happyEyes = 1 - u; e.look = -1; }   // turns: the boss. (= frame 0)
+  return [p, e];
+}
+function bossDesk(t) {
+  const x = t < 19.7 ? 250 : lerp(-280, 250, easeBack((t - 19.7) / .5)), p = pose(x, 1730, 600, 1), e = face0();
+  p.neck = [.08, -.85]; p.hip = [.02, -.5]; p.handF = [x + 175, 1330]; p.handB = [x - .1 * 600, 1730 - .5 * 600]; p.bendB = 1;
+  e.smile = 1; e.brow = .55; e.happyEyes = .25; e.look = 1; e.blink = blinkAt(t, 2.1);
+  const talk = (t < 1.25 || t > 20.25) ? 1 : 0; if (talk && (t % .5) < .25 && (t < 1.0 || t > 20.4)) e.open = 0;   // mouth stays a smile
+  if (t > 19.7 && t < 20.2) { p.neck = [.16, -.82]; e.squash = .2 * Math.sin(clamp((t - 19.7) / .5) * Math.PI); }
+  return [p, e];
+}
+const MX = 765, MY = 1500, MH = 470;            // Stick at the meeting table
+const fatigue = t => clamp((t - 2.6) / 6.4);
+function stickMeet(t) {
+  const f = fatigue(t), p = seat(pose(MX, MY, MH, -1)), e = face0(); e.blink = blinkAt(t, 1.3); e.look = -1;
+  p.neck = [-.03 * f, -.82 + .06 * f]; p.headDy = .02 * f; e.smile = lerp(.55, -.55, f); e.brow = lerp(.05, .8, f); e.sweat = f > .45 ? 1 : 0; e.blink = Math.max(e.blink, .42 * sm((f - .3) / .4));
+  p.handB = [MX - 95, 1290]; p.handF = [MX - 30, 1285]; p.bendB = -1; p.bendF = 1;
+  let mugP = [MX - 40, 1250], mugR = 0, held = t < 6.4;
+  if (t < 5.0) { const sip = win(t, 2.95, 3.55) ? Math.sin((t - 2.95) / .6 * Math.PI) : 0; const hy = lerp(1250, 1095, sip); mugP = [MX - 60 - sip * 10, hy]; mugR = -sip * 30; }
+  else if (t < 6.4) { const u = sm((t - 5.15) / .35); mugP = [MX - 70, lerp(1250, 1075, u)]; mugR = -125 * u; e.look = -1; e.smile = -.4; p.headDy = -.01; }   // the mug is empty
+  if (held) { p.handF = [mugP[0] + 30, mugP[1] + 6]; }
+  if (win(t, 7.8, 9.0)) { p.handB = [MX - 40, 1125]; p.bendB = 1; e.smile = -.4 + .25 * Math.sin(t * 38); if (win(t, 8.1, 8.18) || win(t, 8.3, 8.38)) e.blink = 1; e.brow = .9 + .1 * Math.sin(t * 45); }   // chin on hand, the eye twitch
+  if (win(t, 9.55, 10.45)) { const u = sm((t - 9.55) / .1); e.open = u; e.eyeBig = u; e.brow = 1; e.blink = 0; e.sweat = 1; p.headDx = -.03 * u; p.neck = [-.01, -.84]; e.smile = -1; }   // "ONE QUESTION?!"
+  if (win(t, 10.45, 11.75)) { e.blink = 1; e.open = .55; e.brow = .2; p.neck = [-.06, -.72]; p.headDy = .05; e.sweat = 0; p.handB = [MX - 70, 1300]; p.handF = [MX + 20, 1300]; }   // soul leaves the body
+  if (t >= 11.75) { const dash = sm((t - 11.95) / .3); e.blink = 0; e.eyeBig = .5; e.open = 0; e.smile = .6; e.brow = -.6;
+    if (t > 11.9) { p.hip = [.04, -.5]; p.neck = [.18, -.84]; p.face = 1; e.look = 1; p.x = MX + dash * 900; const ph = t * 40; p.footL = [p.x + Math.sin(ph) * 60, MY - Math.max(0, Math.cos(ph)) * 40]; p.footR = [p.x - Math.sin(ph) * 60, MY - Math.max(0, -Math.cos(ph)) * 40];
+      p.handB = [p.x - 120, MY - .6 * MH]; p.handF = [p.x + 90, MY - .5 * MH]; } }
+  return [p, e, mugP, mugR, held];
+}
+function ghostMeet(t, sp) {
+  const rise = sm((t - 10.5) / .8) * (1 - sm((t - 11.62) / .1)), on = win(t, 10.48, 11.74);
+  const p = JSON.parse(JSON.stringify(sp)); const dy = -rise * 300, dx = Math.sin((t - 10.5) * 6) * 18 * rise - 150 * rise;
+  p.neck = [-.02, -.84]; p.hip = [0, -.42]; p.y += dy; p.x += dx; p.footL = [p.x - 30, p.y - 40]; p.footR = [p.x + 30, p.y - 30]; p.handB = [p.x - 100, p.y - .95 * MH]; p.handF = [p.x + 100, p.y - .95 * MH];
+  const e = face0(); e.happyEyes = 1; e.smile = .9; e.look = 0; return [p, e, on ? .8 * clamp(rise * 3) : 0];
+}
+function coworkMeet(t) {
+  const p = seat(pose(540, 1500, 440, -1)), e = face0(); e.blink = blinkAt(t, 2.4); e.look = -1; e.smile = .35; e.brow = -.1;
+  const wr = Math.sin(t * 9) * 8; p.handF = [500 + wr, 1290]; p.handB = [460, 1292]; p.bendF = 1; p.bendB = -1;     // taking notes
+  if (win(t, 9.2, 10.45)) { const u = easeBack((t - 9.2) / .3); p.handF = [lerp(500, 625, u), lerp(1290, 975, u)]; p.bendF = -1; e.smile = .9; e.happyEyes = .8; e.brow = .5; e.look = -1; }
+  if (t >= 11.95) { const u = sm((t - 11.95) / .2); e.eyeBig = u * .6; e.open = u; e.look = 1; e.smile = 0; }
+  return [p, e];
+}
+function bossMeet(t) {
+  const p = pose(300, 1660, 580, 1), e = face0(); e.smile = .85; e.brow = .3; e.blink = blinkAt(t, .4); e.look = 1;
+  p.neck = [.02, -.86]; p.handB = [180, 1290]; p.bendB = -1; p.handF = [300 + 110 + Math.sin(t * 5) * 14, 1660 - .5 * 580]; p.bendF = 1;
+  if (win(t, 2.62, 3.72)) { p.handF = [470, 1660 - .74 * 580]; p.bendF = -1; e.happyEyes = .7; }                                          // "just 5 min" (open hand)
+  if (win(t, 6.55, 7.72)) { p.handF = [410, 1660 - .98 * 580]; p.bendF = -1; e.brow = .5; e.smile = 1; e.happyEyes = 1; }                 // finger up: one more thing
+  if (win(t, 9.28, 10.45)) { e.happyEyes = 1; e.smile = 1; p.handF = [430, 1660 - .7 * 580]; }                                            // loves questions
+  if (win(t, 11.45, 12.6)) { p.handF = [470, 1660 - .7 * 580]; p.handB = [170, 1660 - .7 * 580]; p.bendF = -1; p.bendB = 1; e.happyEyes = 1; }   // "ok, thanks!"
+  return [p, e];
+}
+const BX = 690, BYY = 1300, BH = 430;          // Stick in bed (rig is drawn standing, the group is turned -90 deg about his feet)
+function stickBed(t) {
+  const fall = t < 12.98 ? -(1 - sm((t - 12.6) / .38)) * 700 : 0, p = pose(BX, BYY, BH, 1), e = face0(); e.smile = 1; e.happyEyes = 1;
+  p.handB = [BX - .12 * BH, BYY - .45 * BH]; p.handF = [BX + .06 * BH, BYY - .78 * BH]; p.bendF = -1;
+  const land = t - 12.98; if (land > 0 && land < .3) e.squash = Math.sin(land / .3 * Math.PI) * .7;
+  if (t > 14.2) { const u = sm((t - 14.2) / .12); e.happyEyes = 1 - u; e.eyeBig = u; e.open = u; e.smile = -1; e.brow = 1; e.sweat = u; }
+  return [p, e, fall];
+}
+
+// ================================================================= render
+function render(t) {
+  const sh = shotAt(t); for (const k in SETS) SETS[k].setAttribute('display', k === sh.set ? 'inline' : 'none');
+  let shk = 0; if (win(t, 9.55, 9.85)) shk = Math.sin((t - 9.55) * 80) * 12 * (1 - (t - 9.55) / .3); if (win(t, 12.98, 13.2)) shk = Math.sin((t - 12.98) * 90) * 10 * (1 - (t - 12.98) / .22);
+  const camT = `translate(${(540 + shk).toFixed(1)} 960) scale(${sh.sc.toFixed(4)}) translate(${(-sh.fx).toFixed(1)} ${(-sh.fy).toFixed(1)})`;
+  CAM.setAttribute('transform', camT);
+  const toS = (x, y) => [(x - sh.fx) * sh.sc + 540 + shk, (y - sh.fy) * sh.sc + 960];
+  const m = storyMin(t), heads = {};
+  if (sh.set === 'desk') {
+    deskClock(t); deskWin(m);
+    const [p, e] = stickDesk(t); stickD.set(p, e); heads.stickD = stickD.head;
+    const [bp, be] = bossDesk(t); const bossOn = t < 2.4 || t >= 19.7; bossD.g.setAttribute('display', bossOn ? 'inline' : 'none'); if (bossOn) { bossD.set(bp, be); heads.bossD = bossD.head; }
+    const z = t < 17.5 ? (t < 14.8 ? 1 : 0) : sm((t - 17.5) / .7); const zx = lerp(745, 860, z < 1 && t >= 14.8 ? z : 1);
+    zipLine.setAttribute('x2', zx.toFixed(1)); zipPull.setAttribute('x', (zx - 7).toFixed(1)); bag.setAttribute('opacity', t >= 14.8 && t < 17.4 ? 0 : 1);
+    monLines.setAttribute('transform', `translate(0 ${win(t, 14.8, 17.4) ? -((t * 60) % 26).toFixed(1) : 0})`);
+  } else if (sh.set === 'meet') {
+    meetClock(t); meetWin(m); drawSlide(slideAt(t)); nightTint.setAttribute('opacity', (nightAt(m) * .22).toFixed(3));
+    const [p, e, mugP, mugR, held] = stickMeet(t); stickM.set(p, e); heads.stickM = stickM.head;
+    const lvl = t < 2.95 ? 1 : t < 3.55 ? lerp(1, .55, (t - 2.95) / .6) : t < 5.15 ? .55 - .35 * sm((t - 3.6) / 1.2) : 0;
+    coffee.setAttribute('height', (lvl * 34).toFixed(1)); coffee.setAttribute('y', (-27 + (1 - lvl) * 34 * 0).toFixed(1)); coffee.setAttribute('opacity', lvl > .02 ? 1 : 0); steam.setAttribute('opacity', (lvl > .6 ? .8 : 0));
+    const mp = held ? mugP : [MX + 70, 1268]; mug.setAttribute('transform', `translate(${mp[0].toFixed(1)} ${mp[1].toFixed(1)}) rotate(${(held ? mugR : 0).toFixed(1)})`);
+    const dr = (t - 5.55) / .45; drop.setAttribute('d', dr > 0 && dr < 1 ? `M${MX - 100} ${1050 + dr * 170} q8 14 0 20 q-8 -6 0 -20 Z` : '');
+    const [cp, ce] = coworkMeet(t); cowork.set(cp, ce); heads.cowork = cowork.head;
+    const [bp, be] = bossMeet(t); bossM.set(bp, be); heads.bossM = bossM.head; pointer.setAttribute('x1', bp.handB[0]); pointer.setAttribute('y1', bp.handB[1]); pointer.setAttribute('x2', 205); pointer.setAttribute('y2', 560);
+    const [gp, ge, go] = ghostMeet(t, p); ghost.g.setAttribute('opacity', go.toFixed(3)); if (go > 0) ghost.set(gp, ge);
+    const spin = t > 11.95 ? (t - 11.95) * 22 : 0; meetChairS.setAttribute('transform', `translate(765 0) scale(${Math.cos(spin).toFixed(3)} 1) translate(-765 0)`);
+    const run = t > 11.95 ? clamp((t - 11.95) / .65) : 0; speed.setAttribute('opacity', (run > 0 ? (1 - run) : 0).toFixed(3));
+    dust.forEach((d, k) => { const a = k / 7 * Math.PI * 2, r = 20 + run * 140; d.setAttribute('cx', (MX + Math.cos(a) * r * 1.4).toFixed(1)); d.setAttribute('cy', (1240 + Math.sin(a) * r * .5).toFixed(1)); d.setAttribute('r', (run > 0 ? 40 * (1 - run) + 6 : 0).toFixed(1)); d.setAttribute('opacity', (1 - run).toFixed(2)); });
+    papers.forEach((pa, k) => { const u = t > 11.97 ? clamp((t - 11.97) / .63) : 0; const x = 620 + k * 40 + u * (260 + k * 50), y = 1270 - Math.sin(u * Math.PI) * (160 + k * 30) + u * 60;
+      pa.setAttribute('transform', `translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${(u * (200 + k * 90)).toFixed(1)})`); pa.setAttribute('opacity', u > 0 && u < 1 ? 1 : 0); });
+  } else {
+    const night = t < 14.05; bedWin(night ? 1390 : lerp(470, 560, sm((t - 14.05) / .4)));
+    const [p, e, fall] = stickBed(t); lieG.setAttribute('transform', `translate(0 ${fall.toFixed(1)}) rotate(-90 ${BX} ${BYY})`); stickB.set(p, e);
+    const bu = sm((t - 13.05) / .25); blanket.setAttribute('d', bu > 0 ? `M360 ${1300 - 60 * bu} Q560 ${1290 - 90 * bu} ${820} ${1300 - 50 * bu} L840 1330 L340 1330 Z` : '');
+    darkB.setAttribute('opacity', (win(t, 13.45, 14.05) ? .55 * sm((t - 13.45) / .1) : t >= 14.05 ? .55 * (1 - sm((t - 14.05) / .25)) : 0).toFixed(3));
+    alarmT.textContent = t < 14.05 ? '23:00' : '7:00'; const ring = t > 14.15; alarm.setAttribute('transform', ring ? `rotate(${(Math.sin(t * 70) * 6).toFixed(1)} 975 1230)` : ''); rings.setAttribute('opacity', ring && Math.sin(t * 40) > 0 ? 1 : 0);
+    zz.forEach((z, k) => { const u = (t - 13.5 - k * .18) / .9; const on = u > 0 && u < 1 && t < 14.15; z.setAttribute('x', (340 + k * 50 + u * 40).toFixed(1)); z.setAttribute('y', (1150 - k * 60 - u * 80).toFixed(1)); z.setAttribute('opacity', on ? (1 - u).toFixed(2) : 0); });
+  }
+  brand.setAttribute('opacity', sh.set === 'desk' && sh.sc < 2 ? 1 : 0);
+  // UI: bubbles (screen space, tails to the speaker)
+  const used = {};
+  LINES.forEach(([key, a, b, who]) => { const hd = heads[who]; if (!hd || t < a || t >= b) return;
+    const k = Math.min(easeBack((t - a) / .22), 1 + 0 * t) * (1 - sm((t - (b - .12)) / .12)); const [hx, hy] = toS(hd[0], hd[1]); placeBubble(BUB[key], a < 0 ? 1 * (1 - sm((t - (b - .12)) / .12)) : k, hx, hy, hd[2] * sh.sc); used[key] = 1; });
+  for (const k in BUB) if (!used[k]) BUB[k].g.setAttribute('opacity', 0);
+  // thought cloud (start of the loop)
+  const ck = win(t, 1.3, 2.32) ? easeBack((t - 1.3) / .3) * (1 - sm((t - 2.2) / .12)) : 0;
+  if (ck > .001 && heads.stickD) { const [hx, hy] = toS(heads.stickD[0], heads.stickD[1]); const cx = 735, cy = 690; cloud.setAttribute('opacity', 1); cloud.setAttribute('transform', `translate(${cx} ${cy}) scale(${ck.toFixed(3)})`);
+    heart.setAttribute('transform', `translate(70 -40) scale(${(.8 + .08 * Math.sin(t * 12)).toFixed(3)})`);
+    dots.forEach((d, k) => { const u = (k + 1) / 4; d.setAttribute('transform', `translate(${lerp(hx + 40, cx - 60, u).toFixed(1)} ${lerp(hy - 80, cy + 130, u).toFixed(1)}) scale(${clamp(ck * 2 - k * .3).toFixed(3)})`); d.setAttribute('opacity', 1); });
+  } else { cloud.setAttribute('opacity', 0); dots.forEach(d => d.setAttribute('opacity', 0)); }
+}
+const tl = gsap.timeline({ paused: true }); tl.to({}, { duration: DUR }, 0);
+const seekTo = t => { t = Math.max(0, Math.min(DUR, t)); tl.seek(t, false); render(t >= DUR ? 0 : t); };
+render(DUR - .001); seekTo(0);
+window.seek = seekTo; window.DURATION = DUR; window.SFX = SFX.sort((a, b) => a.t - b.t); window.CONFIG = CFG; window.READY = true;
+const q = new URLSearchParams(location.search);
+if (q.has('guides')) { const st = $('stage'); [['0', '0', '1080px', '230px'], ['0', '1520px', '1080px', '400px'], ['940px', '0', '140px', '1920px']].forEach(([l, tp, w, h]) => { const d = document.createElement('div'); d.className = 'guide'; Object.assign(d.style, { left: l, top: tp, width: w, height: h }); st.appendChild(d); }); }
+if (q.has('t')) window.seek(parseFloat(q.get('t')));
+})();
+</script>
+</body>
+</html>

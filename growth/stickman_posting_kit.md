@@ -252,3 +252,25 @@ Stick Man · 07
 #StickMan #NeverGiveUp #Motivation #Patience #Consistency
 ```
 Cover frame: day 6 at "−1°C · NO CHANGE" (about 0:13) or the melt with sparkles (about 0:17).
+
+---
+
+## #08 QUICK MEETING? (new format: character comedy + comic bubbles, 21 s loop) · 2 Dec 2026
+
+Files: `out/stick_man_08_quick_meeting.mp4` (A: opens on the boss "QUICK MEETING?") and `out/stick_man_08b_quick_meeting_alt_open.mp4` (B: same loop, opens on "ONE QUESTION!").
+Test: post A first; post B 2-3 days later and compare "viewed vs swiped away" in Studio. Keep the opening that wins.
+
+**YouTube title (A):** When your boss says "quick meeting" at 4:55 PM
+**YouTube title (B):** Just 5 minutes... (one question later)
+**Description:**
+4:55 PM. Bag packed. Then: "Quick meeting?"
+Stick Man: office life, no words needed.
+#shorts #officelife #corporatelife #funny #stickman
+
+**Instagram caption:**
+4:55 PM. Bag packed. "Quick meeting?" 💀
+"Just 5 minutes" in office language.
+officelife · corporate humor · meetings · 9 to 5
+#officelife #corporatehumor #stickman #meetings #workmemes
+
+**Tags (YouTube):** quick meeting, office life, corporate life, boss, meeting that could have been an email, 9 to 5, stick man, stickman animation, office humor, work memes
