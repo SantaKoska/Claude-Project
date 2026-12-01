@@ -12,7 +12,8 @@ No voice, any language: stick-figure animations about money, goals, habits and h
 
 ## Episodes
 1. **1% better vs 1% worse** (silent01.html, out/stick_man_01_one_percent.mp4, done)
-1b. **The raise trap** (silent02.html, out/stick_man_02_raise_trap.mp4, done): corporate; same salary 50,000/month, +10% a year for 5 years; one spends every raise (new phone, bag, headphones, watch), one saves it (jar fills): 0 vs 663,060 (12 x (5,000 + 10,500 + 16,550 + 23,205)). "SAME SALARY. DIFFERENT HABIT.": DAY counter 0 -> 365, stairs up vs down, ×37.8 vs ×0.03, "TINY HABITS. HUGE GAP.", rewind loop.
+1b. **The raise trap** (silent02.html, out/stick_man_02_raise_trap.mp4, done): corporate; same salary 50,000/month, +10% a year for 5 years; one spends every raise (new phone, bag, headphones, watch), one saves it (jar fills): 0 vs 663,060 (12 x (5,000 + 10,500 + 16,550 + 23,205)). "SAME SALARY. DIFFERENT HABIT."
+1c. **After 5 PM** (silent03.html, out/stick_man_03_after_5pm.mp4, done): same 2 free hours after work; sofa + phone vs desk + lamp + books; 730 h ≈ 30 full days vs ≈ 18 work weeks. "SAME 2 HOURS. DIFFERENT YEAR.": DAY counter 0 -> 365, stairs up vs down, ×37.8 vs ×0.03, "TINY HABITS. HUGE GAP.", rewind loop.
 2. **₹100 a day**: one stick man spends ₹100 a day (tea, snacks), the other saves it; counter shows ₹36,500 a year, then 10 years with and without growth (state the assumed rate on screen, e.g. "@ 8% a year · EXAMPLE").
 3. **The 2-minute rule**: a figure that waits for motivation vs one that starts for 2 minutes; progress bars.
 4. **Compounding snowball**: a snowball rolling downhill, doubling every few beats (1, 2, 4 ... 1,024 in 10 doublings).
@@ -31,3 +32,4 @@ No voice, any language: stick-figure animations about money, goals, habits and h
 - Learning 1 hour a day after work = 365 hours a year ≈ 9 full work weeks (365 ÷ 40).
 - The 5 PM scroll: 2 hours a day on the phone = 730 hours a year ≈ 30 days (pure math).
 - Two job offers: higher salary vs shorter commute (hours per year on the road: example numbers).
+- Loop rule learned on #02: every periodic motion (breathing, screen flicker, typing) must have a period that divides the episode length, or the loop pops (check the 0 px diff).

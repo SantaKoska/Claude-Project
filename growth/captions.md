@@ -573,3 +573,20 @@ Sources: DNA India, Sacnilk, NewsX, Zee Business, Esquire India, Yahoo/Variety r
   ```
 - Exactly 5 hashtags, one job each: series, topic, setting, niche, broad.
 - YouTube description: `Two colleagues start at 50,000 a month and get a 10% raise every year for 5 years (55,000, 60,500, 66,550, 73,205). One spends every raise; the other saves it. Saved after 5 years: 0 vs 12 x (5,000 + 10,500 + 16,550 + 23,205) = 663,060. An example in plain numbers, no currency, no advice. Stick Man #02.`
+
+## 36. STICK MAN #03 (silent series): after 5 PM
+
+- YouTube Shorts title: `Same 2 hours after work: 30 days on a phone vs 18 weeks of learning #Shorts`
+- Cover text: `SAME 2 HOURS`
+- Instagram caption:
+  ```
+  Same job. Same 2 free hours after work. Every day for a year. ⏰
+  2 h × 365 = 730 h ≈ 30 full days on a phone, or ≈ 18 work weeks of learning.
+
+  Same 2 hours, different year.
+  Stick Man · 03
+
+  #StickMan #CorporateLife #Productivity #SelfImprovement #Habits
+  ```
+- Exactly 5 hashtags, one job each: series, setting, topic, niche, broad.
+- YouTube description: `Two colleagues, the same 2 free hours after work every day. One scrolls, one learns. After a year both spent 730 hours (2 x 365): about 30 full days (730 / 24) or about 18 forty-hour work weeks (730 / 40). Plain math, no words needed. Stick Man #03.`
