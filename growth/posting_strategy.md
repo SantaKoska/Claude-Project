@@ -96,3 +96,8 @@ Keep both the Instagram caption and the YouTube Shorts title to **100 characters
 3. **Split series** ("ഒരു രൂപയുടെ കണക്ക്": split the price of an everyday thing, how much the seller actually makes).
 
 Every day = **one Kerala Yatra + one more reel, either a news explainer or a split episode**, whichever is stronger that day, at 7:30 PM IST. When a news story is trending hard (like Avengers: Doomsday or Sooryavanshi's 204), the news reel takes the slot; on quieter news days, post a split episode. Keep a split episode ready in reserve so a slow news day never leaves the slot empty.
+
+## Two channels (owner, 1 Dec 2026)
+- **info.inmalayalam (voice, Malayalam):** 2 Shorts a day: **1:00 PM** Kerala Yatra, **7:30 PM** split episode (or a trending news explainer when the news is big).
+- **STICK MAN (no voice, any language):** 2 Shorts a day: **8:30 AM IST** (US/UK evening) and **9:30 PM IST** (Europe evening / US morning). English titles, numbers in frame 1, seamless loops. Channel art: out/stickman_channel_banner.png (2560x1440, text inside the 1546x423 safe area) and out/stickman_channel_profile.png (800x800); source brand/stickman_channel_art.html.
+- Cross-link: each Stick Man description ends with the series name; the info channel can link the Stick Man channel in its "Related video" only when a topic overlaps (e.g. a money split + a money Stick Man), never as a call to action.

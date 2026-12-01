@@ -1,0 +1,73 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Stick Man banner</title>
+<style>html,body{margin:0;background:#FBF6EC} svg text{font-family:Inter,sans-serif;font-weight:900}</style></head><body>
+<svg id="s" xmlns="http://www.w3.org/2000/svg"></svg>
+<script>
+const NS='http://www.w3.org/2000/svg', C={ink:'#15171C',lime:'#9BE22B',red:'#E5484D',gold:'#F2B705',navy:'#141A3C'};
+function el(tag,a={},p){const e=document.createElementNS(NS,tag);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e;}
+function text(p,x,y,s,size,fill,ex={}){const t=el('text',Object.assign({x,y,'font-size':size,fill,'text-anchor':'middle','dominant-baseline':'central'},ex),p);t.textContent=s;return t;}
+const P2=(x,y)=>`${x.toFixed(1)},${y.toFixed(1)}`;
+// ---------------------------------------------------------------- stick figures (joints in units of the figure height; y up is negative)
+function fig(parent, o = {}) {
+  const g = el('g', {}, parent), sw = o.sw || 13, col = C.ink, L = {};
+  if (o.dress) L.dress = el('polygon', { fill: o.dress, stroke: col, 'stroke-width': 6, 'stroke-linejoin': 'round' }, g);
+  ['legA', 'legB', 'torso', 'armA', 'armB'].forEach(k => L[k] = el('polyline', { fill: 'none', stroke: col, 'stroke-width': sw, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, g));
+  if (o.tie) L.tie = el('polygon', { fill: o.tie }, g);
+  L.head = el('circle', { fill: '#FFFFFF', stroke: col, 'stroke-width': sw * .85 }, g);
+  L.hair = el('path', { fill: 'none', stroke: o.hair || col, 'stroke-width': sw * .9, 'stroke-linecap': 'round' }, g);
+  L.eyeA = el('circle', { r: 4, fill: col }, g); L.eyeB = el('circle', { r: 4, fill: col }, g); L.mouth = el('path', { fill: 'none', stroke: col, 'stroke-width': 4.5, 'stroke-linecap': 'round' }, g);
+  if (o.cane) L.cane = el('path', { fill: 'none', stroke: '#6B4428', 'stroke-width': 8, 'stroke-linecap': 'round' }, g);
+  const F = { g, L, o };
+  F.set = (J, x, y, h, extra = {}) => { const p = ([a, b]) => [x + a * h, y + b * h];
+    L.legA.setAttribute('points', [J.hip, J.kneeA, J.footA].map(q => P2(...p(q))).join(' ')); L.legB.setAttribute('points', [J.hip, J.kneeB, J.footB].map(q => P2(...p(q))).join(' '));
+    L.torso.setAttribute('points', [J.hip, J.neck].map(q => P2(...p(q))).join(' '));
+    L.armA.setAttribute('points', [J.neck, J.elbA, J.handA].map(q => P2(...p(q))).join(' ')); L.armB.setAttribute('points', [J.neck, J.elbB, J.handB].map(q => P2(...p(q))).join(' '));
+    const hd = p(J.head), r = .11 * h; L.head.setAttribute('cx', hd[0].toFixed(1)); L.head.setAttribute('cy', hd[1].toFixed(1)); L.head.setAttribute('r', r.toFixed(1));
+    const lk = extra.look ?? 1; L.eyeA.setAttribute('cx', (hd[0] + lk * r * .2 - r * .28).toFixed(1)); L.eyeA.setAttribute('cy', (hd[1] - r * .08).toFixed(1)); L.eyeB.setAttribute('cx', (hd[0] + lk * r * .2 + r * .28).toFixed(1)); L.eyeB.setAttribute('cy', (hd[1] - r * .08).toFixed(1));
+    const sm = (extra.smile ?? .6) * r * .35, mx = hd[0] + lk * r * .2, my = hd[1] + r * .38;
+    L.mouth.setAttribute('d', `M${(mx - r * .32).toFixed(1)} ${(my - sm / 2).toFixed(1)} Q${mx.toFixed(1)} ${(my + sm).toFixed(1)} ${(mx + r * .32).toFixed(1)} ${(my - sm / 2).toFixed(1)}`);
+    const grey = extra.grey ?? 0; L.hair.setAttribute('stroke', grey > .5 ? '#B8BCC6' : (o.hair || col));
+    L.hair.setAttribute('d', o.bun ? `M${(hd[0] - r * .9).toFixed(1)} ${(hd[1] - r * .3).toFixed(1)} Q${hd[0].toFixed(1)} ${(hd[1] - r * 1.5).toFixed(1)} ${(hd[0] + r * .9).toFixed(1)} ${(hd[1] - r * .3).toFixed(1)} M${(hd[0] - r * .95).toFixed(1)} ${(hd[1] - r * .9).toFixed(1)} a${(r * .35).toFixed(1)} ${(r * .35).toFixed(1)} 0 1 0 .1 0` : (grey > .5 ? `M${(hd[0] - r * .85).toFixed(1)} ${(hd[1] - r * .45).toFixed(1)} Q${hd[0].toFixed(1)} ${(hd[1] - r * 1.4).toFixed(1)} ${(hd[0] + r * .85).toFixed(1)} ${(hd[1] - r * .45).toFixed(1)}` : ''));
+    if (L.dress) { const hp = p(J.hip), nk = p(J.neck); L.dress.setAttribute('points', [P2(nk[0] - h * .05, nk[1] + h * .08), P2(nk[0] + h * .05, nk[1] + h * .08), P2(hp[0] + h * .15, hp[1] + h * .2), P2(hp[0] - h * .15, hp[1] + h * .2)].join(' ')); }
+    if (L.tie) { const nk = p(J.neck); L.tie.setAttribute('points', [P2(nk[0] - 6, nk[1] + 6), P2(nk[0] + 6, nk[1] + 6), P2(nk[0] + 4, nk[1] + h * .17), P2(nk[0], nk[1] + h * .2), P2(nk[0] - 4, nk[1] + h * .17)].join(' ')); }
+    if (L.cane) { const hb = p(J.handB); L.cane.setAttribute('d', `M${hb[0].toFixed(1)} ${hb[1].toFixed(1)} L${(hb[0] + h * .05).toFixed(1)} ${y.toFixed(1)} M${hb[0].toFixed(1)} ${hb[1].toFixed(1)} q${(-h * .04).toFixed(1)} ${(-h * .04).toFixed(1)} ${(-h * .07).toFixed(1)} 0`); L.cane.setAttribute('opacity', extra.cane ?? 1); }
+  };
+  return F;
+}
+// poses
+const STAND = { head: [0, -.89], neck: [0, -.76], hip: [0, -.44], kneeA: [-.04, -.22], footA: [-.09, 0], kneeB: [.04, -.22], footB: [.09, 0], elbA: [-.12, -.6], handA: [-.14, -.44], elbB: [.12, -.6], handB: [.14, -.44] };
+const HOLD = Object.assign({}, STAND, { elbA: [-.1, -.55], handA: [.08, -.55], elbB: [.13, -.58], handB: [.1, -.62] });   // cradling
+const lerpJ = (A, B, u) => { const o = {}; for (const k in A) o[k] = [A[k][0] + (B[k][0] - A[k][0]) * u, A[k][1] + (B[k][1] - A[k][1]) * u]; return o; };
+const walkJ = (ph, sw = 1) => { const s = Math.sin(ph) * sw, c = Math.cos(ph) * sw; return Object.assign({}, STAND, { kneeA: [-.03 + .08 * s, -.22], footA: [.12 * s, -Math.max(0, c) * .05], kneeB: [.03 - .08 * s, -.22], footB: [-.12 * s, -Math.max(0, -c) * .05], elbA: [-.1 - .06 * s, -.6], handA: [-.08 - .12 * s, -.46], elbB: [.1 + .06 * s, -.6], handB: [.08 + .12 * s, -.46] }); };
+const waveJ = ph => Object.assign({}, STAND, { elbB: [.16, -.82], handB: [.2 + .05 * Math.sin(ph), -1.0] });
+
+const MODE=location.hash.slice(1)||'banner';
+const S=document.getElementById('s');
+async function go(){ await document.fonts.load('900 80px Inter','STICK MAN');
+if(MODE==='banner'){
+  const W=2560,H=1440; S.setAttribute('width',W);S.setAttribute('height',H);S.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  el('rect',{width:W,height:H,fill:'#FBF6EC'},S);
+  // soft dot grid (the "5%" grid), sunrise glow
+  const d=el('defs',{},S); d.innerHTML='<radialGradient id="sun"><stop offset="0" stop-color="#FFD58A" stop-opacity=".9"/><stop offset="1" stop-color="#FFD58A" stop-opacity="0"/></radialGradient><linearGradient id="ice" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F4FCFF"/><stop offset="1" stop-color="#A9D8EF"/></linearGradient>';
+  for(let r=0;r<24;r++)for(let c=0;c<44;c++) el('circle',{cx:40+c*58,cy:40+r*58,r:5,fill:'#E9E1D2'},S);
+  el('circle',{cx:1280,cy:720,r:700,fill:'url(#sun)'},S);
+  // left: stairs up to a stick man raising a trophy (1% better every day)
+  for(let k=0;k<6;k++){ const x=430+k*58, y=920-k*34; el('rect',{x,y,width:60,height:1440-y,fill:'#2E3440'},S); el('rect',{x,y,width:60,height:8,fill:C.lime},S); }
+  const a=el('g',{},S); const fa=fig(a,{tie:C.red}); fa.set(Object.assign({},STAND,{elbA:[-.14,-.86],handA:[-.06,-1.02],elbB:[.16,-.86],handB:[.08,-1.02]}),750,750,170,{smile:1});
+  el('path',{d:'M736 545 L764 545 L761 565 Q750 574 739 565 Z',fill:C.gold,stroke:C.ink,'stroke-width':3},S); el('rect',{x:746,y:572,width:8,height:10,fill:C.gold},S);
+  // right: dominoes, each 1.5x the last (start small)
+  let x=1690; [14,21,32,48,72].forEach((h,k)=>{ const H=h*3.6, w=H*.2; el('rect',{x,y:920-H,width:w,height:H,rx:5,fill:'#FFFDF6',stroke:C.ink,'stroke-width':5},S); el('line',{x1:x,y1:920-H/2,x2:x+w,y2:920-H/2,stroke:C.ink,'stroke-width':4},S); el('circle',{cx:x+w/2,cy:920-H*.75,r:w*.12,fill:C.ink},S); el('circle',{cx:x+w/2,cy:920-H*.25,r:w*.12,fill:C.ink},S); x+=w+H*.42; });
+  el('rect',{x:1660,y:920,width:420,height:6,fill:C.ink},S);
+  // centre: title + tagline
+  const t=el('g',{},S);
+  el('rect',{x:945,y:575,width:670,height:150,rx:22,fill:C.lime},t);
+  text(t,1280,655,'STICK MAN',124,C.ink,{'letter-spacing':6});
+  text(t,1280,778,'LIFE · MONEY · HABITS · WORK',42,C.ink,{'letter-spacing':5});
+  el('rect',{x:1050,y:828,width:460,height:62,rx:31,fill:C.navy},t); text(t,1280,860,'NO WORDS NEEDED',31,'#FFFFFF',{'letter-spacing':4});
+} else {
+  const W=800; S.setAttribute('width',W);S.setAttribute('height',W);S.setAttribute('viewBox',`0 0 ${W} ${W}`);
+  el('rect',{width:W,height:W,fill:C.lime},S); el('circle',{cx:400,cy:400,r:330,fill:'#FBF6EC'},S);
+  const g=el('g',{},S); const f=fig(g,{sw:26}); f.set(Object.assign({},STAND,{elbA:[-.2,-.86],handA:[-.32,-1.0],elbB:[.2,-.86],handB:[.32,-1.0]}),400,690,500,{smile:1});
+}
+window.READY=true; }
+go();
+</script></body></html>
