@@ -1,0 +1,16 @@
+{
+ "ep": 8,
+ "of": 14,
+ "district": "Thrissur",
+ "next": "Palakkad",
+ "nextDir": "north-east",
+ "start": {"name": "Moothakunnam", "short": "MOOTHAKUNNAM", "lat": 10.1890, "lon": 76.1985},
+ "stops": [
+  {"n": 1, "name": "Kodungallur", "card": "CHERAMAN JUMA MASJID", "line": "Kodungallur · believed to be India's oldest mosque", "chip": "BELIEVED INDIA'S OLDEST MOSQUE", "lat": 10.2167, "lon": 76.1975, "legs": [{"mode": "taxi"}], "photos": "Cheraman Juma Masjid"},
+  {"n": 2, "name": "Athirappilly", "card": "ATHIRAPPILLY FALLS", "line": "The Chalakudy river drops about 80 feet", "chip": "≈ 80 ft · KERALA'S BIGGEST WATERFALL", "lat": 10.2851, "lon": 76.5698, "legs": [{"mode": "bus"}], "photos": "Athirappilly falls"},
+  {"n": 3, "name": "Thrissur", "card": "VADAKKUNNATHAN TEMPLE", "line": "Thrissur Pooram on the Thekkinkadu ground", "chip": "THRISSUR POORAM · MEDAM", "lat": 10.5244, "lon": 76.2144, "legs": [{"mode": "bus"}], "photos": "Thrissur Pooram"},
+  {"n": 4, "name": "Guruvayur", "card": "GURUVAYUR TEMPLE", "line": "Dress code inside: men wear a mundu, no shirt", "chip": "DRESS CODE · MUNDU, NO SHIRT", "lat": 10.5946, "lon": 76.0393, "legs": [{"mode": "bus"}], "photos": "Guruvayur temple"},
+  {"n": 5, "name": "Cheruthuruthy", "card": "KERALA KALAMANDALAM", "line": "The Kathakali school Vallathol started in 1930", "chip": "1930 · VALLATHOL · KATHAKALI", "lat": 10.7376, "lon": 76.2805, "legs": [{"mode": "bus"}], "photos": "Kerala Kalamandalam"}
+ ],
+ "nextPoint": {"lat": 10.7597, "lon": 76.2738}
+}
