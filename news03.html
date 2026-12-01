@@ -745,8 +745,8 @@
   @font-face { font-family: 'Anek'; src: url(fonts/anek-malayalam-latin-800-normal.woff2) format('woff2'); font-weight: 800; unicode-range: U+0000-00FF, U+20B9, U+2013-2014, U+2018-201D, U+2026, U+2248, U+00B7; }
   @font-face { font-family: 'Baloo'; src: url(fonts/baloo-chettan-2-malayalam-800-normal.woff2) format('woff2'); font-weight: 800; unicode-range: U+0D00-0D7F, U+200C-200D, U+25CC; }
   @font-face { font-family: 'Baloo'; src: url(fonts/baloo-chettan-2-latin-800-normal.woff2) format('woff2'); font-weight: 800; unicode-range: U+0000-00FF, U+20B9, U+2013-2014, U+2018-201D, U+2026, U+00B7; }
-  html, body { margin: 0; background: #EFECE5; }
-  #stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #EFECE5; }
+  html, body { margin: 0; background: #0B2A4A; }
+  #stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #0B2A4A; }
   #gl, #ui { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
   #captions { position: absolute; left: 70px; width: 860px; top: 1350px; height: 160px; }
   .page { position: absolute; left: 0; right: 0; top: 0; bottom: 0; display: flex; align-items: center; justify-content: center; opacity: 0; }
@@ -801,23 +801,31 @@ const SOUTH = new Set(['Kerala', 'Tamil Nadu', 'Karnataka', 'Andhra Pradesh', 'T
 const canvas = $('gl'), R = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true });
 R.setPixelRatio(1); R.setSize(1080, 1920, false); R.toneMapping = THREE.ACESFilmicToneMapping; R.toneMappingExposure = 1.0; R.outputColorSpace = THREE.SRGBColorSpace;
 R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFShadowMap;
-const scene = new THREE.Scene(); scene.background = new THREE.Color('#EFECE5'); scene.fog = new THREE.Fog('#EFECE5', 420, 900);
+const scene = new THREE.Scene(); scene.background = new THREE.Color('#0B2A4A'); scene.fog = new THREE.Fog('#0B2A4A', 520, 1100);
 scene.environment = new THREE.PMREMGenerator(R).fromScene(new RoomEnvironment(), .04).texture; scene.environmentIntensity = .55;
 const cam = new THREE.PerspectiveCamera(32, 1080 / 1920, 1, 2000);
-const key = new THREE.DirectionalLight('#FFF6EA', 2.6); key.position.set(-80, 160, 90); key.castShadow = true; key.shadow.mapSize.set(2048, 2048); Object.assign(key.shadow.camera, { left: -90, right: 90, top: 90, bottom: -90, near: 10, far: 400 }); key.shadow.bias = -.0005; key.shadow.normalBias = .4; scene.add(key);
+const key = new THREE.DirectionalLight('#FFF6EA', 2.6); key.position.set(-80, 160, 90); key.castShadow = false; key.shadow.mapSize.set(2048, 2048); Object.assign(key.shadow.camera, { left: -90, right: 90, top: 90, bottom: -90, near: 10, far: 400 }); key.shadow.bias = -.0005; key.shadow.normalBias = .4; scene.add(key);
 scene.add(new THREE.HemisphereLight('#FFFFFF', '#B8B0A2', .6)); const rim = new THREE.DirectionalLight('#BFD8FF', .8); rim.position.set(90, 60, -120); scene.add(rim);
-const ground = new THREE.Mesh(new THREE.CircleGeometry(400, 64), new THREE.MeshStandardMaterial({ color: '#E7E2D8', roughness: 1 })); ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; scene.add(ground);
-const U = .1, OX = 540, OZ = 930, HK = .3, BASE = 1.0;                  // map px -> world, seat -> height
+const U = .1, OX = 540, OZ = 930, HK = .22, BASE = .8;                  // map px -> world, seat -> height
+// NASA Blue Marble (same image as the Kerala Yatra series: tools/yatra_data.py, GIBS), Mercator bounds X0..X1, Y0..Y1
+const SAT = { X0: 0.6833333333333333, Y0: 0.38713486123796337, X1: 0.7763888888888889, Y1: 0.4860934491519468 };
+const MK = window.MAP, mx = X => MK.tx + MK.k * (X * 2 * Math.PI - Math.PI), my = Y => MK.ty - MK.k * Math.PI * (1 - 2 * Y);
+const PX0 = mx(SAT.X0), PX1 = mx(SAT.X1), PY0 = my(SAT.Y0), PY1 = my(SAT.Y1);
+const satTex = await new Promise(ok => new THREE.TextureLoader().load('assets/news03/india_bluemarble.jpg', t => { t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; ok(t); }));
+const groundM = new THREE.Mesh(new THREE.PlaneGeometry((PX1 - PX0) * U, (PY1 - PY0) * U), new THREE.MeshBasicMaterial({ map: satTex, color: '#7F90A8', transparent: true, alphaMap: (() => { const c = document.createElement('canvas'); c.width = c.height = 256; const x = c.getContext('2d'), im = x.createImageData(256, 256); for (let j = 0; j < 256; j++) for (let i = 0; i < 256; i++) { const u = i / 255, v = j / 255, e = Math.min(u, 1 - u, v, 1 - v), a = Math.round(255 * sm(clamp(e / .12))); im.data.set([a, a, a, 255], (j * 256 + i) * 4); } x.putImageData(im, 0, 0); return new THREE.CanvasTexture(c); })() }));
+groundM.rotation.x = -Math.PI / 2; groundM.position.set(((PX0 + PX1) / 2 - OX) * U, -.05, ((PY0 + PY1) / 2 - OZ) * U); scene.add(groundM);
+const capTex = satTex.clone(); capTex.needsUpdate = true; capTex.wrapS = capTex.wrapT = THREE.ClampToEdgeWrapping;
+capTex.repeat.set(1 / (PX1 - PX0), -1 / (PY1 - PY0)); capTex.offset.set(-PX0 / (PX1 - PX0), 1 + PY0 / (PY1 - PY0));   // the cap UVs are the raw map pixels
 const map = new THREE.Group(); scene.add(map); const loader = new SVGLoader(), ST = {};
-const baseCol = new THREE.Color('#FBF8F2'), sideCol = new THREE.Color('#A3967F');
+const baseCol = new THREE.Color('#FFFFFF'), sideCol = new THREE.Color('#203A57');
 window.MAP.states.forEach(s => {
   const data = loader.parse(`<svg xmlns="http://www.w3.org/2000/svg"><path d="${s.d}"/></svg>`); const shapes = [];
   data.paths.forEach(p => p.toShapes(true).forEach(sh => shapes.push(sh)));
   const geo = new THREE.ExtrudeGeometry(shapes, { depth: 1, bevelEnabled: false, curveSegments: 1 });
   geo.applyMatrix4(new THREE.Matrix4().makeScale(U, -U, 1)); geo.applyMatrix4(new THREE.Matrix4().makeTranslation(-OX * U, OZ * U, 0)); geo.rotateX(-Math.PI / 2);   // (x, -y) -> XZ, extrusion -> +Y
-  const top = new THREE.MeshStandardMaterial({ color: baseCol.clone(), roughness: .5, metalness: 0 }), side = new THREE.MeshBasicMaterial({ color: sideCol.clone() });
+  const top = new THREE.MeshBasicMaterial({ map: capTex, color: baseCol.clone() }), side = new THREE.MeshBasicMaterial({ color: sideCol.clone() });
   const m = new THREE.Mesh(geo, [top, side]); m.castShadow = true; m.receiveShadow = true; map.add(m);
-  shapes.forEach(sh => { const pts = sh.getPoints().map(v => new THREE.Vector3((v.x - OX) * U, 1.002, (v.y - OZ) * U)); pts.push(pts[0].clone()); m.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineBasicMaterial({ color: '#8C8170' }))); });
+  shapes.forEach(sh => { const pts = sh.getPoints().map(v => new THREE.Vector3((v.x - OX) * U, 1.002, (v.y - OZ) * U)); pts.push(pts[0].clone()); m.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineBasicMaterial({ color: '#FFFFFF', transparent: true, opacity: .8 }))); });
   ST[s.name] = { m, top, side, seats: SEATS[s.name] || 1, cx: (s.cx - OX) * U, cz: (s.cy - OZ) * U, h: 1 };
 });
 const setH = (name, seats) => { const st = ST[name]; st.h = BASE + seats * HK; st.m.scale.y = st.h; };
@@ -832,21 +840,21 @@ function seatsAt(name, t) {
   if (t >= T.tw) { const delay = (ST[name].cz + 60) / 120 * 1.6, u = sm((t - T.tw - .4 - delay * .5) / 1.4); v = s0 * (1 + .5 * u); }
   return v;
 }
-const TINT = { kerala: new THREE.Color('#2FA36B'), up: new THREE.Color('#2B6BE0'), south: new THREE.Color('#8FD4B4'), ice: new THREE.Color('#BFE3F7'), red: new THREE.Color('#E5484D'), lime: new THREE.Color('#C8F53A') };
+const TINT = { kerala: new THREE.Color('#3CF08E'), up: new THREE.Color('#5E95FF'), south: new THREE.Color('#9FF5D0'), ice: new THREE.Color('#9FD8FF'), red: new THREE.Color('#FF4D4D'), lime: new THREE.Color('#E2FF6A') };
 function colorAt(name, t, top, side) {
   const c = baseCol.clone(), sc = sideCol.clone();
   const frz = fade(t, T.frz, T.prob + .8, .5); c.lerp(TINT.ice, frz * .8); sc.lerp(TINT.ice, frz * .6);
   const south = fade(t, T.prob, T.apr + .3, .5) * (SOUTH.has(name) ? 1 : 0); c.lerp(TINT.south, south * .7);
-  if (name === 'Kerala') { const red = fade(t, T.ker15, T.apr + .2, .3); c.lerp(TINT.kerala, .85).lerp(TINT.red, red * .9); sc.lerp(TINT.kerala, .6).lerp(TINT.red, red * .7); }
-  if (name === 'Uttar Pradesh') { c.lerp(TINT.up, .8); sc.lerp(TINT.up, .55); }
+  if (name === 'Kerala') { const red = fade(t, T.ker15, T.apr + .2, .3); c.lerp(TINT.kerala, .7).lerp(TINT.red, red * .8); sc.lerp(new THREE.Color('#1F8F55'), .9).lerp(new THREE.Color('#B3262B'), red); }
+  if (name === 'Uttar Pradesh') { c.lerp(TINT.up, .65); sc.lerp(new THREE.Color('#2753B8'), .9); }
   const tw = fade(t, T.tw + .3, T.wom + .5, .6) * (name !== 'Kerala' && name !== 'Uttar Pradesh' ? 1 : 0); c.lerp(TINT.lime, tw * .45);
   top.color.copy(c); side.color.copy(sc);
 }
 function camAt(t) { // [t, az°, dist, elev°, tx, tz]
-  const K = [[0, -12, 330, 58, -4, 10], [T.vote - .2, -4, 315, 62, -2, 8], [T.vote + .3, 0, 360, 80, 0, 4], [T.what - .2, 4, 352, 78, 0, 4],
-    [T.what + .4, -16, 330, 56, -2, 10], [T.prob - .2, -6, 318, 58, -2, 10], [T.prob + .5, -28, 205, 42, -10, 30], [T.apr - .2, -22, 190, 44, -10, 28],
-    [T.apr + .4, 0, 360, 78, 0, 6], [T.tw - .1, 0, 366, 80, 0, 6], [T.tw + .5, -24, 330, 42, -2, 12], [T.wom - .2, 8, 325, 44, 0, 12],
-    [T.wom + .4, 0, 370, 74, 0, 4], [T.cb - .2, 4, 370, 74, 0, 4], [T.cb + .5, -18, 335, 48, -2, 12], [DUR, -10, 320, 52, -2, 12]];
+  const K = [[0, -12, 330, 66, -4, 10], [T.vote - .2, -4, 315, 70, -2, 8], [T.vote + .3, 0, 360, 80, 0, 4], [T.what - .2, 4, 352, 78, 0, 4],
+    [T.what + .4, -16, 330, 64, -2, 10], [T.prob - .2, -6, 318, 66, -2, 10], [T.prob + .5, -26, 205, 50, -10, 30], [T.apr - .2, -20, 190, 52, -10, 28],
+    [T.apr + .4, 0, 360, 78, 0, 6], [T.tw - .1, 0, 366, 80, 0, 6], [T.tw + .5, -22, 330, 50, -2, 12], [T.wom - .2, 8, 325, 52, 0, 12],
+    [T.wom + .4, 0, 370, 74, 0, 4], [T.cb - .2, 4, 370, 74, 0, 4], [T.cb + .5, -16, 335, 60, -2, 12], [DUR, -10, 320, 62, -2, 12]];
   let i = 0; while (i + 1 < K.length && t >= K[i + 1][0]) i++; const a = K[i], b = K[Math.min(i + 1, K.length - 1)], u = b[0] > a[0] ? clamp((t - a[0]) / (b[0] - a[0])) : 0, e = .5 - .5 * Math.cos(Math.PI * u);
   const v = a.map((x, k) => lerp(x, b[k], e)), az = v[1] * Math.PI / 180, el2 = v[3] * Math.PI / 180;
   return [v[4] + v[2] * Math.cos(el2) * Math.sin(az), v[2] * Math.sin(el2), v[5] + v[2] * Math.cos(el2) * Math.cos(az), v[4], 0, v[5]];
@@ -889,7 +897,7 @@ const stamp71 = card(); el('rect', { x: 330, y: 660, width: 340, height: 120, rx
 // 3D labels for Kerala and UP
 const mkTag = (col, name) => { const g = card(); el('line', { x1: 0, y1: 0, x2: 0, y2: 60, stroke: col, 'stroke-width': 5 }, g); el('rect', { x: -110, y: -92, width: 220, height: 92, rx: 22, fill: col, filter: 'url(#sh)' }, g); text(g, 0, -64, name, 24, '#FFFFFF'); const n = text(g, 0, -28, '20', 44, '#FFFFFF'); return { g, n }; };
 const tagK = mkTag('#2FA36B', 'കേരളം · KERALA'), tagU = mkTag(C.blue, 'UTTAR PRADESH');
-const src = card(); text(src, 500, 1300, 'SOURCES: LOK SABHA VOTE REPORTS (1 DEC 2026) · PRS · LIVELAW', 18, '#6B7488', { 'letter-spacing': 1 });
+const src = card(); text(src, 500, 1300, 'SOURCES: LOK SABHA VOTE REPORTS (1 DEC 2026) · PRS · LIVELAW · MAP: NASA BLUE MARBLE, SURVEY OF INDIA (DATAMEET)', 15, '#AEB6C6', { 'letter-spacing': 1 });
 
 // ================================================================= sound
 sfx('whoosh', T.vote - .1, .7); for (let k = 0; k < 14; k++) sfx('tick', T.vote + 4.4 + k * .1, .5); sfx('pop', P(4).end - .2, .9); sfx('chime', P(5).end, .5);
@@ -930,7 +938,7 @@ function render(t) {
   op(src, fade(t, T.cb, DUR + 5));
   // tags on the 3D towers (Kerala always; UP from the vote scene; hidden on the top-down shots where the cards sit)
   const tagOn = !(t >= T.vote && t < T.what + .2) && !(t >= T.apr && t < T.tw + .2) && !(t >= T.wom - .1 && t < T.cb + .3) && t < T.share + 1.6;
-  [['Kerala', tagK], ['Uttar Pradesh', tagU]].forEach(([n, tg]) => { const st = ST[n], p = proj(st.cx, st.h + 1, st.cz); op(tg.g, tagOn && t > .0 ? 1 : 0); place(tg.g, clamp(p[0], 130, 830), clamp(p[1] - 60, 830, 1290)); tg.n.textContent = Math.round(seatsAt(n, t)); });
+  [['Kerala', tagK], ['Uttar Pradesh', tagU]].forEach(([n, tg]) => { const st = ST[n], p = proj(st.cx, st.h + 1, st.cz); op(tg.g, tagOn ? 1 : 0); place(tg.g, clamp(p[0], 130, 830), clamp(p[1] - 60, 830, 1290)); tg.n.textContent = Math.round(seatsAt(n, t)); });
   if (t >= T.prob && t < T.apr) op(tagU.g, fade(t, T.est, T.apr, .3));
   if (t < T.vote) op(tagU.g, 0);
   op($('flash'), t >= T.tw + .2 && t < T.tw + .4 ? .45 * (1 - (t - T.tw - .2) / .2) : 0);
