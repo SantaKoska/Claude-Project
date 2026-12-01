@@ -653,3 +653,39 @@ Growth checklist: hook "1 pavan gold costs ₹92,400. So why is your bill over �
 Why does one pavan (8 g) of 22K gold cost ₹92,400 but the bill for a plain chain cross ₹1 lakh? One example at the Kerala rate on 1 Dec 2026 (₹11,550/g): gold ₹92,400 + making charge at 10% (plain gold at big chains is often about 7-14%; every shop differs) ₹9,240 + HUID hallmark ₹45 + GST at 3% on the whole bill ≈ ₹3,051 = about ₹1,04,736. If you sell it back, you get the gold's value (often with a deduction); the making charge and GST (≈ ₹12,336) don't come back. The jeweller's main margin is the making charge, since gold is priced at the day's market rate. Our calculation, approximate; rates change through the day.
 ഒരു പവൻ സ്വർണത്തിന്റെ കണക്ക്: പണിക്കൂലി, ഹാൾമാർക്ക്, ജിഎസ്ടി.
 Sources: Kerala9, TimesKerala (rate); Razorpay, TaxGarden (GST); ClearTax, IPOMarket (making charges) — links in growth/split_05_gold_script.md.
+
+## 40. Kerala Yatra EP 8/14: Thrissur (series, Malayalam narrator, post 1:00 PM)
+
+Growth checklist: hook "5 places in Thrissur in one day. Here's the exact route." (hookscore 50.6, best of 3; Yatra uses the calm style, so no hook-twist); title `yt-package` 100/100.
+
+- YouTube Shorts title: `Thrissur in one day: 5 places | Kerala Yatra EP8 #Shorts`
+- Cover text: `FALLS · POORAM`
+- Instagram caption:
+  ```
+  5 places in Thrissur in one day. Here's the exact route. 🗺️
+  കൊടുങ്ങല്ലൂർ മുതൽ കലാമണ്ഡലം വരെ, ഒരു ദിവസം, അഞ്ച് സ്ഥലങ്ങൾ.
+
+  Cheraman Juma Masjid (believed India's oldest mosque) → Athirappilly Falls (≈ 80 ft) → Vadakkunnathan Temple, the Pooram ground → Guruvayur (dress code: men wear a mundu, no shirt) → Kerala Kalamandalam by the Bharathapuzha. About 215 km.
+
+  Kerala Yatra EP 8/14 · Next: Palakkad
+  Thrissur tourist places, Thrissur one day trip, Athirappilly Guruvayur route, Kerala travel in Malayalam.
+  Map: EOX Sentinel-2, NASA, © OpenStreetMap. Photos: Wikimedia Commons (credits on YouTube).
+
+  #Thrissur #Athirappilly #KeralaYatra #KeralaTourism #Malayalam
+  ```
+- Exactly 5 hashtags, one job each: topic, the best-known place people search, series, niche, language.
+
+### YouTube description
+5 places in Thrissur in one day. Kerala Yatra, episode 8 of 14, continuing from Cherai over the Moothakunnam bridge. Kodungallur: Cheraman Juma Masjid, by tradition India's oldest mosque (historians debate the date) -> Athirappilly Falls (the Chalakudy river drops about 80 ft; Kerala's biggest waterfall) -> Thrissur: Vadakkunnathan Temple, with the Thekkinkadu ground where Thrissur Pooram is held in Medam -> Guruvayur Temple (dress code inside: men wear a mundu, no shirt) -> Cheruthuruthy: Kerala Kalamandalam, the Kathakali school the poet Vallathol started in 1930, by the Bharathapuzha. About 215 km in a day. Next: Palakkad.
+തൃശ്ശൂരിലെ അഞ്ച് സ്ഥലങ്ങൾ, എങ്ങനെ പോകാം, എന്ത് കാണാം.
+
+Map: Sentinel-2 cloudless 2016 by EOX IT Services GmbH (CC BY 4.0, contains modified Copernicus Sentinel data 2016); NASA Blue Marble (public domain); routes © OpenStreetMap contributors via OSRM; boundaries: datameet.
+
+Photos (Wikimedia Commons):
+Cheraman Juma Masjid: Vis M (CC BY-SA 4.0)
+Athirappilly: Challiyan (public domain), Vis M (CC0)
+Thrissur Pooram: Rameshng (CC BY-SA 3.0)
+Guruvayur: Ms Sarah Welch (CC0), RanjithSiji (CC BY 3.0)
+Kerala Kalamandalam: Arayilpdas (CC BY-SA 3.0), Kathakaliconnoisseur (CC BY-SA 4.0)
+
+Instagram post body line: `Map: EOX Sentinel-2, NASA, © OpenStreetMap. Photos: Wikimedia Commons (credits on YouTube).`
