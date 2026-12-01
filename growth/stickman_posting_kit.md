@@ -292,3 +292,21 @@ satisfying · physics simulation · bouncing ball · oddly satisfying
 #satisfying #oddlysatisfying #physics #simulation #satisfyingvideos
 
 **Tags:** satisfying, oddly satisfying, bouncing ball, ball escape, physics simulation, rings, satisfying video, asmr, relaxing, neon
+
+---
+
+## SATISFYING #02: the bell curve (neon Galton board) · 2 Dec 2026
+
+File: `out/satisfying_02_bell_curve.mp4` (28 s). 700 balls fall through 12 rows of pegs, each bounce left or right at random (seeded); pegs flash on every hit; each landing plays a pentatonic note by bin; the bins fill into a bell curve and the binomial curve (700 × C(12,k) / 4096) is traced over it.
+
+**YouTube title:** 700 balls, pure chance. Watch what shape appears
+**Description:**
+700 balls, 12 rows of pegs, every bounce a coin flip. The bell curve appears on its own.
+#shorts #satisfying #physics #math #simulation
+
+**Instagram caption:**
+700 balls. Pure chance. One shape every time. 🎲
+galton board · bell curve · probability · oddly satisfying
+#satisfying #oddlysatisfying #math #physics #satisfyingvideos
+
+**Tags:** galton board, bell curve, normal distribution, probability, satisfying, oddly satisfying, plinko, physics simulation, math, relaxing

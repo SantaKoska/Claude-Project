@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Satisfying 02: 700 balls</title>
+<meta name="viewport" content="width=1080, initial-scale=1">
+<!-- Satisfying physics series #02 (silent channel, 2 Dec 2026): a neon Galton board. 800 balls fall through 12 rows of pegs,
+     each peg sends a ball left or right at random (seeded, so every render is identical); the bins fill into a bell curve,
+     then the binomial curve (800 x C(12,k) / 4096) is traced over it. Each landing plays a note by bin (pentatonic).
+     Build: node tools/render.js satis02.html 30 4 && python3 tools/audio.py satis02 -->
+<script id="config" type="application/json">
+{
+ "title": "Satisfying 02: 700 balls, pure chance",
+ "silent": true,
+ "music": { "style": "rise", "pulse": false, "bpm": 92, "chords": ["Am", "F", "C", "G"], "level": 0.3, "fadeOut": 1.4,
+   "curve": [[0, 0.25], [8, 0.4], [20, 0.6], [24.5, 0.9], [29, 0.35]], "climax": 24.6 }
+}
+</script>
+<style>
+  html, body { margin: 0; background: #000; }
+  #stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+  #c { position: absolute; left: 0; top: 0; }
+  .guide { position: absolute; background: rgba(255,0,80,.25); pointer-events: none; }
+</style>
+</head>
+<body>
+<div id="stage"><canvas id="c" width="1080" height="1920"></canvas></div>
+<script src="vendor/gsap.min.js"></script>
+<script>
+(async function () {
+const CFG = JSON.parse(document.getElementById('config').textContent), SFX = [];
+const sfx = (type, t, gain = 1, extra = {}) => SFX.push(Object.assign({ type, t: +Math.max(0, t).toFixed(3), gain }, extra));
+await document.fonts.load('900 80px Inter', 'BALLS PURE CHANCE BELL CURVE 0123456789'); await document.fonts.load('700 40px Inter', 'WATCH');
+const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), lerp = (a, b, u) => a + (b - a) * u, sm = u => { u = clamp(u); return u * u * (3 - 2 * u); };
+let seed = 20261202; const rnd = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
+
+// ================================================================= the board
+const NB = 700, ROWS = 12, BINS = ROWS + 1, CX = 540, TOP = 525, DY = 42, DX = 64, PEG = 6, BR = 5.6;
+const binX = k => CX + (k - ROWS / 2) * DX, BIN_TOP = TOP + ROWS * DY + 40, BIN_BOT = 1490, PER_ROW = 5, CELL = 12.2;
+const pegs = []; for (let r = 0; r < ROWS; r++) for (let c = 0; c <= r; c++) pegs.push({ r, c, x: CX + (c - r / 2) * DX, y: TOP + r * DY });
+const pegAt = (r, c) => r * (r + 1) / 2 + c;
+const RELEASE = 21.5, STEP = .085, HOP = 14;                 // release window (s), time per row, hop height (px)
+const balls = [], binCount = new Array(BINS).fill(0);
+for (let i = 0; i < NB; i++) {
+  const t0 = .25 + RELEASE * Math.pow(i / NB, .92) + rnd() * .02, path = []; let c = 0;
+  for (let r = 0; r < ROWS; r++) { const right = rnd() < .5; path.push(right); if (right) c++; }
+  balls.push({ t0, path, bin: c, hue: (c / ROWS) * 300, jit: (rnd() - .5) * 8 });
+}
+// landing order -> stack slot in each bin
+const tLand = b => b.t0 + .32 + ROWS * STEP + .35;
+balls.map((b, i) => [tLand(b), i]).sort((a, b) => a[0] - b[0]).forEach(([t, i]) => { const b = balls[i]; b.slot = binCount[b.bin]++; b.tl = t; });
+const TEND = Math.max(...balls.map(b => b.tl)), DUR = +(TEND + 4.6).toFixed(2);
+// where is ball b at time t?
+function pos(b, t) {
+  const u = t - b.t0; if (u < 0) return null;
+  const fall0 = .32; if (u < fall0) { const k = u / fall0; return [CX + b.jit * (1 - k), TOP - 70 + 70 * k * k - PEG - BR, -1]; }
+  const v = u - fall0, r = Math.floor(v / STEP);
+  if (r < ROWS) { let c = 0; for (let k = 0; k < r; k++) if (b.path[k]) c++; const p = pegs[pegAt(r, c)], dir = b.path[r] ? 1 : -1, k = (v - r * STEP) / STEP;
+    return [p.x + dir * DX / 2 * k, p.y - PEG - BR + DY * k * k - HOP * Math.sin(Math.PI * k) * (1 - k * .3), pegAt(r, c)]; }
+  const w = v - ROWS * STEP, sx = binX(b.bin) + ((b.slot % PER_ROW) - (PER_ROW - 1) / 2) * CELL, sy = BIN_BOT - BR - Math.floor(b.slot / PER_ROW) * CELL;
+  const y0 = TOP + ROWS * DY - PEG - BR, k = clamp(w / .35); return [lerp(binX(b.bin), sx, k), lerp(y0, sy, k * k), -2];
+}
+// ---------------- sound: a note per landing (pentatonic across the bins), sparse peg ticks, a chord at the end
+const PENT = [0, 2, 4, 7, 9]; const noteOf = k => 57 + PENT[k % 5] + 12 * Math.floor(k / 5);
+balls.forEach((b, i) => { if (i % 2 === 0 || b.bin <= 2 || b.bin >= 10) sfx('note', b.tl, .32, { size: noteOf(b.bin) }); });
+for (let i = 0; i < 40; i++) sfx('tick', .4 + i * .5, .25);
+sfx('shimmer', TEND + .2, .9); sfx('chime', TEND + .3, .9); sfx('note', TEND + .3, .7, { size: 69 }); sfx('note', TEND + .32, .6, { size: 76 }); sfx('note', TEND + .34, .6, { size: 81 });
+
+// ================================================================= draw
+const cv = document.getElementById('c'), x = cv.getContext('2d');
+const binom = k => { let c = 1; for (let i = 0; i < k; i++) c = c * (ROWS - i) / (i + 1); return c / Math.pow(2, ROWS); };
+function render(t) {
+  x.globalCompositeOperation = 'source-over'; x.fillStyle = '#03040A'; x.fillRect(0, 0, 1080, 1920);
+  const bg = x.createRadialGradient(CX, 900, 60, CX, 900, 1000); bg.addColorStop(0, 'rgba(60,40,140,.22)'); bg.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = bg; x.fillRect(0, 0, 1080, 1920);
+  // funnel
+  x.strokeStyle = 'rgba(180,200,255,.7)'; x.lineWidth = 5; x.lineCap = 'round'; x.beginPath(); x.moveTo(CX - 100, TOP - 120); x.lineTo(CX - 18, TOP - 64); x.moveTo(CX + 100, TOP - 120); x.lineTo(CX + 18, TOP - 64); x.stroke();
+  // bin walls
+  x.strokeStyle = 'rgba(150,170,230,.35)'; x.lineWidth = 3; for (let k = 0; k <= BINS; k++) { const bx = binX(k) - DX / 2; x.beginPath(); x.moveTo(bx, BIN_TOP); x.lineTo(bx, BIN_BOT + 8); x.stroke(); }
+  x.beginPath(); x.moveTo(binX(0) - DX / 2, BIN_BOT + 8); x.lineTo(binX(ROWS) + DX / 2, BIN_BOT + 8); x.stroke();
+  // peg glow from the balls that are on the board right now
+  const glow = new Float32Array(pegs.length); const flying = [];
+  balls.forEach(b => { if (t < b.t0 || t > b.tl + .05) return; const p = pos(b, t); if (!p) return; flying.push([b, p]); if (p[2] >= 0) { const v = t - b.t0 - .32, k = (v % STEP) / STEP; glow[p[2]] = Math.max(glow[p[2]], 1 - k); } });
+  x.globalCompositeOperation = 'lighter';
+  pegs.forEach((p, i) => { const g = glow[i]; x.fillStyle = `rgba(${lerp(120, 255, g) | 0},${lerp(140, 255, g) | 0},255,${.55 + .45 * g})`; x.beginPath(); x.arc(p.x, p.y, PEG + 3 * g, 0, 7); x.fill();
+    if (g > .05) { const gg = x.createRadialGradient(p.x, p.y, 0, p.x, p.y, 26); gg.addColorStop(0, `rgba(170,190,255,${.5 * g})`); gg.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = gg; x.beginPath(); x.arc(p.x, p.y, 26, 0, 7); x.fill(); } });
+  // landed balls (stacks)
+  balls.forEach(b => { if (t <= b.tl) return; const p = pos(b, t); const fresh = clamp(1 - (t - b.tl) / .4); x.fillStyle = `hsla(${b.hue},95%,${60 + 25 * fresh}%,1)`; x.beginPath(); x.arc(p[0], p[1], BR + 1.5 * fresh, 0, 7); x.fill(); });
+  // flying balls with short trails
+  flying.forEach(([b, p]) => { if (t > b.tl) return; for (let k = 4; k >= 1; k--) { const q = pos(b, t - k / 90); if (!q) continue; x.fillStyle = `hsla(${b.hue},100%,65%,${.25 * (1 - k / 5)})`; x.beginPath(); x.arc(q[0], q[1], BR * (1 - k / 7), 0, 7); x.fill(); }
+    x.fillStyle = `hsla(${b.hue},100%,72%,1)`; x.beginPath(); x.arc(p[0], p[1], BR + .5, 0, 7); x.fill(); });
+  // the curve: binomial expectation traced over the stacks after the last ball lands
+  const cu = clamp((t - TEND - .2) / 1.6);
+  if (cu > 0) { x.lineWidth = 7; x.strokeStyle = 'rgba(255,255,255,.95)'; x.shadowColor = '#FFFFFF'; x.shadowBlur = 18; x.beginPath();
+    const n = 120; for (let s = 0; s <= n * cu; s++) { const kk = s / n * ROWS, k0 = Math.floor(kk), f = kk - k0, e = lerp(binom(k0), binom(Math.min(ROWS, k0 + 1)), (1 - Math.cos(Math.PI * f)) / 2) * NB;
+      const yy = BIN_BOT - (e / PER_ROW) * CELL - 14, xx = binX(0) + (binX(ROWS) - binX(0)) * s / n; s === 0 ? x.moveTo(xx, yy) : x.lineTo(xx, yy); } x.stroke(); x.shadowBlur = 0; }
+  x.globalCompositeOperation = 'source-over';
+  // text (out of the top 230, bottom 400 and right 140 px)
+  x.textAlign = 'center'; x.textBaseline = 'middle';
+  const landed = balls.filter(b => b.tl <= t).length;
+  if (t < TEND + .4) { x.fillStyle = '#FFFFFF'; x.font = '900 70px Inter'; x.fillText('700 BALLS. PURE CHANCE.', 500, 280); x.fillStyle = '#B9A8FF'; x.font = '700 38px Inter'; x.fillText('WATCH WHAT SHAPE APPEARS', 500, 345); }
+  else { const k = sm((t - TEND - .4) / .5); x.globalAlpha = k; x.fillStyle = '#FFFFFF'; x.font = '900 92px Inter'; x.fillText('THE BELL CURVE', 500, 285); x.fillStyle = '#B9A8FF'; x.font = '700 36px Inter'; x.fillText('RANDOM BOUNCES, ONE SHAPE', 500, 352); x.globalAlpha = 1; }
+  x.fillStyle = 'rgba(255,255,255,.55)'; x.font = '600 24px Inter'; x.fillText('BALLS', 860 - 40, 1440 - 1040); x.fillStyle = '#FFFFFF'; x.font = '900 48px Inter'; x.fillText(String(landed), 820, 446);
+}
+const tl = gsap.timeline({ paused: true }); tl.to({}, { duration: DUR }, 0);
+window.seek = t => { t = Math.max(0, Math.min(DUR, t)); tl.seek(t, false); render(t); };
+render(0); window.DURATION = DUR; window.SFX = SFX.sort((a, b) => a.t - b.t); window.CONFIG = CFG; window.READY = true;
+const q = new URLSearchParams(location.search);
+if (q.has('guides')) { const st = document.getElementById('stage'); [['0', '0', '1080px', '230px'], ['0', '1520px', '1080px', '400px'], ['940px', '0', '140px', '1920px']].forEach(([l, tp, w, h]) => { const d = document.createElement('div'); d.className = 'guide'; Object.assign(d.style, { left: l, top: tp, width: w, height: h }); st.appendChild(d); }); }
+if (q.has('t')) window.seek(parseFloat(q.get('t')));
+})();
+</script>
+</body>
+</html>
