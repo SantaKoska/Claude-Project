@@ -274,3 +274,21 @@ officelife · corporate humor · meetings · 9 to 5
 #officelife #corporatehumor #stickman #meetings #workmemes
 
 **Tags (YouTube):** quick meeting, office life, corporate life, boss, meeting that could have been an email, 9 to 5, stick man, stickman animation, office humor, work memes
+
+---
+
+## SATISFYING #01: 24 rings (new direction for the silent channel: satisfying physics, no stick man) · 2 Dec 2026
+
+File: `out/satisfying_01_24_rings.mp4` (34 s). One ball, 24 spinning neon rings with gaps; each escape shatters a ring; every bounce plays the next note of an original melody (C, Am, F, G); counters for rings left and bounces; "ESCAPED" finale. Deterministic sim: `lib/ringsim.js`.
+
+**YouTube title:** One ball. 24 spinning rings. Can it escape?
+**Description:**
+One ball, 24 spinning rings, one gap in each. Every bounce plays a note.
+#shorts #satisfying #physics #simulation #asmr
+
+**Instagram caption:**
+One ball. 24 spinning rings. Every bounce plays a note. 🎶
+satisfying · physics simulation · bouncing ball · oddly satisfying
+#satisfying #oddlysatisfying #physics #simulation #satisfyingvideos
+
+**Tags:** satisfying, oddly satisfying, bouncing ball, ball escape, physics simulation, rings, satisfying video, asmr, relaxing, neon

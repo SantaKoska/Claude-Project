@@ -409,13 +409,23 @@ def sfx_sig(kind, size=0.0):
     if kind == "gulp":                     # nervous swallow
         t = tt(.22); f = 420 - 260 * t / .22
         return np.sin(2 * np.pi * np.cumsum(f) / SR) * np.sin(np.pi * t / .22) ** 2 * .9, 0
+    if kind == "note":                     # satisfying bounce: a bell/marimba note at MIDI pitch `size`
+        f = midi(size or 72); t = tt(1.6)
+        sig = (np.sin(2*np.pi*f*t)*np.exp(-t*3.2) + .45*np.sin(2*np.pi*2*f*t)*np.exp(-t*5) + .18*np.sin(2*np.pi*3.01*f*t)*np.exp(-t*8)
+               + .12*np.sin(2*np.pi*4.2*f*t)*np.exp(-t*14)) * np.minimum(t/.002, 1)
+        return sig * .8, 0
+    if kind == "shatter":                  # a ring breaking: glassy inharmonic ping + a sparkle of noise, pitch `size`
+        f = midi(size or 84); t = tt(1.2)
+        sig = sum(a*np.sin(2*np.pi*f*r*t)*np.exp(-t*d) for r, a, d in ((1, 1, 4), (2.76, .5, 7), (5.4, .3, 11), (8.9, .15, 18)))
+        n = rng.standard_normal(len(t)); n = (n - onepole_lp(n, 3000)) * np.exp(-t*22) * .6
+        return (sig*.7 + n) * np.minimum(t/.001, 1), 0
     raise ValueError(kind)
 
 
 SFX_GAIN = {"domino": .12, "boom": .30, "whoosh": .10, "pop": .13, "tick": .05, "thud": .16, "chime": .10, "shimmer": .07, "fire": .09,
             "ping": .10, "door": .10, "shutter": .13, "hit": .22, "coin": .12, "wave": .08, "siren": .07, "type": .06,
             "hiss": .10, "click": .09, "hum": .06, "creak": .10, "heartbeat": .20, "riser": .10, "sting": .20, "drip": .08,
-            "scratch": .14, "boing": .11, "alarm": .06, "zip": .11, "ghost": .09, "gulp": .12}
+            "scratch": .14, "boing": .11, "alarm": .06, "zip": .11, "ghost": .09, "gulp": .12, "note": .09, "shatter": .10}
 
 
 def loudness(path):
@@ -469,7 +479,7 @@ def main():
     for e in meta["sfx"]:
         k = e["type"]
         if k == "dip": continue
-        if k == "domino": sig, pan = sfx_sig(k, e.get("size", 0.0))
+        if k in ("domino", "note", "shatter"): sig, pan = sfx_sig(k, e.get("size", 0.0))
         else:
             if k not in cache: cache[k] = sfx_sig(k)
             sig, pan = cache[k]
