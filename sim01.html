@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="ml">
+<head>
+<meta charset="utf-8">
+<title>SIM 01 clay pot vs steel bottle</title>
+<meta name="viewport" content="width=1080, initial-scale=1">
+<!-- SIM 01 (silent info series, 2 Dec 2026): clay pot vs steel bottle. A real 3D cutaway; the water's thermal section
+     follows our simplified model (wet-bulb, Stull 2011; efficiency calibrated on lab data). Script + sources:
+     growth/sim_01_claypot_script.md. Build: node tools/render.js sim01.html 30 3 && python3 tools/audio.py sim01 -->
+<script id="config" type="application/json">
+{
+ "title": "SIM 01: clay pot vs steel bottle",
+ "silent": true,
+ "music": { "style": "rise", "pulse": false, "bpm": 84, "chords": ["Dm", "Bb", "F", "C"], "fadeOut": 1.4,
+   "curve": [[0, 0.3], [3, 0.35], [12, 0.55], [14, 0.5], [17.4, 0.12], [18.3, 0.85], [25, 0.6], [27.5, 0.45], [32, 0.2]], "climax": 18.3 },
+ "palette": { "ink": "#141A2E", "clay": "#B95B34", "steel": "#5E6B7D", "blue": "#1D6CF2", "lime": "#9BE22B", "warm": "#FF8A2E" }
+}
+</script>
+<style>
+  @font-face { font-family: 'Anek'; src: url(fonts/anek-malayalam-malayalam-800-normal.woff2) format('woff2'); font-weight: 800; unicode-range: U+0D00-0D7F, U+200C-200D, U+25CC; }
+  @font-face { font-family: 'Anek'; src: url(fonts/anek-malayalam-latin-800-normal.woff2) format('woff2'); font-weight: 800; unicode-range: U+0000-00FF, U+20B9, U+2013-2014, U+2018-201D, U+2026, U+2248, U+00B7; }
+  html, body { margin: 0; background: #F4EFE8; }
+  #stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+  #gl { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+  #ui { position: absolute; left: 0; top: 0; }
+  svg text { font-family: Anek, Inter, sans-serif; font-weight: 800; }
+  .guide { position: absolute; background: rgba(255,0,80,.25); pointer-events: none; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="gl" width="1080" height="1920"></canvas>
+  <svg id="ui" width="1080" height="1920" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <filter id="sh" x="-20%" y="-30%" width="140%" height="170%"><feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="#141A2E" flood-opacity=".22"/></filter>
+      <linearGradient id="rampG" x1="0" y1="0" x2="1" y2="0"></linearGradient>
+      <radialGradient id="vig" cx=".5" cy=".5" r=".75"><stop offset=".62" stop-color="#2A2018" stop-opacity="0"/><stop offset="1" stop-color="#2A2018" stop-opacity=".18"/></radialGradient>
+    </defs>
+    <rect width="1080" height="1920" fill="url(#vig)"/>
+    <g id="L"></g>
+    <rect id="flash" width="1080" height="1920" fill="#fff" opacity="0"/>
+  </svg>
+</div>
+<script src="vendor/gsap.min.js"></script>
+<script type="importmap">{"imports":{"three":"./vendor/three186/build/three.module.js","three/addons/":"./vendor/three186/examples/jsm/"}}</script>
+<script type="module">
+import { ClayWorld, THREE, RAMP_STOPS } from './lib/claypot3d.js';
+(async function () {
+const CFG = JSON.parse(document.getElementById('config').textContent), C = CFG.palette;
+const NS = 'http://www.w3.org/2000/svg', SFX = [], $ = id => document.getElementById(id);
+const sfx = (type, t, gain = 1) => SFX.push({ type, t: +Math.max(0, t).toFixed(3), gain });
+await document.fonts.load('800 60px Anek', 'മൺകലം സ്റ്റീൽ കുപ്പി ഏതിലെ വെള്ളം തണുക്കും CLAY POT 0123456789°C'); await document.fonts.ready;
+function el(tag, attrs = {}, parent) { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; }
+function text(parent, x, y, str, size, fill, extra = {}) { const t = el('text', Object.assign({ x, y, 'font-size': size, fill, 'text-anchor': 'middle', 'dominant-baseline': 'central' }, extra), parent); t.textContent = str; return t; }
+const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), lerp = (a, b, u) => a + (b - a) * u, sm = u => { u = clamp(u); return u * u * (3 - 2 * u); };
+const easeBack = u => { u = clamp(u); const c = 1.6; return 1 + (c + 1) * Math.pow(u - 1, 3) + c * Math.pow(u - 1, 2); };
+const win = (t, a, b) => t >= a && t < b, fade = (t, a, b, k = .35) => sm((t - a) / k) * (1 - sm((t - b + k) / k));
+const fmt = v => v.toFixed(1) + '°C';
+
+// ================================================================= the model (growth/sim_01_claypot_script.md)
+const TA = 33, TINF = 28.2, TAU = 1.5;                       // Kochi summer afternoon: 33 °C, 65% -> wet-bulb 27.6 -> ≈ 4.8 °C cooler
+const T0 = 4.5, T1 = 13.4, HOURS = t => 6 * sm((t - T0) / (T1 - T0)) * 0 + 6 * clamp((t - T0) / (T1 - T0));
+const clayT = h => TINF + (TA - TINF) * Math.exp(-h / TAU);
+const clayWall = h => clayT(h) - 1.1 * Math.exp(-h / 2.2) * clamp(h / .25) - .35 * clamp(h / .5);
+const strat = h => 1.1 * (1 - Math.exp(-h / .9));
+const TRIO = [ // [ml, en, air °C, RH %, result °C]
+  ['മഴക്കാലം', 'KERALA MONSOON', 28, 88, 26.6], ['കേരള വേനൽ', 'KERALA SUMMER', 33, 65, 28.3], ['ഉത്തരേന്ത്യ', 'DRY NORTH INDIA', 41, 20, 32.4] ];
+const TRIO_AT = [19.0, 20.9, 22.8];
+
+// ================================================================= 3D
+const world = new ClayWorld($('gl')), st = world.studio;
+const DUR = 32;
+function camAt(t) { // keyframes: [t, az°, dist, height, tx, ty, tz]
+  const K = [[0, -20, 218, 46, -4, 18, 0], [3.0, -12, 214, 40, -4, 18, 0], [4.5, -12, 212, 34, -5, 17, 0], [13.6, -9, 204, 32, -5, 17, 0],
+    [14.0, -9, 204, 32, -5, 17, 0], [15.0, 0, 24, 0, -1.6, 15, 0], [17.3, 0, 21, 0, -1.6, 15, 0], [18.2, 0, 160, 18, -1, 18, 0],
+    [18.3, 0, 250, 14, 0, 14, 0], [26.8, 0, 236, 14, 0, 14, 0], [27.0, 0, 236, 14, 0, 14, 0], [27.01, -24, 245, 46, -4, 27, 0], [32, -13, 234, 40, -4, 27, 0]];
+  let i = 0; while (i + 1 < K.length && t >= K[i + 1][0]) i++; const a = K[i], b = K[Math.min(i + 1, K.length - 1)], u = b[0] > a[0] ? (t - a[0]) / (b[0] - a[0]) : 0, e = .5 - .5 * Math.cos(Math.PI * clamp(u));
+  const v = a.map((x, k) => lerp(x, b[k], e)); const az = v[1] * Math.PI / 180;
+  return { pos: [v[4] + v[2] * Math.sin(az), v[5] + v[3], v[6] + v[2] * Math.cos(az)], tgt: [v[4], v[5], v[6]] };
+}
+
+// ================================================================= UI
+const L = $('L');
+const card = (o) => { const g = el('g', { opacity: 0 }, L); if (o.bg) el('rect', { x: o.x, y: o.y, width: o.w, height: o.h, rx: o.r ?? 34, fill: o.bg, filter: 'url(#sh)' }, g); return g; };
+const series = el('g', {}, L); el('rect', { x: 60, y: 250, width: 330, height: 58, rx: 29, fill: C.ink }, series); text(series, 225, 280, 'SIM 01 · സിമുലേഷൻ', 26, '#FFFFFF', { 'letter-spacing': 1 });
+// hook
+const hook = card({ x: 70, y: 340, w: 860, h: 330, bg: '#FFFFFF' });
+const hl = text(hook, 500, 425, '', 74, C.ink); [['മൺകലം', C.clay], [' vs ', '#9AA3B2'], ['സ്റ്റീൽ കുപ്പി', C.steel]].forEach(([s, f]) => { const ts = el('tspan', { fill: f }, hl); ts.textContent = s; });
+text(hook, 500, 500, 'CLAY POT vs STEEL BOTTLE', 40, '#6B7488', { 'letter-spacing': 2 });
+el('rect', { x: 110, y: 548, width: 780, height: 84, rx: 42, fill: C.blue }, hook); text(hook, 500, 592, 'ഏതിലെ വെള്ളം തണുക്കും?', 46, '#FFFFFF');
+// condition chip
+const cond = card({ x: 150, y: 1430, w: 700, h: 64, r: 32, bg: C.ink }); text(cond, 500, 1462, 'KOCHI · 33°C · ഈർപ്പം / HUMIDITY 65%', 28, '#FFFFFF', { 'letter-spacing': 1 });
+// vessel name chips (follow the 3D)
+const nameP = card({ x: 0, y: 0, w: 0, h: 0 }), nameS = card({ x: 0, y: 0, w: 0, h: 0 });
+[[nameP, 'മൺകലം · CLAY', C.clay], [nameS, 'സ്റ്റീൽ · STEEL', C.steel]].forEach(([g, s, f]) => { el('rect', { x: -150, y: -30, width: 300, height: 60, rx: 30, fill: f }, g); text(g, 0, 1, s, 28, '#FFFFFF'); });
+// readouts above the vessels
+const mkRead = f => { const g = card({ x: 0, y: 0, w: 0, h: 0 }); el('rect', { x: -140, y: -52, width: 280, height: 104, rx: 30, fill: '#FFFFFF', filter: 'url(#sh)', stroke: f, 'stroke-width': 6 }, g); const dot = el('circle', { cx: -96, cy: 0, r: 16, fill: '#F00' }, g); const tx = text(g, 18, 2, '33.0°C', 50, C.ink); return { g, dot, tx, lab: text(g, 0, -80, '', 26, f, { 'letter-spacing': 1 }) }; };
+const rP = mkRead(C.clay), rS = mkRead(C.steel); rP.lab.textContent = 'മൺകലം · CLAY'; rS.lab.textContent = 'സ്റ്റീൽ · STEEL';
+// graph
+const graph = card({ x: 70, y: 330, w: 860, h: 340, bg: '#FFFFFF' });
+const GX0 = 170, GX1 = 880, GY0 = 600, GY1 = 410, gx = h => GX0 + (GX1 - GX0) * h / 6, gy = T => GY0 - (GY0 - GY1) * (T - 27.5) / (33.6 - 27.5);
+text(graph, 500, 372, '6 മണിക്കൂർ · 6 HOURS · MODEL', 28, '#6B7488', { 'letter-spacing': 1 });
+[28, 30, 32].forEach(T => { el('line', { x1: GX0, y1: gy(T), x2: GX1, y2: gy(T), stroke: '#E4E7EE', 'stroke-width': 3 }, graph); text(graph, GX0 - 44, gy(T), T + '°', 26, '#9AA3B2'); });
+[0, 2, 4, 6].forEach(h => text(graph, gx(h), GY0 + 34, h + 'h', 26, '#9AA3B2'));
+const lineS = el('path', { fill: 'none', stroke: C.steel, 'stroke-width': 9, 'stroke-linecap': 'round' }, graph), lineP = el('path', { fill: 'none', stroke: C.clay, 'stroke-width': 9, 'stroke-linecap': 'round' }, graph);
+const headS = el('circle', { r: 12, fill: C.steel }, graph), headP = el('circle', { r: 12, fill: C.clay }, graph);
+// result
+const res = card({ x: 120, y: 360, w: 760, h: 280, bg: C.ink });
+text(res, 500, 450, '−4.7°C തണുപ്പ്', 88, C.lime); text(res, 500, 545, 'CLAY POT 4.7°C COOLER', 40, '#FFFFFF', { 'letter-spacing': 2 }); text(res, 500, 600, '28.3°C vs 33.0°C · 6 HOURS', 30, '#AEB6C6', { 'letter-spacing': 2 });
+// colour legend
+const legend = card({ x: 0, y: 0, w: 0, h: 0 }); const lg = $('rampG'); RAMP_STOPS.forEach(([p, c]) => el('stop', { offset: p, 'stop-color': c }, lg));
+el('rect', { x: 290, y: 1356, width: 420, height: 22, rx: 11, fill: 'url(#rampG)' }, legend); const legLo = text(legend, 250, 1367, '26°', 28, C.ink), legHi = text(legend, 750, 1367, '34°', 28, C.ink);
+// macro labels
+const m1 = card({ x: 70, y: 340, w: 860, h: 170, bg: '#FFFFFF' }); text(m1, 500, 395, 'സുഷിരങ്ങളിലൂടെ വെള്ളം പുറത്തേക്ക്', 46, C.blue); text(m1, 500, 460, 'WATER SEEPS OUT THROUGH TINY PORES', 32, '#6B7488', { 'letter-spacing': 1 });
+const m2 = card({ x: 70, y: 1240, w: 860, h: 170, bg: C.ink }); text(m2, 500, 1295, 'ആവിയാകുമ്പോൾ ചൂടും കൂടെ പോകും', 46, '#FFFFFF'); text(m2, 500, 1360, 'EVAPORATION CARRIES THE HEAT AWAY', 32, C.lime, { 'letter-spacing': 1 });
+const m3 = card({ x: 230, y: 540, w: 540, h: 70, r: 35, bg: C.steel }); text(m3, 500, 575, 'സ്റ്റീലിൽ സുഷിരമില്ല · STEEL: NO PORES', 28, '#FFFFFF');
+const inLbl = card({ x: 0, y: 0, w: 0, h: 0 }); el('rect', { x: -110, y: -26, width: 220, height: 52, rx: 26, fill: '#FFFFFF', stroke: C.blue, 'stroke-width': 4 }, inLbl); text(inLbl, 0, 1, 'WATER · വെള്ളം', 24, C.blue);
+const outLbl = card({ x: 0, y: 0, w: 0, h: 0 }); el('rect', { x: -110, y: -26, width: 220, height: 52, rx: 26, fill: '#FFFFFF', stroke: '#8A97AA', 'stroke-width': 4 }, outLbl); text(outLbl, 0, 1, 'AIR · വായു', 24, '#5E6B7D');
+// twist
+const tw = card({ x: 70, y: 255, w: 860, h: 180, bg: C.ink }); text(tw, 500, 315, 'പക്ഷേ, എല്ലാം ഈർപ്പം അനുസരിച്ച്', 52, '#FFFFFF'); text(tw, 500, 385, 'BUT THE AIR’S HUMIDITY DECIDES', 34, C.lime, { 'letter-spacing': 1 });
+const tcards = TRIO.map(([ml, en, ta, rh, tr], i) => { const g = card({ x: 0, y: 0, w: 0, h: 0 }); el('rect', { x: -138, y: -150, width: 276, height: 300, rx: 30, fill: '#FFFFFF', filter: 'url(#sh)' }, g);
+  text(g, 0, -105, ml, 34, C.ink); text(g, 0, -66, en, 19, '#6B7488', { 'letter-spacing': 1 }); text(g, 0, -22, `${ta}°C · ${rh}%`, 30, C.steel);
+  el('line', { x1: -100, y1: 8, x2: 100, y2: 8, stroke: '#E4E7EE', 'stroke-width': 3 }, g); const big = text(g, 0, 62, '', 70, C.blue); const sub = text(g, 0, 118, '', 24, '#6B7488'); return { g, big, sub, ta, tr }; });
+// payoff
+const pay = card({ x: 70, y: 330, w: 860, h: 300, bg: '#FFFFFF' }); text(pay, 500, 410, 'ഈർപ്പം കുറയുന്തോറും', 54, C.ink); text(pay, 500, 480, 'തണുപ്പ് കൂടും', 70, C.blue); text(pay, 500, 565, 'DRIER AIR = COLDER WATER', 38, '#6B7488', { 'letter-spacing': 2 });
+const tip = card({ x: 90, y: 1290, w: 820, h: 130, bg: C.ink }); text(tip, 500, 1335, 'TIP · തണലിൽ, കാറ്റുള്ളിടത്ത് വെക്കുക', 36, C.lime); text(tip, 500, 1385, 'KEEP IT IN SHADE, WHERE AIR MOVES', 28, '#FFFFFF', { 'letter-spacing': 1 });
+const foot = card({ x: 0, y: 0, w: 0, h: 0 }); text(foot, 500, 1470, 'SIMPLIFIED MODEL · WET-BULB (STULL 2011) + LAB DATA', 20, '#5E6B7D', { 'letter-spacing': 1 });
+
+// ================================================================= sound
+sfx('whoosh', 2.95, .8); sfx('shimmer', 3.3, .6); for (let h = 1; h <= 6; h++) sfx('tick', T0 + (T1 - T0) * h / 6, .7); sfx('drip', 6.2, .6); sfx('drip', 8.4, .5); sfx('pop', 12.7, 1); sfx('chime', 12.75, .5);
+sfx('whoosh', 14.0, .7); sfx('shimmer', 15.1, .5); sfx('pop', 16.4, .7); sfx('whoosh', 17.6, .4); sfx('hit', 18.3, 1); TRIO_AT.forEach(t => sfx('pop', t + 1.55, .9)); sfx('whoosh', 26.95, .7); sfx('chime', 27.4, .6); sfx('pop', 28.6, .7);
+
+// ================================================================= render
+const v3 = (x, y, z) => new THREE.Vector3(x, y, z);
+function place(g, x, y, k = 1) { g.setAttribute('transform', `translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${k.toFixed(3)})`); }
+function render(t) {
+  // camera
+  const cm = camAt(t); st.look(...cm.pos, ...cm.tgt);
+  // scene state
+  const trio = t >= 18.3 && t < 27.0; world.pair.visible = !trio; world.trio.visible = trio;
+  const cut = t < 3.0 ? 40 : t < 4.4 ? lerp(40, 0, sm((t - 3.0) / 1.4)) : 0; world.setCut(cut);
+  const h = HOURS(t), wet = trio ? 0 : sm((t - 4.6) / 2.4), vapor = trio ? 0 : sm((t - 4.8) / 1.2) * (1 - .6 * sm((t - 17.5) / .6));
+  world.setRange(trio ? 22 : 26, trio ? 42 : 34);
+  world.pot.water.set(clayT(h), clayWall(h), strat(h)); world.steel.water.set(TA, TA - .05, .05);
+  TRIO.forEach(([, , ta, , tr], i) => { const u = sm((t - TRIO_AT[i]) / 1.5), core = lerp(ta, tr, u); world.trio.pots[i].water.set(core, core - .5 * u - .1, .9 * u); });
+  world.update(t, { wet: t >= 27 ? 1 : wet, vapor: t >= 27 ? .8 : vapor, macro: fade(t, 14.6, 17.5, .4) });
+  st.render();
+  // ---------------- UI
+  const op = (g, v) => g.setAttribute('opacity', v.toFixed(3));
+  op(hook, 1 - sm((t - 2.75) / .3)); op(series, t < 3 || t >= 27 ? 1 : 0);
+  op(cond, fade(t, -1, 14.0) * (t < 3 ? 1 : 1));
+  const pS = st.project(v3(world.pot.x, -3.2, 0)), sS = st.project(v3(world.steel.x, -3.2, 0));
+  const pairUI = !trio && !(t > 14 && t < 18.3) && t < 27;
+  const nk = pairUI ? 1 - fade(t, 4.4, 14.1, .3) : 0; op(nameP, nk); op(nameS, nk); place(nameP, clamp(pS[0], 210, 470), Math.min(pS[1] + 40, 1390)); place(nameS, clamp(sS[0], 560, 790), Math.min(sS[1] + 40, 1390));
+  const pT = st.project(world.pot.top), sT = st.project(world.steel.top), rk = fade(t, 4.5, 14.0, .3);
+  op(rP.g, rk + (t >= 27 ? sm((t - 27.3) / .3) : 0)); op(rS.g, rk + (t >= 27 ? sm((t - 27.3) / .3) : 0));
+  place(rP.g, clamp(pT[0], 200, 470), Math.max(pT[1] - 75, 720)); place(rS.g, clamp(sT[0], 590, 800), Math.max(sT[1] - 75, 720));
+  const tc = t >= 27 ? clayT(6) : clayT(h); rP.tx.textContent = fmt(tc); rS.tx.textContent = fmt(TA);
+  const col = T => { const u = clamp((T - 26) / 8); let i = 1; while (i < RAMP_STOPS.length - 1 && u > RAMP_STOPS[i][0]) i++; const a = RAMP_STOPS[i - 1], b = RAMP_STOPS[i], k = (u - a[0]) / (b[0] - a[0]); return '#' + new THREE.Color(a[1]).lerp(new THREE.Color(b[1]), k).getHexString(); };
+  rP.lab.setAttribute('opacity', t >= 27 ? 1 : 0); rS.lab.setAttribute('opacity', t >= 27 ? 1 : 0); rP.dot.setAttribute('fill', col(tc)); rS.dot.setAttribute('fill', col(TA));
+  // graph (4.5-12.6), then the result
+  op(graph, fade(t, 4.45, 12.65, .3)); let dP = '', dS = ''; const hh = Math.max(.001, h);
+  for (let k = 0; k <= 60; k++) { const x = hh * k / 60; dP += (k ? 'L' : 'M') + gx(x).toFixed(1) + ' ' + gy(clayT(x)).toFixed(1); dS += (k ? 'L' : 'M') + gx(x).toFixed(1) + ' ' + gy(TA).toFixed(1); }
+  lineP.setAttribute('d', dP); lineS.setAttribute('d', dS); headP.setAttribute('cx', gx(hh)); headP.setAttribute('cy', gy(clayT(hh))); headS.setAttribute('cx', gx(hh)); headS.setAttribute('cy', gy(TA));
+  const rr = fade(t, 12.65, 14.0, .25); op(res, rr); res.setAttribute('transform', `translate(500 500) scale(${(.85 + .15 * easeBack((t - 12.65) / .35)).toFixed(3)}) translate(-500 -500)`);
+  op(legend, fade(t, 4.6, 14.0) + fade(t, 18.8, 27.0)); legLo.textContent = trio ? '22°' : '26°'; legHi.textContent = trio ? '42°' : '34°';
+  // macro
+  op(m1, fade(t, 15.0, 17.5)); op(m2, fade(t, 15.6, 17.5)); op(m3, fade(t, 16.4, 17.5));
+  const wy = 15, ri = 13.5, ro = 15.1; // belly wall around y = 15 (scale 1, pot at x = -15)
+  const pin = st.project(v3(-15 + ri - 1.4, wy + 3.2, 0)), pout = st.project(v3(-15 + ro + 1.8, wy + 3.2, 0)), mk = fade(t, 15.2, 17.5);
+  op(inLbl, mk); op(outLbl, mk); place(inLbl, clamp(pin[0], 150, 900), clamp(pin[1], 700, 1200)); place(outLbl, clamp(pout[0], 150, 820), clamp(pout[1], 700, 1200));
+  // twist
+  op(tw, fade(t, 18.3, 27.0)); TRIO.forEach(([, , ta, , tr], i) => { const c = tcards[i], pp = st.project(v3(world.trio.pots[i].x, 36 * .62 + 2, 0)), k = sm((t - (TRIO_AT[i] - .5)) / .35) * (1 - sm((t - 26.7) / .3));
+    op(c.g, k); place(c.g, clamp(pp[0], 175, 805), pp[1] - 170, .9 + .1 * easeBack((t - TRIO_AT[i] + .5) / .4));
+    const u = sm((t - TRIO_AT[i]) / 1.5), d = lerp(0, ta - tr, u); c.big.textContent = u > .02 ? '−' + d.toFixed(1) + '°C' : '...';
+    c.big.setAttribute('fill', i === 0 ? '#E3202B' : C.blue); c.sub.textContent = u > .98 ? (i === 0 ? 'ഏതാണ്ട് ഒന്നുമില്ല · BARELY' : i === 1 ? 'നല്ലത് · GOOD' : 'ഏറ്റവും നല്ലത് · BEST') : ''; });
+  // payoff
+  op(pay, fade(t, 27.2, 40)); pay.setAttribute('transform', `translate(500 480) scale(${(.9 + .1 * easeBack((t - 27.2) / .4)).toFixed(3)}) translate(-500 -480)`); op(tip, fade(t, 28.6, 40)); op(foot, fade(t, 28.9, 40));
+  op($('flash'), t >= 18.3 && t < 18.5 ? .5 * (1 - (t - 18.3) / .2) : 0);
+}
+const tl = gsap.timeline({ paused: true }); tl.to({}, { duration: DUR }, 0);
+const seekTo = t => { t = Math.max(0, Math.min(DUR, t)); tl.seek(t, false); render(t); };
+render(DUR); seekTo(0);
+window.seek = seekTo; window.DURATION = DUR; window.SFX = SFX.sort((a, b) => a.t - b.t); window.CONFIG = CFG; window.READY = true;
+const q = new URLSearchParams(location.search);
+if (q.has('guides')) { const s = $('stage'); [['0', '0', '1080px', '230px'], ['0', '1520px', '1080px', '400px'], ['940px', '0', '140px', '1920px']].forEach(([l, tp, w, h]) => { const d = document.createElement('div'); d.className = 'guide'; Object.assign(d.style, { left: l, top: tp, width: w, height: h }); s.appendChild(d); }); }
+if (q.has('t')) window.seek(parseFloat(q.get('t')));
+})();
+</script>
+</body>
+</html>

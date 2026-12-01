@@ -122,3 +122,10 @@ Numbers from the owner's Instagram and YouTube insights. Add a row after every p
 - New in tools/audio.py: `music.style: "comic"` with sections (bouncy / drag / chase / dream / none) and sfx scratch, boing, alarm, zip, ghost, gulp.
 - A seamless loop can be rotated with ffmpeg trim+concat to make a second opening for free (#08b starts at 9.45 s). Test openings this way.
 - Periodic motion (breathing, blinks, clock second hand) must divide DUR (21 s: periods 3 s and 3.5 s; second hand 360/21 per tick).
+
+## 2 Dec 2026: new silent SIM series on info.inmalayalam (SIM 01 clay pot vs steel bottle)
+- Trigger: the owner shared AeroJAX's "AC only vs door fanning" reel (106K likes, 18K saves). Pattern: an everyday argument, two sides simulated at once, a live graph, a surprise in the data, no voice.
+- Our version: real 3D cutaway (lib/claypot3d.js: clipping plane, thermal water section shader, sweat beads, vapour, a macro of the clay pores), Malayalam + English labels, our own model labelled "SIMPLIFIED MODEL" with sources in growth/sim_01_claypot_script.md.
+- Twist that comes from the physics, not a narrator: clay cools only toward the wet-bulb temperature, so Kerala monsoon ≈ −1.4°C vs dry north India ≈ −8.6°C.
+- Render cost: three.js frames at about 3.5 s each on 4 workers; a 32 s reel takes about 55 min. Run it in the background with RESUME=1 so a stopped job can continue.
+- Clipping planes: per-material clipping breaks GTAO and DOF (their override materials ignore it), so the studio runs with ao:false and dof:false here.

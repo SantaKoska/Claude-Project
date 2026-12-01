@@ -708,3 +708,24 @@ Growth checklist: hook (first frame + title) "You only see 10% of anyone's succe
   ```
 - Exactly 5 hashtags, one job each: series, topic, broad niche, theme, niche.
 - YouTube description: `What you see: the trophy. What you don't: late nights, failing and trying again, rejections, practice, doubt, and day 1. About 90% of an iceberg sits below the surface (ice is about 0.92 g/cm3, sea water about 1.03). Keep building the 90%. Stick Man #06.`
+
+---
+
+## 42. SIM 01 (new silent simulation series): clay pot vs steel bottle (post 7:30 PM)
+File: `out/sim01_claypot_vs_steel.mp4` (32 s, no voice). Hook scored 59.5 ("Clay pot vs steel bottle: 4.7°C colder in 6 hours, but not in monsoon").
+
+**YouTube Shorts title:** Clay pot vs steel bottle: 4.7°C colder in 6 hours
+**YouTube description:**
+We simulated a clay pot and a steel bottle for 6 hours in Kochi summer air (33°C, 65% humidity).
+മൺകലത്തിലെ വെള്ളം 4.7°C തണുത്തു. പക്ഷേ മഴക്കാലത്ത് വെറും 1.4°C.
+Why: water seeps through the clay's pores and evaporates, taking heat with it. Humid air slows that down.
+Simplified model: wet-bulb temperature (Stull 2011) + lab measurements. Sources in our notes.
+#shorts #claypot #kerala #science #summer
+
+**Instagram caption:**
+Clay pot vs steel bottle: 4.7°C colder in 6 hours. But not in monsoon. 🏺
+മൺകലം വെള്ളം തണുപ്പിക്കും, പക്ഷേ ഈർപ്പം കൂടിയാൽ കുറയും: വേനലിൽ −4.7°C, മഴക്കാലത്ത് −1.4°C.
+clay pot · matka · evaporative cooling · Kerala summer · science simulation
+#claypot #keralasummer #sciencefacts #malayalam #infoinmalayalam
+
+(5 hashtags by job: topic #claypot, place/season #keralasummer, niche #sciencefacts, language #malayalam, brand #infoinmalayalam.)
