@@ -1,0 +1,947 @@
+<!doctype html>
+<html lang="ml"><head><meta charset="utf-8"><title>Delimitation explainer</title>
+<meta name="viewport" content="width=1080, initial-scale=1">
+<!-- News explainer: delimitation (Lok Sabha passed the revised bills, 1 Dec 2026). Script + sources: growth/news_03_delimitation_script.md. 3D India, each state extruded to its Lok Sabha seats (current allocation, 543). Build: node tools/render.js news03.html 30 4 && python3 tools/audio.py news03 -->
+<script id="config" type="application/json">
+{
+ "title": "Delimitation: the 1971 census still decides (news explainer)",
+ "voice": "audio/news03.mp3",
+ "voiceTempo": 1.0,
+ "timing": {
+  "phraseGap": 10,
+  "sentenceGap": 10,
+  "head": 0.3,
+  "tail": 2.0
+ },
+ "music": {
+  "bpm": 92,
+  "chords": [
+   "Dm",
+   "Bb",
+   "F",
+   "C"
+  ],
+  "level": 0.55
+ },
+ "font": "Baloo Chettan 2",
+ "palette": {
+  "lime": "#C8F53A",
+  "navy": "#141A3C",
+  "ink": "#10131F",
+  "paper": "#FBFAF6",
+  "red": "#E5484D",
+  "blue": "#2B6BE0",
+  "saffron": "#F2A33A"
+ },
+ "sentences": [
+  {
+   "scene": "hook",
+   "phrases": [
+    "ആയിരത്തി തൊള്ളായിരത്തി എഴുപത്തിയൊന്നിലെ ഒരു സെൻസസ്.",
+    "അമ്പത്തിയഞ്ച് വർഷം കഴിഞ്ഞിട്ടും,",
+    "ഇന്നും കേരളത്തിന് എത്ര എംപിമാർ എന്ന് തീരുമാനിക്കുന്നത്, ആ കണക്കാണ്."
+   ]
+  },
+  {
+   "scene": "vote",
+   "phrases": [
+    "ഡിസംബർ ഒന്നിന്, ലോക്സഭ ഡീലിമിറ്റേഷൻ ബില്ലുകൾ പാസാക്കി.",
+    "മുന്നൂറ്റി അറുപത്തിമൂന്ന് പേർ അനുകൂലിച്ചു.",
+    "നൂറ്റി അറുപത്തിയാറ് പേർ എതിർത്തു."
+   ]
+  },
+  {
+   "scene": "what",
+   "phrases": [
+    "ഡീലിമിറ്റേഷൻ എന്നാൽ, ജനസംഖ്യ അനുസരിച്ച് സീറ്റുകൾ വീണ്ടും വീതിക്കൽ.",
+    "പക്ഷേ, ആയിരത്തി തൊള്ളായിരത്തി എഴുപത്തിയാറ് മുതൽ,",
+    "സംസ്ഥാനങ്ങളുടെ സീറ്റ് എണ്ണം മരവിപ്പിച്ചിരിക്കുകയാണ്."
+   ]
+  },
+  {
+   "scene": "problem",
+   "phrases": [
+    "കാരണം, ജനസംഖ്യ നിയന്ത്രിച്ച സംസ്ഥാനങ്ങൾക്ക് സീറ്റ് നഷ്ടപ്പെടും.",
+    "ഒരു കണക്കനുസരിച്ച്, ജനസംഖ്യ മാത്രം നോക്കിയാൽ,",
+    "കേരളത്തിന്റെ ഇരുപത് സീറ്റ്, പതിനഞ്ച് ആയി കുറയും."
+   ]
+  },
+  {
+   "scene": "april",
+   "phrases": [
+    "ഏപ്രിലിൽ, ആദ്യ ബിൽ ലോക്സഭയിൽ പരാജയപ്പെട്ടു."
+   ]
+  },
+  {
+   "scene": "twist",
+   "phrases": [
+    "പുതിയ ബില്ലിൽ, എല്ലാ സംസ്ഥാനങ്ങൾക്കും അമ്പത് ശതമാനം കൂടുതൽ സീറ്റ്.",
+    "കേരളം ഇരുപതിൽ നിന്ന് മുപ്പത്.",
+    "ഉത്തർപ്രദേശ് എൺപതിൽ നിന്ന് നൂറ്റിയിരുപത്.",
+    "ലോക്സഭ, എണ്ണൂറ്റി അമ്പത് സീറ്റ് വരെ."
+   ]
+  },
+  {
+   "scene": "women",
+   "phrases": [
+    "ഈ മാറ്റം വന്നാലേ, സ്ത്രീകൾക്കുള്ള മൂന്നിലൊന്ന് സംവരണവും നടപ്പാകൂ.",
+    "ഇനി രാജ്യസഭയും, പകുതി സംസ്ഥാനങ്ങളും അംഗീകരിക്കണം."
+   ]
+  },
+  {
+   "scene": "callback",
+   "phrases": [
+    "സീറ്റുകൾ കൂടും.",
+    "പക്ഷേ, ഓരോ സംസ്ഥാനത്തിന്റെയും പങ്ക് തീരുമാനിക്കുന്നത്,",
+    "ഇപ്പോഴും ആ പഴയ കണക്ക് തന്നെ."
+   ]
+  }
+ ]
+}
+</script>
+<script id="timings" type="application/json">
+{
+ "duration": 77.0,
+ "audio": "build/news03/voice_cut.wav",
+ "phrases": [
+  {
+   "text": "ആയിരത്തി തൊള്ളായിരത്തി എഴുപത്തിയൊന്നിലെ ഒരു സെൻസസ്.",
+   "sentence": 0,
+   "start": 0.31,
+   "end": 3.07,
+   "words": [
+    {
+     "w": "ആയിരത്തി",
+     "t": 0.31
+    },
+    {
+     "w": "തൊള്ളായിരത്തി",
+     "t": 0.806
+    },
+    {
+     "w": "എഴുപത്തിയൊന്നിലെ",
+     "t": 1.553
+    },
+    {
+     "w": "ഒരു",
+     "t": 2.492
+    },
+    {
+     "w": "സെൻസസ്.",
+     "t": 2.685
+    }
+   ]
+  },
+  {
+   "text": "അമ്പത്തിയഞ്ച് വർഷം കഴിഞ്ഞിട്ടും,",
+   "sentence": 0,
+   "start": 3.58,
+   "end": 5.13,
+   "words": [
+    {
+     "w": "അമ്പത്തിയഞ്ച്",
+     "t": 3.58
+    },
+    {
+     "w": "വർഷം",
+     "t": 4.293
+    },
+    {
+     "w": "കഴിഞ്ഞിട്ടും,",
+     "t": 4.538
+    }
+   ]
+  },
+  {
+   "text": "ഇന്നും കേരളത്തിന് എത്ര എംപിമാർ എന്ന് തീരുമാനിക്കുന്നത്, ആ കണക്കാണ്.",
+   "sentence": 0,
+   "start": 5.36,
+   "end": 9.44,
+   "words": [
+    {
+     "w": "ഇന്നും",
+     "t": 5.36
+    },
+    {
+     "w": "കേരളത്തിന്",
+     "t": 5.719
+    },
+    {
+     "w": "എത്ര",
+     "t": 6.375
+    },
+    {
+     "w": "എംപിമാർ",
+     "t": 6.672
+    },
+    {
+     "w": "എന്ന്",
+     "t": 7.24
+    },
+    {
+     "w": "തീരുമാനിക്കുന്നത്,",
+     "t": 7.568
+    },
+    {
+     "w": "ആ",
+     "t": 8.815
+    },
+    {
+     "w": "കണക്കാണ്.",
+     "t": 8.903
+    }
+   ]
+  },
+  {
+   "text": "ഡിസംബർ ഒന്നിന്, ലോക്സഭ ഡീലിമിറ്റേഷൻ ബില്ലുകൾ പാസാക്കി.",
+   "sentence": 1,
+   "start": 10.09,
+   "end": 13.96,
+   "words": [
+    {
+     "w": "ഡിസംബർ",
+     "t": 10.09
+    },
+    {
+     "w": "ഒന്നിന്,",
+     "t": 10.596
+    },
+    {
+     "w": "ലോക്സഭ",
+     "t": 11.28
+    },
+    {
+     "w": "ഡീലിമിറ്റേഷൻ",
+     "t": 11.786
+    },
+    {
+     "w": "ബില്ലുകൾ",
+     "t": 12.727
+    },
+    {
+     "w": "പാസാക്കി.",
+     "t": 13.379
+    }
+   ]
+  },
+  {
+   "text": "മുന്നൂറ്റി അറുപത്തിമൂന്ന് പേർ അനുകൂലിച്ചു.",
+   "sentence": 1,
+   "start": 14.5,
+   "end": 16.68,
+   "words": [
+    {
+     "w": "മുന്നൂറ്റി",
+     "t": 14.5
+    },
+    {
+     "w": "അറുപത്തിമൂന്ന്",
+     "t": 15.046
+    },
+    {
+     "w": "പേർ",
+     "t": 15.863
+    },
+    {
+     "w": "അനുകൂലിച്ചു.",
+     "t": 16.053
+    }
+   ]
+  },
+  {
+   "text": "നൂറ്റി അറുപത്തിയാറ് പേർ എതിർത്തു.",
+   "sentence": 1,
+   "start": 17.1,
+   "end": 19.08,
+   "words": [
+    {
+     "w": "നൂറ്റി",
+     "t": 17.1
+    },
+    {
+     "w": "അറുപത്തിയാറ്",
+     "t": 17.455
+    },
+    {
+     "w": "പേർ",
+     "t": 18.223
+    },
+    {
+     "w": "എതിർത്തു.",
+     "t": 18.429
+    }
+   ]
+  },
+  {
+   "text": "ഡീലിമിറ്റേഷൻ എന്നാൽ, ജനസംഖ്യ അനുസരിച്ച് സീറ്റുകൾ വീണ്ടും വീതിക്കൽ.",
+   "sentence": 2,
+   "start": 19.73,
+   "end": 24.32,
+   "words": [
+    {
+     "w": "ഡീലിമിറ്റേഷൻ",
+     "t": 19.73
+    },
+    {
+     "w": "എന്നാൽ,",
+     "t": 20.606
+    },
+    {
+     "w": "ജനസംഖ്യ",
+     "t": 21.077
+    },
+    {
+     "w": "അനുസരിച്ച്",
+     "t": 21.927
+    },
+    {
+     "w": "സീറ്റുകൾ",
+     "t": 22.668
+    },
+    {
+     "w": "വീണ്ടും",
+     "t": 23.274
+    },
+    {
+     "w": "വീതിക്കൽ.",
+     "t": 23.714
+    }
+   ]
+  },
+  {
+   "text": "പക്ഷേ, ആയിരത്തി തൊള്ളായിരത്തി എഴുപത്തിയാറ് മുതൽ,",
+   "sentence": 2,
+   "start": 24.81,
+   "end": 27.79,
+   "words": [
+    {
+     "w": "പക്ഷേ,",
+     "t": 24.81
+    },
+    {
+     "w": "ആയിരത്തി",
+     "t": 25.166
+    },
+    {
+     "w": "തൊള്ളായിരത്തി",
+     "t": 25.749
+    },
+    {
+     "w": "എഴുപത്തിയാറ്",
+     "t": 26.625
+    },
+    {
+     "w": "മുതൽ,",
+     "t": 27.467
+    }
+   ]
+  },
+  {
+   "text": "സംസ്ഥാനങ്ങളുടെ സീറ്റ് എണ്ണം മരവിപ്പിച്ചിരിക്കുകയാണ്.",
+   "sentence": 2,
+   "start": 28.03,
+   "end": 30.97,
+   "words": [
+    {
+     "w": "സംസ്ഥാനങ്ങളുടെ",
+     "t": 28.03
+    },
+    {
+     "w": "സീറ്റ്",
+     "t": 28.894
+    },
+    {
+     "w": "എണ്ണം",
+     "t": 29.241
+    },
+    {
+     "w": "മരവിപ്പിച്ചിരിക്കുകയാണ്.",
+     "t": 29.558
+    }
+   ]
+  },
+  {
+   "text": "കാരണം, ജനസംഖ്യ നിയന്ത്രിച്ച സംസ്ഥാനങ്ങൾക്ക് സീറ്റ് നഷ്ടപ്പെടും.",
+   "sentence": 3,
+   "start": 31.36,
+   "end": 35.3,
+   "words": [
+    {
+     "w": "കാരണം,",
+     "t": 31.36
+    },
+    {
+     "w": "ജനസംഖ്യ",
+     "t": 31.715
+    },
+    {
+     "w": "നിയന്ത്രിച്ച",
+     "t": 32.262
+    },
+    {
+     "w": "സംസ്ഥാനങ്ങൾക്ക്",
+     "t": 33.102
+    },
+    {
+     "w": "സീറ്റ്",
+     "t": 34.167
+    },
+    {
+     "w": "നഷ്ടപ്പെടും.",
+     "t": 34.556
+    }
+   ]
+  },
+  {
+   "text": "ഒരു കണക്കനുസരിച്ച്, ജനസംഖ്യ മാത്രം നോക്കിയാൽ,",
+   "sentence": 3,
+   "start": 35.86,
+   "end": 39.04,
+   "words": [
+    {
+     "w": "ഒരു",
+     "t": 35.86
+    },
+    {
+     "w": "കണക്കനുസരിച്ച്,",
+     "t": 36.115
+    },
+    {
+     "w": "ജനസംഖ്യ",
+     "t": 37.284
+    },
+    {
+     "w": "മാത്രം",
+     "t": 37.904
+    },
+    {
+     "w": "നോക്കിയാൽ,",
+     "t": 38.344
+    }
+   ]
+  },
+  {
+   "text": "കേരളത്തിന്റെ ഇരുപത് സീറ്റ്, പതിനഞ്ച് ആയി കുറയും.",
+   "sentence": 3,
+   "start": 39.17,
+   "end": 42.18,
+   "words": [
+    {
+     "w": "കേരളത്തിന്റെ",
+     "t": 39.17
+    },
+    {
+     "w": "ഇരുപത്",
+     "t": 39.988
+    },
+    {
+     "w": "സീറ്റ്,",
+     "t": 40.427
+    },
+    {
+     "w": "പതിനഞ്ച്",
+     "t": 40.806
+    },
+    {
+     "w": "ആയി",
+     "t": 41.582
+    },
+    {
+     "w": "കുറയും.",
+     "t": 41.801
+    }
+   ]
+  },
+  {
+   "text": "ഏപ്രിലിൽ, ആദ്യ ബിൽ ലോക്സഭയിൽ പരാജയപ്പെട്ടു.",
+   "sentence": 4,
+   "start": 42.8,
+   "end": 46.1,
+   "words": [
+    {
+     "w": "ഏപ്രിലിൽ,",
+     "t": 42.8
+    },
+    {
+     "w": "ആദ്യ",
+     "t": 43.649
+    },
+    {
+     "w": "ബിൽ",
+     "t": 44.014
+    },
+    {
+     "w": "ലോക്സഭയിൽ",
+     "t": 44.27
+    },
+    {
+     "w": "പരാജയപ്പെട്ടു.",
+     "t": 45.038
+    }
+   ]
+  },
+  {
+   "text": "പുതിയ ബില്ലിൽ, എല്ലാ സംസ്ഥാനങ്ങൾക്കും അമ്പത് ശതമാനം കൂടുതൽ സീറ്റ്.",
+   "sentence": 5,
+   "start": 46.57,
+   "end": 50.8,
+   "words": [
+    {
+     "w": "പുതിയ",
+     "t": 46.57
+    },
+    {
+     "w": "ബില്ലിൽ,",
+     "t": 46.933
+    },
+    {
+     "w": "എല്ലാ",
+     "t": 47.429
+    },
+    {
+     "w": "സംസ്ഥാനങ്ങൾക്കും",
+     "t": 47.793
+    },
+    {
+     "w": "അമ്പത്",
+     "t": 49.017
+    },
+    {
+     "w": "ശതമാനം",
+     "t": 49.479
+    },
+    {
+     "w": "കൂടുതൽ",
+     "t": 49.941
+    },
+    {
+     "w": "സീറ്റ്.",
+     "t": 50.402
+    }
+   ]
+  },
+  {
+   "text": "കേരളം ഇരുപതിൽ നിന്ന് മുപ്പത്.",
+   "sentence": 5,
+   "start": 51.21,
+   "end": 53.06,
+   "words": [
+    {
+     "w": "കേരളം",
+     "t": 51.21
+    },
+    {
+     "w": "ഇരുപതിൽ",
+     "t": 51.58
+    },
+    {
+     "w": "നിന്ന്",
+     "t": 52.15
+    },
+    {
+     "w": "മുപ്പത്.",
+     "t": 52.555
+    }
+   ]
+  },
+  {
+   "text": "ഉത്തർപ്രദേശ് എൺപതിൽ നിന്ന് നൂറ്റിയിരുപത്.",
+   "sentence": 5,
+   "start": 53.48,
+   "end": 56.1,
+   "words": [
+    {
+     "w": "ഉത്തർപ്രദേശ്",
+     "t": 53.48
+    },
+    {
+     "w": "എൺപതിൽ",
+     "t": 54.436
+    },
+    {
+     "w": "നിന്ന്",
+     "t": 54.917
+    },
+    {
+     "w": "നൂറ്റിയിരുപത്.",
+     "t": 55.281
+    }
+   ]
+  },
+  {
+   "text": "ലോക്സഭ, എണ്ണൂറ്റി അമ്പത് സീറ്റ് വരെ.",
+   "sentence": 5,
+   "start": 56.49,
+   "end": 59.13,
+   "words": [
+    {
+     "w": "ലോക്സഭ,",
+     "t": 56.49
+    },
+    {
+     "w": "എണ്ണൂറ്റി",
+     "t": 57.017
+    },
+    {
+     "w": "അമ്പത്",
+     "t": 57.885
+    },
+    {
+     "w": "സീറ്റ്",
+     "t": 58.412
+    },
+    {
+     "w": "വരെ.",
+     "t": 58.866
+    }
+   ]
+  },
+  {
+   "text": "ഈ മാറ്റം വന്നാലേ, സ്ത്രീകൾക്കുള്ള മൂന്നിലൊന്ന് സംവരണവും നടപ്പാകൂ.",
+   "sentence": 6,
+   "start": 59.69,
+   "end": 63.82,
+   "words": [
+    {
+     "w": "ഈ",
+     "t": 59.69
+    },
+    {
+     "w": "മാറ്റം",
+     "t": 59.79
+    },
+    {
+     "w": "വന്നാലേ,",
+     "t": 60.194
+    },
+    {
+     "w": "സ്ത്രീകൾക്കുള്ള",
+     "t": 60.698
+    },
+    {
+     "w": "മൂന്നിലൊന്ന്",
+     "t": 61.805
+    },
+    {
+     "w": "സംവരണവും",
+     "t": 62.613
+    },
+    {
+     "w": "നടപ്പാകൂ.",
+     "t": 63.216
+    }
+   ]
+  },
+  {
+   "text": "ഇനി രാജ്യസഭയും, പകുതി സംസ്ഥാനങ്ങളും അംഗീകരിക്കണം.",
+   "sentence": 6,
+   "start": 64.24,
+   "end": 67.73,
+   "words": [
+    {
+     "w": "ഇനി",
+     "t": 64.24
+    },
+    {
+     "w": "രാജ്യസഭയും,",
+     "t": 64.485
+    },
+    {
+     "w": "പകുതി",
+     "t": 65.255
+    },
+    {
+     "w": "സംസ്ഥാനങ്ങളും",
+     "t": 65.871
+    },
+    {
+     "w": "അംഗീകരിക്കണം.",
+     "t": 66.819
+    }
+   ]
+  },
+  {
+   "text": "സീറ്റുകൾ കൂടും.",
+   "sentence": 7,
+   "start": 68.09,
+   "end": 69.0,
+   "words": [
+    {
+     "w": "സീറ്റുകൾ",
+     "t": 68.09
+    },
+    {
+     "w": "കൂടും.",
+     "t": 68.695
+    }
+   ]
+  },
+  {
+   "text": "പക്ഷേ, ഓരോ സംസ്ഥാനത്തിന്റെയും പങ്ക് തീരുമാനിക്കുന്നത്,",
+   "sentence": 7,
+   "start": 69.39,
+   "end": 72.81,
+   "words": [
+    {
+     "w": "പക്ഷേ,",
+     "t": 69.39
+    },
+    {
+     "w": "ഓരോ",
+     "t": 69.765
+    },
+    {
+     "w": "സംസ്ഥാനത്തിന്റെയും",
+     "t": 70.004
+    },
+    {
+     "w": "പങ്ക്",
+     "t": 71.237
+    },
+    {
+     "w": "തീരുമാനിക്കുന്നത്,",
+     "t": 71.612
+    }
+   ]
+  },
+  {
+   "text": "ഇപ്പോഴും ആ പഴയ കണക്ക് തന്നെ.",
+   "sentence": 7,
+   "start": 73.05,
+   "end": 74.96,
+   "words": [
+    {
+     "w": "ഇപ്പോഴും",
+     "t": 73.05
+    },
+    {
+     "w": "ആ",
+     "t": 73.629
+    },
+    {
+     "w": "പഴയ",
+     "t": 73.737
+    },
+    {
+     "w": "കണക്ക്",
+     "t": 74.059
+    },
+    {
+     "w": "തന്നെ.",
+     "t": 74.563
+    }
+   ]
+  }
+ ],
+ "beat": {
+  "bpm": 93.0,
+  "t0": 0.345,
+  "err_ms": 68
+ }
+}
+</script>
+<style>
+  @font-face { font-family: 'Anek'; src: url(fonts/anek-malayalam-malayalam-800-normal.woff2) format('woff2'); font-weight: 800; unicode-range: U+0D00-0D7F, U+200C-200D, U+25CC; }
+  @font-face { font-family: 'Anek'; src: url(fonts/anek-malayalam-latin-800-normal.woff2) format('woff2'); font-weight: 800; unicode-range: U+0000-00FF, U+20B9, U+2013-2014, U+2018-201D, U+2026, U+2248, U+00B7; }
+  @font-face { font-family: 'Baloo'; src: url(fonts/baloo-chettan-2-malayalam-800-normal.woff2) format('woff2'); font-weight: 800; unicode-range: U+0D00-0D7F, U+200C-200D, U+25CC; }
+  @font-face { font-family: 'Baloo'; src: url(fonts/baloo-chettan-2-latin-800-normal.woff2) format('woff2'); font-weight: 800; unicode-range: U+0000-00FF, U+20B9, U+2013-2014, U+2018-201D, U+2026, U+00B7; }
+  html, body { margin: 0; background: #EFECE5; }
+  #stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #EFECE5; }
+  #gl, #ui { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+  #captions { position: absolute; left: 70px; width: 860px; top: 1350px; height: 160px; }
+  .page { position: absolute; left: 0; right: 0; top: 0; bottom: 0; display: flex; align-items: center; justify-content: center; opacity: 0; }
+  .box { background: #141A3C; border-radius: 30px; padding: 6px 34px 10px; text-align: center; max-width: 820px; box-shadow: 0 14px 34px rgba(20,26,60,.28); }
+  .w { display: inline-block; font-family: Baloo, sans-serif; font-weight: 800; font-size: 64px; line-height: 1.32; color: #FFFFFF; margin: 0 9px; opacity: 0; position: relative; }
+  .w.num::after { content: ''; position: absolute; left: 4px; right: 4px; bottom: 8px; height: 7px; border-radius: 4px; background: #C8F53A; }
+  svg text { font-family: Anek, Inter, sans-serif; font-weight: 800; }
+  .guide { position: absolute; background: rgba(255,0,80,.25); pointer-events: none; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="gl" width="1080" height="1920"></canvas>
+  <svg id="ui" width="1080" height="1920" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <filter id="sh" x="-20%" y="-30%" width="140%" height="170%"><feDropShadow dx="0" dy="12" stdDeviation="14" flood-color="#141A3C" flood-opacity=".25"/></filter>
+      <radialGradient id="vig" cx=".5" cy=".45" r=".75"><stop offset=".62" stop-color="#1A1A2A" stop-opacity="0"/><stop offset="1" stop-color="#1A1A2A" stop-opacity=".2"/></radialGradient>
+    </defs>
+    <rect width="1080" height="1920" fill="url(#vig)"/>
+    <g id="L"></g>
+    <rect id="flash" width="1080" height="1920" fill="#fff" opacity="0"/>
+  </svg>
+  <div id="captions"></div>
+</div>
+<script src="vendor/gsap.min.js"></script>
+<script type="importmap">{"imports":{"three":"./vendor/three186/build/three.module.js","three/addons/":"./vendor/three186/examples/jsm/"}}</script>
+<script src="lib/maps/india_kerala.js"></script>
+<script type="module">
+import * as THREE from 'three';
+import { SVGLoader } from 'three/addons/loaders/SVGLoader.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+(async function () {
+const CFG = JSON.parse(document.getElementById('config').textContent), TIM = JSON.parse(document.getElementById('timings').textContent), C = CFG.palette;
+const NS = 'http://www.w3.org/2000/svg', SFX = [], $ = id => document.getElementById(id), DUR = TIM.duration;
+const sfx = (type, t, gain = 1) => SFX.push({ type, t: +Math.max(0, t).toFixed(3), gain });
+await document.fonts.load('800 60px Anek', '1971 ലോക്സഭ കേരളം സീറ്റ്'); await document.fonts.load('800 60px Baloo', 'കേരളം 1971'); await document.fonts.ready;
+function el(tag, attrs = {}, parent) { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; }
+function text(parent, x, y, str, size, fill, extra = {}) { const t = el('text', Object.assign({ x, y, 'font-size': size, fill, 'text-anchor': 'middle', 'dominant-baseline': 'central' }, extra), parent); t.textContent = str; return t; }
+const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), lerp = (a, b, u) => a + (b - a) * u, sm = u => { u = clamp(u); return u * u * (3 - 2 * u); };
+const easeBack = u => { u = clamp(u); const c = 1.6; return 1 + (c + 1) * Math.pow(u - 1, 3) + c * Math.pow(u - 1, 2); };
+const fade = (t, a, b, k = .3) => sm((t - a) / k) * (1 - sm((t - b + k) / k));
+// scene + phrase times from the voice sync
+const SC = {}; CFG.sentences.forEach((s, si) => { const ph = TIM.phrases.filter(p => p.sentence === si); SC[s.scene] = { t0: ph[0].start, t1: ph[ph.length - 1].end, ph }; });
+const P = i => TIM.phrases[i];                                  // phrase i (0..21)
+const W = (pi, k) => TIM.phrases[pi].words[Math.min(k, TIM.phrases[pi].words.length - 1)].t;   // word k of phrase pi
+
+// ================================================================= seats (Lok Sabha, current allocation; 543)
+const SEATS = { 'Andaman & Nicobar Island': 1, 'Andhra Pradesh': 25, 'Arunanchal Pradesh': 2, 'Assam': 14, 'Bihar': 40, 'Chandigarh': 1, 'Chhattisgarh': 11, 'Dadara & Nagar Havelli': 1, 'Daman & Diu': 1, 'Goa': 2, 'Gujarat': 26, 'Haryana': 10, 'Himachal Pradesh': 4, 'Jammu & Kashmir': 6, 'Jharkhand': 14, 'Karnataka': 28, 'Kerala': 20, 'Lakshadweep': 1, 'Madhya Pradesh': 29, 'Maharashtra': 48, 'Manipur': 2, 'Meghalaya': 2, 'Mizoram': 1, 'Nagaland': 1, 'NCT of Delhi': 7, 'Puducherry': 1, 'Punjab': 13, 'Rajasthan': 25, 'Sikkim': 1, 'Tamil Nadu': 39, 'Telangana': 17, 'Tripura': 2, 'Uttar Pradesh': 80, 'Uttarakhand': 5, 'West Bengal': 42, 'Odisha': 21 };
+const SOUTH = new Set(['Kerala', 'Tamil Nadu', 'Karnataka', 'Andhra Pradesh', 'Telangana', 'Puducherry']);
+
+// ================================================================= 3D: an extruded India, each state's height = its seats
+const canvas = $('gl'), R = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true });
+R.setPixelRatio(1); R.setSize(1080, 1920, false); R.toneMapping = THREE.ACESFilmicToneMapping; R.toneMappingExposure = 1.0; R.outputColorSpace = THREE.SRGBColorSpace;
+R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFShadowMap;
+const scene = new THREE.Scene(); scene.background = new THREE.Color('#EFECE5'); scene.fog = new THREE.Fog('#EFECE5', 420, 900);
+scene.environment = new THREE.PMREMGenerator(R).fromScene(new RoomEnvironment(), .04).texture; scene.environmentIntensity = .55;
+const cam = new THREE.PerspectiveCamera(32, 1080 / 1920, 1, 2000);
+const key = new THREE.DirectionalLight('#FFF6EA', 2.6); key.position.set(-80, 160, 90); key.castShadow = true; key.shadow.mapSize.set(2048, 2048); Object.assign(key.shadow.camera, { left: -90, right: 90, top: 90, bottom: -90, near: 10, far: 400 }); key.shadow.bias = -.0005; key.shadow.normalBias = .4; scene.add(key);
+scene.add(new THREE.HemisphereLight('#FFFFFF', '#B8B0A2', .6)); const rim = new THREE.DirectionalLight('#BFD8FF', .8); rim.position.set(90, 60, -120); scene.add(rim);
+const ground = new THREE.Mesh(new THREE.CircleGeometry(400, 64), new THREE.MeshStandardMaterial({ color: '#E7E2D8', roughness: 1 })); ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; scene.add(ground);
+const U = .1, OX = 540, OZ = 930, HK = .3, BASE = 1.0;                  // map px -> world, seat -> height
+const map = new THREE.Group(); scene.add(map); const loader = new SVGLoader(), ST = {};
+const baseCol = new THREE.Color('#FBF8F2'), sideCol = new THREE.Color('#A3967F');
+window.MAP.states.forEach(s => {
+  const data = loader.parse(`<svg xmlns="http://www.w3.org/2000/svg"><path d="${s.d}"/></svg>`); const shapes = [];
+  data.paths.forEach(p => p.toShapes(true).forEach(sh => shapes.push(sh)));
+  const geo = new THREE.ExtrudeGeometry(shapes, { depth: 1, bevelEnabled: false, curveSegments: 1 });
+  geo.applyMatrix4(new THREE.Matrix4().makeScale(U, -U, 1)); geo.applyMatrix4(new THREE.Matrix4().makeTranslation(-OX * U, OZ * U, 0)); geo.rotateX(-Math.PI / 2);   // (x, -y) -> XZ, extrusion -> +Y
+  const top = new THREE.MeshStandardMaterial({ color: baseCol.clone(), roughness: .5, metalness: 0 }), side = new THREE.MeshBasicMaterial({ color: sideCol.clone() });
+  const m = new THREE.Mesh(geo, [top, side]); m.castShadow = true; m.receiveShadow = true; map.add(m);
+  shapes.forEach(sh => { const pts = sh.getPoints().map(v => new THREE.Vector3((v.x - OX) * U, 1.002, (v.y - OZ) * U)); pts.push(pts[0].clone()); m.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineBasicMaterial({ color: '#8C8170' }))); });
+  ST[s.name] = { m, top, side, seats: SEATS[s.name] || 1, cx: (s.cx - OX) * U, cz: (s.cy - OZ) * U, h: 1 };
+});
+const setH = (name, seats) => { const st = ST[name]; st.h = BASE + seats * HK; st.m.scale.y = st.h; };
+const proj = (x, y, z) => { const v = new THREE.Vector3(x, y, z).project(cam); return [(v.x + 1) * 540, (1 - v.y) * 960, v.z]; };
+
+// ================================================================= story state (all from t)
+const T = { hookEnd: SC.vote.t0, vote: SC.vote.t0, what: SC.what.t0, frz: P(7).start, prob: SC.problem.t0, est: P(10).start, ker15: W(11, 2), apr: SC.april.t0, tw: SC.twist.t0, kerUp: P(14).start, upUp: P(15).start, cap: P(16).start, wom: SC.women.t0, pend: P(18).start, cb: SC.callback.t0, share: P(20).start };
+function seatsAt(name, t) {
+  const s0 = SEATS[name] || 1;
+  let v = s0 * sm((t - .0) / 1.2 + 1);                                   // standing from frame 0
+  if (t >= T.prob && t < T.apr + .6) { const u = sm((t - T.ker15 + .3) / .9) * (1 - sm((t - T.apr) / .6)); if (name === 'Kerala') v = lerp(20, 15, u); if (name === 'Uttar Pradesh') v = lerp(80, 89, u); }
+  if (t >= T.tw) { const delay = (ST[name].cz + 60) / 120 * 1.6, u = sm((t - T.tw - .4 - delay * .5) / 1.4); v = s0 * (1 + .5 * u); }
+  return v;
+}
+const TINT = { kerala: new THREE.Color('#2FA36B'), up: new THREE.Color('#2B6BE0'), south: new THREE.Color('#8FD4B4'), ice: new THREE.Color('#BFE3F7'), red: new THREE.Color('#E5484D'), lime: new THREE.Color('#C8F53A') };
+function colorAt(name, t, top, side) {
+  const c = baseCol.clone(), sc = sideCol.clone();
+  const frz = fade(t, T.frz, T.prob + .8, .5); c.lerp(TINT.ice, frz * .8); sc.lerp(TINT.ice, frz * .6);
+  const south = fade(t, T.prob, T.apr + .3, .5) * (SOUTH.has(name) ? 1 : 0); c.lerp(TINT.south, south * .7);
+  if (name === 'Kerala') { const red = fade(t, T.ker15, T.apr + .2, .3); c.lerp(TINT.kerala, .85).lerp(TINT.red, red * .9); sc.lerp(TINT.kerala, .6).lerp(TINT.red, red * .7); }
+  if (name === 'Uttar Pradesh') { c.lerp(TINT.up, .8); sc.lerp(TINT.up, .55); }
+  const tw = fade(t, T.tw + .3, T.wom + .5, .6) * (name !== 'Kerala' && name !== 'Uttar Pradesh' ? 1 : 0); c.lerp(TINT.lime, tw * .45);
+  top.color.copy(c); side.color.copy(sc);
+}
+function camAt(t) { // [t, az°, dist, elev°, tx, tz]
+  const K = [[0, -12, 330, 58, -4, 10], [T.vote - .2, -4, 315, 62, -2, 8], [T.vote + .3, 0, 360, 80, 0, 4], [T.what - .2, 4, 352, 78, 0, 4],
+    [T.what + .4, -16, 330, 56, -2, 10], [T.prob - .2, -6, 318, 58, -2, 10], [T.prob + .5, -28, 205, 42, -10, 30], [T.apr - .2, -22, 190, 44, -10, 28],
+    [T.apr + .4, 0, 360, 78, 0, 6], [T.tw - .1, 0, 366, 80, 0, 6], [T.tw + .5, -24, 330, 42, -2, 12], [T.wom - .2, 8, 325, 44, 0, 12],
+    [T.wom + .4, 0, 370, 74, 0, 4], [T.cb - .2, 4, 370, 74, 0, 4], [T.cb + .5, -18, 335, 48, -2, 12], [DUR, -10, 320, 52, -2, 12]];
+  let i = 0; while (i + 1 < K.length && t >= K[i + 1][0]) i++; const a = K[i], b = K[Math.min(i + 1, K.length - 1)], u = b[0] > a[0] ? clamp((t - a[0]) / (b[0] - a[0])) : 0, e = .5 - .5 * Math.cos(Math.PI * u);
+  const v = a.map((x, k) => lerp(x, b[k], e)), az = v[1] * Math.PI / 180, el2 = v[3] * Math.PI / 180;
+  return [v[4] + v[2] * Math.cos(el2) * Math.sin(az), v[2] * Math.sin(el2), v[5] + v[2] * Math.cos(el2) * Math.cos(az), v[4], 0, v[5]];
+}
+
+// ================================================================= UI
+const L = $('L'), card = o => { const g = el('g', { opacity: 0 }, L); if (o && o.bg) el('rect', { x: o.x, y: o.y, width: o.w, height: o.h, rx: o.r ?? 34, fill: o.bg, filter: 'url(#sh)' }, g); return g; };
+const series = card(); el('rect', { x: 60, y: 250, width: 300, height: 58, rx: 29, fill: C.red }, series); text(series, 210, 280, 'NEWS · വാർത്ത', 26, '#FFFFFF', { 'letter-spacing': 1 });
+// hook: 1971
+const hook = card({ x: 70, y: 340, w: 860, h: 330, bg: '#FFFFFF' });
+text(hook, 500, 445, '1971', 150, C.navy, { 'letter-spacing': 4 }); text(hook, 500, 545, 'ലെ കണക്ക് ഇന്നും തീരുമാനിക്കുന്നു', 44, C.ink);
+el('rect', { x: 150, y: 588, width: 700, height: 58, rx: 29, fill: C.lime }, hook); text(hook, 500, 618, '1971 CENSUS STILL DECIDES YOUR MPs', 28, C.navy, { 'letter-spacing': 1 });
+const yrs = card({ x: 300, y: 700, w: 400, h: 70, r: 35, bg: C.navy }); const yrsT = text(yrs, 500, 736, '55 വർഷം · 55 YEARS', 32, '#FFFFFF');
+// vote board
+const vote = card({ x: 70, y: 330, w: 860, h: 330, bg: '#FFFFFF' }); text(vote, 500, 380, 'LOK SABHA · 1 DEC 2026', 30, '#6B7488', { 'letter-spacing': 2 }); text(vote, 500, 425, 'ഡീലിമിറ്റേഷൻ ബില്ലുകൾ', 40, C.ink);
+el('rect', { x: 130, y: 470, width: 740, height: 54, rx: 27, fill: '#EDF0F4' }, vote); const yesB = el('rect', { x: 130, y: 470, width: 0, height: 54, rx: 27, fill: '#2FA36B' }, vote); const yesT = text(vote, 220, 497, '0', 34, '#FFFFFF');
+el('rect', { x: 130, y: 545, width: 740, height: 54, rx: 27, fill: '#EDF0F4' }, vote); const noB = el('rect', { x: 130, y: 545, width: 0, height: 54, rx: 27, fill: C.red }, vote); const noT = text(vote, 220, 572, '0', 34, '#FFFFFF');
+text(vote, 820, 497, 'YES', 26, '#2FA36B', { 'text-anchor': 'end' }); text(vote, 820, 572, 'NO', 26, C.red, { 'text-anchor': 'end' }); const passed = text(vote, 500, 630, 'PASSED · പാസായി ✓', 30, '#2FA36B', { opacity: 0 });
+// what: delimitation + frozen
+const what = card({ x: 70, y: 330, w: 860, h: 200, bg: '#FFFFFF' }); text(what, 500, 395, 'ഡീലിമിറ്റേഷൻ = സീറ്റ് പുനർവിഭജനം', 44, C.navy); text(what, 500, 465, 'SEATS SHARED AGAIN BY POPULATION', 30, '#6B7488', { 'letter-spacing': 1 });
+const frz = card({ x: 110, y: 560, w: 780, h: 150, bg: '#1B4F7A' }); text(frz, 500, 612, '🔒  1976 മുതൽ മരവിപ്പിച്ചു', 44, '#FFFFFF'); text(frz, 500, 670, 'FROZEN SINCE 1976 · BASED ON THE 1971 CENSUS', 26, '#BFE3F7', { 'letter-spacing': 1 });
+// problem: estimate
+const prob = card({ x: 70, y: 330, w: 860, h: 190, bg: C.navy }); text(prob, 500, 392, 'ജനസംഖ്യ നിയന്ത്രിച്ചവർക്ക് നഷ്ടം?', 46, '#FFFFFF'); text(prob, 500, 460, 'STATES THAT CONTROLLED POPULATION LOSE SEATS', 26, C.lime, { 'letter-spacing': 1 });
+const est = card({ x: 150, y: 545, w: 700, h: 60, r: 30, bg: '#FFFFFF' }); text(est, 500, 576, 'ESTIMATE (PRS) · 543 SEATS BY POPULATION ONLY', 24, '#6B7488', { 'letter-spacing': 1 });
+// april
+const apr = card({ x: 110, y: 340, w: 780, h: 260, bg: '#FFFFFF' }); text(apr, 500, 400, '17 APRIL 2026', 34, '#6B7488', { 'letter-spacing': 2 }); text(apr, 500, 470, '298 – 230', 84, C.ink); text(apr, 500, 540, 'NEEDED 352 (TWO-THIRDS)', 28, '#6B7488', { 'letter-spacing': 1 });
+const stamp = el('g', { opacity: 0 }, apr); el('rect', { x: 600, y: 395, width: 270, height: 92, rx: 12, fill: 'none', stroke: C.red, 'stroke-width': 8 }, stamp); text(stamp, 735, 442, 'FAILED', 52, C.red, { 'letter-spacing': 3 });
+// twist
+const tw = card({ x: 70, y: 300, w: 860, h: 190, bg: C.lime }); text(tw, 500, 365, '+50% എല്ലാ സംസ്ഥാനങ്ങൾക്കും', 52, C.navy); text(tw, 500, 435, 'EVERY STATE GETS 50% MORE SEATS', 32, C.navy, { 'letter-spacing': 1 });
+const total = card({ x: 250, y: 515, w: 500, h: 90, r: 45, bg: C.navy }); const totalT = text(total, 500, 562, 'LOK SABHA 543', 40, '#FFFFFF', { 'letter-spacing': 1 });
+// women + pending
+const wom = card({ x: 70, y: 330, w: 860, h: 190, bg: '#FFFFFF' }); text(wom, 500, 395, 'സ്ത്രീകൾക്ക് 33% സംവരണം', 52, '#C2185B'); text(wom, 500, 462, 'WOMEN’S RESERVATION NEEDS THIS FIRST', 30, '#6B7488', { 'letter-spacing': 1 });
+const chk = card({ x: 150, y: 545, w: 700, h: 250, bg: C.navy }); const CK = [['LOK SABHA · ലോക്സഭ', 1], ['RAJYA SABHA · രാജ്യസഭ', 0], ['HALF THE STATES · പകുതി സംസ്ഥാനങ്ങൾ', 0]];
+const ckItems = CK.map(([s, ok], i) => { const g = el('g', { opacity: 0 }, chk); const y = 600 + i * 70; el('rect', { x: 190, y: y - 22, width: 44, height: 44, rx: 10, fill: ok ? '#2FA36B' : 'none', stroke: ok ? '#2FA36B' : '#FFFFFF', 'stroke-width': 4 }, g); if (ok) text(g, 212, y + 1, '✓', 32, '#FFFFFF'); text(g, 260, y + 1, s, 30, ok ? '#FFFFFF' : '#C9CFDC', { 'text-anchor': 'start' }); if (!ok) text(g, 820, y + 1, 'PENDING', 22, C.saffron, { 'text-anchor': 'end', 'letter-spacing': 1 }); return g; });
+// callback: share
+const cb = card({ x: 70, y: 330, w: 860, h: 300, bg: '#FFFFFF' }); text(cb, 500, 385, 'കേരളത്തിന്റെ പങ്ക് · KERALA’S SHARE', 34, '#6B7488');
+const shareRow = (y, lab, seats, tot) => { text(cb, 150, y, lab, 30, C.ink, { 'text-anchor': 'start' }); el('rect', { x: 380, y: y - 20, width: 400, height: 40, rx: 20, fill: '#EDF0F4' }, cb); el('rect', { x: 380, y: y - 20, width: 400 * seats / tot * 10, height: 40, rx: 20, fill: '#2FA36B' }, cb); text(cb, 850, y, (100 * seats / tot).toFixed(1) + '%', 32, C.ink, { 'text-anchor': 'end' }); };
+shareRow(455, `NOW · 20 / 543`, 20, 543); shareRow(530, `NEW · 30 / ≈815`, 30, 814.5); text(cb, 500, 595, 'SEATS GROW · SHARE STAYS · പങ്ക് അതേപടി', 26, '#2FA36B', { 'letter-spacing': 1 });
+const stamp71 = card(); el('rect', { x: 330, y: 660, width: 340, height: 120, rx: 16, fill: 'none', stroke: C.navy, 'stroke-width': 9 }, stamp71); text(stamp71, 500, 722, '1971', 86, C.navy, { 'letter-spacing': 6 });
+// 3D labels for Kerala and UP
+const mkTag = (col, name) => { const g = card(); el('line', { x1: 0, y1: 0, x2: 0, y2: 60, stroke: col, 'stroke-width': 5 }, g); el('rect', { x: -110, y: -92, width: 220, height: 92, rx: 22, fill: col, filter: 'url(#sh)' }, g); text(g, 0, -64, name, 24, '#FFFFFF'); const n = text(g, 0, -28, '20', 44, '#FFFFFF'); return { g, n }; };
+const tagK = mkTag('#2FA36B', 'കേരളം · KERALA'), tagU = mkTag(C.blue, 'UTTAR PRADESH');
+const src = card(); text(src, 500, 1300, 'SOURCES: LOK SABHA VOTE REPORTS (1 DEC 2026) · PRS · LIVELAW', 18, '#6B7488', { 'letter-spacing': 1 });
+
+// ================================================================= sound
+sfx('whoosh', T.vote - .1, .7); for (let k = 0; k < 14; k++) sfx('tick', T.vote + 4.4 + k * .1, .5); sfx('pop', P(4).end - .2, .9); sfx('chime', P(5).end, .5);
+sfx('whoosh', T.what - .1, .6); sfx('shimmer', T.frz + .2, .7); sfx('click', T.frz + .6, .8); sfx('whoosh', T.prob - .1, .6); sfx('thud', T.ker15 + .2, .8);
+sfx('whoosh', T.apr - .1, .6); sfx('hit', T.apr + 1.6, .9); sfx('dip', T.apr + 2.4, 1); sfx('riser', T.tw - 1.2, .6); sfx('hit', T.tw + .2, 1); sfx('pop', T.kerUp + .3, .8); sfx('pop', T.upUp + .3, .8); sfx('coin', T.cap + .4, .6);
+sfx('whoosh', T.wom - .1, .6); [0, 1, 2].forEach(i => sfx('pop', T.pend + .25 + i * .45, .7)); sfx('whoosh', T.cb - .1, .6); sfx('thud', T.share + 2.0, .9); sfx('chime', DUR - 2.2, .6);
+SFX.forEach(e => { if (e.type === 'dip') e.dur = .6; });
+
+// ================================================================= captions (navy box, lime karaoke) - same as the split pages
+const tl = gsap.timeline({ paused: true }); tl.to({}, { duration: DUR }, 0);
+const capBox = $('captions'), MAXCH = 22, isNum = w => /[0-9]|ശതമാനം|സീറ്റ്|ഇരുപത്|മുപ്പത്|പതിനഞ്ച്|എൺപത്|നൂറ്റി|എണ്ണൂറ്റി|മുന്നൂറ്റി|എഴുപത്/.test(w);
+TIM.phrases.forEach((ph, pi) => {
+  const pages = []; let cur = []; ph.words.forEach(w => { const len = cur.reduce((a, b) => a + b.w.length + 1, 0); if (cur.length && len + w.w.length > MAXCH) { pages.push(cur); cur = []; } cur.push(w); }); if (cur.length) pages.push(cur);
+  const next = pi + 1 < TIM.phrases.length ? TIM.phrases[pi + 1].start : DUR;
+  pages.forEach((words, k) => { const page = document.createElement('div'); page.className = 'page'; capBox.appendChild(page); const box = document.createElement('div'); box.className = 'box'; page.appendChild(box);
+    const tOut = k + 1 < pages.length ? pages[k + 1][0].t - .12 : (pi + 1 < TIM.phrases.length ? Math.min(next - .1, ph.end + .9) : DUR + 1);
+    tl.set(page, { opacity: 0, scale: .92 }, 0); tl.to(page, { opacity: 1, scale: 1, duration: .18, ease: 'back.out(2)' }, Math.max(0, words[0].t - .1));
+    words.forEach((w, j) => { const s = document.createElement('span'); s.className = 'w' + (isNum(w.w) ? ' num' : ''); s.textContent = w.w; box.appendChild(s);
+      tl.set(s, { opacity: .35 }, 0); tl.set(s, { opacity: 1, color: C.lime }, Math.max(0, w.t - .05)); tl.set(s, { color: '#FFFFFF' }, j + 1 < words.length ? words[j + 1].t - .05 : tOut); });
+    tl.set(page, { opacity: 0 }, tOut); }); });
+
+// ================================================================= render
+const op = (g, v) => g.setAttribute('opacity', clamp(v).toFixed(3)), place = (g, x, y, k = 1) => g.setAttribute('transform', `translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${k.toFixed(3)})`);
+function render(t) {
+  const c = camAt(t); cam.position.set(c[0], c[1], c[2]); cam.lookAt(c[3], c[4], c[5]); cam.updateMatrixWorld();
+  for (const n in ST) { setH(n, seatsAt(n, t)); colorAt(n, t, ST[n].top, ST[n].side); }
+  R.render(scene, cam);
+  // UI
+  op(series, 1); op(hook, 1 - sm((t - T.hookEnd + .35) / .3)); op(yrs, fade(t, P(1).start - .1, T.hookEnd, .25));
+  op(vote, fade(t, T.vote, T.what, .3)); const vu = sm((t - P(4).start) / (P(4).end - P(4).start)), nu = sm((t - P(5).start) / (P(5).end - P(5).start));
+  yesB.setAttribute('width', (740 * 363 / 543 * vu).toFixed(1)); yesT.textContent = Math.round(363 * vu); noB.setAttribute('width', (740 * 166 / 543 * nu).toFixed(1)); noT.textContent = Math.round(166 * nu); op(passed, sm((t - P(5).end) / .3));
+  op(what, fade(t, T.what, T.prob, .3)); op(frz, fade(t, T.frz, T.prob, .3)); frz.setAttribute('transform', `translate(500 635) scale(${(.85 + .15 * easeBack((t - T.frz) / .35)).toFixed(3)}) translate(-500 -635)`);
+  op(prob, fade(t, T.prob, T.apr, .3)); op(est, fade(t, T.est, T.apr, .3));
+  op(apr, fade(t, T.apr, T.tw, .3)); op(stamp, sm((t - T.apr - 1.6) / .12)); stamp.setAttribute('transform', `rotate(-8 735 442) translate(735 442) scale(${(1 + 1.2 * (1 - sm((t - T.apr - 1.6) / .18))).toFixed(3)}) translate(-735 -442)`);
+  op(tw, fade(t, T.tw, T.wom, .3)); op(total, fade(t, T.cap - .1, T.wom, .3)); totalT.textContent = 'LOK SABHA ' + (t < T.cap ? 543 : Math.round(lerp(543, 850, sm((t - T.cap) / 1.6)))) + (t > T.cap + 1.6 ? ' (MAX)' : '');
+  op(wom, fade(t, T.wom, T.cb, .3)); op(chk, fade(t, T.pend, T.cb, .3)); ckItems.forEach((g, i) => op(g, sm((t - T.pend - .25 - i * .45) / .2)));
+  op(cb, fade(t, T.share - .2, DUR + 5, .3)); op(stamp71, sm((t - T.share - 2.0) / .15)); stamp71.setAttribute('transform', `rotate(-6 500 720) translate(500 720) scale(${(1 + 1.4 * (1 - sm((t - T.share - 2.0) / .2))).toFixed(3)}) translate(-500 -720)`);
+  op(src, fade(t, T.cb, DUR + 5));
+  // tags on the 3D towers (Kerala always; UP from the vote scene; hidden on the top-down shots where the cards sit)
+  const tagOn = !(t >= T.vote && t < T.what + .2) && !(t >= T.apr && t < T.tw + .2) && !(t >= T.wom - .1 && t < T.cb + .3) && t < T.share + 1.6;
+  [['Kerala', tagK], ['Uttar Pradesh', tagU]].forEach(([n, tg]) => { const st = ST[n], p = proj(st.cx, st.h + 1, st.cz); op(tg.g, tagOn && t > .0 ? 1 : 0); place(tg.g, clamp(p[0], 130, 830), clamp(p[1] - 60, 830, 1290)); tg.n.textContent = Math.round(seatsAt(n, t)); });
+  if (t >= T.prob && t < T.apr) op(tagU.g, fade(t, T.est, T.apr, .3));
+  if (t < T.vote) op(tagU.g, 0);
+  op($('flash'), t >= T.tw + .2 && t < T.tw + .4 ? .45 * (1 - (t - T.tw - .2) / .2) : 0);
+}
+tl.seek(DUR, false); tl.seek(0, false); render(0);
+window.seek = t => { tl.seek(Math.max(0, Math.min(DUR, t)), false); render(t); };
+window.DURATION = DUR; window.SFX = SFX.sort((a, b) => a.t - b.t); window.CONFIG = CFG; window.READY = true;
+const q = new URLSearchParams(location.search);
+if (q.has('guides')) { const s = $('stage'); [['0', '0', '1080px', '230px'], ['0', '1520px', '1080px', '400px'], ['940px', '0', '140px', '1920px']].forEach(([l, tp, w, h]) => { const d = document.createElement('div'); d.className = 'guide'; Object.assign(d.style, { left: l, top: tp, width: w, height: h }); s.appendChild(d); }); }
+if (q.has('t')) window.seek(parseFloat(q.get('t')));
+})();
+</script>
+</body>
+</html>

@@ -729,3 +729,23 @@ clay pot · matka · evaporative cooling · Kerala summer · science simulation
 #claypot #keralasummer #sciencefacts #malayalam #infoinmalayalam
 
 (5 hashtags by job: topic #claypot, place/season #keralasummer, niche #sciencefacts, language #malayalam, brand #infoinmalayalam.)
+
+---
+
+## 43. News explainer: delimitation (Lok Sabha passed the revised bills, 1 Dec 2026) (post 7:30 PM)
+File: `out/news03_delimitation.mp4` (77 s, Adam voice). Hook scored 58.5 ("A census from 1971 still decides how many MPs Kerala gets, 55 years later").
+AI disclosure: tick YouTube's "altered or synthetic content" box (realistic AI voice).
+
+**YouTube Shorts title:** Delimitation: Kerala 20 to 30 seats? What the 1971 census still decides
+**YouTube description:**
+On 1 December 2026 the Lok Sabha passed the delimitation bills, 363 to 166.
+1971-ലെ സെൻസസ് ഇന്നും കേരളത്തിന്റെ എംപിമാരുടെ എണ്ണം തീരുമാനിക്കുന്നു.
+Every state gets 50% more seats (Kerala 20 → 30, UP 80 → 120); each state's share stays the same. Still needs the Rajya Sabha and half the states.
+Sources: Lok Sabha vote reports (1 Dec 2026), PRS Legislative Research, LiveLaw.
+#shorts #delimitation #kerala #loksabha #malayalam
+
+**Instagram caption:**
+A census from 1971 still decides how many MPs Kerala gets. 🗳️
+ലോക്സഭ 363–166ന് ഡീലിമിറ്റേഷൻ ബില്ലുകൾ പാസാക്കി: കേരളം 20 → 30 സീറ്റ്, പക്ഷേ പങ്ക് അതേപടി.
+delimitation · Lok Sabha seats · Kerala · women's reservation · news explained
+#delimitation #keralanews #loksabha #malayalam #infoinmalayalam

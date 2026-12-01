@@ -1,0 +1,6 @@
+# Visual plan: delimitation explainer (news03.html)
+
+- **Look:** a real 3D India (three.js), every state extruded from the official boundary data (datameet / Survey of India, lib/maps) to a height proportional to its Lok Sabha seats (current 543 allocation). White lit tops, flat walls, soft shadows, warm studio ground. Kerala green, Uttar Pradesh blue; tags with live seat numbers on both towers.
+- **Shots (from the voice sync):** hook = low 3/4 view with the "1971" card; vote = top-down with a 363 vs 166 board; freeze = map turns ice-blue with a lock card; problem = push into the South, southern states tinted, Kerala sinks 20 -> 15 (red) and UP rises 80 -> 89, "ESTIMATE (PRS)" chip; April = top-down with a "298-230 FAILED" stamp; twist = every tower rises 50% in a north-to-south wave, Kerala 30, UP 120, counter 543 -> 850 (max); women + pending = checklist (Lok Sabha ✓, Rajya Sabha, half the states); callback = Kerala share 3.7% -> 3.7% and a "1971" stamp.
+- **GitHub search:** skipped this time (time-critical news, same-day); reused our own map kit and the three.js SVGLoader + ExtrudeGeometry from vendor/three186.
+- **Captions:** navy box with lime karaoke words, as in the split pages.
