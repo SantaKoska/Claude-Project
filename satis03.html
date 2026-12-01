@@ -120,8 +120,8 @@ function render(t) {
   x.globalAlpha = 1; x.setTransform(1, 0, 0, 1, 0, 0);
   // text (top band, counter low; nothing in the reserved zones)
   x.textAlign = 'center'; x.textBaseline = 'middle';
-  if (t < 27.2) { x.fillStyle = '#FFFFFF'; x.font = '900 86px Inter'; x.fillText('ONE SEED.', 500, 285); x.fillStyle = '#FFB3D1'; x.font = '700 40px Inter'; x.fillText('WATCH IT BLOOM', 500, 355); }
-  else { const k = sm((t - 27.2) / .6); x.globalAlpha = k; x.fillStyle = '#FFFFFF'; x.font = '900 76px Inter'; x.fillText('ONE SEED.', 500, 280); x.fillStyle = '#FFB3D1'; x.font = '900 68px Inter'; x.fillText(NF.toLocaleString('en-US') + ' FLOWERS.', 500, 360); x.globalAlpha = 1; }
+  if (t >= 27.2) {   // no title while it plays: curiosity first; the end card is the payoff
+  const k = sm((t - 27.2) / .6); x.globalAlpha = k; x.fillStyle = '#FFFFFF'; x.font = '900 76px Inter'; x.fillText('ONE SEED.', 500, 280); x.fillStyle = '#FFB3D1'; x.font = '900 68px Inter'; x.fillText(NF.toLocaleString('en-US') + ' FLOWERS.', 500, 360); x.globalAlpha = 1; }
   x.globalAlpha = sm((t - 9) / .5); x.fillStyle = 'rgba(255,255,255,.55)'; x.font = '600 24px Inter'; x.fillText('FLOWERS', 500, 1458); x.fillStyle = '#FFFFFF'; x.font = '900 48px Inter'; x.fillText(bloomed.toLocaleString('en-US'), 500, 1494); x.globalAlpha = 1;
 }
 const tl = gsap.timeline({ paused: true }); tl.to({}, { duration: DUR }, 0);

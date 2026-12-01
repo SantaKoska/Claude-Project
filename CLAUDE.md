@@ -23,6 +23,8 @@ Run the growth checklist in `growth/growth_playbook.md` for every video: topic g
 Script first. The owner generates the narration in **ElevenLabs** (Adam-style male narrator, as for Parts 1-2) and sends the MP3; once it arrives, do everything in one go: sync **without re-cutting the audio** (`phraseGap`/`sentenceGap` 10, no `holdAfter`; the video follows the voice, the voice is never re-timed), build, check frames and shake (stride check), render, verify and deliver. After every render, render.js runs `tools/glitchscan.py` and re-shoots every flagged frame on a fresh page (a frame that differs is a real glitch and gets replaced; one that matches was just motion, e.g. slides). Check its "glitch check" line. Check every phrase's synced duration against its text length (~15-20 chars/s) and fix mis-assigned islands by hand.
 OmniVoice (k2-fsa, one take, cloned) was tried on 28-29 Nov and rejected: flat, no pauses at full stops, artificial next to ElevenLabs. Don't use it for narration again unless the owner asks.
 
+**Satisfying series** (silent channel, owner 2 Dec 2026): physics/visual "satisfying" videos (rings escape, Galton board, blossom tree), built from a direction sheet first (camera, order, beat, light, sound per shot). **No title or explanation on screen while it plays**: the viewer must wonder what is happening; counters are fine; the meaning is revealed only at the end as the payoff. No stick man in these.
+
 ## Quality bar (owner, 19 Nov 2026)
 
 The watch anatomy test (`out/watch_anatomy_test.mp4`, `anatomy_lab.html`) is the standard every future reel is judged against. The owner's words: clarity, quality and cinematic camera movement "mean a lot for the viewers" and grow views and subscribers.

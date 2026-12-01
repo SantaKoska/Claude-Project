@@ -97,8 +97,8 @@ function render(t) {
   // text (out of the top 230, bottom 400 and right 140 px)
   x.textAlign = 'center'; x.textBaseline = 'middle';
   const landed = balls.filter(b => b.tl <= t).length;
-  if (t < TEND + .4) { x.fillStyle = '#FFFFFF'; x.font = '900 70px Inter'; x.fillText('700 BALLS. PURE CHANCE.', 500, 280); x.fillStyle = '#B9A8FF'; x.font = '700 38px Inter'; x.fillText('WATCH WHAT SHAPE APPEARS', 500, 345); }
-  else { const k = sm((t - TEND - .4) / .5); x.globalAlpha = k; x.fillStyle = '#FFFFFF'; x.font = '900 92px Inter'; x.fillText('THE BELL CURVE', 500, 285); x.fillStyle = '#B9A8FF'; x.font = '700 36px Inter'; x.fillText('RANDOM BOUNCES, ONE SHAPE', 500, 352); x.globalAlpha = 1; }
+  if (t >= TEND + .4) {   // no title while it plays: curiosity first; the reveal comes at the end
+  const k = sm((t - TEND - .4) / .5); x.globalAlpha = k; x.fillStyle = '#FFFFFF'; x.font = '900 92px Inter'; x.fillText('THE BELL CURVE', 500, 285); x.fillStyle = '#B9A8FF'; x.font = '700 36px Inter'; x.fillText('RANDOM BOUNCES, ONE SHAPE', 500, 352); x.globalAlpha = 1; }
   x.fillStyle = 'rgba(255,255,255,.55)'; x.font = '600 24px Inter'; x.fillText('BALLS', 860 - 40, 1440 - 1040); x.fillStyle = '#FFFFFF'; x.font = '900 48px Inter'; x.fillText(String(landed), 820, 446);
 }
 const tl = gsap.timeline({ paused: true }); tl.to({}, { duration: DUR }, 0);

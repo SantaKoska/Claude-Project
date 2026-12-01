@@ -129,3 +129,7 @@ Numbers from the owner's Instagram and YouTube insights. Add a row after every p
 - Twist that comes from the physics, not a narrator: clay cools only toward the wet-bulb temperature, so Kerala monsoon ≈ −1.4°C vs dry north India ≈ −8.6°C.
 - Render cost: three.js frames at about 3.5 s each on 4 workers; a 32 s reel takes about 55 min. Run it in the background with RESUME=1 so a stopped job can continue.
 - Clipping planes: per-material clipping breaks GTAO and DOF (their override materials ignore it), so the studio runs with ao:false and dof:false here.
+
+## 2 Dec 2026: satisfying series rule (owner)
+- No title or explanation on screen at the start ("ONE SEED. WATCH IT BLOOM" gives the meaning away). Curiosity first: let the viewer wonder what is happening; counters are fine; reveal the meaning only at the end (e.g. "THE BELL CURVE", "ESCAPED", "ONE SEED. 3,409 FLOWERS.").
+- Direction sheet before every build (science_in_8bit's point: directed beats described).

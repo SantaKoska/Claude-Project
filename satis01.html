@@ -98,8 +98,7 @@ function render(t) {
   x.textAlign = 'center'; x.textBaseline = 'middle';
   const won = t >= TEND;
   if (!won) {
-    x.fillStyle = '#FFFFFF'; x.font = '900 72px Inter'; x.fillText('ONE BALL. 24 RINGS.', 500, 300);
-    x.fillStyle = `hsla(${ballCol},100%,70%,1)`; x.font = '700 40px Inter'; x.fillText('CAN IT ESCAPE?', 500, 372);
+    // no title while it plays: curiosity first (owner, 2 Dec 2026)
   } else { const k = sm((t - TEND - .2) / .4); x.globalAlpha = k; x.fillStyle = '#FFFFFF'; x.font = '900 120px Inter'; x.fillText('ESCAPED', 500, 330); x.globalAlpha = 1; }
   const nb = bounces.filter(e => e.t <= t).length, left = N - breaks.filter(e => e.t <= t).length;
   x.font = '600 26px Inter'; x.fillStyle = 'rgba(255,255,255,.55)'; x.fillText('RINGS LEFT', 290, 1418); x.fillText('BOUNCES', 710, 1418);
