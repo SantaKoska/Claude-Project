@@ -310,3 +310,21 @@ galton board · bell curve · probability · oddly satisfying
 #satisfying #oddlysatisfying #math #physics #satisfyingvideos
 
 **Tags:** galton board, bell curve, normal distribution, probability, satisfying, oddly satisfying, plinko, physics simulation, math, relaxing
+
+---
+
+## SATISFYING #03: one seed (cherry blossom grows, blooms, sheds) · 2 Dec 2026
+
+File: `out/satisfying_03_one_seed.mp4` (30.5 s). Built from a direction sheet first (growth/satis_03_blossom_direction.md): seed macro -> roots -> a tree branching on every beat while the camera pulls out -> 3,409 flowers pop open in waves with chimes -> moon light at full bloom -> the wind carries petals into a pink carpet -> "ONE SEED. 3,409 FLOWERS."
+
+**YouTube title:** One seed. 3,409 flowers. Watch it bloom
+**Description:**
+One seed grows into a cherry blossom tree, blooms in waves, then the wind takes the petals.
+#shorts #satisfying #cherryblossom #relaxing #animation
+
+**Instagram caption:**
+One seed. 3,409 flowers. 🌸
+cherry blossom · sakura · oddly satisfying · relaxing animation
+#satisfying #cherryblossom #sakura #relaxing #oddlysatisfying
+
+**Tags:** cherry blossom, sakura, tree growing, satisfying, oddly satisfying, relaxing, blooming flowers, animation, calm, asmr

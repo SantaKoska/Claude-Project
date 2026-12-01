@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Satisfying 03: one seed</title>
+<meta name="viewport" content="width=1080, initial-scale=1">
+<!-- Satisfying series #03 (silent channel, 2 Dec 2026): one seed grows into a cherry-blossom tree, blooms in waves, then the wind
+     carries the petals into a pink carpet. Direction sheet: growth/satis_03_blossom_direction.md. All seeded, all computed from t.
+     Build: node tools/render.js satis03.html 30 4 && python3 tools/audio.py satis03 -->
+<script id="config" type="application/json">
+{
+ "title": "Satisfying 03: one seed",
+ "silent": true,
+ "music": { "style": "rise", "pulse": false, "bpm": 96, "chords": ["F", "C", "Dm", "Bb"], "level": 0.42, "fadeOut": 1.6,
+   "curve": [[0, 0.15], [2.5, 0.25], [9, 0.45], [16.5, 0.75], [17.5, 1.0], [20, 0.6], [27, 0.4], [30.5, 0.25]], "climax": 17.5 }
+}
+</script>
+<style>
+  html, body { margin: 0; background: #000; }
+  #stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+  #c { position: absolute; left: 0; top: 0; }
+  .guide { position: absolute; background: rgba(255,0,80,.25); pointer-events: none; }
+</style>
+</head>
+<body>
+<div id="stage"><canvas id="c" width="1080" height="1920"></canvas></div>
+<script src="vendor/gsap.min.js"></script>
+<script>
+(async function () {
+const CFG = JSON.parse(document.getElementById('config').textContent), SFX = [];
+const sfx = (type, t, gain = 1, extra = {}) => SFX.push(Object.assign({ type, t: +Math.max(0, t).toFixed(3), gain }, extra));
+await document.fonts.load('900 80px Inter', 'ONE SEED FLOWERS 0123456789,.'); await document.fonts.load('700 40px Inter', 'WATCH IT BLOOM');
+const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), lerp = (a, b, u) => a + (b - a) * u, sm = u => { u = clamp(u); return u * u * (3 - 2 * u); };
+const eout = u => 1 - Math.pow(1 - clamp(u), 3), eio = u => { u = clamp(u); return u < .5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2; };
+let seed = 7151; const rnd = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
+const DUR = 30.5, BEAT = .625, GX = 540, GY = 1335;
+
+// ================================================================= the tree (seeded)
+const branches = [];
+function grow(x, y, ang, len, w, gen, birth) {
+  const dur = .5 + .35 * (1 - gen / 8), b = { x, y, ang, len, w, gen, birth, dur, bend: (rnd() - .5) * .35, kids: [] }; branches.push(b);
+  const ex = x + Math.cos(ang) * len, ey = y + Math.sin(ang) * len; b.ex = ex; b.ey = ey;
+  if (gen >= 7) return b;
+  const n = gen < 2 ? 2 : rnd() < .35 ? 3 : 2, next = 2.5 + (gen + 1) * BEAT;     // every generation splits on the next beat
+  for (let k = 0; k < n; k++) { const spread = (gen === 0 ? .38 : .44) + rnd() * .2, a = ang + (n === 2 ? (k ? 1 : -1) * spread : (k - 1) * spread * 1.1) + (rnd() - .5) * .2;
+    const up = -Math.PI / 2, a2 = lerp(a, up, gen < 3 ? .12 : .02);            // a gentle pull upward keeps the crown round
+    b.kids.push(grow(ex, ey, a2, len * (.69 + rnd() * .09), w * .64, gen + 1, Math.max(next, birth + dur * .8))); }
+  return b;
+}
+const trunk = grow(GX, GY, -Math.PI / 2 + .03, 215, 46, 0, 2.5);
+const tips = branches.filter(b => b.gen >= 5);
+// flowers: clusters around the outer branches, bloom in waves by distance from the trunk base and height
+const flowers = [];
+tips.forEach(b => { const n = b.gen === 7 ? 8 : b.gen === 6 ? 4 : 3; for (let k = 0; k < n; k++) { const u = .35 + rnd() * .7, x = lerp(b.x, b.ex, u) + (rnd() - .5) * 46, y = lerp(b.y, b.ey, u) + (rnd() - .5) * 40;
+  flowers.push({ x, y, s: .7 + rnd() * .6, rot: rnd() * 6.28, v: Math.floor(rnd() * 6), d: Math.hypot(x - GX, (y - GY) * 1.2), j: rnd(), petal: rnd() < .55 }); } });
+const dMax = Math.max(...flowers.map(f => f.d)), dMin = Math.min(...flowers.map(f => f.d));
+flowers.forEach(f => { f.tb = 9.1 + 7.2 * Math.pow((f.d - dMin) / (dMax - dMin), 1.1) + f.j * .6; f.fall = 20.3 + rnd() * 6.2; f.wx = 60 + rnd() * 200; f.ph = rnd() * 6.28; f.land = GY + 6 + rnd() * 36; });
+flowers.sort((a, b) => a.tb - b.tb); const NF = flowers.length;
+// flower sprites (6 colour variants) drawn once
+const PINKS = [['#FFD3E4', '#F79BBF'], ['#FFC2DA', '#EE7FAB'], ['#FFE6F0', '#F7B3CD'], ['#FFB1CF', '#E5679A'], ['#FFF0F6', '#F9C9DC'], ['#FFC9DE', '#F38DB6']];
+const sprites = PINKS.map(([a, b]) => { const c = document.createElement('canvas'); c.width = c.height = 64; const g = c.getContext('2d'); g.translate(32, 32);
+  for (let k = 0; k < 5; k++) { g.save(); g.rotate(k * Math.PI * 2 / 5); const gr = g.createLinearGradient(0, 0, 0, -26); gr.addColorStop(0, b); gr.addColorStop(1, a); g.fillStyle = gr; g.beginPath(); g.ellipse(0, -13, 9.5, 14, 0, 0, 7); g.fill(); g.restore(); }
+  g.fillStyle = '#FFE28A'; g.beginPath(); g.arc(0, 0, 4.5, 0, 7); g.fill(); g.fillStyle = '#E89A3C'; for (let k = 0; k < 6; k++) { const a2 = k * 1.05; g.beginPath(); g.arc(Math.cos(a2) * 6, Math.sin(a2) * 6, 1.4, 0, 7); g.fill(); } return c; });
+const petalS = PINKS.map(([a, b]) => { const c = document.createElement('canvas'); c.width = 24; c.height = 32; const g = c.getContext('2d'); const gr = g.createLinearGradient(0, 30, 0, 2); gr.addColorStop(0, b); gr.addColorStop(1, a); g.fillStyle = gr; g.beginPath(); g.ellipse(12, 16, 8, 13, 0, 0, 7); g.fill(); return c; });
+const stars = [...Array(140)].map(() => [rnd() * 1080, rnd() * 1300, rnd() * 1.8 + .4, rnd()]);
+
+// ================================================================= sound (direction sheet)
+sfx('shimmer', .15, .5); sfx('shimmer', .75, .45); sfx('pop', 1.25, .9); sfx('creak', 1.4, .35);
+for (let g = 0; g <= 7; g++) sfx('domino', 2.5 + g * BEAT, .45, { size: .15 + .05 * (7 - g) });
+const PENT = [0, 2, 4, 7, 9]; for (let k = 0; k < NF; k += 14) { const f = flowers[k], step = Math.floor(k / 14); sfx('note', f.tb, .4, { size: 65 + PENT[step % 5] + 12 * Math.min(2, Math.floor(step / 10)) }); }
+sfx('chime', 17.5, 1); sfx('shimmer', 17.55, .8); sfx('note', 17.5, .6, { size: 65 }); sfx('note', 17.52, .5, { size: 72 }); sfx('note', 17.54, .5, { size: 77 });
+sfx('whoosh', 20.1, .45); sfx('whoosh', 23.4, .35); for (let k = 0; k < 10; k++) sfx('note', 21 + k * .6, .18, { size: 84 + PENT[k % 5] }); sfx('chime', 27.4, .7);
+
+// ================================================================= draw
+const cv = document.getElementById('c'), x = cv.getContext('2d');
+function render(t) {
+  // camera: macro on the seed -> pull out over the growth -> breathing -> drift in the wind
+  const pull = eio((t - 2.4) / 6.8); let s = lerp(2.4, 1, pull), fx = lerp(GX, 540, pull), fy = lerp(GY - 30, 900, pull);
+  s *= 1 + .012 * sm((t - 9) / 8) + .01 * sm((t - 20) / 7); fx += 14 * sm((t - 20) / 7);
+  const sway = t > 19.5 ? Math.sin((t - 19.5) * 1.6) * .012 * sm((t - 19.5) / 1.5) : 0;
+  // sky
+  const sk = x.createLinearGradient(0, 0, 0, 1920); sk.addColorStop(0, '#05030E'); sk.addColorStop(.55, '#120A22'); sk.addColorStop(1, '#030206'); x.setTransform(1, 0, 0, 1, 0, 0); x.fillStyle = sk; x.fillRect(0, 0, 1080, 1920);
+  const sa = sm((t - 3) / 4); stars.forEach(([sx, sy, r, p]) => { x.globalAlpha = sa * (.35 + .35 * Math.sin(t * 1.3 + p * 9)); x.fillStyle = '#FFFFFF'; x.beginPath(); x.arc(sx, sy, r, 0, 7); x.fill(); }); x.globalAlpha = 1;
+  x.setTransform(s, 0, 0, s, 540 - fx * s, 960 - fy * s);
+  // moon light behind the canopy (from full bloom)
+  const ml = sm((t - 16.8) / 1.6); if (ml > 0) { const my = lerp(1050, 820, eout((t - 16.8) / 3)); const g = x.createRadialGradient(560, my, 20, 560, my, 620); g.addColorStop(0, `rgba(255,214,232,${.42 * ml})`); g.addColorStop(.35, `rgba(240,140,190,${.16 * ml})`); g.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = g; x.fillRect(-200, 200, 1500, 1500); }
+  // ground
+  const gg = x.createLinearGradient(0, GY - 10, 0, GY + 220); gg.addColorStop(0, '#1B1026'); gg.addColorStop(1, '#050308'); x.fillStyle = gg; x.fillRect(-400, GY, 1900, 600);
+  x.strokeStyle = 'rgba(255,170,210,.25)'; x.lineWidth = 2; x.beginPath(); x.moveTo(-400, GY); x.lineTo(1500, GY); x.stroke();
+  // seed + crack + roots
+  const sp = t < 1.25 ? .5 + .5 * Math.max(Math.sin(t / .6 * Math.PI * 2 - 1), 0) : 1, crack = sm((t - 1.2) / .25);
+  const sg = x.createRadialGradient(GX, GY - 6, 0, GX, GY - 6, 70 * (1 + crack)); sg.addColorStop(0, `rgba(255,200,225,${(.55 + .4 * sp) * (1 - .6 * sm((t - 3) / 3))})`); sg.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = sg; x.beginPath(); x.arc(GX, GY - 6, 80 * (1 + crack), 0, 7); x.fill();
+  if (t < 3.2) { x.fillStyle = '#6B3B2A'; const o = 3 * crack; x.beginPath(); x.ellipse(GX - o, GY - 9, 9, 13, -.3 - .3 * crack, 0, 7); x.fill(); x.beginPath(); x.ellipse(GX + o, GY - 9, 9, 13, .3 + .3 * crack, 0, 7); x.fill(); }
+  const ru = eout((t - 1.3) / 1.6); if (ru > 0) { x.strokeStyle = 'rgba(255,190,220,.55)'; x.lineCap = 'round'; for (let k = 0; k < 7; k++) { const a = Math.PI / 2 + (k - 3) * .38, L = (40 + 26 * (k % 3)) * ru; x.lineWidth = 3 - k % 2;
+    x.beginPath(); x.moveTo(GX, GY); x.quadraticCurveTo(GX + Math.cos(a) * L * .5 + (k % 2 ? 8 : -8), GY + Math.sin(a) * L * .5, GX + Math.cos(a) * L, GY + Math.sin(a) * L); x.stroke(); } }
+  // branches (bark with a lit edge), each grows from its birth time; the crown sways in the wind
+  x.lineCap = 'round';
+  [['#2A1220', 1.0], ['#5B3242', .62], ['#9A6070', .22]].forEach(([col, wk], pass) => {
+    x.strokeStyle = col;
+    branches.forEach(b => { const u = eout((t - b.birth) / b.dur); if (u <= 0) return; const sw = sway * b.gen, a = b.ang + sw;
+      const ex = b.x + Math.cos(a) * b.len * u, ey = b.y + Math.sin(a) * b.len * u, mx = (b.x + ex) / 2 + Math.cos(a + 1.57) * b.len * b.bend * .25, my = (b.y + ey) / 2 + Math.sin(a + 1.57) * b.len * b.bend * .25;
+      x.lineWidth = Math.max(1.2, b.w * wk * (pass ? 1 : 1)); if (pass === 2) { x.save(); x.translate(-b.w * .18, 0); }
+      x.beginPath(); x.moveTo(b.x, b.y); x.quadraticCurveTo(mx, my, ex, ey); x.stroke(); if (pass === 2) x.restore();
+      b.cx = ex; b.cy = ey; });
+  });
+  // pink haze behind the canopy grows with the bloom
+  const bloomed = flowers.filter(f => t >= f.tb).length, hz = bloomed / NF;
+  if (hz > 0) { const g = x.createRadialGradient(540, 760, 40, 540, 760, 520); g.addColorStop(0, `rgba(255,150,200,${.22 * hz})`); g.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = g; x.fillRect(0, 200, 1080, 1200); }
+  // flowers: bud -> pop (overshoot) -> open; lose petals in the wind
+  const wsx = sway * 400;
+  flowers.forEach(f => { const u = t - f.tb; if (u < -.6) return;
+    const yy = f.y, xx = f.x + wsx * (1 - (f.y - 400) / 1000);
+    if (u < 0) { x.fillStyle = '#C2557F'; x.beginPath(); x.arc(xx, yy, 2.5 * f.s * (1 + u / .6) + .5, 0, 7); x.fill(); return; }
+    const pop = u < .28 ? Math.sin(clamp(u / .28) * Math.PI * .5) * 1.18 : 1.18 - .18 * sm((u - .28) / .25), shed = f.petal ? sm((t - f.fall) / 1.2) * .45 : 0;
+    const sc = f.s * pop * (1 - shed) * .62; x.save(); x.translate(xx, yy); x.rotate(f.rot + u * .2); x.drawImage(sprites[f.v], -32 * sc, -32 * sc, 64 * sc, 64 * sc); x.restore(); });
+  // falling petals -> pink carpet
+  flowers.forEach(f => { if (!f.petal || t < f.fall) return; const u = t - f.fall, fallT = (f.land - f.y) / 120, k = Math.min(u, fallT);
+    const px = f.x + f.wx * (k / fallT) + Math.sin(k * 2.2 + f.ph) * 26, py = f.y + 120 * k + 8 * Math.sin(k * 3 + f.ph), landed = u >= fallT;
+    x.save(); x.translate(px, landed ? f.land : py); x.rotate(landed ? f.ph : k * 2.6 + f.ph); x.globalAlpha = landed ? .85 : 1; x.drawImage(petalS[f.v], -6, -8, 12, 16); x.restore(); });
+  x.globalAlpha = 1; x.setTransform(1, 0, 0, 1, 0, 0);
+  // text (top band, counter low; nothing in the reserved zones)
+  x.textAlign = 'center'; x.textBaseline = 'middle';
+  if (t < 27.2) { x.fillStyle = '#FFFFFF'; x.font = '900 86px Inter'; x.fillText('ONE SEED.', 500, 285); x.fillStyle = '#FFB3D1'; x.font = '700 40px Inter'; x.fillText('WATCH IT BLOOM', 500, 355); }
+  else { const k = sm((t - 27.2) / .6); x.globalAlpha = k; x.fillStyle = '#FFFFFF'; x.font = '900 76px Inter'; x.fillText('ONE SEED.', 500, 280); x.fillStyle = '#FFB3D1'; x.font = '900 68px Inter'; x.fillText(NF.toLocaleString('en-US') + ' FLOWERS.', 500, 360); x.globalAlpha = 1; }
+  x.globalAlpha = sm((t - 9) / .5); x.fillStyle = 'rgba(255,255,255,.55)'; x.font = '600 24px Inter'; x.fillText('FLOWERS', 500, 1458); x.fillStyle = '#FFFFFF'; x.font = '900 48px Inter'; x.fillText(bloomed.toLocaleString('en-US'), 500, 1494); x.globalAlpha = 1;
+}
+const tl = gsap.timeline({ paused: true }); tl.to({}, { duration: DUR }, 0);
+window.seek = t => { t = Math.max(0, Math.min(DUR, t)); tl.seek(t, false); render(t); };
+render(0); window.DURATION = DUR; window.SFX = SFX.sort((a, b) => a.t - b.t); window.CONFIG = CFG; window.READY = true; window.NF = NF;
+const q = new URLSearchParams(location.search);
+if (q.has('guides')) { const st = document.getElementById('stage'); [['0', '0', '1080px', '230px'], ['0', '1520px', '1080px', '400px'], ['940px', '0', '140px', '1920px']].forEach(([l, tp, w, h]) => { const d = document.createElement('div'); d.className = 'guide'; Object.assign(d.style, { left: l, top: tp, width: w, height: h }); st.appendChild(d); }); }
+if (q.has('t')) window.seek(parseFloat(q.get('t')));
+})();
+</script>
+</body>
+</html>
