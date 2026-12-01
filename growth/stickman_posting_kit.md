@@ -1,0 +1,219 @@
+# STICK MAN posting kit (copy-paste)
+
+Channel: STICK MAN (no voice, any language). Post 2 a day: 8:30 AM IST and 9:30 PM IST.
+Suggested order (strongest first, to build momentum): Day 1 #05 + #06 · Day 2 #04 + #02 · Day 3 #03 + #01.
+YouTube: paste the TITLE, the DESCRIPTION (its last line holds the 3 hashtags that show above the title) and the TAGS. Instagram: paste the CAPTION (exactly 5 hashtags) and pick the cover frame noted.
+
+---
+
+## #05 · The 5%   (out/stick_man_05_the_5_percent.mp4)
+
+YouTube TITLE
+```
+By 18, 95% of your time with your parents is gone #Shorts
+```
+YouTube DESCRIPTION
+```
+A life with your parents in 30 seconds. 🤍
+Example: living together until 18 ≈ 6,570 days (18 × 365). After moving away for work, 10 days a year for 30 years = 300 days. So about 95% of all your days together are used by 18.
+Make the 5% count.
+
+Idea from Tim Urban's essay "The Tail End" (Wait But Why, 2015). Our own art and numbers.
+Stick Man #05
+
+#StickMan #Parents #LifeLessons
+```
+YouTube TAGS
+```
+stick man, parents, time with parents, family, life lessons, motivation, emotional, the tail end, 95 percent, call your parents, animation, no words
+```
+Instagram CAPTION
+```
+By 18, you've already spent 95% of your days with your parents. 🤍
+Example: 18 years together ≈ 6,570 days. Then 10 days a year for 30 years = 300.
+
+Make the 5% count.
+Stick Man · 05
+
+#StickMan #Parents #Family #LifeLessons #Motivation
+```
+Cover frame: the "95% USED BY AGE 18" grid (about 0:21).
+
+---
+
+## #06 · The Iceberg   (out/stick_man_06_iceberg.mp4)
+
+YouTube TITLE
+```
+You only see 10% of anyone's success #Shorts
+```
+YouTube DESCRIPTION
+```
+What you see: the trophy. What you don't: late nights, failing and trying again, rejections, practice, doubt, and day 1. 🧊
+About 90% of an iceberg sits below the surface.
+Keep building the 90%.
+
+Stick Man #06
+
+#StickMan #Success #Motivation
+```
+YouTube TAGS
+```
+stick man, success iceberg, motivation, discipline, hard work, self improvement, success, late nights, never give up, animation, no words
+```
+Instagram CAPTION
+```
+You only see 10% of anyone's success. Here's the other 90%. 🧊
+Late nights. Failing. Rejections. Practice. Doubt. Day 1.
+
+Keep building the 90%.
+Stick Man · 06
+
+#StickMan #Success #Motivation #Discipline #SelfImprovement
+```
+Cover frame: the full iceberg with "THE OTHER 90% NOBODY SEES" (about 0:17).
+
+---
+
+## #04 · Start Small   (out/stick_man_04_start_small.mp4)
+
+YouTube TITLE
+```
+Can a 1 cm domino knock down a skyscraper? #Shorts
+```
+YouTube DESCRIPTION
+```
+One flick of a 1 cm domino. 🁢
+A domino can knock over another about 1.5 times its size (L. A. Whitehead, American Journal of Physics, 1983). 25 dominoes, each 1.5× the last: 1 cm × 1.5²⁴ ≈ 168 m.
+Start small.
+
+Stick Man #04
+
+#StickMan #StartSmall #Motivation
+```
+YouTube TAGS
+```
+stick man, domino effect, domino chain, start small, physics, motivation, compounding, small habits, satisfying, animation, no words
+```
+Instagram CAPTION
+```
+Can a 1 cm domino knock down a skyscraper? 🁢
+Each domino can topple one about 1.5× its size. 1 cm × 1.5²⁴ ≈ 168 m.
+
+Start small.
+Stick Man · 04
+
+#StickMan #Motivation #StartSmall #Physics #Dominoes
+```
+Cover frame: the question card over the tiny dominoes (0:00) or "START SMALL." at sunrise (about 0:17).
+
+---
+
+## #02 · The Raise Trap   (out/stick_man_02_raise_trap.mp4)
+
+YouTube TITLE
+```
+Same salary, same raises: 0 vs 663,060 saved in 5 years #Shorts
+```
+YouTube DESCRIPTION
+```
+Two colleagues start at 50,000 a month and get a 10% raise every year for 5 years (55,000 → 60,500 → 66,550 → 73,205). 💼
+One spends every raise. One saves it.
+After 5 years: 0 vs 12 × (5,000 + 10,500 + 16,550 + 23,205) = 663,060.
+Same salary, different habit. (An example in plain numbers, not advice.)
+
+Stick Man #02
+
+#StickMan #MoneyHabits #PersonalFinance
+```
+YouTube TAGS
+```
+stick man, lifestyle creep, salary raise, saving money, money habits, personal finance, corporate life, compounding, animation, no words
+```
+Instagram CAPTION
+```
+Same job. Same salary. Same 10% raise every year. 💼
+One spends every raise. One saves it. After 5 years: 0 vs 663,060.
+
+Same salary, different habit.
+Stick Man · 02
+
+#StickMan #MoneyHabits #CorporateLife #PersonalFinance #Motivation
+```
+Cover frame: "0" vs "663,060" result cards (about 0:16).
+
+---
+
+## #03 · After 5 PM   (out/stick_man_03_after_5pm.mp4)
+
+YouTube TITLE
+```
+Same 2 hours after work: 30 days on a phone vs 18 weeks of learning #Shorts
+```
+YouTube DESCRIPTION
+```
+Two colleagues, the same 2 free hours after work, every day for a year. ⏰
+One scrolls. One learns.
+2 h × 365 = 730 h ≈ 30 full days (÷ 24) or ≈ 18 forty-hour work weeks (÷ 40).
+Same 2 hours, different year.
+
+Stick Man #03
+
+#StickMan #Productivity #Habits
+```
+YouTube TAGS
+```
+stick man, screen time, phone addiction, productivity, learning, self improvement, habits, after work, corporate life, animation, no words
+```
+Instagram CAPTION
+```
+Same job. Same 2 free hours after work. Every day for a year. ⏰
+2 h × 365 = 730 h ≈ 30 full days on a phone, or ≈ 18 work weeks of learning.
+
+Same 2 hours, different year.
+Stick Man · 03
+
+#StickMan #CorporateLife #Productivity #SelfImprovement #Habits
+```
+Cover frame: "730 h ≈ 30 FULL DAYS" vs "≈ 18 WORK WEEKS" (about 0:15).
+
+---
+
+## #01 · 1% Better vs 1% Worse   (out/stick_man_01_one_percent.mp4)
+
+YouTube TITLE
+```
+1% better vs 1% worse every day for a year #Shorts
+```
+YouTube DESCRIPTION
+```
+Same start. One gets 1% better every day, one gets 1% worse. 📈📉
+After a year: 1.01³⁶⁵ ≈ 37.8 and 0.99³⁶⁵ ≈ 0.03.
+Tiny habits, huge gap.
+
+Stick Man #01
+
+#StickMan #Habits #Compounding
+```
+YouTube TAGS
+```
+stick man, 1 percent better, atomic habits, compounding, self improvement, motivation, habits, consistency, math, animation, no words
+```
+Instagram CAPTION
+```
+Same start. 1% better vs 1% worse, every day for a year. 📈📉
+1.01³⁶⁵ = 37.8 · 0.99³⁶⁵ = 0.03
+
+Tiny habits, huge gap.
+Stick Man · 01
+
+#StickMan #Motivation #Habits #SelfImprovement #Compounding
+```
+Cover frame: "×37.8" vs "×0.03" (about 0:14).
+
+---
+
+## Settings that help reach (both platforms)
+- YouTube Shorts: Audience "No, not made for kids" (these are for adults/teens); Category "People & Blogs" or "Education"; add all Stick Man Shorts to a playlist "STICK MAN"; set each Short's **Related video** to the next episode.
+- Instagram: share as a Reel, turn on "Also share to Facebook", pick the cover frame noted above, and add the Reel to the profile grid; no music needed (the video has its own soundtrack), but keep "Original audio" so it can be reused (more reach).
+- No calls to action in captions (our rule); the loop and the numbers do the work.
