@@ -1,0 +1,131 @@
+<title>Why Satisfying Videos Hold Us</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Layout: a single reading column with a findings ledger, a rule map, and a timeline strip built from the video's own structure */
+:root {
+  --bg: #F4F5F9; --surface: #FFFFFF; --fg: #161821; --muted: #5C6172; --line: #DCDFE8; --accent: #2F55E4;
+  --gA: #1F8A5B; --gB: #2F55E4; --gC: #B7791F; --warn-bg: #FFF4E0;
+  --display: "Space Grotesk", "Segoe UI", system-ui, sans-serif; --body: "Inter", system-ui, -apple-system, sans-serif; --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: #10121A; --surface: #181B26; --fg: #E9EBF2; --muted: #9AA0B4; --line: #2A2F3E; --accent: #7C97FF; --gA: #45C08A; --gB: #7C97FF; --gC: #E2A64B; --warn-bg: #2A2316; color-scheme: dark } }
+:root[data-theme="dark"] { --bg: #10121A; --surface: #181B26; --fg: #E9EBF2; --muted: #9AA0B4; --line: #2A2F3E; --accent: #7C97FF; --gA: #45C08A; --gB: #7C97FF; --gC: #E2A64B; --warn-bg: #2A2316; color-scheme: dark }
+body { background: var(--bg); color: var(--fg); font: 16px/1.6 var(--body); }
+.wrap { max-width: 860px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 40px 72px; display: grid; gap: 48px; }
+h1, h2, h3 { font-family: var(--display); line-height: 1.15; text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(2rem, 5vw, 3rem); }
+h2 { font-size: 1.5rem; } h3 { font-size: 1.05rem; }
+p { margin: 0; max-width: 65ch; }
+.eyebrow { font: 600 .75rem/1 var(--body); letter-spacing: .12em; text-transform: uppercase; color: var(--accent); }
+.lead { font-size: 1.15rem; color: var(--muted); }
+header { display: grid; gap: 14px; }
+section { display: grid; gap: 18px; }
+.note { background: var(--warn-bg); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; display: grid; gap: 6px; }
+.note strong { font-family: var(--display); }
+.ledger { display: grid; gap: 0; border-top: 1px solid var(--line); }
+.row { display: grid; grid-template-columns: 2.2rem 1fr auto; gap: 14px; padding: 16px 0; border-bottom: 1px solid var(--line); align-items: start; }
+.row > div { min-width: 0; display: grid; gap: 4px; }
+.num { font: 500 .85rem/1.8 var(--mono); color: var(--muted); }
+.find { font-weight: 600; }
+.src { font-size: .85rem; color: var(--muted); }
+.src a { color: var(--accent); text-decoration: none; } .src a:hover, .src a:focus-visible { text-decoration: underline; }
+.use { font-size: .9rem; }
+.grade { font: 500 .75rem/1 var(--mono); padding: 5px 8px; border-radius: 6px; border: 1px solid currentColor; white-space: nowrap; }
+.gA { color: var(--gA); } .gB { color: var(--gB); } .gC { color: var(--gC); }
+.legend { display: flex; flex-wrap: wrap; gap: 10px 18px; font-size: .85rem; color: var(--muted); }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.rules { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; }
+.rule { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; display: grid; gap: 6px; align-content: start; }
+.rule b { font-family: var(--display); }
+.rule small { font: 500 .75rem var(--mono); color: var(--muted); }
+.strip { overflow-x: auto; }
+.timeline { display: grid; grid-template-columns: 10fr 17fr 40fr 20fr 3fr 10fr; min-width: 640px; border-radius: 10px; overflow: hidden; border: 1px solid var(--line); }
+.seg { padding: 12px 10px; display: grid; gap: 4px; background: var(--surface); border-right: 1px solid var(--line); font-size: .85rem; }
+.seg:last-child { border-right: 0; }
+.seg b { font-family: var(--display); font-size: .95rem; }
+.seg .t { font: 500 .75rem var(--mono); color: var(--muted); }
+.seg.peak { background: var(--accent); color: var(--surface); } .seg.peak .t { color: var(--surface); opacity: .8; }
+.cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+.cols ul { margin: 0; padding-left: 18px; display: grid; gap: 6px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; display: grid; gap: 10px; }
+footer { font-size: .85rem; color: var(--muted); }
+@media (max-width: 520px) { .row { grid-template-columns: 1.8rem 1fr; } .row .grade { grid-column: 2; justify-self: start; } }
+</style>
+
+<div class="wrap">
+  <header>
+    <span class="eyebrow">Research for the satisfying series · 2 Dec 2026</span>
+    <h1>Why satisfying videos hold us</h1>
+    <p class="lead">Fifteen findings from psychology and neuroscience papers, graded by how strong the evidence is, and the twelve design rules our future videos follow because of them.</p>
+  </header>
+
+  <div class="note" role="note">
+    <strong>First, what the research does not say</strong>
+    <p>No peer-reviewed study has tested "oddly satisfying" videos as a genre yet. The popular line that they "release dopamine and serotonin" comes from interviews, not measurements. Every finding below comes from neighbouring research (curiosity, music, gambling, ASMR, aesthetics, short-video logs) and we apply it by analogy. One famous idea, that unfinished things stick in memory (the Zeigarnik effect), failed a 2025 meta-analysis, so we do not use it.</p>
+  </div>
+
+  <section aria-labelledby="f">
+    <h2 id="f">The findings</h2>
+    <div class="legend"><span><span class="grade gA">A</span> replicated or large</span><span><span class="grade gB">B</span> one solid peer-reviewed study</span><span><span class="grade gC">C</span> suggestive or mixed</span></div>
+    <div class="ledger">
+      <div class="row"><span class="num">R1</span><div><span class="find">Curiosity is a gap in knowledge, and it peaks when the gap is moderate.</span><span class="use">A little information raises curiosity, the full answer ends it. Use: show the structure, never the outcome.</span><span class="src">Loewenstein 1994 · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4635443/">Kidd &amp; Hayden 2015 review</a></span></div><span class="grade gA">A</span></div>
+      <div class="row"><span class="num">R2</span><div><span class="find">Curiosity lights up the brain's reward-anticipation areas and improves memory for the answer.</span><span class="use">Use: an open question from the first seconds.</span><span class="src"><a href="https://neuroecon.berkeley.edu/public/papers/Psychol%20Sci%202009%20Kang.pdf">Kang et al. 2009, Psychological Science</a></span></div><span class="grade gB">B</span></div>
+      <div class="row"><span class="num">R3</span><div><span class="find">Waiting for a peak releases dopamine in one brain area; the peak itself, in another.</span><span class="use">Anticipation is its own reward. Use: a real build-up before the climax.</span><span class="src"><a href="https://www.zlab.mcgill.ca/publications/docs/salimpoor_2011_nn.pdf">Salimpoor et al. 2011, Nature Neuroscience</a></span></div><span class="grade gB">B</span></div>
+      <div class="row"><span class="num">R4</span><div><span class="find">Pleasure comes from uncertainty and surprise together, measured across 80,000 chords in 745 songs.</span><span class="use">Use: keep the outcome uncertain, then land a peak bigger than expected.</span><span class="src"><a href="https://www.cell.com/current-biology/fulltext/S0960-9822(19)31258-8">Cheung et al. 2019, Current Biology</a></span></div><span class="grade gB">B</span></div>
+      <div class="row"><span class="num">R5</span><div><span class="find">Near-misses feel worse than losses, yet make people want to keep going.</span><span class="use">They recruit the same brain circuits as wins. Use: let the success almost happen before it happens.</span><span class="src"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2658737">Clark et al. 2009, Neuron</a></span></div><span class="grade gB">B</span></div>
+      <div class="row"><span class="num">R6</span><div><span class="find">People speed up as a goal gets closer, and a head start makes them finish faster.</span><span class="use">Use: a visible counter, a faster pace near the end, a little progress already done at the start.</span><span class="src"><a href="https://www.columbia.edu/~rk566/Session4/Goal-Gradient_Illusionary_Goal_Progress.pdf">Kivetz, Urminsky &amp; Zheng 2006</a></span></div><span class="grade gA">A</span></div>
+      <div class="row"><span class="num">R7</span><div><span class="find">We remember an experience by its peak and its end, not its length.</span><span class="use">Use: one clear peak near the end and a calm, clean finish.</span><span class="src">Kahneman et al. 1993 · <a href="https://www.nngroup.com/articles/peak-end-rule/">NN/g overview</a></span></div><span class="grade gA">A</span></div>
+      <div class="row"><span class="num">R8</span><div><span class="find">Interrupted tasks are not remembered better, but people do tend to go back and finish them.</span><span class="use">Use: an ending that flows back into the opening, so it gets resumed and rewatched.</span><span class="src"><a href="https://ideas.repec.org/a/pal/palcom/v12y2025i1d10.1057_s41599-025-05000-w.html">Ghibellini &amp; Meier 2025 meta-analysis</a></span></div><span class="grade gA">A</span></div>
+      <div class="row"><span class="num">R9</span><div><span class="find">The easier something is to perceive, the more beautiful it feels.</span><span class="use">Symmetry, contrast and repetition all help. Use: one centred arena on a dark ground.</span><span class="src"><a href="https://dornsife.usc.edu/norbert-schwarz/wp-content/uploads/sites/231/2023/11/04_pspr_reber_et_al_beauty.pdf">Reber, Schwarz &amp; Winkielman 2004</a></span></div><span class="grade gA">A</span></div>
+      <div class="row"><span class="num">R10</span><div><span class="find">Preference rises with complexity up to a point, then falls; mid-complexity fractals are preferred and may lower stress.</span><span class="use">Strong for music, mixed elsewhere. Use: escalate, but keep it readable.</span><span class="src"><a href="https://journals.sagepub.com/doi/10.1177/0305735617697507">Chmiel &amp; Schubert 2017</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8416160">fractal review</a></span></div><span class="grade gC">C</span></div>
+      <div class="row"><span class="num">R11</span><div><span class="find">A sound in sync with a visual change makes that change jump out automatically.</span><span class="use">The "pip and pop" effect. Use: every collision, pop and break gets its sound on the same frame.</span><span class="src"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3393717">Van der Burg et al. and replications</a></span></div><span class="grade gA">A</span></div>
+      <div class="row"><span class="num">R12</span><div><span class="find">Crisp sounds (64%), slow movements (53%) and repetitive tasks (34%) are common ASMR triggers, and ASMR lowers heart rate in people who feel it.</span><span class="use">Use: tactile, lower-pitched sounds and one slow, detailed moment.</span><span class="src"><a href="https://peerj.com/articles/851">Barratt &amp; Davis 2015</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5633022">Barratt et al. 2017</a> · <a href="https://eprints.whiterose.ac.uk/id/eprint/132445/">Poerio et al. 2018</a></span></div><span class="grade gB">B</span></div>
+      <div class="row"><span class="num">R13</span><div><span class="find">Awe comes from vastness plus a need to update how you see something.</span><span class="use">Use: reveal the scale at the peak (1 → 420, 8,192 segments).</span><span class="src"><a href="https://ggsc.berkeley.edu/images/uploads/GGSC-JTF_White_Paper-Awe_FINAL.pdf">Keltner &amp; Haidt 2003, GGSC white paper</a></span></div><span class="grade gB">B</span></div>
+      <div class="row"><span class="num">R14</span><div><span class="find">29% of sessions swipe away within the first fifth of a short video (about 3 s); most skips happen in the first 5 s.</span><span class="use">Use: motion on frame 0 and sound within 0.3 s.</span><span class="src"><a href="https://arxiv.org/abs/2204.12954">Dashlet</a> as cited in <a href="https://arxiv.org/abs/2510.18459">DeLoad</a> · <a href="https://arxiv.org/abs/2504.03107">skip-behaviour study</a></span></div><span class="grade gB">B</span></div>
+      <div class="row"><span class="num">R15</span><div><span class="find">Not everyone finds the same thing satisfying; fans of some genres score higher on morbid curiosity.</span><span class="use">Use: test formats on our own numbers instead of trusting one recipe.</span><span class="src">Behavioural Brain Research 2021 · <a href="https://en.wikipedia.org/wiki/Oddly_satisfying_videos">overview</a></span></div><span class="grade gC">C</span></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="r">
+    <h2 id="r">The twelve rules we build from</h2>
+    <div class="rules">
+      <div class="rule"><b>Moving from frame 0</b><span>Sound within 0.3 s, no title card, no fade-in.</span><small>R14</small></div>
+      <div class="rule"><b>Ask, never answer early</b><span>Show where it is going, not how it ends. No explaining text while it plays.</span><small>R1 R2</small></div>
+      <div class="rule"><b>One rule that escalates</b><span>Calm, then busy, then chaos near the end, always readable.</span><small>R9 R10</small></div>
+      <div class="rule"><b>Visible, speeding progress</b><span>A counter or ring count, faster near the goal, a head start when it fits.</span><small>R6</small></div>
+      <div class="rule"><b>Near-misses</b><span>Let it almost happen one to three times before the success.</span><small>R5</small></div>
+      <div class="rule"><b>Build, then release</b><span>A riser, slower motion, tighter framing, then the peak on a beat.</span><small>R3</small></div>
+      <div class="rule"><b>A surprise at the peak</b><span>Bigger or different than expected: a burst, a shape, a scale.</span><small>R4</small></div>
+      <div class="rule"><b>A sound for every event</b><span>On the same frame; crisp, tactile, melodic.</span><small>R11 R12</small></div>
+      <div class="rule"><b>One slow detail beat</b><span>A close, slow moment in the middle.</span><small>R12</small></div>
+      <div class="rule"><b>Clean and symmetric</b><span>Dark ground, one centred arena, one focal point.</span><small>R9 R10</small></div>
+      <div class="rule"><b>Reveal the scale</b><span>A huge number or a pull-back at the peak.</span><small>R13</small></div>
+      <div class="rule"><b>Peak, then a calm end that loops</b><span>The meaning in plain text at the end, flowing back to the start.</span><small>R7 R8</small></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="t">
+    <h2 id="t">The shape of a 30-second video</h2>
+    <p>Each block's width is its share of the running time.</p>
+    <div class="strip">
+      <div class="timeline">
+        <div class="seg"><span class="t">0–3 s</span><b>Hook</b>Already moving, a question in the frame</div>
+        <div class="seg"><span class="t">3–8 s</span><b>Rule</b>Learned by repetition, no text</div>
+        <div class="seg"><span class="t">8–20 s</span><b>Escalation</b>Faster, counter climbing, one slow detail beat</div>
+        <div class="seg"><span class="t">20–26 s</span><b>Near-misses</b>Almost, almost, riser</div>
+        <div class="seg peak"><span class="t">26 s</span><b>Peak</b></div>
+        <div class="seg"><span class="t">27–30 s</span><b>End</b>Calm, the reveal, loop</div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="v">
+    <h2 id="v">Where this shows up in our videos</h2>
+    <div class="cols">
+      <div class="card"><h3>#06 The lock</h3><ul><li>Ten rings, the first already gold (head start, R6)</li><li>Rings stop 14°, 6° and 4° short before locking (near-misses, R5)</li><li>A ratchet tick every 20° of spin (sound sync, R11; crisp sounds, R12)</li><li>The last ring creeps to 1.5° short, then locks and the beam blasts out (build and peak, R3 R4)</li></ul></div>
+      <div class="card"><h3>#07 The fold</h3><ul><li>One line on frame 0, the question is what it becomes (R1)</li><li>Each fold a little faster, with a held breath before the last (R6 R3)</li><li>8,192 segments, a mid-complexity fractal (R10), the camera pulls back (awe, R13)</li><li>Only then: a paper strip folded in half 13 times (reveal, R7)</li></ul></div>
+    </div>
+  </section>
+
+  <footer>Built from the sources listed in the findings. Grades are ours and judge the strength of each source, not how well it transfers to video. The full list with URLs also lives in the project at .claude/skills/satisfying/references.md.</footer>
+</div>

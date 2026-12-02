@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Satisfying 06: the lock</title>
+<meta name="viewport" content="width=1080, initial-scale=1">
+<!-- Satisfying #06 (satisfying skill: near-misses, goal-gradient, ratchet ASMR, peak-end). 10 steel rings with slots; each spins and
+     decelerates; a slot stopping at the top locks the ring and lets the beam through; near-misses stop a few degrees short.
+     Direction sheet: growth/satis_06_lock_direction.md. Build: node tools/render.js satis06.html 30 4 && python3 tools/audio.py satis06 -->
+<script id="config" type="application/json">
+{
+ "title": "Satisfying 06: the lock",
+ "silent": true,
+ "music": { "style": "rise", "pulse": true, "bpm": 96, "chords": ["Dm", "Bb", "F", "A"], "level": 0.36, "fadeOut": 1.6,
+   "curve": [[0, 0.2], [7, 0.35], [15, 0.55], [20, 0.75], [25, 1.0], [26.8, 0.45], [29.5, 0.25]], "climax": 25.0 }
+}
+</script>
+<style>
+  html, body { margin: 0; background: #000; }
+  #stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+  #c { position: absolute; left: 0; top: 0; }
+</style>
+</head>
+<body>
+<div id="stage"><canvas id="c" width="1080" height="1920"></canvas></div>
+<script src="vendor/gsap.min.js"></script>
+<script>
+(async function () {
+const CFG = JSON.parse(document.getElementById('config').textContent), SFX = [];
+const sfx = (type, t, gain = 1, extra = {}) => SFX.push(Object.assign({ type, t: +Math.max(0, t).toFixed(3), gain }, extra));
+await document.fonts.load('900 80px Inter', 'LOCKS SPINS UNLOCKED 0123456789/');
+const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), lerp = (a, b, u) => a + (b - a) * u, sm = u => { u = clamp(u); return u * u * (3 - 2 * u); };
+const eq = u => 1 - Math.pow(1 - clamp(u), 4), D2R = Math.PI / 180;
+const DUR = 29.5, CX = 540, CY = 900, N = 10, RAD = i => 78 + i * 38, SLOT = 13 * D2R, TOP = -Math.PI / 2;
+// ---------------- the plan: per ring, the stop offsets (deg) of each attempt (0 = slot at the top = lock); ring 0 starts locked
+const PLAN = [null, [0], [-14, 0], [0], [6, 0], [0], [-5, 0], [9, 0], [-3, 0], [4, -2, 1.5, 0]];
+const DURS = [0, 2.0, 1.7, 1.6, 1.4, 1.3, 1.25, 1.2, 1.15, 0];
+const spins = []; let t = .0; const lockT = new Array(N).fill(Infinity); lockT[0] = -1;
+let rnd = 99; const rr = () => { rnd = (rnd * 16807) % 2147483647; return (rnd - 1) / 2147483646; };
+const ang0 = [0, 40, 200, 300, 120, 250, 20, 160, 310, 75].map(d => d * D2R);
+for (let i = 1; i < N; i++) { let a = ang0[i];
+  PLAN[i].forEach((off, k) => { const last = k === PLAN[i].length - 1, final = i === N - 1;
+    const dur = final ? [2.2, 1.9, 1.7, 2.1][k] : DURS[i] * (k ? .85 : 1), turns = final ? (k ? 1 : 3) : (k ? 1 : 2 + Math.round(rr()));
+    let target = TOP + off * D2R; while (target < a + turns * Math.PI * 2) target += Math.PI * 2;
+    if (final && k === 2) target = a + (1.5 - (-2)) * D2R + 0 * Math.PI * 2;      // the creep: it inches from -2 to +1.5 degrees, no full turn
+    if (final && k === 3) { target = TOP; while (target < a + Math.PI * 2) target += Math.PI * 2; }
+    const D = dur * .8; spins.push({ ring: i, t0: t, t1: t + D, a0: a, a1: target, off, lock: last }); a = target; t += D + (last ? .36 : .24);
+    if (last) lockT[i] = spins[spins.length - 1].t1; });
+}
+const TPEAK = lockT[N - 1];
+function angleAt(i, t) { if (i === 0) return TOP; let a = ang0[i]; for (const s of spins) { if (s.ring !== i) continue; if (t < s.t0) break; a = t >= s.t1 ? s.a1 : lerp(s.a0, s.a1, eq((t - s.t0) / (s.t1 - s.t0))); }
+  // the end holds still: the slots stay lined up with the beam
+  return a; }
+// idle drift before a ring's first spin so frame 0 is already alive
+function angleIdle(i, t) { const first = spins.find(s => s.ring === i); return t < first.t0 ? ang0[i] - (first.t0 - t) * .0 : null; }
+const activeRing = t => { for (let i = 1; i < N; i++) if (t < lockT[i]) return i; return N; };
+// ---------------- sound: ratchet ticks while a ring spins (every 15 degrees, decelerating), clank on a miss, thud + rising note on a lock
+const PENT = [0, 3, 5, 7, 10];
+spins.forEach(s => { const steps = Math.floor((s.a1 - s.a0) / (20 * D2R)); for (let k = 1; k <= steps; k++) { const target = s.a0 + k * 20 * D2R; // invert eq: find u with eq(u) = frac
+    const fr = (target - s.a0) / (s.a1 - s.a0), u = 1 - Math.pow(1 - fr, 1 / 4); sfx('tick', s.t0 + u * (s.t1 - s.t0), .32); }
+  if (s.lock) { sfx('thud', s.t1, .9); sfx('note', s.t1, .7, { size: 62 + PENT[s.ring % 5] + 12 * Math.floor(s.ring / 5) }); }
+  else { sfx('click', s.t1, .9); sfx('thud', s.t1 + .02, .35); } });
+sfx('riser', spins.find(s => s.ring === N - 1).t0 + .5, .7); sfx('boom', TPEAK, 1); sfx('shimmer', TPEAK + .05, .9); sfx('chime', TPEAK + 1.2, .8);
+for (let k = 0; k < 4; k++) sfx('tick', .05 + k * .12, .3);
+
+// ================================================================= draw
+const cv = document.getElementById('c'), x = cv.getContext('2d');
+function render(t) {
+  const act = activeRing(t), peak = t >= TPEAK, dp = t - TPEAK;
+  // camera: slow push, then the last ring fills the frame, then a fast pull-back at the peak
+  let s = 1 + .04 * sm(t / 18) + .10 * sm((t - 20) / 4) * (1 - sm((t - TPEAK) / .5));
+  x.setTransform(1, 0, 0, 1, 0, 0); x.fillStyle = '#040406'; x.fillRect(0, 0, 1080, 1920);
+  const bgl = x.createRadialGradient(CX, CY, 20, CX, CY, 760); bgl.addColorStop(0, `rgba(255,190,90,${.06 + .05 * (act / N) + (peak ? .25 * Math.exp(-dp * 1.5) : 0)})`); bgl.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = bgl; x.fillRect(0, 0, 1080, 1920);
+  x.setTransform(s, 0, 0, s, CX - CX * s, CY - CY * s);
+  // the beam: from the centre up to the first ring that is not locked (or out of the frame at the peak)
+  const beamR = peak ? lerp(RAD(N - 1), 1300, sm(dp / .35)) : RAD(act) - 9, flick = act === N - 1 && !peak ? .75 + .25 * Math.sin(t * 60) : 1;
+  const bw = peak ? 18 + 30 * Math.exp(-dp * 2) : 10;
+  x.globalCompositeOperation = 'lighter';
+  for (const [w, a] of [[bw * 4, .12], [bw * 2, .3], [bw, .9]]) { x.strokeStyle = `rgba(255,200,110,${a * flick})`; x.lineWidth = w; x.lineCap = 'round'; x.beginPath(); x.moveTo(CX, CY); x.lineTo(CX, CY - beamR); x.stroke(); }
+  x.strokeStyle = 'rgba(255,255,240,.95)'; x.lineWidth = bw * .35; x.beginPath(); x.moveTo(CX, CY); x.lineTo(CX, CY - beamR); x.stroke();
+  // sparks where the beam hits steel (after a miss, and while blocked)
+  if (!peak) { const blk = spins.filter(q => q.ring === act && !q.lock && t >= q.t1 && t < q.t1 + .5).pop(); const amt = blk ? 1 - (t - blk.t1) / .5 : 0;
+    for (let k = 0; k < 10; k++) { const a = TOP + (k / 9 - .5) * 1.6, d = 12 + 60 * ((t * 3 + k * .37) % 1); x.fillStyle = `rgba(255,${180 + k * 6},90,${(.25 + .75 * amt) * (1 - ((t * 3 + k * .37) % 1))})`;
+      x.beginPath(); x.arc(CX + Math.cos(a) * d, CY - beamR + Math.sin(a) * d * .5 + 6, 2.5 + 2 * amt, 0, 7); x.fill(); } }
+  x.globalCompositeOperation = 'source-over';
+  // rings: steel with ticks, a slot; locked rings glow gold
+  for (let i = N - 1; i >= 0; i--) {
+    const r = RAD(i), a = angleAt(i, t), locked = t >= lockT[i], since = t - lockT[i], fl = locked ? Math.exp(-Math.max(0, since) * 4) : 0, glowPeak = peak ? Math.exp(-dp * 1.2) : 0;
+    const steel = x.createLinearGradient(CX - r, CY - r, CX + r, CY + r); steel.addColorStop(0, '#5A5F69'); steel.addColorStop(.5, '#C9CED6'); steel.addColorStop(1, '#4A4E57');
+    const gold = `rgba(255,${190 + 40 * fl},${90 + 120 * fl},1)`;
+    x.lineWidth = 22; x.lineCap = 'butt';
+    x.strokeStyle = locked ? gold : steel; if (locked || glowPeak) { x.shadowColor = 'rgba(255,190,90,.9)'; x.shadowBlur = 18 + 40 * fl + 40 * glowPeak; }
+    x.beginPath(); x.arc(CX, CY, r, a + SLOT / 2, a + Math.PI * 2 - SLOT / 2); x.stroke(); x.shadowBlur = 0;
+    // engraved ticks turn with the ring (they make the spin readable)
+    x.strokeStyle = locked ? 'rgba(120,70,10,.55)' : 'rgba(30,32,38,.7)'; x.lineWidth = 2;
+    for (let k = 0; k < 36; k++) { const ta = a + k * Math.PI * 2 / 36; if (Math.abs(((ta - a + Math.PI) % (Math.PI * 2)) - Math.PI) < SLOT) continue; x.beginPath(); x.moveTo(CX + Math.cos(ta) * (r - 8), CY + Math.sin(ta) * (r - 8)); x.lineTo(CX + Math.cos(ta) * (r + 8), CY + Math.sin(ta) * (r + 8)); x.stroke(); }
+    // a lock flash ring
+    if (locked && since >= 0 && since < .4) { x.strokeStyle = `rgba(255,230,170,${1 - since / .4})`; x.lineWidth = 6; x.beginPath(); x.arc(CX, CY, r + 14 + since * 60, 0, 7); x.stroke(); }
+  }
+  // the core
+  const cg = x.createRadialGradient(CX, CY, 0, CX, CY, 46); cg.addColorStop(0, '#FFF6DE'); cg.addColorStop(.5, '#FFC36B'); cg.addColorStop(1, 'rgba(255,160,60,0)'); x.fillStyle = cg; x.beginPath(); x.arc(CX, CY, 46, 0, 7); x.fill();
+  if (peak && dp < .4) { x.setTransform(1, 0, 0, 1, 0, 0); x.fillStyle = `rgba(255,240,210,${.7 * (1 - dp / .4)})`; x.fillRect(0, 0, 1080, 1920); }
+  x.setTransform(1, 0, 0, 1, 0, 0);
+  // counters (safe area) + the reveal at the end
+  const locks = lockT.filter(v => t >= v).length, nspins = spins.filter(q => t >= q.t0).length;
+  x.textAlign = 'center'; x.textBaseline = 'middle';
+  x.font = '600 24px Inter'; x.fillStyle = 'rgba(255,255,255,.5)'; x.fillText('LOCKS', 290, 1420); x.fillText('SPINS', 710, 1420);
+  x.font = '900 62px Inter'; x.fillStyle = locks === N ? '#FFC36B' : '#FFFFFF'; x.fillText(`${locks}/${N}`, 290, 1474); x.fillStyle = '#FFFFFF'; x.fillText(String(nspins), 710, 1474);
+  if (peak) { const k = sm((dp - .8) / .5); x.globalAlpha = k; x.shadowColor = 'rgba(0,0,0,.8)'; x.shadowBlur = 24; x.fillStyle = '#FFFFFF'; x.font = '900 120px Inter'; x.fillText(`${N} / ${N}`, 500, 330); x.fillStyle = '#FFC36B'; x.font = '800 44px Inter'; x.fillText('UNLOCKED', 500, 410); x.shadowBlur = 0; x.globalAlpha = 1; }
+}
+const tl = gsap.timeline({ paused: true }); tl.to({}, { duration: DUR }, 0);
+window.seek = tt => { tt = Math.max(0, Math.min(DUR, tt)); tl.seek(tt, false); render(tt); };
+render(0); window.DURATION = DUR; window.SFX = SFX.sort((a, b) => a.t - b.t); window.CONFIG = CFG; window.READY = true; window.TPEAK = TPEAK;
+const q = new URLSearchParams(location.search); if (q.has('t')) window.seek(parseFloat(q.get('t')));
+})();
+</script>
+</body>
+</html>

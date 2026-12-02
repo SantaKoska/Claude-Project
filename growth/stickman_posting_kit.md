@@ -365,3 +365,27 @@ Avengers: Doomsday · India release 17 Dec · countdown
 #avengersdoomsday #doomsday #marvel #satisfying #countdown
 
 **Tags:** avengers doomsday, doomsday, avengers, marvel, december 17, countdown, satisfying, physics simulation, rdj, doom
+
+---
+
+## SATISFYING #06: the lock (built with the satisfying skill: near-misses, goal-gradient, ratchet sounds) · 2 Dec 2026
+File: `out/satisfying_06_the_lock.mp4` (29.5 s).
+**YouTube title:** It stopped 1.5° short…
+**Description:**
+Ten rings. One beam. Watch the last one.
+#shorts #satisfying #oddlysatisfying #asmr #simulation
+**Instagram caption:**
+It stopped 1.5° short… 🔒
+satisfying · lock · beam of light · asmr clicks
+#satisfying #oddlysatisfying #asmr #satisfyingvideos #relaxing
+
+## SATISFYING #07: the fold (satisfying skill: curiosity gap, fractal, awe, reveal) · 2 Dec 2026
+File: `out/satisfying_07_the_fold.mp4` (28.5 s).
+**YouTube title:** What does one line become?
+**Description:**
+One line. 13 turns. Wait for the last one.
+#shorts #satisfying #fractal #math #oddlysatisfying
+**Instagram caption:**
+One line. 13 turns. 8,192 pieces. 🌀
+dragon curve · fractal · paper folding · oddly satisfying
+#satisfying #fractal #math #oddlysatisfying #satisfyingvideos
