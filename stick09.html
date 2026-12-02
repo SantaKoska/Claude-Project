@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Stick Man 09: same salary</title>
+<meta name="viewport" content="width=1080, initial-scale=1">
+<!-- Stick Man channel, contrast format (2 Dec 2026): "Same salary. Two friends." Top: spends first; bottom: saves 20% first.
+     Month 36: a ₹50,000 emergency hits both. EXAMPLE numbers, no interest added: ₹30,000 salary, ₹6,000 saved a month.
+     Saver: 36 x 6,000 = 2,16,000 - 50,000 = 1,66,000; + 24 x 6,000 = 3,10,000. Spender: 0 saved -> -50,000 debt.
+     Psychology notes: growth/stickman_contrast_research.md. Build: node tools/render.js stick09.html 30 4 && python3 tools/audio.py stick09 -->
+<script id="config" type="application/json">
+{
+ "title": "Stick Man 09: same salary, two friends",
+ "silent": true,
+ "music": { "style": "rise", "pulse": true, "bpm": 92, "chords": ["Am", "F", "C", "G"], "level": 0.4, "fadeOut": 1.5,
+   "curve": [[0, 0.25], [8, 0.4], [14.5, 0.55], [15.5, 0.15], [17.5, 0.8], [24, 0.6], [26, 1.0], [30, 0.3]], "climax": 26 }
+}
+</script>
+<style>
+  html, body { margin: 0; background: #07090F; }
+  #stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+  #c { position: absolute; left: 0; top: 0; }
+</style>
+</head>
+<body>
+<div id="stage"><canvas id="c" width="1080" height="1920"></canvas></div>
+<script src="vendor/gsap.min.js"></script>
+<script>
+(async function () {
+const CFG = JSON.parse(document.getElementById('config').textContent), SFX = [];
+const sfx = (type, t, gain = 1, extra = {}) => SFX.push(Object.assign({ type, t: +Math.max(0, t).toFixed(3), gain }, extra));
+await document.fonts.load('900 60px Inter', 'Same salary. Two friends. ₹0123456789,−'); await document.fonts.load('800 30px Inter', 'SPENDS FIRST SAVES FIRST'); await document.fonts.load('52px "Noto Color Emoji"', '📱🍔🏍️👟🎮☕🛍️🍕');
+const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), lerp = (a, b, u) => a + (b - a) * u, sm = u => { u = clamp(u); return u * u * (3 - 2 * u); };
+const DUR = 30, SAL = 30000, SAVE = 6000, EMERG = 50000, M_EM = 36, M_END = 60;
+// month as a function of time: accelerate to month 36 (t 2 -> 14), hold for the emergency, then 37 -> 60 (t 19 -> 25)
+const monthAt = t => t < 1.2 ? 1 : t < 14 ? 1 + (M_EM - 1) * Math.pow((t - 1.2) / 12.8, 1.35) : t < 19 ? M_EM : t < 25 ? M_EM + (M_END - M_EM) * sm((t - 19) / 6) : M_END;
+const T_EM = 14.6, T_HIT = 16.0;
+const savedB = t => { const m = Math.floor(monthAt(t)); let v = m * SAVE; if (t >= T_HIT + .3) v -= EMERG * sm((t - T_HIT - .3) / .9); return v; };
+const balA = t => (t >= T_HIT + .3 ? -EMERG * sm((t - T_HIT - .3) / .6) : 0);
+const inr = v => { const s = Math.round(Math.abs(v)).toString(); let r = s.length > 3 ? s.slice(-3) : s, rest = s.length > 3 ? s.slice(0, -3) : ''; while (rest.length > 2) { r = rest.slice(-2) + ',' + r; rest = rest.slice(0, -2); } if (rest) r = rest + ',' + r; return (v < 0 ? '−' : '') + '₹' + r; };
+// ---------------- sound: a coin per month (thinned as months speed up), whooshes for the spender, clinks into the jar, the rock, the chain
+let lastM = 1; for (let t = 1.2; t < 25; t += 1 / 30) { const m = Math.floor(monthAt(t)); if (m !== lastM) { lastM = m; if (m <= 12 || m % 3 === 0) { sfx('coin', t, .5); sfx('pop', t + .05, .25); } } }
+sfx('riser', T_EM - 1, .6); sfx('thud', T_EM + .8, .6); sfx('boom', T_HIT, .9); sfx('hit', T_HIT + .02, .8); sfx('creak', T_HIT + .5, .6); sfx('drip', T_HIT + .6, .5); sfx('chime', 26, .8); sfx('shimmer', 26.05, .6);
+// ================================================================= drawing helpers
+const cv = document.getElementById('c'), x = cv.getContext('2d');
+const PANELS = [{ y: 330, label: 'SPENDS FIRST', col: '#FF5A5F' }, { y: 925, label: 'SAVES FIRST', col: '#3DDC84' }], PH = 545, PX = 40, PW = 1000;
+function rrect(X, Y, W, H, r) { x.beginPath(); x.moveTo(X + r, Y); x.arcTo(X + W, Y, X + W, Y + H, r); x.arcTo(X + W, Y + H, X, Y + H, r); x.arcTo(X, Y + H, X, Y, r); x.arcTo(X, Y, X + W, Y, r); x.closePath(); }
+// a glowing white stick figure (5am-style simplicity, our proportions); pose: { lean, armL, armR, legL, legR, fall, mood, look }
+function stick(X, G, s, p) {
+  x.save(); x.translate(X, G); x.rotate((p.fall || 0)); x.scale(s, s);
+  x.shadowColor = 'rgba(255,255,255,.55)'; x.shadowBlur = 16; x.strokeStyle = '#F4F6FA'; x.fillStyle = '#F4F6FA'; x.lineCap = 'round'; x.lineJoin = 'round'; x.lineWidth = 15;
+  const hip = [p.lean * 18, -150], neck = [p.lean * 40, -265];
+  const limb = (a, ang, len, len2, bend) => { const k = [a[0] + Math.cos(ang) * len, a[1] + Math.sin(ang) * len], e = [k[0] + Math.cos(ang + bend) * len2, k[1] + Math.sin(ang + bend) * len2]; x.beginPath(); x.moveTo(a[0], a[1]); x.lineTo(k[0], k[1]); x.lineTo(e[0], e[1]); x.stroke(); return e; };
+  limb(hip, Math.PI / 2 + (p.legL ?? .18), 78, 78, -.05); limb(hip, Math.PI / 2 - (p.legR ?? .18), 78, 78, .05);
+  x.beginPath(); x.moveTo(hip[0], hip[1]); x.lineTo(neck[0], neck[1]); x.stroke();
+  const sh = [neck[0], neck[1] + 14]; const hL = limb(sh, Math.PI / 2 + (p.armL ?? .35), 62, 58, -.3), hR = limb(sh, Math.PI / 2 - (p.armR ?? .35), 62, 58, .3);
+  x.beginPath(); x.arc(neck[0] + p.lean * 6, neck[1] - 46, 40, 0, 7); x.fill(); x.shadowBlur = 0;
+  // face
+  const fx = neck[0] + p.lean * 6 + (p.look || 0) * 8, fy = neck[1] - 50, mood = p.mood || 0; x.fillStyle = '#141824'; x.strokeStyle = '#141824'; x.lineWidth = 4.5;
+  x.beginPath(); x.ellipse(fx - 13, fy - 4, 4, mood < -.6 ? 2 : 5.5, 0, 0, 7); x.ellipse(fx + 13, fy - 4, 4, mood < -.6 ? 2 : 5.5, 0, 0, 7); x.fill();
+  x.beginPath(); x.moveTo(fx - 12, fy + 16 - mood * 4); x.quadraticCurveTo(fx, fy + 16 + mood * 9, fx + 12, fy + 16 - mood * 4); x.stroke();
+  if (mood < -.3) { x.beginPath(); x.moveTo(fx - 20, fy - 18); x.lineTo(fx - 7, fy - 14); x.moveTo(fx + 20, fy - 18); x.lineTo(fx + 7, fy - 14); x.stroke(); }
+  x.restore(); return { hL: [X + hL[0] * s, G + hL[1] * s], hR: [X + hR[0] * s, G + hR[1] * s] };
+}
+function coin(X, Y, r, a = 1) { x.globalAlpha = a; const g = x.createRadialGradient(X - r * .3, Y - r * .3, 1, X, Y, r); g.addColorStop(0, '#FFF3B0'); g.addColorStop(.6, '#F2B705'); g.addColorStop(1, '#A66F00'); x.fillStyle = g; x.beginPath(); x.arc(X, Y, r, 0, 7); x.fill(); x.fillStyle = 'rgba(120,70,0,.7)'; x.font = `900 ${r * 1.1}px Inter`; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('₹', X, Y + 1); x.globalAlpha = 1; }
+const ITEMS = ['📱', '🍔', '🏍️', '👟', '🎮', '☕', '🛍️', '🍕'];
+function render(t) {
+  x.setTransform(1, 0, 0, 1, 0, 0); x.fillStyle = '#07090F'; x.fillRect(0, 0, 1080, 1920);
+  // title (this format names the comparison; the outcome stays hidden)
+  x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillStyle = '#FFFFFF'; x.font = '900 60px Inter'; x.fillText('Same salary. Two friends.', 500, 270);
+  const m = Math.floor(monthAt(t)), monthFrac = monthAt(t) % 1;
+  // month chip between the panels
+  x.fillStyle = '#FFFFFF'; rrect(390, 884, 220, 50, 25); x.fill(); x.fillStyle = '#07090F'; x.font = '900 26px Inter'; x.fillText(`MONTH ${m}`, 500, 910);
+  PANELS.forEach((P, k) => {
+    const Y = P.y, G = Y + PH - 60, hit = t >= T_HIT;
+    // panel
+    const bg = x.createLinearGradient(0, Y, 0, Y + PH); bg.addColorStop(0, k ? '#0F2A22' : '#2A1218'); bg.addColorStop(1, k ? '#0A1712' : '#170A0E'); x.fillStyle = bg; rrect(PX, Y, PW, PH, 26); x.fill();
+    x.strokeStyle = 'rgba(255,255,255,.08)'; x.lineWidth = 2; rrect(PX, Y, PW, PH, 26); x.stroke();
+    x.fillStyle = 'rgba(255,255,255,.06)'; x.fillRect(PX, G, PW, 4);
+    x.fillStyle = P.col; x.font = '800 24px Inter'; x.textAlign = 'left'; x.fillText(P.label, PX + 30, Y + 44); x.textAlign = 'center';
+    // savings counter (top-right, inside the safe area)
+    const v = k ? savedB(t) : balA(t); x.textAlign = 'right'; x.fillStyle = 'rgba(255,255,255,.5)'; x.font = '600 20px Inter'; x.fillText(k ? 'SAVINGS' : (v < 0 ? 'DEBT' : 'SAVINGS'), 920, Y + 40); x.fillStyle = v < 0 ? '#FF5A5F' : k ? '#3DDC84' : '#FFFFFF'; x.font = '900 46px Inter'; x.fillText(inr(v), 920, Y + 84); x.textAlign = 'center';
+    // the salary coin dropping in each month (one per month, from the top of the panel to the figure's hand)
+    const fx = 300;
+    if (t < 25 && !(t > 14 && t < 19)) { const u = monthFrac, cy = lerp(Y + 70, G - 200, Math.min(1, u * 2.2)); if (u < .5) coin(fx + 70, cy, 22); }
+    // spender: coins leave as things; saver: one coin to the jar, the rest as things too
+    const gone = (u, seed) => { const it = ITEMS[(m + seed) % ITEMS.length], px = lerp(fx + 80, 960, u), py = lerp(G - 200, Y + 120, u) - Math.sin(u * Math.PI) * 80; x.globalAlpha = 1 - u; x.font = '52px "Noto Color Emoji"'; x.fillText(it, px, py); x.globalAlpha = 1; };
+    if (t < 25 && !(t > 14 && t < 19) && monthFrac >= .45) { const u = (monthFrac - .45) / .55; gone(u, k * 3); if (!k) gone(Math.min(1, u * 1.2), 5); }
+    // saver's jar
+    if (k) { const JX = 640, JW = 170, JH = 250, JY = G - JH, cap = SAVE * M_END, lvl = clamp(savedB(t) / cap); x.fillStyle = 'rgba(160,230,255,.10)'; rrect(JX, JY, JW, JH, 22); x.fill();
+      x.save(); rrect(JX, JY, JW, JH, 22); x.clip(); const fy = JY + JH * (1 - lvl); const gg = x.createLinearGradient(0, fy, 0, JY + JH); gg.addColorStop(0, '#FFD54A'); gg.addColorStop(1, '#B07800'); x.fillStyle = gg; x.fillRect(JX, fy, JW, JH);
+      for (let r = 0; r < 18; r++) for (let c = 0; c < 6; c++) { const cy2 = JY + JH - 10 - r * 14, cx2 = JX + 16 + c * 28 + (r % 2) * 12; if (cy2 > fy) { x.fillStyle = 'rgba(255,240,170,.35)'; x.beginPath(); x.ellipse(cx2, cy2, 11, 5, 0, 0, 7); x.fill(); } } x.restore();
+      x.strokeStyle = 'rgba(200,240,255,.6)'; x.lineWidth = 5; rrect(JX, JY, JW, JH, 22); x.stroke(); x.fillStyle = 'rgba(200,240,255,.25)'; x.fillRect(JX + 20, JY - 14, JW - 40, 16);
+      x.fillStyle = '#3DDC84'; x.font = '800 20px Inter'; x.fillText('20% FIRST', JX + JW / 2, JY - 34);
+      if (t < 25 && !(t > 14 && t < 19) && monthFrac > .45 && monthFrac < .8) { const u = (monthFrac - .45) / .35; coin(lerp(fx + 80, JX + JW / 2, u), lerp(G - 200, JY + 20, u) - Math.sin(u * Math.PI) * 90, 18); }
+      // the emergency drains the jar: coins pour out to the rock
+      if (t > T_HIT + .2 && t < T_HIT + 1.4) for (let q = 0; q < 10; q++) { const u = ((t - T_HIT - .2) * 2 + q / 10) % 1; coin(lerp(JX + JW, 840, u), lerp(JY + 60, G - 40, u) - Math.sin(u * Math.PI) * 50, 12, 1 - u * .5); } }
+    // the emergency rock rolls in from the right in both panels
+    if (t >= T_EM) { const u = clamp((t - T_EM) / (T_HIT - T_EM)), stopX = k ? 900 : fx + 120, rx = lerp(1150, stopX, u * u), rot = (1150 - rx) / 60, R = 70;
+      x.save(); x.translate(rx, G - R); x.rotate(-rot); x.fillStyle = '#6B7280'; x.beginPath(); for (let s2 = 0; s2 < 9; s2++) { const a = s2 / 9 * Math.PI * 2, rr2 = R * (0.9 + 0.1 * Math.sin(s2 * 3)); s2 ? x.lineTo(Math.cos(a) * rr2, Math.sin(a) * rr2) : x.moveTo(Math.cos(a) * rr2, Math.sin(a) * rr2); } x.closePath(); x.fill(); x.strokeStyle = '#3F4652'; x.lineWidth = 4; x.stroke(); x.restore();
+      x.fillStyle = '#FFFFFF'; x.font = '800 17px Inter'; x.fillText('EMERGENCY', rx, G - R - 8); x.font = '900 19px Inter'; x.fillText('₹50,000', rx, G - R + 16); }
+    // the figure
+    let pose = { lean: 0, armL: .35, armR: .35, mood: .4, look: 1 };
+    if (!k) { pose.mood = t < T_HIT ? .7 : -.9; if (t > T_EM && t < T_HIT) { pose.mood = -.4; pose.look = 1; } }
+    else { pose.mood = t < T_EM ? .5 : t < T_HIT ? -.2 : .3; }
+    if (monthFrac < .45 && t < 25 && !(t > 14 && t < 19)) { pose.armR = -.6 + monthFrac; }                      // reaching up for the salary
+    let fall = 0, drag = 0;
+    if (!k && t >= T_HIT) { const u = clamp((t - T_HIT) / .35); fall = u * 1.25 * (1 - sm((t - T_HIT - 1.4) / .6)); if (t > T_HIT + 2) { pose.lean = .45; pose.armL = .1; pose.armR = .1; drag = 1; } }
+    if (k && t > 25.5) { pose.armL = -1.6; pose.armR = -1.6; pose.mood = 1; }                                       // the saver at the end
+    const walk = !k && t > T_HIT + 2 && t < 25 ? Math.sin(t * 8) * .25 : 0; pose.legL = .18 + walk; pose.legR = .18 - walk;
+    stick(fx, G, .9, Object.assign(pose, { fall }));
+    // the spender's ball and chain
+    if (!k && t > T_HIT + 1.6) { const bx = fx - 170, by = G - 34; x.strokeStyle = '#9AA1AD'; x.lineWidth = 5; x.setLineDash([10, 6]); x.beginPath(); x.moveTo(fx - 20, G - 10); x.quadraticCurveTo((fx + bx) / 2, G + 10, bx, by); x.stroke(); x.setLineDash([]);
+      const gb = x.createRadialGradient(bx - 10, by - 10, 4, bx, by, 36); gb.addColorStop(0, '#6B7280'); gb.addColorStop(1, '#262A33'); x.fillStyle = gb; x.beginPath(); x.arc(bx, by, 36, 0, 7); x.fill(); x.fillStyle = '#FF5A5F'; x.font = '900 16px Inter'; x.fillText('DEBT', bx, by + 2); }
+  });
+  // the end card: the principle + the honesty line
+  if (t >= 26) { const a = sm((t - 26) / .5); x.globalAlpha = a; x.fillStyle = 'rgba(7,9,15,.88)'; x.fillRect(0, 0, 1080, 1920); x.font = '900 64px Inter'; x.fillStyle = '#3DDC84'; x.fillText(inr(SAVE * M_END - EMERG), 500, 560); x.fillStyle = 'rgba(255,255,255,.55)'; x.font = '700 26px Inter'; x.fillText('vs', 500, 625); x.fillStyle = '#FF5A5F'; x.font = '900 64px Inter'; x.fillText(inr(-EMERG), 500, 690);
+    x.fillStyle = '#FFFFFF'; x.font = '900 86px Inter'; x.fillText('PAY YOURSELF', 500, 840); x.fillStyle = '#3DDC84'; x.fillText('FIRST.', 500, 935);
+    x.fillStyle = 'rgba(255,255,255,.65)'; x.font = '600 24px Inter'; x.fillText('EXAMPLE · ₹30,000 SALARY · ₹6,000 SAVED A MONTH · NO INTEREST ADDED', 500, 1010); x.globalAlpha = 1; }
+}
+const tl = gsap.timeline({ paused: true }); tl.to({}, { duration: DUR }, 0);
+window.seek = tt => { tt = Math.max(0, Math.min(DUR, tt)); tl.seek(tt, false); render(tt); };
+render(0); window.DURATION = DUR; window.SFX = SFX.sort((a, b) => a.t - b.t); window.CONFIG = CFG; window.READY = true;
+const q = new URLSearchParams(location.search); if (q.has('t')) window.seek(parseFloat(q.get('t')));
+})();
+</script>
+</body>
+</html>

@@ -389,3 +389,17 @@ One line. 13 turns. Wait for the last one.
 One line. 13 turns. 8,192 pieces. 🌀
 dragon curve · fractal · paper folding · oddly satisfying
 #satisfying #fractal #math #oddlysatisfying #satisfyingvideos
+
+---
+
+## STICK MAN #09: Same salary. Two friends. (contrast format, research: growth/stickman_contrast_research.md) · 2 Dec 2026
+Files: `out/stick_man_09_same_salary_instagram_sfx_only.mp4` (add Instagram music) · `out/stick_man_09_same_salary_youtube.mp4` (our music). 30 s.
+**YouTube title:** Same salary. Two friends. 5 years later…
+**Description:**
+Same ₹30,000 salary. One spends first, one saves 20% first. Then month 36 happens.
+Example numbers, no interest added.
+#shorts #moneytips #personalfinance #savings #stickman
+**Instagram caption:**
+Same salary. Two friends. 5 years later… 💸
+one spends first, one saves first · example numbers, no interest
+#moneytips #personalfinance #savings #financialfreedom #stickman
