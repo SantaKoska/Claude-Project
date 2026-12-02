@@ -25,6 +25,8 @@ OmniVoice (k2-fsa, one take, cloned) was tried on 28-29 Nov and rejected: flat, 
 
 **Satisfying series** (silent channel, owner 2 Dec 2026): physics/visual "satisfying" videos (rings escape, Galton board, blossom tree), built from a direction sheet first (camera, order, beat, light, sound per shot). **No title or explanation on screen while it plays**: the viewer must wonder what is happening; counters are fine; the meaning is revealed only at the end as the payoff. No stick man in these.
 
+**Delivery (owner, 2 Dec 2026):** every time a video is delivered, give in the same reply a YouTube Shorts caption (title + description with hashtags) and an Instagram caption with exactly 5 hashtags, each in its own code block so it can be copied in one tap. Also save them in the series' caption file.
+
 ## Quality bar (owner, 19 Nov 2026)
 
 The watch anatomy test (`out/watch_anatomy_test.mp4`, `anatomy_lab.html`) is the standard every future reel is judged against. The owner's words: clarity, quality and cinematic camera movement "mean a lot for the viewers" and grow views and subscribers.
