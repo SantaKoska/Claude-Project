@@ -417,3 +417,19 @@ Gottman lab study: couples still together after 6 years answered 86% of these mo
 Same moments. Two couples. 86% vs 33%. 💔❤️
 small moments · phone vs partner · Gottman study
 #relationships #couples #psychology #relationshipgoals #stickman
+
+---
+
+## SATISFYING #08: red vs blue (layer race; satisfying skill: side-taking, 11 lead changes, photo finish) · 2 Dec 2026
+File: `out/satisfying_08_red_vs_blue.mp4` (30 s). Deterministic race (lib/racesim.js), seeds searched for a close finish: blue wins by 0.18 s.
+**YouTube title:** Pick a colour before it starts 🔴🔵
+**Description:**
+26 layers each. The lead changes 11 times.
+#shorts #satisfying #oddlysatisfying #race #simulation
+**Instagram caption:**
+Pick a colour before it starts. 🔴🔵
+26 layers each · the lead keeps changing · photo finish
+#satisfying #oddlysatisfying #race #simulation #satisfyingvideos
+
+### Daily plan for the silent channel (owner, 2 Dec 2026)
+Two a day: one relationship contrast (Stick Man series, growth/stickman_contrast_research.md) + one satisfying video (satisfying skill). Idea bank with scores: layer race (22), ball tournament (21), shrinking gap (20), escape-spawns-two (19), rotating maze (19), gravity flip (18), magnet (18), colour sort (17).

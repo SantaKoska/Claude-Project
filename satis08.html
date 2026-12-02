@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Satisfying 08: red vs blue</title>
+<meta name="viewport" content="width=1080, initial-scale=1">
+<!-- Satisfying #08 (satisfying skill: side-taking, uncertainty x surprise, near-miss finish, peak-end). Two balls smash down through
+     26 layers each; every impact damages a layer; the lead changes 11 times; blue wins by 0.18 s. Deterministic: lib/racesim.js,
+     seeds chosen by search (A 133*7919, B 555*104729). No title while it plays; the result is the reveal.
+     Build: node tools/render.js satis08.html 30 4 && python3 tools/audio.py satis08 -->
+<script id="config" type="application/json">
+{
+ "title": "Satisfying 08: red vs blue",
+ "silent": true,
+ "music": { "style": "rise", "pulse": true, "bpm": 104, "chords": ["Am", "F", "C", "G"], "level": 0.34, "fadeOut": 1.4,
+   "curve": [[0, 0.3], [8, 0.45], [16, 0.6], [22, 0.8], [26.7, 1.0], [28, 0.45], [30.5, 0.25]], "climax": 26.7 }
+}
+</script>
+<style>
+  html, body { margin: 0; background: #05060A; }
+  #stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+  #c { position: absolute; left: 0; top: 0; }
+</style>
+</head>
+<body>
+<div id="stage"><canvas id="c" width="1080" height="1920"></canvas></div>
+<script src="vendor/gsap.min.js"></script>
+<script src="lib/racesim.js"></script>
+<script>
+(async function () {
+const CFG = JSON.parse(document.getElementById('config').textContent), SFX = [];
+const sfx = (type, t, gain = 1, extra = {}) => SFX.push(Object.assign({ type, t: +Math.max(0, t).toFixed(3), gain }, extra));
+await document.fonts.load('900 80px Inter', 'RED BLUE WINS BY 0123456789./s');
+const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), lerp = (a, b, u) => a + (b - a) * u, sm = u => { u = clamp(u); return u * u * (3 - 2 * u); };
+const N = 26, R = RaceSim.race(133 * 7919, 555 * 104729, N, { hpCurve: i => 1 + i / N * .8 }), ST = RaceSim.stats(R);
+const LANES = [{ L: R.A, x0: 70, col: '#FF4D5E', dark: '#5A1220', name: 'RED', base: 57 }, { L: R.B, x0: 590, col: '#3D8BFF', dark: '#0F2A5C', name: 'BLUE', base: 64 }];
+const LW = 420, LH = 64, TOPY = 430, BALL = 20, TWIN = Math.min(R.A.finish, R.B.finish), TLOSE = Math.max(R.A.finish, R.B.finish), DUR = +(TLOSE + 3.4).toFixed(2);
+const WIN = R.A.finish < R.B.finish ? 0 : 1;
+let s0 = 5; const rnd = () => { s0 = (s0 * 16807) % 2147483647; return (s0 - 1) / 2147483646; };
+LANES.forEach(l => { l.hp0 = []; l.L.ev.forEach(e => { if (e.type === 'hit' && l.hp0[e.layer] === undefined) l.hp0[e.layer] = e.hp + 2; }); for (let i = 0; i < N; i++) if (l.hp0[i] === undefined) l.hp0[i] = 2; l.xs = l.L.ev.map(() => .2 + rnd() * .6); });
+// ---------------- sound: a crisp click on every hit, a rising note on every break, a tick on every lead change, the finish
+LANES.forEach((l, k) => l.L.ev.forEach(e => { if (e.type === 'hit') sfx('click', e.t, .32); else { sfx('note', e.t, .55, { size: l.base + [0, 2, 4, 7, 9][e.layer % 5] + 12 * Math.floor(e.layer / 10) }); sfx('thud', e.t, .25); } }));
+{ let lead = 0; for (let t = 1; t < TWIN; t += .05) { const a = RaceSim.depthAt(R.A, t), b = RaceSim.depthAt(R.B, t), l = a > b ? 1 : b > a ? -1 : 0; if (l && lead && l !== lead) sfx('tick', t, .8); if (l) lead = l; } }
+sfx('riser', TWIN - 2.2, .7); sfx('boom', TWIN, 1); sfx('shimmer', TWIN + .05, .9); sfx('hit', TLOSE, .5); sfx('chime', TWIN + 1.2, .8);
+// ---------------- state helpers
+function laneState(l, t) { // depth, current layer hp, ball y (relative to the layer top), x fraction, the last event
+  const ev = l.L.ev; let d = 0, hp = l.hp0[0], prev = null, next = ev[0], idx = -1;
+  for (let i = 0; i < ev.length; i++) { if (ev[i].t > t) { next = ev[i]; break; } prev = ev[i]; idx = i; next = ev[i + 1]; if (ev[i].type === 'break') { d = ev[i].layer + 1; hp = l.hp0[d] ?? 0; } else hp = ev[i].hp; }
+  let up = 0; if (next && prev) { const u = (t - prev.t) / (next.t - prev.t); up = Math.sin(Math.PI * clamp(u)) * (prev.type === 'break' ? 40 : 120); } else if (!prev) { up = 160 * (1 - clamp(t / .25)); }
+  const xf = idx >= 0 ? lerp(l.xs[idx], l.xs[Math.min(l.xs.length - 1, idx + 1)], next && prev ? clamp((t - prev.t) / (next.t - prev.t)) : 0) : .5;
+  return { d, hp, up, xf, prev };
+}
+const cv = document.getElementById('c'), x = cv.getContext('2d');
+function rrect(X, Y, W, H, r) { x.beginPath(); x.moveTo(X + r, Y); x.arcTo(X + W, Y, X + W, Y + H, r); x.arcTo(X + W, Y + H, X, Y + H, r); x.arcTo(X, Y + H, X, Y, r); x.arcTo(X, Y, X + W, Y, r); x.closePath(); }
+function render(t) {
+  x.setTransform(1, 0, 0, 1, 0, 0); x.fillStyle = '#05060A'; x.fillRect(0, 0, 1080, 1920);
+  const states = LANES.map(l => laneState(l, Math.min(t, l.L.finish + .001)));
+  LANES.forEach((l, k) => {
+    const S = states[k], done = t >= l.L.finish, X0 = l.x0;
+    // the camera follows the ball's depth (smoothly), so the next layers are always in view
+    const camD = done ? N : S.d - S.up / LH * 0 , off = Math.max(0, (camD - 1.5)) * LH;
+    x.save(); rrect(X0, TOPY - 60, LW, 1100, 22); x.clip();
+    const bg = x.createLinearGradient(0, TOPY - 60, 0, TOPY + 1040); bg.addColorStop(0, '#0B0D14'); bg.addColorStop(1, l.dark + '55'); x.fillStyle = bg; x.fillRect(X0, TOPY - 60, LW, 1100);
+    // layers
+    for (let i = 0; i < N; i++) { const y = TOPY + i * LH - off; if (y < TOPY - 80 || y > TOPY + 1060) continue;
+      if (i < S.d || done) continue; const hp = i === S.d ? S.hp : l.hp0[i], f = clamp(hp / 9), grad = x.createLinearGradient(X0, y, X0 + LW, y + LH);
+      grad.addColorStop(0, l.col); grad.addColorStop(1, l.dark); x.globalAlpha = .35 + .65 * f; x.fillStyle = grad; rrect(X0 + 10, y + 4, LW - 20, LH - 8, 10); x.fill(); x.globalAlpha = 1;
+      x.fillStyle = 'rgba(255,255,255,.85)'; x.font = '800 24px Inter'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(String(Math.max(1, Math.ceil(hp))), X0 + LW / 2, y + LH / 2 + 1);
+      if (i === S.d && S.prev && S.prev.type === 'hit' && t - S.prev.t < .18) { x.strokeStyle = 'rgba(255,255,255,.8)'; x.lineWidth = 3; rrect(X0 + 10, y + 4, LW - 20, LH - 8, 10); x.stroke(); } }
+    // the finish line
+    const fy = TOPY + N * LH - off; if (fy < TOPY + 1060) { for (let c = 0; c < 14; c++) for (let r = 0; r < 2; r++) { x.fillStyle = (c + r) % 2 ? '#FFFFFF' : '#151820'; x.fillRect(X0 + 10 + c * 28.6, fy + 6 + r * 14, 28.6, 14); } }
+    // fragments of broken layers
+    l.L.ev.forEach(e => { if (e.type !== 'break') return; const dt = t - e.t; if (dt < 0 || dt > .9) return; const y = TOPY + e.layer * LH - off;
+      for (let q = 0; q < 8; q++) { const fx = X0 + 30 + q * 50, vx = (q - 3.5) * 60, vy = -180 - (q % 3) * 60; x.globalAlpha = 1 - dt / .9; x.fillStyle = l.col; x.save(); x.translate(fx + vx * dt, y + 30 + vy * dt + 900 * dt * dt); x.rotate(dt * (q - 4)); x.fillRect(-20, -10, 40, 20); x.restore(); } x.globalAlpha = 1; });
+    // the ball
+    const by = (done ? TOPY + N * LH - off - BALL : TOPY + S.d * LH - off - BALL - S.up), bx = X0 + 30 + S.xf * (LW - 60);
+    const glow = x.createRadialGradient(bx, by, 0, bx, by, BALL * 3.2); glow.addColorStop(0, l.col + 'CC'); glow.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = glow; x.beginPath(); x.arc(bx, by, BALL * 3.2, 0, 7); x.fill();
+    x.fillStyle = '#FFFFFF'; x.beginPath(); x.arc(bx, by, BALL, 0, 7); x.fill(); x.fillStyle = l.col; x.beginPath(); x.arc(bx, by, BALL * .62, 0, 7); x.fill();
+    // winner flash in the lane
+    if (k === WIN && t >= TWIN) { const dt = t - TWIN; x.globalAlpha = clamp(1 - dt / 1.2) * .6; x.fillStyle = l.col; x.fillRect(X0, TOPY - 60, LW, 1100); x.globalAlpha = 1; }
+    x.restore();
+    x.strokeStyle = k === WIN && t >= TWIN ? l.col : 'rgba(255,255,255,.12)'; x.lineWidth = k === WIN && t >= TWIN ? 6 : 2; rrect(X0, TOPY - 60, LW, 1100, 22); x.stroke();
+    // depth counter above each lane (inside the safe area)
+    x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillStyle = l.col; x.font = '900 64px Inter'; x.fillText(`${done ? N : S.d}`, X0 + LW / 2, 300); x.fillStyle = 'rgba(255,255,255,.45)'; x.font = '700 22px Inter'; x.fillText(`/ ${N}`, X0 + LW / 2, 350);
+  });
+  // who leads: a crown between the counters
+  const a = states[0].d + (t >= R.A.finish ? 1 : 0), b = states[1].d + (t >= R.B.finish ? 1 : 0), lead = a > b ? 0 : b > a ? 1 : -1;
+  if (lead >= 0 && t < TWIN) { const cx = lead ? 820 : 260; x.fillStyle = '#FFD24A'; x.beginPath(); x.moveTo(cx - 26, 246); x.lineTo(cx - 26, 226); x.lineTo(cx - 13, 238); x.lineTo(cx, 220); x.lineTo(cx + 13, 238); x.lineTo(cx + 26, 226); x.lineTo(cx + 26, 246); x.closePath(); x.fill(); }
+  // the reveal
+  if (t >= TWIN + .4) { const k2 = sm((t - TWIN - .4) / .4); x.globalAlpha = k2; x.fillStyle = 'rgba(5,6,10,.75)'; x.fillRect(0, 760, 1080, 300); x.fillStyle = LANES[WIN].col; x.font = '900 110px Inter'; x.fillText(`${LANES[WIN].name} WINS`, 500, 860);
+    x.fillStyle = '#FFFFFF'; x.font = '800 44px Inter'; x.fillText(`BY ${ST.gap.toFixed(2)} SECONDS`, 500, 960); x.globalAlpha = 1; }
+}
+const tl = gsap.timeline({ paused: true }); tl.to({}, { duration: DUR }, 0);
+window.seek = tt => { tt = Math.max(0, Math.min(DUR, tt)); tl.seek(tt, false); render(tt); };
+render(0); window.DURATION = DUR; window.SFX = SFX.sort((a, b) => a.t - b.t); window.CONFIG = CFG; window.READY = true; window.ST = ST;
+const q = new URLSearchParams(location.search); if (q.has('t')) window.seek(parseFloat(q.get('t')));
+})();
+</script>
+</body>
+</html>
