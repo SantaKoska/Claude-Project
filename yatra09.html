@@ -891,7 +891,7 @@
  }
 }
 </script>
-<script id="photos" type="application/json">{"1": [0], "2": [1, 2], "3": [0], "4": [1, 2], "5": [0, 2]}</script>
+<script id="photos" type="application/json">{"1": [0, 2], "2": [0, 2], "3": [1, 0], "4": [1, 0], "5": [1, 2]}</script>
 <style>
   html, body { margin: 0; background: #071A2E; }
   #stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: radial-gradient(ellipse at 50% 40%, #12335A 0%, #071A2E 70%); }
@@ -1024,7 +1024,7 @@ function ptsView(P, pad = 1.2, tilt = 10) {
 const NAV = { 1: '83 km · ~3 h · KSRTC BUS', 2: '52 km · ~2 h · KSRTC BUS', 3: '3 km · ~5 min · AUTO', 4: '9 km · ~20 min · BUS', 5: '58 km · ~2 h · KSRTC BUS' };
 // Nelliyampathy: a hairpin road climbing with a bus marker (screen space, over the map), computed from t
 const SPRAYS = [];
-function spray(t0, t1) { const g = el('g', { opacity: 0 }, UI); let d = 'M 470 1340'; for (let k = 0; k < 10; k++) { const y = 1340 - k * 36, xr = k % 2 ? 470 : 610; d += ` L ${xr} ${y - 8} Q ${xr + (k % 2 ? -30 : 30)} ${y - 18} ${xr} ${y - 36}`; }
+function spray(t0, t1) { const g = el('g', { opacity: 0 }, UI); let d = 'M 660 1250'; for (let k = 0; k < 10; k++) { const y = 1250 - k * 34, xr = k % 2 ? 660 : 790; d += ` L ${xr} ${y - 8} Q ${xr + (k % 2 ? -30 : 30)} ${y - 18} ${xr} ${y - 36}`; }
   const casing = el('path', { d, fill: 'none', stroke: '#FFFFFF', 'stroke-width': 16, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', opacity: .9 }, g), road = el('path', { d, fill: 'none', stroke: '#4285F4', 'stroke-width': 9, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, g);
   const bus = el('circle', { r: 13, fill: '#FFC94A', stroke: '#14110C', 'stroke-width': 4 }, g); SPRAYS.push({ g, casing, road, bus, t0, t1, len: 0 }); sfx('whoosh', t0, .3); }
 function drawBirds(t) { SPRAYS.forEach(F => { const u = (t - F.t0) / (F.t1 - F.t0); if (u < 0 || u > 1) { F.g.setAttribute('opacity', 0); return; }
