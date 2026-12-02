@@ -749,3 +749,34 @@ A census from 1971 still decides how many MPs Kerala gets. 🗳️
 ലോക്സഭ 363–166ന് ഡീലിമിറ്റേഷൻ ബില്ലുകൾ പാസാക്കി: കേരളം 20 → 30 സീറ്റ്, പക്ഷേ പങ്ക് അതേപടി.
 delimitation · Lok Sabha seats · Kerala · women's reservation · news explained
 #delimitation #keralanews #loksabha #malayalam #infoinmalayalam
+
+---
+
+## 44. Kerala Yatra EP 9/14: Palakkad (series, Malayalam narrator, post 1:00 PM)
+
+Growth checklist: hook "5 places in Palakkad in one day. Here's the exact route." (hookscore 50.6, best of 3; calm Yatra style); title `yt-package` 100/100.
+
+- YouTube Shorts title: `Palakkad in one day: 5 places | Kerala Yatra EP9 #Shorts`
+- Cover text: `HILLS · FORT`
+- Instagram caption:
+  ```
+  5 places in Palakkad in one day. Here's the exact route. 🗺️
+  നെല്ലിയാമ്പതി മുതൽ സൈലന്റ് വാലി വരെ, ഒരു ദിവസം, അഞ്ച് സ്ഥലങ്ങൾ.
+
+  Nelliyampathy (about ten hairpin bends from Pothundy dam) → Palakkad Fort (Hyder Ali, 1766) → Kalpathy, Kerala's first heritage village → Malampuzha Dam (1955, Kerala's largest reservoir; check if the garden is open) → Mukkali, then the forest jeep into Silent Valley. About 205 km.
+
+  Kerala Yatra EP 9/14 · Next: Malappuram
+  Palakkad tourist places, Palakkad one day trip, Nelliyampathy Silent Valley route, Kerala travel in Malayalam.
+  Map: EOX Sentinel-2, NASA, © OpenStreetMap. Photos: Wikimedia Commons (credits on YouTube).
+
+  #Palakkad #Nelliyampathy #KeralaYatra #KeralaTourism #Malayalam
+  ```
+
+### YouTube description
+5 places in Palakkad in one day. Kerala Yatra, episode 9 of 14, continuing over the Bharathapuzha at Shoranur. Nelliyampathy: about ten hairpin bends up from Pothundy dam to orange plantations (≈ 1,500 m) -> Palakkad Fort, built by Hyder Ali of Mysore in 1766, also called Tipu's Fort -> Kalpathy, Kerala's first heritage village (Ratholsavam in November) -> Malampuzha Dam, built in 1955, Kerala's largest reservoir (check that the garden is open before you go) -> Mukkali, then the forest department jeep into Silent Valley, the rainforest of the lion-tailed macaque. About 205 km in a day. Next: Malappuram.
+പാലക്കാട്ടെ അഞ്ച് സ്ഥലങ്ങൾ, എങ്ങനെ പോകാം, എന്ത് കാണാം.
+
+Map: Sentinel-2 cloudless 2016 by EOX IT Services GmbH (CC BY 4.0, contains modified Copernicus Sentinel data 2016); NASA Blue Marble (public domain); routes © OpenStreetMap contributors via OSRM; boundaries: datameet.
+
+Photos (Wikimedia Commons): see yatra/ep09_photo_credits.md (Dr. Chinchu C, WikiSantaClaus, Vis M, Ssriram mt, Aswinthephenom, Shafeeq basheer, Jatheesh Nharekkattu, Timothy A. Gonsalves, Jeevan Jose; CC BY / CC BY-SA).
+#Shorts #Palakkad #KeralaYatra #KeralaTourism #Malayalam
