@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Stick Man 10: same moments</title>
+<meta name="viewport" content="width=1080, initial-scale=1">
+<!-- Stick Man channel, relationship contrast (2 Dec 2026): "Same moments. Two couples." She makes 7 small bids for attention
+     (emoji bubbles, no words). Top: he stays on his phone, answers 2 of 7; a wall rises; she leaves. Bottom: he puts the phone down,
+     answers 6 of 7 (86%). End card: Gottman lab finding, couples still together after 6 years turned toward bids 86% of the time,
+     couples who divorced 33% (Gottman Institute). Research: growth/stickman_contrast_research.md.
+     Build: node tools/render.js stick10.html 30 4 && python3 tools/audio.py stick10 -->
+<script id="config" type="application/json">
+{
+ "title": "Stick Man 10: same moments, two couples",
+ "silent": true,
+ "music": { "style": "rise", "pulse": false, "bpm": 80, "chords": ["F", "Am", "Dm", "Bb"], "level": 0.42, "fadeOut": 1.6,
+   "curve": [[0, 0.25], [8, 0.35], [16, 0.5], [18.5, 0.6], [21.5, 1.0], [24.5, 0.55], [30, 0.3]], "climax": 21.5 }
+}
+</script>
+<style>
+  html, body { margin: 0; background: #07080D; }
+  #stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+  #c { position: absolute; left: 0; top: 0; }
+</style>
+</head>
+<body>
+<div id="stage"><canvas id="c" width="1080" height="1920"></canvas></div>
+<script src="vendor/gsap.min.js"></script>
+<script>
+(async function () {
+const CFG = JSON.parse(document.getElementById('config').textContent), SFX = [];
+const sfx = (type, t, gain = 1, extra = {}) => SFX.push(Object.assign({ type, t: +Math.max(0, t).toFixed(3), gain }, extra));
+await document.fonts.load('900 60px Inter', 'Same moments. Two couples. 0123456789/%'); await document.fonts.load('800 24px Inter', 'TURNS AWAY TOWARD ANSWERED');
+await document.fonts.load('60px "Noto Color Emoji"', '🌅😂☕🎵🤒💬🤍❤️📱');
+const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), lerp = (a, b, u) => a + (b - a) * u, sm = u => { u = clamp(u); return u * u * (3 - 2 * u); };
+const easeBack = u => { u = clamp(u); const c = 1.7; return 1 + (c + 1) * Math.pow(u - 1, 3) + c * Math.pow(u - 1, 2); };
+const DUR = 30;
+// ---------------- the 7 bids (the same in both panels), faster as it goes; which ones each partner answers
+const BIDS = [['🌅', 1.0], ['😂', 3.7], ['☕', 6.2], ['🎵', 8.5], ['🤒', 10.6], ['💬', 12.5], ['🤍', 14.3]];
+const LEN = 1.75, ANSWER = [[1, 0, 0, 0, 1, 0, 0], [1, 1, 1, 0, 1, 1, 1]];          // top: 2/7 · bottom: 6/7 = 86%
+const T_LEAVE = 17.6, T_PEAK = 21.2, T_END = 24.4;
+const answeredBy = (k, t) => BIDS.reduce((a, [, bt], i) => a + (t >= bt + .7 && ANSWER[k][i] ? 1 : 0), 0);
+const ignoredBy = (k, t) => BIDS.reduce((a, [, bt], i) => a + (t >= bt + .7 && !ANSWER[k][i] ? 1 : 0), 0);
+// ---------------- sound: a soft pop for each bid; an answered bid chimes, an ignored one gets a dull thud (+ a brick)
+BIDS.forEach(([, bt], i) => { sfx('pop', bt, .7); if (ANSWER[1][i]) sfx('chime', bt + .75, .35); if (!ANSWER[0][i]) { sfx('thud', bt + .8, .5); sfx('click', bt + .95, .4); } });
+sfx('door', T_LEAVE + 1.6, .8); sfx('thud', T_LEAVE + 1.7, .7); sfx('shimmer', T_PEAK, .8); sfx('note', T_PEAK, .6, { size: 65 }); sfx('note', T_PEAK + .02, .5, { size: 72 }); sfx('chime', T_END + .3, .8);
+// ================================================================= drawing
+const cv = document.getElementById('c'), x = cv.getContext('2d');
+const PANELS = [{ y: 330, label: 'TURNS AWAY', col: '#FF6B6B', bg: ['#26141B', '#140A0E'] }, { y: 925, label: 'TURNS TOWARD', col: '#5BE3A0', bg: ['#12261F', '#0A1511'] }], PH = 545, PX = 40, PW = 1000;
+function rrect(X, Y, W, H, r) { x.beginPath(); x.moveTo(X + r, Y); x.arcTo(X + W, Y, X + W, Y + H, r); x.arcTo(X + W, Y + H, X, Y + H, r); x.arcTo(X, Y + H, X, Y, r); x.arcTo(X, Y, X + W, Y, r); x.closePath(); }
+// a seated (or standing) glowing stick person; face: -1 left / 1 right; p: { sit, head (tilt down for phone), armF: [dx, dy] hand target, mood, bun, glow }
+function person(X, G, s, p) {
+  x.save(); x.translate(X, G); x.scale(s, s); const f = p.face || 1;
+  x.shadowColor = p.glow || 'rgba(255,255,255,.5)'; x.shadowBlur = 16; x.strokeStyle = '#F4F6FA'; x.fillStyle = '#F4F6FA'; x.lineCap = 'round'; x.lineJoin = 'round'; x.lineWidth = 14;
+  const sitU = p.sit ?? 1, hip = [0, lerp(-150, -95, sitU)], neck = [f * 8 * (p.lean || 0) + 0, hip[1] - 115];
+  // legs: seated -> thigh forward then shin down; standing -> straight down (walk swing w)
+  const w = p.walk || 0;
+  [[-1, w], [1, -w]].forEach(([side, sw]) => { const k = [hip[0] + f * lerp(10 * side + sw * 40, 70, sitU), hip[1] + lerp(75, 0, sitU)], e = [k[0] + lerp(sw * 30, 6, sitU), lerp(0, 0, sitU) + (sitU > .5 ? 0 : 0) + 0];
+    x.beginPath(); x.moveTo(hip[0], hip[1]); x.lineTo(k[0], k[1]); x.lineTo(lerp(e[0], k[0] + 6 * f, sitU), 0); x.stroke(); });
+  x.beginPath(); x.moveTo(hip[0], hip[1]); x.lineTo(neck[0], neck[1]); x.stroke();
+  const sh = [neck[0], neck[1] + 14], hand = p.hand ? [p.hand[0], p.hand[1]] : [sh[0] + f * 40, sh[1] + 90];
+  const elbow = [(sh[0] + hand[0]) / 2 - f * 10, (sh[1] + hand[1]) / 2 + 22]; x.beginPath(); x.moveTo(sh[0], sh[1]); x.quadraticCurveTo(elbow[0], elbow[1], hand[0], hand[1]); x.stroke();
+  const hand2 = p.hand2 || [sh[0] - f * 26, sh[1] + 92]; x.beginPath(); x.moveTo(sh[0], sh[1]); x.quadraticCurveTo(sh[0] - f * 30, sh[1] + 50, hand2[0], hand2[1]); x.stroke();
+  // head (tilts toward the phone or toward the partner)
+  const hd = p.head || 0, hx = neck[0] + f * hd * 14 + (p.lookX || 0) * 10, hy = neck[1] - 40 + Math.abs(hd) * 10;
+  x.beginPath(); x.arc(hx, hy, 36, 0, 7); x.fill(); if (p.bun) { x.beginPath(); x.arc(hx - f * 30, hy - 22, 14, 0, 7); x.fill(); }
+  x.shadowBlur = 0; x.fillStyle = '#121620'; x.strokeStyle = '#121620'; x.lineWidth = 4.5; const ex = hx + (p.lookX ?? f * .6) * 9, ey = hy - 4 + hd * 6, md = p.mood || 0;
+  x.beginPath(); x.ellipse(ex - 11, ey, 4, md < -.6 ? 1.8 : 5, 0, 0, 7); x.ellipse(ex + 11, ey, 4, md < -.6 ? 1.8 : 5, 0, 0, 7); x.fill();
+  x.beginPath(); x.moveTo(ex - 10, ey + 17 - md * 3); x.quadraticCurveTo(ex, ey + 17 + md * 8, ex + 10, ey + 17 - md * 3); x.stroke();
+  x.restore();
+  return { neck: [X + neck[0] * s, G + neck[1] * s], head: [X + hx * s, G + hy * s] };
+}
+function phone(Xp, Yp, glow) { x.save(); x.translate(Xp, Yp); x.fillStyle = '#1C2230'; rrect(-14, -24, 28, 48, 6); x.fill(); x.fillStyle = `rgba(140,190,255,${.55 + .45 * glow})`; rrect(-11, -20, 22, 38, 4); x.fill();
+  if (glow > .1) { const g = x.createRadialGradient(0, -10, 2, 0, -10, 90); g.addColorStop(0, `rgba(120,170,255,${.25 * glow})`); g.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = g; x.beginPath(); x.arc(0, -10, 90, 0, 7); x.fill(); } x.restore(); }
+function bubble(X, Y, emo, k, grey) { if (k <= .01) return; x.save(); x.translate(X, Y); x.scale(k, k); x.globalAlpha = Math.min(1, k * 1.3) * (grey ? .45 : 1);
+  x.fillStyle = grey ? '#3A3F4C' : '#FFFFFF'; rrect(-48, -44, 96, 80, 26); x.fill(); x.beginPath(); x.moveTo(-6, 34); x.lineTo(-20, 56); x.lineTo(12, 34); x.fill();
+  x.font = '50px "Noto Color Emoji"'; x.textAlign = 'center'; x.textBaseline = 'middle'; if (grey) x.filter = 'grayscale(1)'; x.fillText(emo, 0, -4); x.filter = 'none'; x.restore(); }
+function heart(X, Y, s, a, col) { x.save(); x.globalAlpha = a; x.translate(X, Y); x.scale(s, s); x.fillStyle = col; x.beginPath(); x.moveTo(0, 8); x.bezierCurveTo(-26, -12, -12, -30, 0, -16); x.bezierCurveTo(12, -30, 26, -12, 0, 8); x.fill(); x.restore(); }
+function render(t) {
+  x.setTransform(1, 0, 0, 1, 0, 0); x.fillStyle = '#07080D'; x.fillRect(0, 0, 1080, 1920);
+  x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillStyle = '#FFFFFF'; x.font = '900 58px Inter'; x.fillText('Same moments. Two couples.', 500, 270);
+  PANELS.forEach((P, k) => {
+    const Y = P.y, G = Y + PH - 70, bg = x.createLinearGradient(0, Y, 0, Y + PH); bg.addColorStop(0, P.bg[0]); bg.addColorStop(1, P.bg[1]); x.fillStyle = bg; rrect(PX, Y, PW, PH, 26); x.fill();
+    x.strokeStyle = 'rgba(255,255,255,.08)'; x.lineWidth = 2; rrect(PX, Y, PW, PH, 26); x.stroke();
+    // a warm lamp + window for the room
+    const lamp = x.createRadialGradient(170, Y + 150, 10, 170, Y + 150, 240); lamp.addColorStop(0, k ? 'rgba(255,214,150,.20)' : 'rgba(255,214,150,.10)'); lamp.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = lamp; x.fillRect(PX, Y, PW, PH);
+    x.fillStyle = P.col; x.font = '800 24px Inter'; x.textAlign = 'left'; x.fillText(P.label, PX + 30, Y + 44);
+    const ans = answeredBy(k, t), ign = ignoredBy(k, t); x.fillStyle = 'rgba(255,255,255,.55)'; x.font = '600 20px Inter'; x.fillText('ANSWERED', PX + 30, Y + 82); x.fillStyle = '#FFFFFF'; x.font = '900 34px Inter'; x.fillText(`${ans}/7`, PX + 150, Y + 82);
+    // connection meter (hearts bar)
+    const meter = clamp(.5 + ans * .08 - ign * .1); x.textAlign = 'right'; heart(700, Y + 54, .9, 1, P.col); x.fillStyle = 'rgba(255,255,255,.12)'; rrect(725, Y + 42, 200, 24, 12); x.fill(); x.fillStyle = P.col; rrect(725, Y + 42, Math.max(14, 200 * meter), 24, 12); x.fill(); x.textAlign = 'center';
+    // sofa
+    x.fillStyle = k ? '#2E4A5C' : '#4A2E3C'; rrect(250, G - 110, 520, 70, 22); x.fill(); x.fillStyle = k ? '#253D4C' : '#3D2532'; rrect(230, G - 175, 560, 80, 26); x.fill(); x.fillRect(260, G - 40, 22, 40); x.fillRect(738, G - 40, 22, 40);
+    // positions: top drifts apart, bottom moves closer
+    let herX = 440, himX = 600;
+    if (k === 0) { herX = lerp(440, 320, clamp(ign / 5)); } else { herX = lerp(440, 478, clamp(ans / 6)); himX = lerp(600, 560, clamp(ans / 6)); }
+    // the brick wall rises between the top couple (one row per ignored bid)
+    if (k === 0) { const wx = (herX + himX) / 2 - 30; for (let r = 0; r < ign; r++) { const ru = clamp((t - BIDS.filter((b, i) => !ANSWER[0][i])[r][1] - .8) / .3); for (let c = 0; c < 2; c++) { x.fillStyle = (r + c) % 2 ? '#8A4B3C' : '#7A4033'; x.globalAlpha = ru; rrect(wx + c * 31 + (r % 2) * 8 - 4, G - 60 - r * 34 - (1 - ru) * 30, 29, 30, 4); x.fill(); } } x.globalAlpha = 1; }
+    // current bid
+    const bi = BIDS.findIndex(([, bt]) => t >= bt && t < bt + LEN), bt = bi >= 0 ? BIDS[bi][1] : -9, bu = t - bt, answered = bi >= 0 && ANSWER[k][bi];
+    // him
+    const leave = k === 0 && t >= T_LEAVE, endHug = k === 1 && t >= T_LEAVE + .5;
+    let himPose = { sit: 1, face: -1, head: .9, lookX: -.2, mood: .1, hand: [-40, -150], hand2: [-26, -152] };
+    let phoneOn = true;
+    if (bi >= 0 && answered && bu > .45) { himPose = { sit: 1, face: -1, head: 0, lookX: -1, mood: .8, hand: [-60, -80], hand2: [20, -70] }; phoneOn = false; }
+    if (k === 1 && endHug) { himPose = { sit: 1, face: -1, head: 0, lookX: -1, mood: 1, hand: [-90, -170], hand2: [10, -70] }; phoneOn = false; }
+    if (k === 0 && t >= T_LEAVE + 1.4) { himPose.head = 0; himPose.lookX = -1; himPose.mood = -.5; }   // he looks up, too late
+    const hp = person(himX, G, .95, Object.assign(himPose, { glow: 'rgba(160,200,255,.45)' }));
+    if (phoneOn) phone(himX - 38, G - 138, k === 0 ? 1 : .6); else if (k === 1) { x.fillStyle = '#1C2230'; rrect(himX + 60, G - 118, 44, 12, 4); x.fill(); }   // phone face-down on the sofa
+    // her
+    let herPose = { sit: 1, face: 1, head: 0, lookX: 1, mood: .5, bun: true, glow: 'rgba(255,170,200,.5)' };
+    if (bi >= 0) { herPose.hand = [70, -175]; herPose.mood = .8; if (bu > .9 && !answered) { herPose.mood = -.5; herPose.hand = null; herPose.head = .4; herPose.lookX = .2; } }
+    if (k === 0 && ign >= 3 && bi < 0) { herPose.mood = -.4; herPose.head = .3; }
+    let herXX = herX, herSit = 1, walk = 0;
+    if (leave) { const u = clamp((t - T_LEAVE) / 1.6); herSit = 1 - clamp(u * 3); herXX = lerp(herX, -60, sm((u - .3) / .7)); walk = u > .3 ? Math.sin(t * 9) * .5 : 0; herPose.face = -1; herPose.mood = -.8; herPose.hand = null; }
+    if (endHug) { herPose.head = -.2; herPose.lookX = 1; herPose.mood = 1; herXX = lerp(herX, 510, sm((t - T_LEAVE - .5) / 1)); }
+    if (!(leave && herXX < -40)) person(herXX, G, .9, Object.assign(herPose, { sit: herSit, walk }));
+    // the door the top partner leaves through
+    if (k === 0 && t > T_LEAVE + .6) { const dU = sm((t - T_LEAVE - .6) / .4) * (1 - sm((t - T_LEAVE - 1.6) / .2)); x.fillStyle = 'rgba(255,230,180,.25)'; x.fillRect(PX + 4, G - 300, 70 * dU, 300); }
+    // the bid bubble and the reply
+    if (bi >= 0) { const k2 = easeBack(bu / .3) * (1 - sm((bu - LEN + .25) / .25)); bubble(herX + 30, G - 300, BIDS[bi][0], k2, bu > .9 && !answered);
+      if (answered && bu > .6) { const hu = (bu - .6) / 1.1; heart((herX + himX) / 2, G - 220 - hu * 120, .9 + hu * .6, clamp(1 - hu), P.col); } }
+    // the bottom couple's ending: hearts rise around them
+    if (endHug) for (let q = 0; q < 12; q++) { const u = ((t - T_LEAVE) * .45 + q / 12) % 1; heart(400 + (q * 53) % 260, G - 150 - u * 280, .5 + (q % 3) * .2, (1 - u) * .9, '#FF7A9C'); }
+    // top: alone with a phone glow at the end
+    if (k === 0 && t > T_LEAVE + 2) { x.fillStyle = 'rgba(0,0,0,.25)'; x.fillRect(PX, Y, PW, PH); }
+  });
+  // the end card: the real study numbers
+  if (t >= T_END) { const a = sm((t - T_END) / .5); x.globalAlpha = a; x.fillStyle = 'rgba(7,8,13,.9)'; x.fillRect(0, 0, 1080, 1920); x.textAlign = 'center';
+    x.fillStyle = 'rgba(255,255,255,.7)'; x.font = '700 32px Inter'; x.fillText('COUPLES STILL TOGETHER AFTER 6 YEARS', 500, 600); x.fillStyle = '#5BE3A0'; x.font = '900 150px Inter'; x.fillText('86%', 500, 720);
+    x.fillStyle = 'rgba(255,255,255,.7)'; x.font = '700 32px Inter'; x.fillText('COUPLES WHO DIVORCED', 500, 860); x.fillStyle = '#FF6B6B'; x.font = '900 150px Inter'; x.fillText('33%', 500, 980);
+    x.fillStyle = '#FFFFFF'; x.font = '800 36px Inter'; x.fillText('of these small moments answered', 500, 1110); x.fillStyle = 'rgba(255,255,255,.45)'; x.font = '600 22px Inter'; x.fillText('GOTTMAN LAB STUDY OF NEWLYWEDS', 500, 1175); x.globalAlpha = 1; }
+}
+const tl = gsap.timeline({ paused: true }); tl.to({}, { duration: DUR }, 0);
+window.seek = tt => { tt = Math.max(0, Math.min(DUR, tt)); tl.seek(tt, false); render(tt); };
+render(0); window.DURATION = DUR; window.SFX = SFX.sort((a, b) => a.t - b.t); window.CONFIG = CFG; window.READY = true;
+const q = new URLSearchParams(location.search); if (q.has('t')) window.seek(parseFloat(q.get('t')));
+})();
+</script>
+</body>
+</html>

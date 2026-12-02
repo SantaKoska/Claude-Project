@@ -11,3 +11,16 @@ Reference: 5am.secrets (Instagram): two stacked panels, the same situation, two 
 | Curiosity gap, goal-gradient counters, peak-end | see .claude/skills/satisfying/references.md (R1, R6, R7) | the title states the comparison, never the outcome; counters climb; one peak, a calm end card |
 
 Rules for this format: the title names the comparison ("Same salary. Two friends."), never the result; both lanes start identical; one shared event (the shock) at about 50%; numbers labelled EXAMPLE with the arithmetic in the page comment; the lesson in 3-4 words at the end; no calls to action. Deliver an Instagram version with sound effects only (the owner adds Instagram music) and a YouTube version with our score.
+
+## Relationship series (owner, 2 Dec 2026: single YouTube-first video, languageless, relationships: couples, parents and kids, trust)
+
+Every episode ends on one real study number (the payoff), and nothing else needs words.
+
+| episode | the study (end card) | source |
+| --- | --- | --- |
+| #10 Same moments. Two couples. (done) | couples still together after 6 years turned toward small bids 86% of the time; couples who divorced 33% | Gottman Institute https://www.gottman.com/blog/turn-toward-instead-of-away/ ; CNBC https://www.cnbc.com/amp/2022/11/11/the-no-relationship-hack-according-to-psychologists-who-have-been-married-for-35-years.html |
+| Same kid. Two parents. (warm + firm vs strict + cold) | 116 studies: warm-and-firm parenting goes with higher self-esteem, strict-without-warmth with lower (correlational; culture matters) | meta-analysis https://link.springer.com/doi/10.1007/s10826-019-01417-5 ; Britannica review https://www.britannica.com/topic/parenting/Parenting-styles-and-child-outcomes |
+| Same dinner. Two families. (phones at the table) | parents' tech interruptions are linked to more child behaviour problems; kids feel less warmth (correlational) | McDaniel & Radesky; review https://pmc.ncbi.nlm.nih.gov/articles/PMC6812535 |
+| Same evening. Two partners. (phubbing) | partner phone-snubbing goes with lower relationship satisfaction (replicated in the US and China) | Roberts & David 2016; Wang et al. 2017 |
+
+Format rules: the same couple or family in both panels; one small repeated moment (bids, questions, a mistake); counters ("ANSWERED 2/7"); a meter (hearts / trust); an object that grows from the bad choice (a wall of bricks); one peak (someone leaves / a hug) at about 70%; the end card is the study number, with the source named. Music is ours (single YouTube version).

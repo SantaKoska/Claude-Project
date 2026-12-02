@@ -403,3 +403,17 @@ Example numbers, no interest added.
 Same salary. Two friends. 5 years later… 💸
 one spends first, one saves first · example numbers, no interest
 #moneytips #personalfinance #savings #financialfreedom #stickman
+
+---
+
+## STICK MAN #10: Same moments. Two couples. (relationship series; Gottman bids study) · 2 Dec 2026
+File: `out/stick_man_10_same_moments.mp4` (30 s, one version, our music).
+**YouTube title:** Same couple. One habit. 86% vs 33%
+**Description:**
+She reaches out 7 times. One partner looks up. One keeps scrolling.
+Gottman lab study: couples still together after 6 years answered 86% of these moments; couples who divorced, 33%.
+#shorts #relationships #couplegoals #psychology #stickman
+**Instagram caption:**
+Same moments. Two couples. 86% vs 33%. 💔❤️
+small moments · phone vs partner · Gottman study
+#relationships #couples #psychology #relationshipgoals #stickman
