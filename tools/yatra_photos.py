@@ -20,12 +20,14 @@ def get(url):
             with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=60) as r: return r.read()
         except Exception:
             if k == 7: raise
-            time.sleep(45)
+            time.sleep(90 if k < 4 else 180)   # 429s: back off longer
 
 def strip(s): return html.unescape(re.sub(r'<[^>]+>', '', s or '')).strip()
 
-cands = {}
+CP = os.path.join(OUT, 'candidates.json')
+cands = {int(k): v for k, v in json.load(open(CP)).items()} if os.path.exists(CP) else {}   # resume: keep stops already fetched
 for s in EP['stops']:
+    if len(cands.get(s['n'], [])) >= N: continue
     q = urllib.parse.urlencode({'action': 'query', 'format': 'json', 'generator': 'search', 'gsrsearch': s['photos'] + ' filetype:bitmap', 'gsrnamespace': 6, 'gsrlimit': 30,
                                 'prop': 'imageinfo', 'iiprop': 'url|size|extmetadata', 'iiurlwidth': 1280})
     pages = json.loads(get('https://commons.wikimedia.org/w/api.php?' + q)).get('query', {}).get('pages', {})
@@ -44,5 +46,5 @@ for s in EP['stops']:
         print(s['n'], k, lic, '|', got[-1]['author'][:40], '|', p['title'][:70])
         if len(got) >= N: break
         time.sleep(30)  # upload.wikimedia.org allows ~600 KB/min per client
-    cands[s['n']] = got; time.sleep(3)
+    cands[s['n']] = got; json.dump(cands, open(CP, 'w'), indent=1, ensure_ascii=False); time.sleep(3)
 json.dump(cands, open(os.path.join(OUT, 'candidates.json'), 'w'), indent=1, ensure_ascii=False)
