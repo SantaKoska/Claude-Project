@@ -1,0 +1,16 @@
+{
+ "ep": 9,
+ "of": 14,
+ "district": "Palakkad",
+ "next": "Malappuram",
+ "nextDir": "west",
+ "start": {"name": "Shoranur", "short": "SHORANUR", "lat": 10.7615, "lon": 76.2702},
+ "stops": [
+  {"n": 1, "name": "Nelliyampathy", "card": "NELLIYAMPATHY HILLS", "line": "About ten hairpin bends up from Pothundy dam", "chip": "ORANGE PLANTATIONS · ≈ 1,500 m", "lat": 10.5333, "lon": 76.6900, "legs": [{"mode": "bus"}], "photos": "Nelliyampathy"},
+  {"n": 2, "name": "Palakkad", "card": "PALAKKAD FORT", "line": "Built by Hyder Ali of Mysore in 1766", "chip": "1766 · HYDER ALI · TIPU'S FORT", "lat": 10.7646, "lon": 76.6550, "legs": [{"mode": "bus"}], "photos": "Palakkad Fort"},
+  {"n": 3, "name": "Kalpathy", "card": "KALPATHY", "line": "Kerala's first heritage village", "chip": "RATHOLSAVAM · NOVEMBER", "lat": 10.7855, "lon": 76.6440, "legs": [{"mode": "auto"}], "photos": "Kalpathy"},
+  {"n": 4, "name": "Malampuzha", "card": "MALAMPUZHA DAM", "line": "Built in 1955: Kerala's largest reservoir", "chip": "CHECK IF THE GARDEN IS OPEN", "lat": 10.8287, "lon": 76.6845, "legs": [{"mode": "bus"}], "photos": "Malampuzha Dam"},
+  {"n": 5, "name": "Mukkali", "card": "SILENT VALLEY", "line": "Forest department jeep from Mukkali to Sairandhri", "chip": "LION-TAILED MACAQUE", "lat": 11.0866, "lon": 76.5361, "legs": [{"mode": "bus"}], "photos": "Silent Valley National Park"}
+ ],
+ "nextPoint": {"lat": 10.9700, "lon": 76.3010}
+}
