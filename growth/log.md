@@ -139,3 +139,15 @@ Numbers from the owner's Instagram and YouTube insights. Add a row after every p
 - New skill `.claude/skills/satisfying/` (SKILL.md + references.md, 15 graded findings): curiosity gap (Loewenstein; Kang 2009), anticipation dopamine (Salimpoor 2011), uncertainty x surprise (Cheung 2019), near-misses (Clark 2009), goal-gradient (Kivetz 2006), peak-end (Kahneman 1993), resumption not Zeigarnik (Ghibellini & Meier 2025), fluency (Reber 2004), optimal complexity / fractals (Berlyne; Taylor), pip-and-pop AV sync, ASMR triggers (Barratt & Davis 2015; Poerio 2018), awe (Keltner & Haidt 2003), swipe window (Dashlet: 29% swipe in first ~3 s).
 - No peer-reviewed study of the "oddly satisfying" genre itself exists; dopamine claims about it are unverified. We apply adjacent findings by analogy.
 - First videos built from it: #06 the lock (near-misses), #07 the fold (dragon curve, awe). Report page: growth/satisfying_research.html (also published as an artifact).
+
+## 3 Dec 2026: info channel stats (owner screenshots, YouTube Shorts)
+| short | age | views | last 48 h | likes | subs | shares |
+| --- | --- | --- | --- | --- | --- | --- |
+| ₹15 chai split (EP1) | 5 d | 53,725 | +19,000 | 630 | +210 | 165 |
+| Gold price falling (news) | 10 d | 42,656 | +1,351 | 144 | +34 | 41 |
+| Avengers Doomsday booking (news) | 8 d | 37,212 | +1,803 | 885 | +39 | 10 |
+| Lottery ₹50 split (EP3) | 2 d | 20,919 | +19,630 | 75 | +23 | 32 |
+- Splits win on growth: tea alone brought more subscribers (210) than the other three together (96), and both splits are still accelerating (+19k in 48 h each), while the news shorts have flattened (≈ +1.5k).
+- Shares predict subscribers, likes do not: tea 165 shares -> 210 subs; Doomsday 885 likes but 10 shares -> 39 subs.
+- Audiences: splits 25-44; gold 45-64 (money/price topics pull older viewers); Doomsday 18-34.
+- Decision: make the split series the main 7:30 PM show (daily); news only when it is huge; prefer "where your ₹X goes" topics with a tax or hidden-cost twist (lottery 40% GST pattern) because they get shared.
