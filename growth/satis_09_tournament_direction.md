@@ -15,3 +15,9 @@ slow detail beat (final escape at 0.3x) 2 · clean symmetric frame 2 · scale/aw
 | Semis | 8.7-15.9 s | winners fly into 2 bigger rings; 2 escapes | whoosh on the flight | same | louder notes |
 | Final | 16.3-26 s | the 2 finalists fly into one big centred ring; 4 near-misses (balls skim the gap edge); riser; the escape plays at 0.3x | riser 2.4 s before; slow motion 0.7 s sim before the escape | edge sparks brighter on near-misses | tick on near-miss, boom + shatter + shimmer at the escape |
 | End | 26-30 s | ring shatters, the winner floats to centre and grows; "1 OF 8 / 7 MATCHES · NO SKILL · JUST BOUNCES" | calm | bracket path lit end to end | chime, music fades |
+
+## v2 (owner, 3 Dec: "make it more interesting and clear")
+- Clarity: bigger arenas (R 225 / 240 / 385), numbered balls (1-8, same numbers on the bracket slots), short colour trails, bright gap posts so the exit is obvious.
+- Interest: every wall bounce makes the ball 6% bigger (up to 2x), so the gap gets harder to hit and near-misses pile up; losers shrink and pop; the winner's colour washes the arena with a shockwave from the exit point.
+- Camera: slow push-in through each round; a push toward the exit point during the final's slow motion (arena layer clipped above the bracket).
+- New seeds (tools/sim_tourney.js): final 6.7 s sim, 5 near-misses, 3 in the last 2 s. Blue #6 wins.
