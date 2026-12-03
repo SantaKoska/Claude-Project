@@ -431,5 +431,19 @@ Pick a colour before it starts. 🔴🔵
 26 layers each · the lead keeps changing · photo finish
 #satisfying #oddlysatisfying #race #simulation #satisfyingvideos
 
+---
+
+## STICK MAN #11: Same kid. Two parents. (relationship series; Pinquart & Gerke 2019 meta-analysis) · 3 Dec 2026
+File: `out/stick_man_11_same_kid.mp4` (30 s, one version, our music). Same child, same 6 mistakes; top scolds (cloud grows, kid shrinks, sits down at the bike), bottom kneels, comforts, then fixes it together (kid rides off). End card: 116 studies, correlational.
+**YouTube title:** Same kid. Same mistakes. Two parents.
+**Description:**
+Spilled milk, a broken vase, a fall off the bike. One parent scolds. One kneels down, then they fix it together.
+116 studies (Pinquart & Gerke 2019 meta-analysis): warm + firm parenting goes with higher self-esteem in kids, strict + cold with lower. A link, not proof of cause.
+#shorts #parenting #kids #psychology #stickman
+**Instagram caption:**
+Same kid. Same mistakes. Two parents. 🧒
+warm + firm vs strict + cold · 116 studies · a link, not proof of cause
+#parenting #kids #psychology #parentingtips #stickman
+
 ### Daily plan for the silent channel (owner, 2 Dec 2026)
 Two a day: one relationship contrast (Stick Man series, growth/stickman_contrast_research.md) + one satisfying video (satisfying skill). Idea bank with scores: layer race (22), ball tournament (21), shrinking gap (20), escape-spawns-two (19), rotating maze (19), gravity flip (18), magnet (18), colour sort (17).
