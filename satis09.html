@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Satisfying 09: ball tournament</title>
+<meta name="viewport" content="width=1080, initial-scale=1">
+<!-- Satisfying #09 (satisfying skill; direction sheet growth/satis_09_tournament_direction.md, score 21/24). 8 balls, knockout:
+     each match is two balls in a rotating ring with one gap, first one out wins. 4 rings -> 2 -> 1, the final escape in slow motion.
+     Deterministic: lib/tourneysim.js with seeds from tools/sim_tourney.js. No title while it plays; the meaning is the end card.
+     Build: node tools/render.js satis09.html 30 4 && python3 tools/audio.py satis09 -->
+<script id="config" type="application/json">
+{
+ "title": "Satisfying 09: ball tournament",
+ "silent": true,
+ "music": { "style": "rise", "pulse": true, "bpm": 100, "chords": ["Am", "F", "C", "G"], "level": 0.3, "fadeOut": 1.4,
+   "curve": [[0, 0.3], [8, 0.42], [16, 0.55], [22, 0.75], [25.6, 1.0], [27, 0.45], [30.5, 0.25]], "climax": 25.6 }
+}
+</script>
+<style>
+  html, body { margin: 0; background: #05060A; }
+  #stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+  #c { position: absolute; left: 0; top: 0; }
+</style>
+</head>
+<body>
+<div id="stage"><canvas id="c" width="1080" height="1920"></canvas></div>
+<script src="vendor/gsap.min.js"></script>
+<script src="lib/tourneysim.js"></script>
+<script>
+(async function () {
+const CFG = JSON.parse(document.getElementById('config').textContent), SFX = [];
+const sfx = (type, t, gain = 1, extra = {}) => SFX.push(Object.assign({ type, t: +Math.max(0, t).toFixed(3), gain }, extra));
+await document.fonts.load('900 80px Inter', '0123456789 OF MATCHES NO SKILL JUST BOUNCES ·');
+const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), lerp = (a, b, u) => a + (b - a) * u, sm = u => { u = clamp(u); return u * u * (3 - 2 * u); };
+const { BR, HG } = TourneySim;
+const SEEDS = [783982, 714493, 383677, 385459, 434755, 1648144, 28796258];
+const COL = ['#FF4D5E', '#FF9F2E', '#FFD93D', '#7BE04A', '#2EE6D6', '#3D8BFF', '#A66BFF', '#FF6BC8'];
+const PITCH = [60, 62, 64, 67, 69, 72, 74, 76];
+// ---------------- the bracket: 4 quarter-finals, 2 semis, 1 final
+const FL = .9, SF_S = 9.6, F_S = 17.2;
+const M = SEEDS.map((sd, m) => Object.assign(TourneySim.match(sd, 10), { m }));
+const ARENA = [[250, 520, 195], [690, 520, 195], [250, 960, 195], [690, 960, 195], [250, 760, 210], [690, 760, 210], [470, 760, 400]];
+M.forEach((mt, m) => { mt.S = m < 4 ? 0 : m < 6 ? SF_S : F_S; mt.A = ARENA[m]; });
+for (let m = 0; m < 4; m++) M[m].ids = [2 * m, 2 * m + 1];
+const W = m => M[m].ids[M[m].win];
+M[4].ids = [W(0), W(1)]; M[5].ids = [W(2), W(3)]; M[6].ids = [W(4), W(5)];
+const CHAMP = W(6);
+// the final plays its last 0.85 s of sim time at 0.3x (the slow detail beat)
+const FM = M[6], RATE = .3, s0 = FM.tw - .7, s1 = FM.tw + .15, SLOWLEN = (s1 - s0) / RATE;
+const realOf = (mt, s) => mt.m < 6 ? s : s < s0 ? s : s < s1 ? s0 + (s - s0) / RATE : s0 + SLOWLEN + (s - s1);
+const simOf = (mt, r) => mt.m < 6 ? r : r < s0 ? r : r < s0 + SLOWLEN ? s0 + (r - s0) * RATE : s1 + (r - s0 - SLOWLEN);
+M.forEach(mt => { mt.TW = mt.S + realOf(mt, mt.tw); });
+const TW = FM.TW, DUR = +(TW + 3.9).toFixed(2);
+// ---------------- sound: a note per wall bounce (each ball its own pitch), click on collisions, tick on the final's near-misses
+sfx('pop', .05, .5); sfx('click', .06, .4);
+M.forEach(mt => { const g = mt.m < 4 ? .13 : mt.m < 6 ? .2 : .32;
+  mt.ev.forEach(e => { if (e.t > mt.tw + .1) return; const t = mt.S + realOf(mt, e.t);
+    if (e.type === 'wall') { sfx('note', t, g, { size: PITCH[mt.ids[e.i]] + (mt.m === 6 ? 0 : 12) }); if (e.near && mt.m === 6) sfx('tick', t, .7); }
+    else if (e.type === 'hit') sfx('click', t, .3); });
+  if (mt.m < 6) { sfx('shatter', mt.TW, .55, { size: PITCH[W(mt.m)] + 12 }); sfx('chime', mt.TW + .05, .3); } });
+sfx('whoosh', SF_S - FL, .5); sfx('whoosh', F_S - FL, .6); sfx('riser', TW - 2.4, .7);
+sfx('boom', TW, 1); sfx('shatter', TW, .9, { size: PITCH[CHAMP] }); sfx('shimmer', TW + .05, .9); sfx('chime', TW + 1.1, .8);
+// ---------------- ball positions through the whole bracket
+const ballMatches = id => M.filter(mt => mt.ids.includes(id));
+const toPx = (mt, p) => [mt.A[0] + p[0] * mt.A[2], mt.A[1] + p[1] * mt.A[2]];
+function ballState(id, t) {   // -> { x, y, r, a } or null
+  const ms = ballMatches(id); let cur = ms[0];
+  for (const mt of ms) if (t >= mt.S - (mt.m < 4 ? 0 : FL)) cur = mt;
+  const prevIdx = ms.indexOf(cur) - 1, k = cur.ids.indexOf(id), r = BR * cur.A[2];
+  if (t < cur.S) {   // flying in from the previous arena's centre
+    const P = ms[prevIdx], from = [P.A[0], P.A[1]], to = toPx(cur, TourneySim.at(cur, k, 0)), u = sm((t - cur.S + FL) / FL);
+    return { x: lerp(from[0], to[0], u), y: lerp(from[1], to[1], u) - Math.sin(Math.PI * u) * 90, r: lerp(BR * P.A[2], r, u), a: 1 };
+  }
+  const s = simOf(cur, t - cur.S);
+  if (cur.win === k && s > cur.tw) {   // the winner glides back to the centre and waits
+    const p = toPx(cur, TourneySim.at(cur, k, Math.min(s, cur.tw + .2))), u = sm((t - cur.TW) / .8), bob = Math.sin(t * 4) * 4 * u;
+    let rr = r; if (cur.m === 6) rr = lerp(r, 130, sm((t - TW - .5) / 1));
+    return { x: lerp(p[0], cur.A[0], u), y: lerp(p[1], cur.A[1], u) + bob, r: rr, a: 1 };
+  }
+  const p = toPx(cur, TourneySim.at(cur, k, s)); let a = 1;
+  if (cur.win !== k && s > cur.tw) a = 1 - clamp((s - cur.tw - .2) / .7);
+  return a > 0 ? { x: p[0], y: p[1], r, a, lost: cur.win !== k && s > cur.tw } : null;
+}
+// ================================================================= drawing
+const cv = document.getElementById('c'), x = cv.getContext('2d');
+function ball(b, col) { x.save(); x.globalAlpha = b.a; const c = b.lost ? '#5A6070' : col;
+  const g = x.createRadialGradient(b.x, b.y, 0, b.x, b.y, b.r * 3); g.addColorStop(0, c + '88'); g.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = g; x.beginPath(); x.arc(b.x, b.y, b.r * 3, 0, 7); x.fill();
+  const body = x.createRadialGradient(b.x - b.r * .35, b.y - b.r * .4, b.r * .1, b.x, b.y, b.r); body.addColorStop(0, '#FFFFFF'); body.addColorStop(.25, c); body.addColorStop(1, shade(c));
+  x.fillStyle = body; x.beginPath(); x.arc(b.x, b.y, b.r, 0, 7); x.fill(); x.strokeStyle = 'rgba(255,255,255,.55)'; x.lineWidth = Math.max(1.5, b.r * .07); x.stroke(); x.restore(); }
+function shade(h) { const n = parseInt(h.slice(1), 16), f = v => Math.round(v * .45).toString(16).padStart(2, '0'); return '#' + f(n >> 16) + f((n >> 8) & 255) + f(n & 255); }
+function ring(mt, t, alpha) {
+  const [cx, cy, R] = mt.A, s = clamp(simOf(mt, Math.max(0, t - mt.S)), 0, 99), th = mt.th0 + mt.om * s, lw = 10 * R / 195;
+  const broken = s >= mt.tw;
+  if (!broken) { x.save(); x.globalAlpha = alpha; x.strokeStyle = '#E8ECF5'; x.lineWidth = lw; x.lineCap = 'round'; x.shadowColor = 'rgba(200,220,255,.8)'; x.shadowBlur = 18;
+    x.beginPath(); x.arc(cx, cy, R, th + HG, th - HG + 2 * Math.PI); x.stroke(); x.restore();
+    // sparks where balls hit the wall (brighter on near-misses)
+    mt.ev.forEach(e => { if (e.type !== 'wall') return; const dt = s - e.t; if (dt < 0 || dt > .25) return; const p = toPx(mt, TourneySim.at(mt, e.i, e.t)), ang = Math.atan2(p[1] - cy, p[0] - cx);
+      x.save(); x.globalAlpha = (1 - dt / .25) * alpha; x.fillStyle = e.near ? '#FFFFFF' : COL[mt.ids[e.i]]; x.shadowColor = '#FFFFFF'; x.shadowBlur = e.near ? 22 : 8; x.beginPath(); x.arc(cx + Math.cos(ang) * R, cy + Math.sin(ang) * R, lw * (e.near ? .9 : .6) * (1 + dt * 2), 0, 7); x.fill(); x.restore(); });
+  } else { const dt = (t - mt.TW); if (dt < 1) { x.save(); x.strokeStyle = '#E8ECF5'; x.lineWidth = lw; x.lineCap = 'round'; x.globalAlpha = (1 - dt) * alpha;
+      for (let q = 0; q < 16; q++) { const a0 = th + HG + q * (2 * Math.PI - 2 * HG) / 16, a1 = a0 + (2 * Math.PI - 2 * HG) / 16 * .8, am = (a0 + a1) / 2, d = R * (dt * .6 + dt * dt * .5);
+        x.save(); x.translate(cx + Math.cos(am) * d, cy + Math.sin(am) * d + 300 * dt * dt); x.beginPath(); x.arc(0, 0, R, a0 + dt * (q % 2 ? 1 : -1) * .3, a1 + dt * (q % 2 ? 1 : -1) * .3); x.restore(); x.stroke(); } x.restore(); } }
+}
+// the bracket strip (inside the safe area)
+const SLOT = i => [110 + i * 103, 1488], QN = m => [(SLOT(2 * m)[0] + SLOT(2 * m + 1)[0]) / 2, 1432], SN = j => [(QN(2 * j)[0] + QN(2 * j + 1)[0]) / 2, 1384], FN = [(SN(0)[0] + SN(1)[0]) / 2, 1338];
+function edge(a, b, col, u) { x.strokeStyle = col; x.beginPath(); x.moveTo(a[0], a[1]); const mid = [a[0], b[1]]; if (u >= 1) { x.lineTo(mid[0], mid[1]); x.lineTo(b[0], b[1]); } else { const L1 = Math.abs(a[1] - b[1]), L2 = Math.abs(a[0] - b[0]), d = u * (L1 + L2);
+  if (d <= L1) x.lineTo(a[0], a[1] - d); else { x.lineTo(mid[0], mid[1]); x.lineTo(a[0] + Math.sign(b[0] - a[0]) * (d - L1), b[1]); } } x.stroke(); }
+function bracket(t) {
+  x.lineWidth = 4; x.lineCap = 'round'; x.lineJoin = 'round';
+  const links = [];
+  for (let m = 0; m < 4; m++) M[m].ids.forEach((id, k) => links.push([SLOT(id), QN(m), m, k]));
+  for (let j = 0; j < 2; j++) [0, 1].forEach(k => links.push([QN(2 * j + k), SN(j), 4 + j, k]));
+  [0, 1].forEach(k => links.push([SN(k), FN, 6, k]));
+  links.forEach(([a, b, m, k]) => { edge(a, b, 'rgba(255,255,255,.14)', 1); const mt = M[m]; if (t >= mt.TW && mt.win === k) edge(a, b, COL[mt.ids[k]], sm((t - mt.TW) / .5)); });
+  for (let i = 0; i < 8; i++) { const [sx, sy] = SLOT(i), out = M.some(mt => mt.ids.includes(i) && mt.win !== mt.ids.indexOf(i) && t >= mt.TW + .5);
+    x.fillStyle = out ? '#3A3F4C' : COL[i]; x.beginPath(); x.arc(sx, sy, 13, 0, 7); x.fill(); }
+  [[0, QN(0)], [1, QN(1)], [2, QN(2)], [3, QN(3)], [4, SN(0)], [5, SN(1)], [6, FN]].forEach(([m, p]) => { const mt = M[m], on = t >= mt.TW + .4;
+    x.fillStyle = on ? COL[W(m)] : '#1A1E28'; x.strokeStyle = 'rgba(255,255,255,.2)'; x.lineWidth = 2; x.beginPath(); x.arc(p[0], p[1], m === 6 ? 16 : 10, 0, 7); x.fill(); x.stroke(); });
+}
+function render(t) {
+  x.setTransform(1, 0, 0, 1, 0, 0); x.fillStyle = '#05060A'; x.fillRect(0, 0, 1080, 1920);
+  const vg = x.createRadialGradient(470, 760, 100, 470, 760, 900); vg.addColorStop(0, 'rgba(40,50,80,.25)'); vg.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = vg; x.fillRect(0, 0, 1080, 1920);
+  // rings: quarter-finals from 0; semis fade in during the flight; final likewise
+  M.forEach(mt => { const appear = mt.m < 4 ? 1 : sm((t - mt.S + FL) / FL); if (appear <= 0) return; if (t > mt.TW + 1.2 && mt.m < 6) return; ring(mt, t, appear); });
+  // balls
+  for (let id = 0; id < 8; id++) { const b = ballState(id, t); if (b) ball(b, COL[id]); }
+  // counter: balls still in
+  const left = 8 - M.filter(mt => t >= mt.TW + .3).length; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillStyle = '#FFFFFF'; x.font = '900 70px Inter'; if (t < TW + .5) x.fillText(String(left), 470, 278);
+  bracket(t);
+  // the end: the meaning
+  if (t >= TW + 1) { const a = sm((t - TW - 1) / .5); x.globalAlpha = a; x.fillStyle = COL[CHAMP]; x.font = '900 120px Inter'; x.fillText('1 OF 8', 470, 1070);
+    x.fillStyle = 'rgba(255,255,255,.8)'; x.font = '800 36px Inter'; x.fillText('7 MATCHES · NO SKILL · JUST BOUNCES', 470, 1170); x.globalAlpha = 1; }
+}
+const tl = gsap.timeline({ paused: true }); tl.to({}, { duration: DUR }, 0);
+window.seek = tt => { tt = Math.max(0, Math.min(DUR, tt)); tl.seek(tt, false); render(tt); };
+render(0); window.DURATION = DUR; window.SFX = SFX.sort((a, b) => a.t - b.t); window.CONFIG = CFG; window.READY = true;
+window.INFO = { TW, DUR, champ: CHAMP, wins: M.map(mt => +mt.TW.toFixed(2)) };
+const q = new URLSearchParams(location.search); if (q.has('t')) window.seek(parseFloat(q.get('t')));
+})();
+</script>
+</body>
+</html>
