@@ -780,3 +780,38 @@ Map: Sentinel-2 cloudless 2016 by EOX IT Services GmbH (CC BY 4.0, contains modi
 
 Photos (Wikimedia Commons): see yatra/ep09_photo_credits.md (Dr. Chinchu C, WikiSantaClaus, Vis M, Ssriram mt, Aswinthephenom, Shafeeq basheer, Jatheesh Nharekkattu, Timothy A. Gonsalves, Jeevan Jose; CC BY / CC BY-SA).
 #Shorts #Palakkad #KeralaYatra #KeralaTourism #Malayalam
+
+## 45. Split EP 6 "ഒരു രൂപയുടെ കണക്ക്": one litre of petrol, Kerala vs Delhi (post 7:30 PM, 3 Dec)
+
+**YouTube title**
+```
+Kerala petrol ₹115 vs Delhi ₹102: where the money goes
+```
+
+**YouTube description**
+```
+One litre of petrol: about ₹102 in Delhi, about ₹115 in Kerala. Here is where every rupee goes.
+
+ഒരു ലിറ്റർ പെട്രോളിൽ ഏകദേശം ₹42 നികുതി. പമ്പ് ഉടമയ്ക്ക് ₹4.47 മാത്രം.
+
+Oil company ≈ ₹69 · Central excise ≈ ₹12 · Dealer commission ₹4.47 · Kerala VAT 30% ≈ ₹26 · Cesses ≈ ₹4
+Tax ≈ ₹42 per litre (36%). ₹1 lakh commission ≈ 22,371 litres.
+
+Our own calculation from the IOCL Delhi price build-up (1 Nov 2026), PPAC state tax rates and the Thiruvananthapuram pump price. Example, approximate; prices change daily.
+
+Kerala petrol price, petrol tax India, petrol price breakup, VAT on petrol Kerala, excise duty petrol
+
+#shorts #petrolprice #kerala #malayalam #petroltax
+```
+
+**Instagram caption**
+```
+Kerala ₹115, Delhi ₹102. Same litre of petrol. 🤔
+
+ഒരു ലിറ്ററിൽ ഏകദേശം ₹42 നികുതി. പമ്പ് ഉടമയ്ക്ക് ₹4.47 മാത്രം.
+
+Oil ≈ ₹69 · Excise ≈ ₹12 · Dealer ₹4.47 · VAT ≈ ₹26 · Cess ≈ ₹4
+Our calculation from IOCL & PPAC figures. Example, approx.
+
+#petrolprice #keralanews #petroltax #malayalam #onerupeesplit
+```
