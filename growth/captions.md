@@ -815,3 +815,39 @@ Our calculation from IOCL & PPAC figures. Example, approx.
 
 #petrolprice #keralanews #petroltax #malayalam #onerupeesplit
 ```
+
+## 46. News explainer 04: the new 10 kg fibre (composite) gas cylinder vs 14.2 kg steel (post 7:30 PM, 4 Dec)
+
+**YouTube title** (title lint 94/100)
+```
+Fibre gas cylinder vs steel: ₹67 vs ₹150 a kilo
+```
+
+**YouTube description**
+```
+New gas connection in Kerala? You now get a 10 kg fibre (composite) cylinder, not the 14.2 kg steel one.
+
+പുതിയ ഫൈബർ സിലിണ്ടർ: ഭാരം പകുതി, ഗ്യാസിന്റെ വില കിലോയ്ക്ക് ഇരട്ടിയിലധികം.
+
+Old steel 14.2 kg ≈ ₹951 (≈ ₹67/kg) · New fibre 10 kg: over ₹1,500 (₹150+/kg)
+Half the empty weight · no rust · see the gas level · makers say it won't explode in a fire
+No new 14.2 kg connections since March 2026 (West Asia crisis); existing connections keep the 14.2 kg cylinder.
+
+Sources: Onmanorama (27 Sep 2026), Express Kerala, IOCL (Xtralite), Lok Sabha answer, Kerala LPG price (Oct-Nov 2026). Prices vary; approximate.
+
+fibre gas cylinder Kerala, composite LPG cylinder, 10 kg LPG cylinder price, new gas connection Kerala, LPG cylinder price
+
+#shorts #lpg #gascylinder #kerala #malayalam
+```
+
+**Instagram caption**
+```
+New gas connection? It's a fibre cylinder now. 🔥
+
+ഭാരം പകുതി. പക്ഷേ ഗ്യാസിന്റെ വില, കിലോയ്ക്ക് ഇരട്ടിയിലധികം.
+
+Steel 14.2 kg ≈ ₹951 (₹67/kg) · Fibre 10 kg ₹1,500+ (₹150+/kg)
+Lighter · no rust · see the gas level. Kerala prices, approx.
+
+#lpg #gascylinder #keralanews #malayalam #infoinmalayalam
+```
