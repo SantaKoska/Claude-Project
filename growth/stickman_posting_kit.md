@@ -431,5 +431,30 @@ Pick a colour before it starts. 🔴🔵
 26 layers each · the lead keeps changing · photo finish
 #satisfying #oddlysatisfying #race #simulation #satisfyingvideos
 
+---
+
+## STICK MAN #11: Same kid. Two parents. (relationship series; Pinquart & Gerke 2019 meta-analysis) · 3 Dec 2026
+File: `out/stick_man_11_same_kid.mp4` (30 s, one version, our music). Same child, same 6 mistakes; top scolds (cloud grows, kid shrinks, sits down at the bike), bottom kneels, comforts, then fixes it together (kid rides off). End card: 116 studies, correlational.
+**YouTube title:** Same kid. Same mistakes. Two parents.
+**Description:**
+Spilled milk, a broken vase, a fall off the bike. One parent scolds. One kneels down, then they fix it together.
+116 studies (Pinquart & Gerke 2019 meta-analysis): warm + firm parenting goes with higher self-esteem in kids, strict + cold with lower. A link, not proof of cause.
+#shorts #parenting #kids #psychology #stickman
+**Instagram caption:**
+Same kid. Same mistakes. Two parents. 🧒
+warm + firm vs strict + cold · 116 studies · a link, not proof of cause
+#parenting #kids #psychology #parentingtips #stickman
+
+## SATISFYING #09: the ball tournament (knockout of escape matches; satisfying skill score 21/24) · 3 Dec 2026
+File: `out/satisfying_09_tournament.mp4` (29 s). 8 balls, 4 rings -> 2 -> 1; first ball out of the rotating ring wins. Deterministic (lib/tourneysim.js, seeds from tools/sim_tourney.js); v2 (owner: clearer, more interesting): numbered balls with colour trails, every bounce makes a ball bigger (the gap gets harder), losers pop, shockwave on each escape, camera push-in on the final; the final has 5 near-misses (3 in the last 2 s) and a 0.3x slow-motion escape. Blue #6 wins.
+**YouTube title:** 8 balls. Pick a number before it starts 🔵🟡
+**Description:**
+Knockout tournament. First ball out of the spinning ring goes through. Every bounce makes it bigger. 7 matches.
+#shorts #satisfying #oddlysatisfying #tournament #simulation
+**Instagram caption:**
+8 balls. 7 matches. Only one gets out. 🔵🟡🔴🟢
+first ball through the gap wins · every bounce makes it bigger · no skill, just bounces
+#satisfying #oddlysatisfying #simulation #satisfyingvideos #physics
+
 ### Daily plan for the silent channel (owner, 2 Dec 2026)
-Two a day: one relationship contrast (Stick Man series, growth/stickman_contrast_research.md) + one satisfying video (satisfying skill). Idea bank with scores: layer race (22), ball tournament (21), shrinking gap (20), escape-spawns-two (19), rotating maze (19), gravity flip (18), magnet (18), colour sort (17).
+Two a day: one relationship contrast (Stick Man series, growth/stickman_contrast_research.md) + one satisfying video (satisfying skill). Idea bank with scores: layer race (22, done #08), ball tournament (21, done #09), shrinking gap (20), escape-spawns-two (19), rotating maze (19), gravity flip (18), magnet (18), colour sort (17).

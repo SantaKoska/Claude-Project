@@ -47,4 +47,4 @@ Frame-0 motion · clear unanswered question · one escalating rule · visible pr
 6. Deliver with a YouTube Shorts title + description (hashtags) and an Instagram caption with exactly 5 hashtags, each in its own code block (owner rule). Curiosity titles that do not give the ending away.
 
 ## Existing videos (what each one teaches)
-- #01 24 rings (escape, melodic bounces), #02 bell curve (a shape appears), #03 one seed (growth, peak-end), #04 the squeeze (escalating rule, pressure, burst), Doomsday countdown (trend hook, daily series), #06 the lock (near-misses), #07 the fold (fractal + awe).
+- #01 24 rings (escape, melodic bounces), #02 bell curve (a shape appears), #03 one seed (growth, peak-end), #04 the squeeze (escalating rule, pressure, burst), Doomsday countdown (trend hook, daily series), #06 the lock (near-misses), #07 the fold (fractal + awe), #08 red vs blue (side-taking, lead changes), #09 ball tournament (bracket progress, near-misses, slow-motion final escape).

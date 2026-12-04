@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Stick Man 11: same kid</title>
+<meta name="viewport" content="width=1080, initial-scale=1">
+<!-- Stick Man channel, relationship series (3 Dec 2026): "Same kid. Two parents." The same child makes the same 6 small mistakes
+     (emoji bubbles, no words). Top (STRICT + COLD): the parent stands over the kid and scolds; a grey cloud grows, the kid shrinks
+     and stops trying (TRIED AGAIN 1/6). Bottom (WARM + FIRM): the parent kneels, comforts, then they fix it together (the rule stays);
+     stars collect, the kid stands taller (6/6). Peak at ~70%: a bicycle. Bottom kid tries again and rides; top kid sits down.
+     End card: Pinquart & Gerke 2019, J. Child & Family Studies, meta-analysis of 116 studies: authoritative (warm + firm) parenting
+     correlated with higher child self-esteem (r = .26), authoritarian (strict, low warmth) with lower (r = -.18). Correlational;
+     their longitudinal analyses did not show parenting predicting later self-esteem, so the card says "a link, not proof of cause".
+     Research: growth/stickman_contrast_research.md.
+     Build: node tools/render.js stick11.html 30 4 && python3 tools/audio.py stick11 -->
+<script id="config" type="application/json">
+{
+ "title": "Stick Man 11: same kid, two parents",
+ "silent": true,
+ "music": { "style": "rise", "pulse": false, "bpm": 78, "chords": ["C", "Am", "F", "G"], "level": 0.42, "fadeOut": 1.6,
+   "curve": [[0, 0.25], [8, 0.35], [15, 0.45], [17.5, 0.6], [20.2, 1.0], [23.5, 0.55], [30, 0.3]], "climax": 20.2 }
+}
+</script>
+<style>
+  html, body { margin: 0; background: #07080D; }
+  #stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+  #c { position: absolute; left: 0; top: 0; }
+</style>
+</head>
+<body>
+<div id="stage"><canvas id="c" width="1080" height="1920"></canvas></div>
+<script src="vendor/gsap.min.js"></script>
+<script>
+(async function () {
+const CFG = JSON.parse(document.getElementById('config').textContent), SFX = [];
+const sfx = (type, t, gain = 1, extra = {}) => SFX.push(Object.assign({ type, t: +Math.max(0, t).toFixed(3), gain }, extra));
+await document.fonts.load('900 60px Inter', 'Same kid. Two parents. 0123456789/%'); await document.fonts.load('800 24px Inter', 'STRICT + COLD WARM FIRM TRIED AGAIN CONFIDENCE');
+await document.fonts.load('60px "Noto Color Emoji"', '🥛🖍️📝🏺🩹❓💢🤍🧹⭐');
+const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), lerp = (a, b, u) => a + (b - a) * u, sm = u => { u = clamp(u); return u * u * (3 - 2 * u); };
+const easeBack = u => { u = clamp(u); const c = 1.7; return 1 + (c + 1) * Math.pow(u - 1, 3) + c * Math.pow(u - 1, 2); };
+const DUR = 30;
+// ---------------- the 6 mistakes (the same in both panels), faster as it goes. Top: scolded every time, tries again only after the first.
+const OOPS = [['🥛', 1.0], ['🖍️', 3.6], ['📝', 6.0], ['🏺', 8.2], ['🩹', 10.2], ['❓', 12.0]];
+const LEN = 1.7, REPLY = ['💢', '🤍'], TRIES = [[1, 0, 0, 0, 0, 0], [1, 1, 1, 1, 1, 1]];
+const T_BIKE = 14.4, T_GO = 17.6, T_PEAK = 20.2, T_END = 24.4;
+const done = t => OOPS.filter(([, ot]) => t >= ot + .8).length;                     // reactions so far
+const tried = (k, t) => OOPS.reduce((a, [, ot], i) => a + (t >= ot + 1.25 && TRIES[k][i] ? 1 : 0), 0);
+// ---------------- sound: a pop for each mistake; top: a dull thud (the scold); bottom: a soft chime (the comfort) + a tick (fixing it)
+OOPS.forEach(([, ot], i) => { sfx('pop', ot, .7); sfx('thud', ot + .75, .45); sfx('chime', ot + .78, .3); sfx('tick', ot + 1.2, .35); });
+sfx('whoosh', T_BIKE, .4); sfx('gulp', T_BIKE + 1.4, .5); sfx('creak', T_GO - .4, .35); sfx('whoosh', T_GO + .2, .5);
+sfx('shimmer', T_PEAK, .8); sfx('note', T_PEAK, .6, { size: 67 }); sfx('note', T_PEAK + .02, .5, { size: 72 }); sfx('drip', T_PEAK + 1.2, .4); sfx('chime', T_END + .3, .8);
+// ================================================================= drawing
+const cv = document.getElementById('c'), x = cv.getContext('2d');
+const PANELS = [{ y: 330, label: 'STRICT + COLD', col: '#FF6B6B', bg: ['#26141B', '#140A0E'] }, { y: 925, label: 'WARM + FIRM', col: '#5BE3A0', bg: ['#12261F', '#0A1511'] }], PH = 545, PX = 40, PW = 1000;
+function rrect(X, Y, W, H, r) { x.beginPath(); x.moveTo(X + r, Y); x.arcTo(X + W, Y, X + W, Y + H, r); x.arcTo(X + W, Y + H, X, Y + H, r); x.arcTo(X, Y + H, X, Y, r); x.arcTo(X, Y, X + W, Y, r); x.closePath(); }
+// a glowing stick person; face: -1 left / 1 right; p: { sit (1 = seated/crouched), head (tilt down), hand / hand2 targets, mood, bun, glow, walk }
+function person(X, G, s, p) {
+  x.save(); x.translate(X, G); x.scale(s, s); const f = p.face || 1;
+  x.shadowColor = p.glow || 'rgba(255,255,255,.5)'; x.shadowBlur = 16; x.strokeStyle = '#F4F6FA'; x.fillStyle = '#F4F6FA'; x.lineCap = 'round'; x.lineJoin = 'round'; x.lineWidth = 14;
+  const sitU = p.sit ?? 1, hip = [0, lerp(-150, -95, sitU)], neck = [0, hip[1] - 115], w = p.walk || 0;
+  [[-1, w], [1, -w]].forEach(([side, sw]) => { const k = [hip[0] + f * lerp(10 * side + sw * 40, 70, sitU), hip[1] + lerp(75, 0, sitU)], e = k[0] + sw * 30;
+    x.beginPath(); x.moveTo(hip[0], hip[1]); x.lineTo(k[0], k[1]); x.lineTo(lerp(e, k[0] + 6 * f, sitU), 0); x.stroke(); });
+  x.beginPath(); x.moveTo(hip[0], hip[1]); x.lineTo(neck[0], neck[1]); x.stroke();
+  const sh = [neck[0], neck[1] + 14], hand = p.hand ? p.hand : [sh[0] + f * 40, sh[1] + 90];
+  const elbow = [(sh[0] + hand[0]) / 2 - f * 10, (sh[1] + hand[1]) / 2 + 22]; x.beginPath(); x.moveTo(sh[0], sh[1]); x.quadraticCurveTo(elbow[0], elbow[1], hand[0], hand[1]); x.stroke();
+  const hand2 = p.hand2 || [sh[0] - f * 26, sh[1] + 92]; x.beginPath(); x.moveTo(sh[0], sh[1]); x.quadraticCurveTo(sh[0] - f * 30, sh[1] + 50, hand2[0], hand2[1]); x.stroke();
+  const hd = p.head || 0, hx = neck[0] + f * hd * 14 + (p.lookX || 0) * 10, hy = neck[1] - 40 + Math.abs(hd) * 10;
+  x.beginPath(); x.arc(hx, hy, 36, 0, 7); x.fill(); if (p.bun) { x.beginPath(); x.arc(hx - f * 30, hy - 22, 14, 0, 7); x.fill(); }
+  x.shadowBlur = 0; x.fillStyle = '#121620'; x.strokeStyle = '#121620'; x.lineWidth = 4.5; const ex = hx + (p.lookX ?? f * .6) * 9, ey = hy - 4 + hd * 6, md = p.mood || 0;
+  x.beginPath(); x.ellipse(ex - 11, ey, 4, md < -.6 ? 1.8 : 5, 0, 0, 7); x.ellipse(ex + 11, ey, 4, md < -.6 ? 1.8 : 5, 0, 0, 7); x.fill();
+  if (p.brow) { x.lineWidth = 4; x.beginPath(); x.moveTo(ex - 18, ey - 14); x.lineTo(ex - 5, ey - 9); x.moveTo(ex + 18, ey - 14); x.lineTo(ex + 5, ey - 9); x.stroke(); x.lineWidth = 4.5; }
+  x.beginPath(); x.moveTo(ex - 10, ey + 17 - md * 3); x.quadraticCurveTo(ex, ey + 17 + md * 8, ex + 10, ey + 17 - md * 3); x.stroke();
+  x.restore();
+}
+function bubble(X, Y, emo, k, grey, col) { if (k <= .01) return; x.save(); x.translate(X, Y); x.scale(k, k); x.globalAlpha = Math.min(1, k * 1.3) * (grey ? .45 : 1);
+  x.fillStyle = col || (grey ? '#3A3F4C' : '#FFFFFF'); rrect(-48, -44, 96, 80, 26); x.fill(); x.beginPath(); x.moveTo(-6, 34); x.lineTo(-20, 56); x.lineTo(12, 34); x.fill();
+  x.font = '50px "Noto Color Emoji"'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(emo, 0, -4); x.restore(); }
+function heart(X, Y, s, a, col) { x.save(); x.globalAlpha = a; x.translate(X, Y); x.scale(s, s); x.fillStyle = col; x.beginPath(); x.moveTo(0, 8); x.bezierCurveTo(-26, -12, -12, -30, 0, -16); x.bezierCurveTo(12, -30, 26, -12, 0, 8); x.fill(); x.restore(); }
+function star(X, Y, r, a) { x.save(); x.globalAlpha = a; x.translate(X, Y); x.fillStyle = '#FFD34D'; x.shadowColor = 'rgba(255,210,80,.8)'; x.shadowBlur = 14; x.beginPath();
+  for (let i = 0; i < 10; i++) { const q = i * Math.PI / 5 - Math.PI / 2, rr = i % 2 ? r * .45 : r; x.lineTo(Math.cos(q) * rr, Math.sin(q) * rr); } x.closePath(); x.fill(); x.restore(); }
+function cloud(X, Y, s, a, rain, t) { if (s <= .01) return; x.save(); x.globalAlpha = a; x.translate(X, Y); x.scale(s, s); x.fillStyle = '#4A505E';
+  [[-46, 6, 34], [0, -14, 44], [46, 4, 34], [-20, 18, 30], [24, 20, 30]].forEach(([cx, cy, r]) => { x.beginPath(); x.arc(cx, cy, r, 0, 7); x.fill(); });
+  if (rain > 0) { x.strokeStyle = 'rgba(140,170,220,.7)'; x.lineWidth = 4; x.lineCap = 'round'; for (let i = 0; i < 6; i++) { const u = ((t * 1.6 + i * .37) % 1); x.globalAlpha = a * rain * (1 - u);
+    x.beginPath(); x.moveTo(-50 + i * 20, 46 + u * 90); x.lineTo(-54 + i * 20, 60 + u * 90); x.stroke(); } } x.restore(); }
+function bike(X, G, s, spin, a) { x.save(); x.globalAlpha = a; x.translate(X, G); x.scale(s, s); x.lineCap = 'round'; x.lineJoin = 'round';
+  [-70, 70].forEach(wx => { x.strokeStyle = '#C9D2E3'; x.lineWidth = 9; x.beginPath(); x.arc(wx, -48, 46, 0, 7); x.stroke(); x.lineWidth = 3; x.strokeStyle = 'rgba(201,210,227,.6)';
+    for (let i = 0; i < 4; i++) { const q = spin + i * Math.PI / 4; x.beginPath(); x.moveTo(wx - Math.cos(q) * 42, -48 - Math.sin(q) * 42); x.lineTo(wx + Math.cos(q) * 42, -48 + Math.sin(q) * 42); x.stroke(); } });
+  x.strokeStyle = '#FF9F43'; x.lineWidth = 10; x.beginPath(); x.moveTo(-70, -48); x.lineTo(-20, -48); x.lineTo(40, -105); x.lineTo(-30, -105); x.lineTo(-70, -48); x.moveTo(-20, -48); x.lineTo(-35, -125); x.moveTo(40, -105); x.lineTo(70, -48); x.moveTo(40, -105); x.lineTo(48, -135); x.stroke();
+  x.lineWidth = 9; x.strokeStyle = '#E6EBF5'; x.beginPath(); x.moveTo(-52, -128); x.lineTo(-18, -128); x.moveTo(36, -138); x.lineTo(62, -142); x.stroke(); x.restore(); }
+function render(t) {
+  x.setTransform(1, 0, 0, 1, 0, 0); x.fillStyle = '#07080D'; x.fillRect(0, 0, 1080, 1920);
+  x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillStyle = '#FFFFFF'; x.font = '900 58px Inter'; x.fillText('Same kid. Two parents.', 500, 270);
+  const n = done(t);
+  PANELS.forEach((P, k) => {
+    const Y = P.y, G = Y + PH - 60, bg = x.createLinearGradient(0, Y, 0, Y + PH); bg.addColorStop(0, P.bg[0]); bg.addColorStop(1, P.bg[1]); x.fillStyle = bg; rrect(PX, Y, PW, PH, 26); x.fill();
+    x.strokeStyle = 'rgba(255,255,255,.08)'; x.lineWidth = 2; rrect(PX, Y, PW, PH, 26); x.stroke();
+    x.save(); rrect(PX, Y, PW, PH, 26); x.clip();
+    const lamp = x.createRadialGradient(830, Y + 160, 10, 830, Y + 160, 260); lamp.addColorStop(0, k ? 'rgba(255,214,150,.20)' : 'rgba(200,210,255,.07)'); lamp.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = lamp; x.fillRect(PX, Y, PW, PH);
+    x.fillStyle = 'rgba(255,255,255,.05)'; x.fillRect(PX, G, PW, PH - (G - Y));   // floor
+    x.fillStyle = P.col; x.font = '800 24px Inter'; x.textAlign = 'left'; x.fillText(P.label, PX + 30, Y + 44);
+    x.fillStyle = 'rgba(255,255,255,.55)'; x.font = '600 20px Inter'; x.fillText('TRIED AGAIN', PX + 30, Y + 82); x.fillStyle = '#FFFFFF'; x.font = '900 34px Inter'; x.fillText(`${tried(k, t)}/6`, PX + 175, Y + 82);
+    // confidence meter
+    const conf = clamp(k ? .45 + n * .08 + (t > T_PEAK ? .07 : 0) : .45 - n * .065 - (t > T_GO ? .04 : 0));
+    x.fillStyle = 'rgba(255,255,255,.55)'; x.font = '600 18px Inter'; x.textAlign = 'right'; x.fillText('CONFIDENCE', 700, Y + 54);
+    x.fillStyle = 'rgba(255,255,255,.12)'; rrect(715, Y + 42, 200, 24, 12); x.fill(); x.fillStyle = P.col; rrect(715, Y + 42, Math.max(14, 200 * conf), 24, 12); x.fill(); x.textAlign = 'center';
+    // current mistake
+    const oi = OOPS.findIndex(([, ot]) => t >= ot && t < ot + LEN), ot = oi >= 0 ? OOPS[oi][1] : -9, u = t - ot;
+    const reacting = oi >= 0 && u > .6, fixing = k === 1 && oi >= 0 && u > 1.05;
+    // kid: top shrinks and backs away with each scold; bottom grows and stays close
+    const nk = n;
+    let kidS = k ? .6 * (1 + .035 * nk) : .6 * (1 - .045 * nk), kidX = k ? 450 : 450 - nk * 18;
+    if (k === 0 && reacting) kidX -= sm((u - .6) / .3) * 12;
+    let kid = { sit: 0, face: 1, head: 0, lookX: .6, mood: .6, glow: 'rgba(255,220,140,.55)' };
+    if (oi >= 0 && u < .6) { kid.mood = -.2; kid.head = .5; kid.lookX = .1; kid.hand = [30, -180]; }   // oops
+    if (k === 0) { if (n >= 2) { kid.mood = -.4; kid.head = .5; } if (reacting) { kid.mood = -.8; kid.head = 1; kid.lookX = -.2; kid.hand = [26, -205]; kid.hand2 = [-10, -205]; } }
+    else { if (reacting && !fixing) { kid.mood = .3; kid.head = .2; } if (fixing) { kid.mood = .8; kid.head = .6; kid.hand = [60, -40]; } if (n >= 1 && oi < 0) { kid.mood = .9; } }
+    // parent: top stands and points; bottom kneels to the kid's level
+    let parX = 650, par = { sit: k ? .85 : 0, face: -1, head: 0, lookX: -1, mood: k ? .5 : -.2, glow: 'rgba(160,200,255,.45)', brow: k === 0 && n >= 1 };
+    if (k === 0) { par.hand = [-20, -150]; par.hand2 = [16, -152]; par.mood = -.4; if (reacting) { par.hand = [-150, -240]; par.mood = -.9; par.brow = true; } }
+    else { parX = 600; if (reacting && !fixing) { par.hand = [-120, -160]; par.mood = 1; } if (fixing) { par.hand = [-70, -40]; par.hand2 = [-40, -50]; par.head = .6; par.mood = .7; } }
+    // ---------- the bicycle (peak)
+    const bA = sm((t - T_BIKE) / .6);
+    let ride = false, bikeX = 800, spin = 0;
+    if (t >= T_BIKE) {
+      if (k === 1) {
+        bikeX = 280; const walkU = sm((t - T_BIKE - 1) / 1.2); kidX = lerp(450, 290, walkU); parX = lerp(600, 190, walkU); par.sit = lerp(.85, 0, walkU); par.face = walkU > .02 && walkU < .98 ? -1 : 1;
+        kid.face = walkU > .02 && walkU < .98 ? -1 : 1; kid.walk = walkU > .02 && walkU < .98 ? Math.sin(t * 10) * .5 : 0; kid.mood = .4; if (walkU > .02) par.walk = walkU < .98 ? Math.sin(t * 9) * .5 : 0;
+        if (t >= T_GO - 1) { ride = true; kidX = 270; par.face = 1; par.walk = 0; par.hand = [80, -150]; par.hand2 = [70, -140]; par.mood = .6; kid.mood = .1; kid.head = -.2; }
+        if (t >= T_GO) { const go = t - T_GO, ru = 1 - Math.pow(1 - clamp(go / 4), 2.2); bikeX = 280 + 600 * ru; kidX = bikeX - 10; spin = 600 * ru / 46;
+          kid.mood = 1; kid.head = -.2; if (go > .5) { par.hand = [-60, -330]; par.hand2 = [40, -330]; par.mood = 1; } }
+      } else {
+        // top: looks at the bike, takes one step toward it, the parent's glare, then sits down on the floor
+        const look = sm((t - T_BIKE - .6) / .5); kid.lookX = lerp(kid.lookX, 1, look); kid.head = lerp(kid.head, 0, look);
+        const step = sm((t - T_BIKE - 1.2) / .6) * (1 - sm((t - T_BIKE - 2.6) / .5)); kidX += step * 60; kid.walk = step > .05 && step < .95 ? Math.sin(t * 10) * .4 : 0;
+        if (t > T_BIKE + 2) { par.hand = [-150, -240]; par.mood = -.9; par.brow = true; }
+        if (t > T_BIKE + 2.8) { const sd = sm((t - T_BIKE - 2.8) / .7); kid.sit = sd; kid.head = 1; kid.mood = -.9; kid.lookX = -.2; kid.hand = [50, -60]; kid.hand2 = [40, -70]; }
+        if (t > T_BIKE + 4) { par.hand = [-20, -150]; par.hand2 = [16, -152]; par.face = 1; parX = lerp(650, 1120, sm((t - T_BIKE - 4) / 2.4)); par.walk = parX < 1100 ? Math.sin(t * 8) * .5 : 0; }
+      }
+      if (!ride) bike(bikeX, G, .85, spin, bA * (k === 0 ? .55 : 1));
+    }
+    // top: the grey cloud over the kid grows with each scold, rain from the 4th; bottom: a star for each "fixed together"
+    if (k === 0) cloud(kidX, G - 270 * kidS / .6 - 70, .5 + n * .13 + (t > T_BIKE + 2.8 ? .2 : 0), clamp(n), n >= 4 ? 1 : 0, t);
+    else { const st = OOPS.filter(([, o]) => t >= o + 1.25).length; for (let i = 0; i < st; i++) { const born = OOPS[i][1] + 1.25, a = easeBack((t - born) / .4);
+        const sx = ride ? kidX - 60 - i * 34 : 728 + i * 36, sy = ride ? G - 250 - Math.sin(t * 6 + i) * 10 : Y + 108 + Math.sin(t * 2 + i) * 5; star(sx, sy, 18 * a, clamp(a)); } }
+    // draw the people
+    if (ride) { bike(bikeX, G, .85, spin, 1); person(bikeX - 30, G - 45, kidS * .95, Object.assign(kid, { sit: 1, face: 1, walk: 0, hand: [100, -106], hand2: [92, -100] })); }
+    else person(kidX, G, kidS, kid);
+    if (parX < 1100) person(parX, G, 1, par);
+    // reply bubble from the parent; a hug heart in the bottom panel
+    if (oi >= 0 && u > .55) { const kk = easeBack((u - .55) / .3) * (1 - sm((u - LEN + .25) / .25)); bubble(parX - 125, G - (k ? 290 : 380), REPLY[k], kk, false, k ? '#FFFFFF' : '#3A2228');
+      if (k === 1 && u > .7) { const hu = (u - .7) / 1; heart((kidX + parX) / 2, G - 230 - hu * 100, .8 + hu * .5, clamp(1 - hu), P.col); } }
+    if (fixing) bubble(parX - 125, G - 290, '🧹', sm((u - 1.05) / .15) * (1 - sm((u - LEN + .25) / .25)), false);
+    // the mistake bubble over the kid
+    if (oi >= 0) { const kk = easeBack(u / .3) * (1 - sm((u - LEN + .25) / .25)); bubble(kidX - (k ? 150 : 70), G - 260 * kidS / .6 - 20, OOPS[oi][0], kk, false); }
+    // the payoff: bottom rides off with hearts; top darkens
+    if (k === 1 && t >= T_PEAK - .4) for (let q = 0; q < 10; q++) { const v = ((t - T_PEAK) * .45 + q / 10) % 1; heart(kidX - 120 + (q * 47) % 200, G - 180 - v * 260, .5 + (q % 3) * .2, (1 - v) * .85, '#FF7A9C'); }
+    if (k === 0 && t > T_PEAK) { x.fillStyle = `rgba(0,0,0,${.3 * sm((t - T_PEAK) / 1)})`; x.fillRect(PX, Y, PW, PH); }
+    x.restore();
+  });
+  // the end card: the real study (correlational)
+  if (t >= T_END) { const a = sm((t - T_END) / .5); x.globalAlpha = a; x.fillStyle = 'rgba(7,8,13,.92)'; x.fillRect(0, 0, 1080, 1920); x.textAlign = 'center';
+    x.fillStyle = '#FFFFFF'; x.font = '900 150px Inter'; x.fillText('116', 500, 560); x.fillStyle = 'rgba(255,255,255,.7)'; x.font = '700 34px Inter'; x.fillText('STUDIES OF PARENTS AND KIDS', 500, 670);
+    x.fillStyle = '#5BE3A0'; x.font = '900 52px Inter'; x.fillText('WARM + FIRM ↑', 500, 820); x.fillStyle = '#FF6B6B'; x.fillText('STRICT + COLD ↓', 500, 910);
+    x.fillStyle = '#FFFFFF'; x.font = '800 38px Inter'; x.fillText("the child's self-esteem", 500, 1010);
+    x.fillStyle = 'rgba(255,255,255,.45)'; x.font = '600 22px Inter'; x.fillText('PINQUART & GERKE 2019 · META-ANALYSIS', 500, 1110); x.fillText('A LINK, NOT PROOF OF CAUSE', 500, 1148); x.globalAlpha = 1; }
+}
+const tl = gsap.timeline({ paused: true }); tl.to({}, { duration: DUR }, 0);
+window.seek = tt => { tt = Math.max(0, Math.min(DUR, tt)); tl.seek(tt, false); render(tt); };
+render(0); window.DURATION = DUR; window.SFX = SFX.sort((a, b) => a.t - b.t); window.CONFIG = CFG; window.READY = true;
+const q = new URLSearchParams(location.search); if (q.has('t')) window.seek(parseFloat(q.get('t')));
+})();
+</script>
+</body>
+</html>
