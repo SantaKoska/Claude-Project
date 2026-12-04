@@ -1,0 +1,805 @@
+<!doctype html>
+<html lang="ml"><head><meta charset="utf-8"><title>Fibre Cylinder Explainer</title>
+<meta name="viewport" content="width=1080, initial-scale=1">
+<!-- News explainer 04 (4 Dec 2026): the new 10 kg composite (fibre) LPG cylinder vs the 14.2 kg steel one, Kerala.
+     Script + sources: growth/news_04_composite_cylinder_script.md. Real 3D (lib/anatomy3d.js studio): two cylinders,
+     the composite one separates into its layers (liner, fibreglass wrap, HDPE jacket, valve).
+     Build: python3 tools/sync.py news04.html && node tools/render.js news04.html 30 4 && python3 tools/audio.py news04 -->
+<script id="config" type="application/json">
+{
+ "title": "New 10 kg fibre gas cylinder vs 14.2 kg steel (news explainer)",
+ "voice": "audio/news04.mp3",
+ "voiceTempo": 1.0,
+ "timing": { "phraseGap": 10, "sentenceGap": 10, "head": 0.3, "tail": 2.0 },
+ "music": { "bpm": 92, "chords": ["Am", "F", "C", "G"], "level": 0.5 },
+ "font": "Baloo Chettan 2",
+ "palette": { "lime": "#C8F53A", "navy": "#141A3C", "ink": "#10131F", "paper": "#FBFAF6", "red": "#E5484D", "blue": "#2B6BE0", "steel": "#B5141C", "fibre": "#1F4E9A" },
+ "sentences": [
+  { "scene": "hook", "phrases": ["ഇനി പുതിയ ഗ്യാസ് കണക്ഷൻ എടുത്താൽ,", "ഒരു കിലോ ഗ്യാസിന്, അറുപത്തിയേഴ് രൂപയല്ല...", "നൂറ്റി അമ്പതിലധികം!"] },
+  { "scene": "why", "phrases": ["കാരണം, പുതിയ കണക്ഷന്, ഇനി ഈ സ്റ്റീൽ സിലിണ്ടർ കിട്ടില്ല.", "പശ്ചിമേഷ്യയിലെ പ്രതിസന്ധി കാരണം,", "മാർച്ച് മുതൽ, പതിനാല് കിലോ സിലിണ്ടറിന് പുതിയ കണക്ഷൻ ഇല്ല.", "പകരം, പത്ത് കിലോയുടെ ഫൈബർ സിലിണ്ടർ."] },
+  { "scene": "what", "phrases": ["ഇത് പ്ലാസ്റ്റിക്കും ഫൈബർഗ്ലാസും കൊണ്ട്.", "ഭാരം, സ്റ്റീൽ സിലിണ്ടറിന്റെ പകുതിയോളം.", "തുരുമ്പ് പിടിക്കില്ല.", "ഗ്യാസ് എത്ര ബാക്കിയുണ്ടെന്ന്, പുറത്തു നിന്ന് കാണാം.", "തീപിടിച്ചാൽ പൊട്ടിത്തെറിക്കില്ല എന്നാണ് നിർമ്മാതാക്കൾ പറയുന്നത്."] },
+  { "scene": "price", "phrases": ["പക്ഷേ... വില.", "പഴയ സിലിണ്ടറിൽ, പതിനാല് കിലോയ്ക്ക്, ഏകദേശം തൊള്ളായിരത്തി അമ്പത്തിയൊന്ന് രൂപ.", "പുതിയതിൽ, പത്ത് കിലോയ്ക്ക്, ആയിരത്തി അഞ്ഞൂറിലധികം."] },
+  { "scene": "qty", "phrases": ["ഗ്യാസും കുറവ്.", "പഴയ സിലിണ്ടർ ഒരു മാസം നിന്നാൽ, പുതിയത് ഏകദേശം മൂന്നാഴ്ച."] },
+  { "scene": "callback", "phrases": ["പഴയ കണക്ഷനുള്ളവർക്ക്, പഴയ സിലിണ്ടർ തന്നെ കിട്ടും.", "പുതിയവർക്ക്... ഭാരം പകുതി.", "ഗ്യാസിന്റെ വില, ഇരട്ടിയിലധികം."] }
+ ]
+}
+</script>
+<script id="timings" type="application/json">{
+ "duration": 57.99,
+ "audio": "build/news04/voice_cut.wav",
+ "phrases": [
+  {
+   "text": "ഇനി പുതിയ ഗ്യാസ് കണക്ഷൻ എടുത്താൽ,",
+   "sentence": 0,
+   "start": 0.33,
+   "end": 2.11,
+   "words": [
+    {
+     "w": "ഇനി",
+     "t": 0.33
+    },
+    {
+     "w": "പുതിയ",
+     "t": 0.525
+    },
+    {
+     "w": "ഗ്യാസ്",
+     "t": 0.831
+    },
+    {
+     "w": "കണക്ഷൻ",
+     "t": 1.166
+    },
+    {
+     "w": "എടുത്താൽ,",
+     "t": 1.609
+    }
+   ]
+  },
+  {
+   "text": "ഒരു കിലോ ഗ്യാസിന്, അറുപത്തിയേഴ് രൂപയല്ല...",
+   "sentence": 0,
+   "start": 2.32,
+   "end": 4.59,
+   "words": [
+    {
+     "w": "ഒരു",
+     "t": 2.32
+    },
+    {
+     "w": "കിലോ",
+     "t": 2.534
+    },
+    {
+     "w": "ഗ്യാസിന്,",
+     "t": 2.78
+    },
+    {
+     "w": "അറുപത്തിയേഴ്",
+     "t": 3.273
+    },
+    {
+     "w": "രൂപയല്ല...",
+     "t": 4.07
+    }
+   ]
+  },
+  {
+   "text": "നൂറ്റി അമ്പതിലധികം!",
+   "sentence": 0,
+   "start": 4.93,
+   "end": 6.39,
+   "words": [
+    {
+     "w": "നൂറ്റി",
+     "t": 4.93
+    },
+    {
+     "w": "അമ്പതിലധികം!",
+     "t": 5.405
+    }
+   ]
+  },
+  {
+   "text": "കാരണം, പുതിയ കണക്ഷന്, ഇനി ഈ സ്റ്റീൽ സിലിണ്ടർ കിട്ടില്ല.",
+   "sentence": 1,
+   "start": 6.97,
+   "end": 10.18,
+   "words": [
+    {
+     "w": "കാരണം,",
+     "t": 6.97
+    },
+    {
+     "w": "പുതിയ",
+     "t": 7.32
+    },
+    {
+     "w": "കണക്ഷന്,",
+     "t": 7.67
+    },
+    {
+     "w": "ഇനി",
+     "t": 8.209
+    },
+    {
+     "w": "ഈ",
+     "t": 8.431
+    },
+    {
+     "w": "സ്റ്റീൽ",
+     "t": 8.525
+    },
+    {
+     "w": "സിലിണ്ടർ",
+     "t": 9.003
+    },
+    {
+     "w": "കിട്ടില്ല.",
+     "t": 9.575
+    }
+   ]
+  },
+  {
+   "text": "പശ്ചിമേഷ്യയിലെ പ്രതിസന്ധി കാരണം,",
+   "sentence": 1,
+   "start": 10.81,
+   "end": 12.54,
+   "words": [
+    {
+     "w": "പശ്ചിമേഷ്യയിലെ",
+     "t": 10.81
+    },
+    {
+     "w": "പ്രതിസന്ധി",
+     "t": 11.634
+    },
+    {
+     "w": "കാരണം,",
+     "t": 12.238
+    }
+   ]
+  },
+  {
+   "text": "മാർച്ച് മുതൽ, പതിനാല് കിലോ സിലിണ്ടറിന് പുതിയ കണക്ഷൻ ഇല്ല.",
+   "sentence": 1,
+   "start": 12.79,
+   "end": 16.2,
+   "words": [
+    {
+     "w": "മാർച്ച്",
+     "t": 12.79
+    },
+    {
+     "w": "മുതൽ,",
+     "t": 13.264
+    },
+    {
+     "w": "പതിനാല്",
+     "t": 13.579
+    },
+    {
+     "w": "കിലോ",
+     "t": 14.053
+    },
+    {
+     "w": "സിലിണ്ടറിന്",
+     "t": 14.307
+    },
+    {
+     "w": "പുതിയ",
+     "t": 15.035
+    },
+    {
+     "w": "കണക്ഷൻ",
+     "t": 15.383
+    },
+    {
+     "w": "ഇല്ല.",
+     "t": 15.885
+    }
+   ]
+  },
+  {
+   "text": "പകരം, പത്ത് കിലോയുടെ ഫൈബർ സിലിണ്ടർ.",
+   "sentence": 1,
+   "start": 16.65,
+   "end": 19.01,
+   "words": [
+    {
+     "w": "പകരം,",
+     "t": 16.65
+    },
+    {
+     "w": "പത്ത്",
+     "t": 16.977
+    },
+    {
+     "w": "കിലോയുടെ",
+     "t": 17.567
+    },
+    {
+     "w": "ഫൈബർ",
+     "t": 18.094
+    },
+    {
+     "w": "സിലിണ്ടർ.",
+     "t": 18.42
+    }
+   ]
+  },
+  {
+   "text": "ഇത് പ്ലാസ്റ്റിക്കും ഫൈബർഗ്ലാസും കൊണ്ട്.",
+   "sentence": 2,
+   "start": 19.47,
+   "end": 21.53,
+   "words": [
+    {
+     "w": "ഇത്",
+     "t": 19.47
+    },
+    {
+     "w": "പ്ലാസ്റ്റിക്കും",
+     "t": 19.672
+    },
+    {
+     "w": "ഫൈബർഗ്ലാസും",
+     "t": 20.515
+    },
+    {
+     "w": "കൊണ്ട്.",
+     "t": 21.182
+    }
+   ]
+  },
+  {
+   "text": "ഭാരം, സ്റ്റീൽ സിലിണ്ടറിന്റെ പകുതിയോളം.",
+   "sentence": 2,
+   "start": 21.98,
+   "end": 24.22,
+   "words": [
+    {
+     "w": "ഭാരം,",
+     "t": 21.98
+    },
+    {
+     "w": "സ്റ്റീൽ",
+     "t": 22.24
+    },
+    {
+     "w": "സിലിണ്ടറിന്റെ",
+     "t": 22.727
+    },
+    {
+     "w": "പകുതിയോളം.",
+     "t": 23.603
+    }
+   ]
+  },
+  {
+   "text": "തുരുമ്പ് പിടിക്കില്ല.",
+   "sentence": 2,
+   "start": 24.64,
+   "end": 25.43,
+   "words": [
+    {
+     "w": "തുരുമ്പ്",
+     "t": 24.64
+    },
+    {
+     "w": "പിടിക്കില്ല.",
+     "t": 24.964
+    }
+   ]
+  },
+  {
+   "text": "ഗ്യാസ് എത്ര ബാക്കിയുണ്ടെന്ന്, പുറത്തു നിന്ന് കാണാം.",
+   "sentence": 2,
+   "start": 25.86,
+   "end": 28.0,
+   "words": [
+    {
+     "w": "ഗ്യാസ്",
+     "t": 25.86
+    },
+    {
+     "w": "എത്ര",
+     "t": 26.146
+    },
+    {
+     "w": "ബാക്കിയുണ്ടെന്ന്,",
+     "t": 26.382
+    },
+    {
+     "w": "പുറത്തു",
+     "t": 27.143
+    },
+    {
+     "w": "നിന്ന്",
+     "t": 27.499
+    },
+    {
+     "w": "കാണാം.",
+     "t": 27.785
+    }
+   ]
+  },
+  {
+   "text": "തീപിടിച്ചാൽ പൊട്ടിത്തെറിക്കില്ല എന്നാണ് നിർമ്മാതാക്കൾ പറയുന്നത്.",
+   "sentence": 2,
+   "start": 28.48,
+   "end": 31.43,
+   "words": [
+    {
+     "w": "തീപിടിച്ചാൽ",
+     "t": 28.48
+    },
+    {
+     "w": "പൊട്ടിത്തെറിക്കില്ല",
+     "t": 28.959
+    },
+    {
+     "w": "എന്നാണ്",
+     "t": 29.771
+    },
+    {
+     "w": "നിർമ്മാതാക്കൾ",
+     "t": 30.083
+    },
+    {
+     "w": "പറയുന്നത്.",
+     "t": 30.995
+    }
+   ]
+  },
+  {
+   "text": "പക്ഷേ... വില.",
+   "sentence": 3,
+   "start": 31.87,
+   "end": 33.29,
+   "words": [
+    {
+     "w": "പക്ഷേ...",
+     "t": 31.87
+    },
+    {
+     "w": "വില.",
+     "t": 32.86
+    }
+   ]
+  },
+  {
+   "text": "പഴയ സിലിണ്ടറിൽ, പതിനാല് കിലോയ്ക്ക്, ഏകദേശം തൊള്ളായിരത്തി അമ്പത്തിയൊന്ന് രൂപ.",
+   "sentence": 3,
+   "start": 33.99,
+   "end": 38.61,
+   "words": [
+    {
+     "w": "പഴയ",
+     "t": 33.99
+    },
+    {
+     "w": "സിലിണ്ടറിൽ,",
+     "t": 34.256
+    },
+    {
+     "w": "പതിനാല്",
+     "t": 34.913
+    },
+    {
+     "w": "കിലോയ്ക്ക്,",
+     "t": 35.561
+    },
+    {
+     "w": "ഏകദേശം",
+     "t": 36.28
+    },
+    {
+     "w": "തൊള്ളായിരത്തി",
+     "t": 36.697
+    },
+    {
+     "w": "അമ്പത്തിയൊന്ന്",
+     "t": 37.505
+    },
+    {
+     "w": "രൂപ.",
+     "t": 38.401
+    }
+   ]
+  },
+  {
+   "text": "പുതിയതിൽ, പത്ത് കിലോയ്ക്ക്, ആയിരത്തി അഞ്ഞൂറിലധികം.",
+   "sentence": 3,
+   "start": 39.13,
+   "end": 42.43,
+   "words": [
+    {
+     "w": "പുതിയതിൽ,",
+     "t": 39.13
+    },
+    {
+     "w": "പത്ത്",
+     "t": 39.675
+    },
+    {
+     "w": "കിലോയ്ക്ക്,",
+     "t": 40.348
+    },
+    {
+     "w": "ആയിരത്തി",
+     "t": 41.097
+    },
+    {
+     "w": "അഞ്ഞൂറിലധികം.",
+     "t": 41.642
+    }
+   ]
+  },
+  {
+   "text": "ഗ്യാസും കുറവ്.",
+   "sentence": 4,
+   "start": 42.84,
+   "end": 43.72,
+   "words": [
+    {
+     "w": "ഗ്യാസും",
+     "t": 42.84
+    },
+    {
+     "w": "കുറവ്.",
+     "t": 43.318
+    }
+   ]
+  },
+  {
+   "text": "പഴയ സിലിണ്ടർ ഒരു മാസം നിന്നാൽ, പുതിയത് ഏകദേശം മൂന്നാഴ്ച.",
+   "sentence": 4,
+   "start": 44.19,
+   "end": 47.93,
+   "words": [
+    {
+     "w": "പഴയ",
+     "t": 44.19
+    },
+    {
+     "w": "സിലിണ്ടർ",
+     "t": 44.489
+    },
+    {
+     "w": "ഒരു",
+     "t": 45.092
+    },
+    {
+     "w": "മാസം",
+     "t": 45.327
+    },
+    {
+     "w": "നിന്നാൽ,",
+     "t": 45.596
+    },
+    {
+     "w": "പുതിയത്",
+     "t": 46.32
+    },
+    {
+     "w": "ഏകദേശം",
+     "t": 46.823
+    },
+    {
+     "w": "മൂന്നാഴ്ച.",
+     "t": 47.292
+    }
+   ]
+  },
+  {
+   "text": "പഴയ കണക്ഷനുള്ളവർക്ക്, പഴയ സിലിണ്ടർ തന്നെ കിട്ടും.",
+   "sentence": 5,
+   "start": 48.43,
+   "end": 50.97,
+   "words": [
+    {
+     "w": "പഴയ",
+     "t": 48.43
+    },
+    {
+     "w": "കണക്ഷനുള്ളവർക്ക്,",
+     "t": 48.651
+    },
+    {
+     "w": "പഴയ",
+     "t": 49.589
+    },
+    {
+     "w": "സിലിണ്ടർ",
+     "t": 49.929
+    },
+    {
+     "w": "തന്നെ",
+     "t": 50.374
+    },
+    {
+     "w": "കിട്ടും.",
+     "t": 50.646
+    }
+   ]
+  },
+  {
+   "text": "പുതിയവർക്ക്... ഭാരം പകുതി.",
+   "sentence": 5,
+   "start": 51.36,
+   "end": 53.43,
+   "words": [
+    {
+     "w": "പുതിയവർക്ക്...",
+     "t": 51.36
+    },
+    {
+     "w": "ഭാരം",
+     "t": 52.673
+    },
+    {
+     "w": "പകുതി.",
+     "t": 52.992
+    }
+   ]
+  },
+  {
+   "text": "ഗ്യാസിന്റെ വില, ഇരട്ടിയിലധികം.",
+   "sentence": 5,
+   "start": 53.84,
+   "end": 55.95,
+   "words": [
+    {
+     "w": "ഗ്യാസിന്റെ",
+     "t": 53.84
+    },
+    {
+     "w": "വില,",
+     "t": 54.52
+    },
+    {
+     "w": "ഇരട്ടിയിലധികം.",
+     "t": 54.757
+    }
+   ]
+  }
+ ],
+ "beat": {
+  "bpm": 97.5,
+  "t0": 0.375,
+  "err_ms": 69
+ }
+}</script>
+<style>
+  @font-face { font-family: 'Anek'; src: url(fonts/anek-malayalam-malayalam-800-normal.woff2) format('woff2'); font-weight: 800; unicode-range: U+0D00-0D7F, U+200C-200D, U+25CC; }
+  @font-face { font-family: 'Anek'; src: url(fonts/anek-malayalam-latin-800-normal.woff2) format('woff2'); font-weight: 800; unicode-range: U+0000-00FF, U+20B9, U+2013-2014, U+2018-201D, U+2026, U+2248, U+00B7, U+00BD, U+00D7; }
+  @font-face { font-family: 'Baloo'; src: url(fonts/baloo-chettan-2-malayalam-800-normal.woff2) format('woff2'); font-weight: 800; unicode-range: U+0D00-0D7F, U+200C-200D, U+25CC; }
+  @font-face { font-family: 'Baloo'; src: url(fonts/baloo-chettan-2-latin-800-normal.woff2) format('woff2'); font-weight: 800; unicode-range: U+0000-00FF, U+20B9, U+2013-2014, U+2018-201D, U+2026, U+00B7; }
+  html, body { margin: 0; background: #EFE8DE; }
+  #stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #EFE8DE; }
+  #gl, #ui { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+  #captions { position: absolute; left: 70px; width: 860px; top: 1350px; height: 160px; }
+  .page { position: absolute; left: 0; right: 0; top: 0; bottom: 0; display: flex; align-items: center; justify-content: center; opacity: 0; }
+  .box { background: rgba(20,26,60,.92); border-radius: 30px; padding: 6px 34px 10px; text-align: center; max-width: 820px; box-shadow: 0 14px 34px rgba(0,0,0,.28); }
+  .w { display: inline-block; font-family: Baloo, sans-serif; font-weight: 800; font-size: 64px; line-height: 1.32; color: #FFFFFF; margin: 0 9px; opacity: 0; position: relative; }
+  .w.num::after { content: ''; position: absolute; left: 4px; right: 4px; bottom: 8px; height: 7px; border-radius: 4px; background: #C8F53A; }
+  svg text { font-family: Anek, Inter, sans-serif; font-weight: 800; }
+  .guide { position: absolute; background: rgba(255,0,80,.25); pointer-events: none; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="gl" width="1080" height="1920"></canvas>
+  <svg id="ui" width="1080" height="1920" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <filter id="sh" x="-20%" y="-30%" width="140%" height="170%"><feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="#141A3C" flood-opacity=".28"/></filter>
+      <radialGradient id="vig" cx=".5" cy=".45" r=".78"><stop offset=".6" stop-color="#2A2018" stop-opacity="0"/><stop offset="1" stop-color="#2A2018" stop-opacity=".22"/></radialGradient>
+    </defs>
+    <rect width="1080" height="1920" fill="url(#vig)"/>
+    <rect id="dim" width="1080" height="1920" fill="#0B0D18" opacity="0"/>
+    <g id="L"></g>
+    <rect id="flash" width="1080" height="1920" fill="#fff" opacity="0"/>
+  </svg>
+  <div id="captions"></div>
+</div>
+<script src="vendor/gsap.min.js"></script>
+<script type="importmap">{"imports":{"three":"./vendor/three186/build/three.module.js","three/addons/":"./vendor/three186/examples/jsm/"}}</script>
+<script type="module">
+import { Studio, Exploded, THREE } from './lib/anatomy3d.js';
+(async function () {
+const CFG = JSON.parse(document.getElementById('config').textContent), TIM = JSON.parse(document.getElementById('timings').textContent), C = CFG.palette;
+const NS = 'http://www.w3.org/2000/svg', SFX = [], $ = id => document.getElementById(id), DUR = TIM.duration;
+const sfx = (type, t, gain = 1) => SFX.push({ type, t: +Math.max(0, t).toFixed(3), gain });
+await document.fonts.load('800 60px Anek', 'ഗ്യാസ് സിലിണ്ടർ ഫൈബർ സ്റ്റീൽ ₹150 kg'); await document.fonts.load('800 60px Baloo', 'ഗ്യാസ് 150'); await document.fonts.ready;
+function el(tag, attrs = {}, parent) { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; }
+function text(parent, x, y, str, size, fill, extra = {}) { const t = el('text', Object.assign({ x, y, 'font-size': size, fill, 'text-anchor': 'middle', 'dominant-baseline': 'central' }, extra), parent); t.textContent = str; return t; }
+const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), lerp = (a, b, u) => a + (b - a) * u, sm = u => { u = clamp(u); return u * u * (3 - 2 * u); };
+const eio = u => { u = clamp(u); return u < .5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2; };
+const fade = (t, a, b, k = .3) => sm((t - a) / k) * (1 - sm((t - b + k) / k));
+const pop = (t, a, k = .3) => { const u = clamp((t - a) / k); const c = 1.7; return u <= 0 ? 0 : 1 + (c + 1) * Math.pow(u - 1, 3) + c * Math.pow(u - 1, 2); };
+const P = i => TIM.phrases[i], W = (pi, k) => TIM.phrases[pi].words[Math.min(k, TIM.phrases[pi].words.length - 1)].t;
+const T = { p2: P(1).start, slam: P(2).start, why: P(3).start, crisis: P(4).start, march: P(5).start, inst: P(6).start,
+  mat: P(7).start, wt: P(8).start, rust: P(9).start, see: P(10).start, fire: P(11).start,
+  price: P(12).start, old: P(13).start, nw: P(14).start, qty: P(15).start, days: P(16).start, cb: P(17).start, half: P(18).start, dbl: P(19).start };
+
+// ================================================================= 3D studio
+const st = new Studio($('gl'), { bg: ['#FBF6EE', '#A99C8A'], floor: '#CFC4B4', floorY: 0, ao: false, dof: false, exposure: .9, bloom: .05 });
+const S = st.scene;
+const lathe = (pts, seg = 96) => new THREE.LatheGeometry(pts.map(([x, y]) => new THREE.Vector2(x, y)), seg);
+const ring = (r0, r1, y0, y1) => lathe([[r0, y0], [r1, y0], [r1, y1], [r0, y1], [r0, y0]]);
+// materials
+const paint = new THREE.MeshPhysicalMaterial({ color: '#B5141C', roughness: .36, metalness: .15, clearcoat: .9, clearcoatRoughness: .18 });
+const brass = new THREE.MeshPhysicalMaterial({ color: '#C9A24A', roughness: .28, metalness: 1 });
+const black = new THREE.MeshStandardMaterial({ color: '#222428', roughness: .6 });
+function canvasTex(w, h, draw) { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 4; return t; }
+const weave = canvasTex(512, 512, (x, w, h) => { x.fillStyle = '#000'; x.fillRect(0, 0, w, h); x.lineWidth = 7; for (let i = -w; i < 2 * w; i += 22) { x.strokeStyle = '#fff'; x.beginPath(); x.moveTo(i, 0); x.lineTo(i + w * .6, h); x.stroke(); x.strokeStyle = '#bbb'; x.beginPath(); x.moveTo(i, h); x.lineTo(i + w * .6, 0); x.stroke(); } }); weave.repeat.set(4, 2);
+const grain = canvasTex(256, 256, (x, w, h) => { const d = x.createImageData(w, h); for (let i = 0; i < d.data.length; i += 4) { const v = 150 + Math.random() * 60; d.data[i] = d.data[i + 1] = d.data[i + 2] = v; d.data[i + 3] = 255; } x.putImageData(d, 0, 0); }); grain.repeat.set(6, 6);
+const linerM = new THREE.MeshPhysicalMaterial({ color: '#F4E8CC', roughness: .3, metalness: 0, transparent: true, opacity: .2, side: THREE.FrontSide, depthWrite: false, clearcoat: .6 });
+const wrapM = new THREE.MeshPhysicalMaterial({ color: '#E7D29A', roughness: .45, transparent: true, opacity: .32, alphaMap: weave, side: THREE.FrontSide, depthWrite: false });
+const jacketM = new THREE.MeshPhysicalMaterial({ color: '#1F4E9A', roughness: .55, metalness: 0, roughnessMap: grain, clearcoat: .25 });
+const liquidM = new THREE.MeshPhysicalMaterial({ color: '#FFA51F', roughness: .15, transparent: true, opacity: .88, emissive: '#FF7A00', emissiveIntensity: .45, depthWrite: false });
+
+// ---- steel 14.2 kg (red, foot ring, guard collar, brass valve) ~ 31 cm wide, 67 cm tall (1 unit = 1 cm)
+const steel = new THREE.Group(); S.add(steel);
+const sBody = new THREE.Mesh(lathe([[0, 4.5], [11, 4.5], [14.6, 6], [15.6, 10], [15.6, 47], [14.8, 51.5], [12, 55], [6, 56.8], [3.2, 57.2], [0, 57.2]]), paint);
+const sFoot = new THREE.Mesh(ring(14.2, 15.1, 0, 5.5), paint), sCollar = new THREE.Mesh(ring(9.6, 10.4, 55, 66.5), paint);
+const sLip = new THREE.Mesh(new THREE.TorusGeometry(10, .9, 12, 64), paint); sLip.rotation.x = Math.PI / 2; sLip.position.y = 66.5;
+const sValve = new THREE.Group(); [[2.4, 57, 61], [1.6, 61, 63.5]].forEach(([r, a, b]) => { const m = new THREE.Mesh(new THREE.CylinderGeometry(r, r, b - a, 32), brass); m.position.y = (a + b) / 2; sValve.add(m); });
+const sCap = new THREE.Mesh(new THREE.CylinderGeometry(1.9, 1.9, 1.4, 32), black); sCap.position.y = 64.2; sValve.add(sCap);
+[sBody, sFoot, sCollar, sLip].forEach(m => { m.castShadow = m.receiveShadow = true; steel.add(m); }); steel.add(sValve);
+// handle cut-outs in the collar (dark slots)
+[0, Math.PI].forEach(a => { const slot = new THREE.Mesh(new THREE.BoxGeometry(7, 2.6, 1.2), black); slot.position.set(Math.sin(a) * 10.1, 63.5, Math.cos(a) * 10.1); slot.rotation.y = a; steel.add(slot); });
+
+// ---- composite 10 kg: translucent liner + gas, fibreglass wrap, blue HDPE jacket (top shroud + base), valve ~ 30 cm wide, 62 cm tall
+const comp = new THREE.Group(); S.add(comp);
+const LINER = [[0, 3], [10, 3], [13.6, 5], [14.5, 10], [14.5, 44], [13.4, 50], [9, 53.4], [3, 54.4], [0, 54.4]];
+const liner = new THREE.Mesh(lathe(LINER), linerM); liner.renderOrder = 2;
+const liquid = new THREE.Mesh(new THREE.CylinderGeometry(13.4, 13.4, 1, 64), liquidM); liquid.renderOrder = 1;
+const linerG = new THREE.Group(); linerG.add(liquid, liner); comp.add(linerG);
+const wrap = new THREE.Mesh(lathe(LINER.map(([x, y]) => [x ? x + .6 : 0, y])), wrapM); wrap.renderOrder = 3; const wrapG = new THREE.Group(); wrapG.add(wrap); comp.add(wrapG);
+const jTop = new THREE.Mesh(lathe([[15, 39], [16, 39], [16, 49.5], [13.8, 55.5], [10.8, 58.2], [10.8, 62], [9.9, 62], [9.9, 57.6], [13, 54.8], [15, 49.3], [15, 39]]), jacketM);
+const jBase = new THREE.Mesh(lathe([[15, 0], [16, 0], [16, 12.5], [15, 12.5], [15, 0]]), jacketM);
+const jacketG = new THREE.Group(); [jTop, jBase].forEach(m => { m.castShadow = m.receiveShadow = true; jacketG.add(m); }); comp.add(jacketG);
+// handle windows in the shroud (dark) + grip ribs on the base
+[0, Math.PI].forEach(a => { const w = new THREE.Mesh(new THREE.BoxGeometry(9, 3.2, 1.4), black); w.position.set(Math.sin(a) * 12.4, 56.6, Math.cos(a) * 12.4); w.rotation.set(-.55 * Math.cos(a) * 0, a, 0); jacketG.add(w); });
+for (let k = 0; k < 24; k++) { const a = k / 24 * Math.PI * 2, rib = new THREE.Mesh(new THREE.BoxGeometry(1, 9, .6), jacketM); rib.position.set(Math.sin(a) * 16.1, 6, Math.cos(a) * 16.1); rib.rotation.y = a; jacketG.add(rib); }
+const cValve = new THREE.Group(); [[2.4, 54, 58], [1.6, 58, 60.5]].forEach(([r, a, b]) => { const m = new THREE.Mesh(new THREE.CylinderGeometry(r, r, b - a, 32), brass); m.position.y = (a + b) / 2; cValve.add(m); }); comp.add(cValve);
+const ex = new Exploded();
+ex.add(jacketG, { off: [-44, 8, -14], at: 0, len: .55, label: 'jacket', anchor: [-16, 52, 0] });
+ex.add(wrapG, { off: [42, 6, 12], at: .2, len: .55, label: 'wrap', anchor: [15, 30, 0] });
+ex.add(cValve, { off: [0, 18, 0], at: .4, len: .5, label: 'valve', anchor: [0, 60.5, 0] });
+ex.add(linerG, { off: [0, 2, 0], at: .3, len: .5, label: 'liner', anchor: [0, 22, 0] });
+const LEVEL = t => { // gas level as a share of the liner's straight part
+  let f = .78; if (t >= T.days) f = lerp(.78, .18, eio((t - T.days - .3) / 2.2)); if (t >= T.cb) f = lerp(.18, .7, eio((t - T.cb) / 1.2)); return f; };
+
+// ---- camera keys [t, cx, cy, cz, tx, ty, tz]
+const CAM = [[0, -80, 80, 300, 0, 42, 0], [T.why - .3, -40, 68, 270, 0, 42, 0], [T.why + .5, -52, 56, 185, -24, 40, 0], [T.inst - .2, -40, 54, 175, -24, 40, 0],
+  [T.inst + .7, 40, 56, 185, 24, 40, 0], [T.mat - .1, 46, 58, 178, 24, 40, 0], [T.mat + 1.2, 40, 112, 335, 14, 42, 0], [T.rust - .3, 26, 116, 320, 14, 42, 0],
+  [T.see + .3, 50, 50, 175, 24, 36, 0], [T.fire + .2, 34, 54, 185, 24, 38, 0], [T.price - .05, 20, 56, 200, 24, 40, 0], [T.price + .8, 0, 72, 312, 0, 42, 0],
+  [T.qty - .1, -14, 68, 296, 0, 42, 0], [T.qty + .8, 20, 62, 262, 6, 40, 0], [T.cb - .2, 12, 60, 270, 6, 40, 0], [T.cb + .9, -60, 76, 300, 0, 42, 0], [DUR, -20, 70, 278, 0, 42, 0]];
+function camAt(t) { let i = 0; while (i + 1 < CAM.length && t >= CAM[i + 1][0]) i++; const a = CAM[i], b = CAM[Math.min(i + 1, CAM.length - 1)], u = b[0] > a[0] ? eio((t - a[0]) / (b[0] - a[0])) : 0; return a.map((v, k) => lerp(v, b[k], u)).slice(1); }
+const V3 = (x, y, z) => new THREE.Vector3(x, y, z);
+const proj = v => st.project(v);
+
+// ================================================================= UI
+const L = $('L');
+const grp = () => { const g = el('g', { opacity: 0 }, L); return g; };
+const op = (g, v) => g.setAttribute('opacity', clamp(v).toFixed(3)), place = (g, x, y, k = 1) => g.setAttribute('transform', `translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${k.toFixed(3)})`);
+function pillAt(g, x, y, str, size, bg, fg, extra = {}) { const t = text(g, x, y + 2, str, size, fg, extra); const w = t.getBBox().width + size * 1.3, h = size * 1.75; const r = el('rect', { x: x - w / 2, y: y - h / 2, width: w, height: h, rx: h / 2, fill: bg, filter: 'url(#sh)' }, g); g.insertBefore(r, t); return { w, h }; }
+function titleBar(g, x, y, small, big, o = {}) { text(g, x, y, small, o.smallSize || 50, C.ink); const t = text(g, x, y + (o.gap || 105), big, o.bigSize || 96, C.ink); const bb = t.getBBox(); const r = el('rect', { x: bb.x - 26, y: bb.y + 6, width: bb.width + 52, height: bb.height - 6, rx: 14, fill: C.lime }, g); g.insertBefore(r, t); }
+const series = grp(); pillAt(series, 240, 262, 'വാർത്ത · NEWS EXPLAINER', 26, C.navy, '#FFFFFF', { 'letter-spacing': 1 });
+const approx = grp(); pillAt(approx, 820, 262, 'KERALA · APPROX.', 24, '#FFFFFF', '#5A6070', { 'letter-spacing': 1.5 });
+// hook
+const hook = grp(); titleBar(hook, 520, 330, 'പുതിയ ഗ്യാസ് കണക്ഷൻ', 'കിലോയ്ക്ക് ₹150+', { bigSize: 104, gap: 112 });
+const tagS = grp(); pillAt(tagS, 0, 0, '14.2 kg · ₹67 / kg', 38, '#FFFFFF', C.ink);
+const tagC = grp(); pillAt(tagC, 0, 0, '10 kg', 38, '#FFFFFF', C.ink);
+const tagC2 = grp(); pillAt(tagC2, 0, 0, '₹150+ / kg', 54, C.red, '#FFFFFF');
+// why
+const why = grp(); el('rect', { x: 90, y: 300, width: 820, height: 200, rx: 32, fill: C.navy, filter: 'url(#sh)' }, why);
+text(why, 500, 360, '14.2 kg: പുതിയ കണക്ഷൻ ഇല്ല', 56, '#FFFFFF'); text(why, 500, 440, 'NO NEW CONNECTIONS SINCE MARCH 2026', 32, C.lime, { 'letter-spacing': 1.5 });
+const crisis = grp(); pillAt(crisis, 500, 560, 'പശ്ചിമേഷ്യ പ്രതിസന്ധി · WEST ASIA CRISIS', 34, '#FFFFFF', C.ink);
+const inst = grp(); titleBar(inst, 500, 330, 'പകരം', '10 kg ഫൈബർ', { bigSize: 108, gap: 112 });
+const instSub = grp(); pillAt(instSub, 500, 560, 'COMPOSITE CYLINDER', 32, C.fibre, '#FFFFFF', { 'letter-spacing': 2 });
+// anatomy labels (follow the 3D)
+const PARTS = { jacket: ['പുറംകവചം', 'HDPE JACKET'], wrap: ['ഫൈബർഗ്ലാസ്', 'FIBREGLASS WRAP'], liner: ['പ്ലാസ്റ്റിക് ഉൾപ്പാളി', 'HDPE LINER'], valve: ['വാൽവ്', 'VALVE'] };
+const LB = {}; for (const k in PARTS) { const g = grp(); const line = el('polyline', { fill: 'none', stroke: C.navy, 'stroke-width': 4 }, g); const dot = el('circle', { r: 8, fill: C.lime, stroke: C.navy, 'stroke-width': 3 }, g); const p = el('g', {}, g);
+  el('rect', { x: -150, y: -46, width: 300, height: 92, rx: 22, fill: C.navy, filter: 'url(#sh)' }, p); text(p, 0, -14, PARTS[k][0], 34, '#FFFFFF'); text(p, 0, 24, PARTS[k][1], 24, C.lime, { 'letter-spacing': 1.2 }); LB[k] = { g, line, dot, p }; }
+// weight card
+const wt = grp(); el('rect', { x: 110, y: 300, width: 780, height: 250, rx: 32, fill: '#FFFFFF', filter: 'url(#sh)' }, wt);
+text(wt, 500, 345, 'ഒഴിഞ്ഞ സിലിണ്ടറിന്റെ ഭാരം · EMPTY WEIGHT', 30, '#5A6070', { 'letter-spacing': 1 });
+text(wt, 205, 410, 'STEEL', 30, C.steel); const barS = el('rect', { x: 280, y: 390, width: 0, height: 40, rx: 20, fill: C.steel }, wt);
+text(wt, 205, 485, 'FIBRE', 30, C.fibre); const barC = el('rect', { x: 280, y: 465, width: 0, height: 40, rx: 20, fill: C.fibre }, wt); const halfT = text(wt, 0, 485, '≈ ½', 40, C.fibre, { 'text-anchor': 'start' });
+const rust = grp(); pillAt(rust, 500, 600, 'തുരുമ്പ് പിടിക്കില്ല · NO RUST', 38, C.lime, C.ink);
+const see = grp(); pillAt(see, 500, 330, 'ഗ്യാസ് ലെവൽ പുറത്തുനിന്ന് കാണാം', 42, C.navy, '#FFFFFF'); pillAt(see, 500, 420, 'SEE HOW MUCH GAS IS LEFT', 30, '#FFFFFF', C.ink, { 'letter-spacing': 1.5 });
+const fire = grp(); el('rect', { x: 110, y: 470, width: 780, height: 150, rx: 30, fill: '#FFFFFF', filter: 'url(#sh)' }, fire);
+el('path', { d: 'M180 585 C 150 560 160 525 185 505 C 185 525 200 530 205 520 C 215 540 225 565 200 585 Z', fill: '#FF7A1A' }, fire);
+text(fire, 535, 520, 'തീയിൽ പൊട്ടിത്തെറിക്കില്ല', 44, C.ink); text(fire, 535, 578, 'NO EXPLOSION IN FIRE · MAKERS’ CLAIM', 26, '#5A6070', { 'letter-spacing': 1 });
+// price cards
+const mkPrice = (kg, price, per, col) => { const g = grp(); el('rect', { x: -190, y: -120, width: 380, height: 240, rx: 30, fill: '#FFFFFF', filter: 'url(#sh)', stroke: col, 'stroke-width': 6 }, g);
+  text(g, 0, -70, kg, 40, '#5A6070'); text(g, 0, -4, price, 76, C.ink); const pp = el('g', {}, g); pillAt(pp, 0, 72, per, 36, col, '#FFFFFF'); return g; };
+const priceS = mkPrice('14.2 kg', '≈ ₹951', '₹67 / kg', C.steel), priceC = mkPrice('10 kg', '₹1,500+', '₹150+ / kg', C.red);
+const priceT = grp(); pillAt(priceT, 500, 300, 'പക്ഷേ... വില', 60, C.navy, '#FFFFFF');
+// quantity
+const qty = grp(); el('rect', { x: 110, y: 290, width: 780, height: 280, rx: 32, fill: '#FFFFFF', filter: 'url(#sh)' }, qty);
+text(qty, 500, 335, 'IF THE OLD ONE LASTS A MONTH', 28, '#5A6070', { 'letter-spacing': 1.5 });
+text(qty, 210, 405, '14.2 kg', 32, C.steel); const dS = el('rect', { x: 300, y: 385, width: 0, height: 40, rx: 20, fill: C.steel }, qty); const dST = text(qty, 0, 405, '', 34, C.ink, { 'text-anchor': 'start' });
+text(qty, 210, 490, '10 kg', 32, C.fibre); const dC = el('rect', { x: 300, y: 470, width: 0, height: 40, rx: 20, fill: C.fibre }, qty); const dCT = text(qty, 0, 490, '', 34, C.ink, { 'text-anchor': 'start' });
+text(qty, 500, 545, '≈ 10 / 14.2 · OUR CALCULATION', 22, '#8A90A0', { 'letter-spacing': 1.5 });
+// callback
+const cb1 = grp(); pillAt(cb1, 500, 300, 'പഴയ കണക്ഷൻ: 14.2 kg തുടരും', 42, '#FFFFFF', C.ink);
+const cbT = grp(); titleBar(cbT, 500, 400, 'പുതിയവർക്ക്', '½ ഭാരം · 2× വില', { bigSize: 100, gap: 110 });
+const stamp = grp(); el('rect', { x: -230, y: -56, width: 460, height: 112, rx: 14, fill: 'rgba(255,255,255,.9)', stroke: C.red, 'stroke-width': 9 }, stamp); text(stamp, 0, 4, '₹/kg × 2+', 66, C.red, { 'letter-spacing': 2 });
+const src = grp(); el('rect', { x: 150, y: 1270, width: 700, height: 40, rx: 20, fill: 'rgba(255,255,255,.85)' }, src); text(src, 500, 1291, 'SOURCES: ONMANORAMA · IOCL · LOK SABHA · KERALA PRICE', 20, '#5A6070', { 'letter-spacing': 1.5 });
+
+// ================================================================= sound
+sfx('shimmer', .2, .5); sfx('pop', T.p2 + .3, .6); sfx('whoosh', T.slam - .25, .8); sfx('hit', T.slam, 1);
+sfx('whoosh', T.why - .2, .8); sfx('thud', T.why + .6, .7); sfx('pop', T.crisis + .1, .6); sfx('whoosh', T.inst - .15, .8); sfx('shimmer', T.inst + .4, .6);
+sfx('riser', T.mat - .2, .5); sfx('whoosh', T.mat + .1, .7); ['jacket', 'wrap', 'valve', 'liner'].forEach((k, i) => sfx('pop', T.mat + .9 + i * .35, .5));
+sfx('tick', T.wt + .3, .5); sfx('tick', T.wt + .7, .5); sfx('whoosh', T.rust - .1, .6); sfx('pop', T.rust + .1, .55); sfx('shimmer', T.see + .3, .7); sfx('pop', T.fire + .1, .55);
+sfx('dip', T.price - .1, .8); sfx('heartbeat', T.price + .1, .5); sfx('pop', T.old + .2, .6); sfx('hit', T.nw + .1, .9);
+sfx('whoosh', T.qty - .1, .6); for (let k = 0; k < 8; k++) sfx('tick', T.days + .3 + k * .25, .35);
+sfx('whoosh', T.cb - .15, .7); sfx('pop', T.cb + .2, .5); sfx('thud', T.dbl + .1, .9); sfx('chime', DUR - 1.6, .5);
+
+// ================================================================= captions (navy box, lime karaoke)
+const tl = gsap.timeline({ paused: true }); tl.to({}, { duration: DUR }, 0);
+const capBox = $('captions'), MAXCH = 22, isNum = w => /[0-9₹]|രൂപ|കിലോ|അറുപത്തിയേഴ്|അമ്പത്|പതിനാല്|പത്ത്|തൊള്ളായിരത്തി|ആയിരത്തി|അഞ്ഞൂറ്|പകുതി|ഇരട്ടി|മൂന്നാഴ്ച|മാസം/.test(w);
+TIM.phrases.forEach((ph, pi) => {
+  const pages = []; let cur = []; ph.words.forEach(w => { const len = cur.reduce((a, b) => a + b.w.length + 1, 0); if (cur.length && len + w.w.length > MAXCH) { pages.push(cur); cur = []; } cur.push(w); }); if (cur.length) pages.push(cur);
+  const next = pi + 1 < TIM.phrases.length ? TIM.phrases[pi + 1].start : DUR;
+  pages.forEach((words, k) => { const page = document.createElement('div'); page.className = 'page'; capBox.appendChild(page); const box = document.createElement('div'); box.className = 'box'; page.appendChild(box);
+    const tOut = k + 1 < pages.length ? pages[k + 1][0].t - .12 : (pi + 1 < TIM.phrases.length ? Math.min(next - .1, ph.end + .9) : DUR + 1);
+    tl.set(page, { opacity: 0, scale: .92 }, 0); tl.to(page, { opacity: 1, scale: 1, duration: .18, ease: 'back.out(2)' }, Math.max(0, words[0].t - .1));
+    words.forEach((w, j) => { const s = document.createElement('span'); s.className = 'w' + (isNum(w.w) ? ' num' : ''); s.textContent = w.w; box.appendChild(s);
+      tl.set(s, { opacity: .35 }, 0); tl.set(s, { opacity: 1, color: C.lime }, Math.max(0, w.t - .05)); tl.set(s, { color: '#FFFFFF' }, j + 1 < words.length ? words[j + 1].t - .05 : tOut); });
+    tl.set(page, { opacity: 0 }, tOut); }); });
+
+// ================================================================= render
+function render(t) {
+  // positions: steel slides out while the composite is taken apart, then comes back
+  const away = eio((t - T.mat) / .9) * (1 - eio((t - T.price + .2) / 1.0));
+  steel.position.set(lerp(-24, -150, away), 0, 0); comp.position.set(lerp(24, 18, away), 0, 0);
+  steel.rotation.y = -.35 + .08 * Math.sin(t * .4); comp.rotation.y = .5 + t * .05;
+  // explode the composite during "what" (snap back at "no rust")
+  const exK = clamp((t - T.mat - .5) / 1.6) * (1 - eio((t - T.rust + .1) / .8)); ex.set(exK); wrapM.opacity = .32 + .33 * exK;
+  const lv = LEVEL(t), h = Math.max(.5, 34 * lv); liquid.scale.y = h; liquid.position.y = 4.4 + h / 2;
+  const seeK = fade(t, T.see, T.fire + .4, .4); liquidM.emissiveIntensity = .45 + .8 * seeK;
+  // light sweep across the cylinders
+  st.glint.intensity = 2600 * (fade(t, .3, 2.4, .6) + seeK); const gu = (t * .6) % 1; st.glint.position.set(lerp(-80, 90, gu), 60, 60);
+  st.scene.environmentIntensity = .9 - .35 * fade(t, T.price, T.nw + 1.2, .3);
+  const c = camAt(t); st.look(c[0], c[1], c[2], c[3], c[4], c[5]); st.render();
+  // ---- UI
+  op(series, 1 - sm((t - T.why + .2) / .3)); op(approx, 1);
+  op(hook, fade(t, -1, T.why - .1, .3));
+  const sTop = proj(V3(steel.position.x, 40, 0)), cTop = proj(V3(comp.position.x, 46, 0));
+  op(tagS, fade(t, T.p2, T.why - .1, .25)); place(tagS, sTop[0], sTop[1] - 20, .9 + .1 * pop(t, T.p2));
+  op(tagC, fade(t, .4, T.slam + .05, .25)); place(tagC, cTop[0], cTop[1] - 20);
+  op(tagC2, fade(t, T.slam, T.why - .1, .12)); place(tagC2, cTop[0], cTop[1] - 24, 1 + 1.2 * (1 - sm((t - T.slam) / .2)));
+  op(why, fade(t, T.why + .2, T.inst - .1, .3)); op(crisis, fade(t, T.crisis, T.inst - .1, .3));
+  op(inst, fade(t, T.inst + .2, T.mat + .1, .3)); op(instSub, fade(t, T.inst + .5, T.mat + .1, .3));
+  ex.anchors().forEach(({ p, world }) => { const k = p.label, lb = LB[k]; const on = fade(t, T.mat + .9 + ['jacket', 'wrap', 'valve', 'liner'].indexOf(k) * .35, T.rust, .25);
+    op(lb.g, on); if (on < .001) return; const a = proj(world); const LP = { jacket: [230, 760], wrap: [800, 820], valve: [560, 600], liner: [560, 1240] }[k];
+    lb.dot.setAttribute('cx', a[0]); lb.dot.setAttribute('cy', a[1]); lb.line.setAttribute('points', `${a[0].toFixed(1)},${a[1].toFixed(1)} ${LP[0]},${LP[1]}`); place(lb.p, LP[0], LP[1], .7 + .3 * on); });
+  op(wt, fade(t, T.wt, T.rust + .05, .3)); barS.setAttribute('width', (500 * sm((t - T.wt - .2) / .5)).toFixed(1)); const cw = 250 * sm((t - T.wt - .6) / .5); barC.setAttribute('width', cw.toFixed(1)); halfT.setAttribute('x', 300 + cw); op(halfT, sm((t - T.wt - 1) / .3));
+  op(rust, fade(t, T.rust + .1, T.see, .25)); place(rust, 0, 0); op(see, fade(t, T.see + .1, T.fire, .3)); op(fire, fade(t, T.fire + .1, T.price - .05, .3));
+  op(priceT, fade(t, T.price, T.old + .3, .25));
+  const sMid = proj(V3(steel.position.x, 74, 0)), cMid = proj(V3(comp.position.x, 70, 0));
+  op(priceS, fade(t, T.old + .1, T.qty - .05, .25)); place(priceS, sMid[0], Math.min(sMid[1] - 150, 520), .85 + .15 * pop(t, T.old + .1));
+  op(priceC, fade(t, T.nw + .1, T.qty - .05, .2)); place(priceC, cMid[0], Math.min(cMid[1] - 150, 520), .85 + .15 * pop(t, T.nw + .1));
+  op(qty, fade(t, T.qty + .1, T.cb - .05, .3)); const k1 = sm((t - T.days - .2) / .6), k2 = sm((t - T.days - .8) / .9);
+  dS.setAttribute('width', (440 * k1).toFixed(1)); dST.setAttribute('x', 315 + 440 * k1); dST.textContent = k1 > .05 ? '≈ 30 ദിവസം' : ''; dC.setAttribute('width', (310 * k2).toFixed(1)); dCT.setAttribute('x', 315 + 310 * k2); dCT.textContent = k2 > .05 ? '≈ 21 ദിവസം' : '';
+  op(cb1, fade(t, T.cb + .1, T.half, .3)); op(cbT, fade(t, T.half, DUR + 5, .3)); op(stamp, sm((t - T.dbl - .1) / .12)); place(stamp, 560, 680, 1 + 1.3 * (1 - sm((t - T.dbl - .1) / .2))); stamp.setAttribute('transform', stamp.getAttribute('transform') + ' rotate(-8)');
+  op(src, fade(t, T.cb, DUR + 5));
+  op($('dim'), .18 * fade(t, T.price, T.old + .4, .3));
+  op($('flash'), [T.slam, T.nw + .1].reduce((a, x) => Math.max(a, t >= x && t < x + .22 ? .45 * (1 - (t - x) / .22) : 0), 0));
+}
+tl.seek(DUR, false); tl.seek(0, false); render(0);
+window.seek = t => { tl.seek(Math.max(0, Math.min(DUR, t)), false); render(t); };
+window.DURATION = DUR; window.SFX = SFX.sort((a, b) => a.t - b.t); window.CONFIG = CFG; window.READY = true;
+const q = new URLSearchParams(location.search);
+if (q.has('guides')) { const s = $('stage'); [['0', '0', '1080px', '230px'], ['0', '1520px', '1080px', '400px'], ['940px', '0', '140px', '1920px']].forEach(([l, tp, w, h]) => { const d = document.createElement('div'); d.className = 'guide'; Object.assign(d.style, { left: l, top: tp, width: w, height: h }); s.appendChild(d); }); }
+if (q.has('t')) window.seek(parseFloat(q.get('t')));
+})();
+</script>
+</body>
+</html>
