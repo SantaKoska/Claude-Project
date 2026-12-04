@@ -456,5 +456,16 @@ Knockout tournament. First ball out of the spinning ring goes through. Every bou
 first ball through the gap wins · every bounce makes it bigger · no skill, just bounces
 #satisfying #oddlysatisfying #simulation #satisfyingvideos #physics
 
+## SATISFYING #10: Ball Duel (red vs blue, hearts + items; owner's reference 55K likes; skill score 22/24) · 4 Dec 2026
+File: `out/satisfying_10_ball_duel.mp4` (29.7 s). Deterministic (lib/duelsim.js, seed 114547084): 7 lead changes; red falls to 1 heart, grabs spikes and wins in slow motion.
+**YouTube title:** Red vs Blue: 10 hearts each 🔴🔵 Pick a side
+**Description:**
+Spikes, shields, darts, lightning. The lead changes 7 times.
+#shorts #satisfying #oddlysatisfying #redvsblue #simulation
+**Instagram caption:**
+Red or blue? Pick before it starts. 🔴🔵
+10 hearts each · spikes, shields, darts · the lead changes 7 times
+#satisfying #oddlysatisfying #redvsblue #simulation #satisfyingvideos
+
 ### Daily plan for the silent channel (owner, 2 Dec 2026)
 Two a day: one relationship contrast (Stick Man series, growth/stickman_contrast_research.md) + one satisfying video (satisfying skill). Idea bank with scores: layer race (22, done #08), ball tournament (21, done #09), shrinking gap (20), escape-spawns-two (19), rotating maze (19), gravity flip (18), magnet (18), colour sort (17).
