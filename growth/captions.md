@@ -919,3 +919,42 @@ Our calculation from IOCL & published figures. Example, approx. Voice: AI.
 
 #lpg #gascylinder #keralanews #malayalam #onerupeesplit
 ```
+
+## 49. Split EP 8 "ഒരു രൂപയുടെ കണക്ക്": one Milma milk packet, ₹28 for 450 ml from 7 Dec (post 7:30 PM, 7 Dec)
+
+Growth checklist: hook "Your Milma milk packet costs 28 rupees. From 7 December it has 50 ml less." (hookscore 59.8, best of 4; trending news hook); title `yt-package` 94/100. Voice: Google Gemini TTS (AI Studio), so tick YouTube's "altered or synthetic content" box.
+
+**YouTube title**
+```
+Milma milk ₹28 packet now 450 ml: 11% costlier
+```
+
+**YouTube description**
+```
+Milma's ₹28 half-litre packet becomes 450 ml from 7 December 2026, at the same price. Here is where the money in a litre of milk goes.
+
+ഒരു ലിറ്റർ പാലിന് ₹56. ക്ഷീരകർഷകന് ശരാശരി ₹43.39. പുതിയ പാക്കറ്റിൽ, ഒരു ലിറ്ററിന് ഏകദേശം ₹62.
+
+Farmer (average procurement price) ₹43.39 · Society, Milma processing, packing, transport and shop ≈ ₹12.61 (no official breakdown)
+New packet: 450 ml for ₹28 = ≈ ₹62.22 a litre (+11%). Milma says the extra funds a ₹4/litre interim incentive for farmers, until a price hike is allowed.
+Farmer now ≈ ₹47.39 a litre; ₹1 lakh ≈ 2,110 litres, before feed and other costs.
+
+Our own calculation from Milma's June 2026 rates and procurement price and the December 2026 reports. Example, approximate.
+Narration: AI voice (Google Gemini TTS).
+
+Milma milk price, Milma 450 ml, milk price Kerala, dairy farmer Kerala, shrinkflation
+
+#shorts #milma #milkprice #kerala #malayalam
+```
+
+**Instagram caption**
+```
+Same ₹28. 50 ml less. Your Milma packet shrinks from 7 December. 🥛
+
+ഒരു ലിറ്ററിന് ഇപ്പോൾ ഏകദേശം ₹62. കർഷകന് ലിറ്ററിന് ₹4 ഇൻസെന്റീവ്.
+
+Farmer ₹43.39 · Everything else ≈ ₹12.61 · New: ≈ ₹62.22 a litre (+11%)
+Our calculation from Milma rates & news reports. Example, approx. Voice: AI.
+
+#milma #milkprice #keralanews #malayalam #onerupeesplit
+```
