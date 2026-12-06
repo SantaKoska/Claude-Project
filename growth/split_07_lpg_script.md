@@ -7,7 +7,8 @@
 ## Hooks (hookscore, English versions)
 | score | hook |
 | --- | --- |
-| **81.6 STRONG (chosen)** | You pay 951 rupees for a gas cylinder. It actually costs about 1,260 |
+| **81.6 STRONG (chosen, Dec update)** | You pay 951 rupees for a gas cylinder. It actually costs about 1,320 |
+| 81.6 STRONG (Nov version) | You pay 951 rupees for a gas cylinder. It actually costs about 1,260 |
 | 76.4 STRONG | The delivery charge is already inside your gas bill: 34 rupees |
 | 75.0 STRONG | Your gas cylinder costs more than you pay. Someone else pays the rest |
 | 44.1 WEAK | Every gas cylinder you buy is sold at a loss of about 309 rupees |
@@ -21,14 +22,14 @@
 | of which home delivery | ≈ 33.65 | same notice |
 | of which agency keeps | ≈ 39.38 | 73.03 - 33.65, before staff, godown, rent |
 | Oil company receives | ≈ 832.68 | 951 - 45.29 - 73.03 (covers import at the Saudi price, shipping, bottling, transport) |
-| Oil company's loss (under-recovery), Nov 2026 | ≈ 309 | IOCL Director (Finance), analyst call, Nov 2026; Goodreturns reports ₹327; ≈ ₹370 expected in Dec |
-| **Real cost of the cylinder** | **≈ 1,260** | 951 + 309 (our estimate) |
+| Oil company's loss (under-recovery), Dec 2026 | ≈ 370 | IOCL Director (Finance) estimate for December (Saudi CP $756/t); Sept 184, Oct 229, Nov ≈ 309 |
+| **Real cost of the cylinder** | **≈ 1,321** | 951 + 370 (our estimate; said "about 1,320") |
 | Payoff | ₹1,00,000 for the agency = ≈ 2,539 cylinders | 100,000 / 39.38 |
 
-## ElevenLabs paste block
+## Voice paste block (Gemini TTS in Google AI Studio, or ElevenLabs)
 
 ```
-ഒരു ഗ്യാസ് സിലിണ്ടർ. നമ്മൾ കൊടുക്കുന്നത്, തൊള്ളായിരത്തി അമ്പത്തിയൊന്ന് രൂപ. പക്ഷേ, അതിന്റെ യഥാർത്ഥ ചെലവ്, ഏകദേശം ആയിരത്തി ഇരുന്നൂറ്റി അറുപത്. ബാക്കി ആര് കൊടുക്കുന്നു? നമുക്കൊന്ന് പിളർന്ന് നോക്കാം.
+ഒരു ഗ്യാസ് സിലിണ്ടർ. നമ്മൾ കൊടുക്കുന്നത്, തൊള്ളായിരത്തി അമ്പത്തിയൊന്ന് രൂപ. പക്ഷേ, അതിന്റെ യഥാർത്ഥ ചെലവ്, ഏകദേശം ആയിരത്തി മുന്നൂറ്റി ഇരുപത്. ബാക്കി ആര് കൊടുക്കുന്നു? നമുക്കൊന്ന് പിളർന്ന് നോക്കാം.
 
 ആദ്യം, ജി.എസ്.ടി. അഞ്ച് ശതമാനം, ഏകദേശം നാൽപ്പത്തിയഞ്ച് രൂപ.
 
@@ -36,22 +37,28 @@
 
 ബാക്കി, ഏകദേശം എണ്ണൂറ്റി മുപ്പത്തിമൂന്ന് രൂപ, എണ്ണക്കമ്പനിക്ക്. സൗദി വിലയിലുള്ള ഇറക്കുമതി, കപ്പൽ, സിലിണ്ടറിൽ നിറയ്ക്കൽ, എല്ലാം ഇതിൽ നിന്ന്.
 
-പക്ഷേ, ഇത് മതിയാവില്ല. നവംബറിൽ, ഓരോ സിലിണ്ടറിനും, എണ്ണക്കമ്പനികൾക്ക് ഏകദേശം മുന്നൂറ്റി ഒൻപത് രൂപ നഷ്ടം.
+പക്ഷേ, ഇത് മതിയാവില്ല... ഈ ഡിസംബറിൽ, ഓരോ സിലിണ്ടറിനും, എണ്ണക്കമ്പനികൾ കണക്കാക്കുന്ന നഷ്ടം, ഏകദേശം മുന്നൂറ്റി എഴുപത് രൂപ.
 
-ഇനി ഒന്ന് കൂടി. ആ എഴുപത്തിമൂന്ന് രൂപയിൽ, ഏകദേശം മുപ്പത്തിനാല് രൂപ, വീട്ടിലെത്തിക്കാനുള്ള ഡെലിവറി ചാർജാണ്. ഏജൻസിക്ക് ബാക്കി, ഏകദേശം മുപ്പത്തിയൊൻപത് രൂപ. ഒരു ലക്ഷം രൂപയ്ക്ക്, ഏകദേശം രണ്ടായിരത്തി അഞ്ഞൂറ് സിലിണ്ടർ.
+ഇനി ഒന്ന് കൂടി. ആ എഴുപത്തിമൂന്ന് രൂപയിൽ, ഏകദേശം മുപ്പത്തിനാല് രൂപ, വീട്ടിലെത്തിക്കാനുള്ള ഡെലിവറി ചാർജാണ്. ഏജൻസിക്ക് ബാക്കി, ഏകദേശം മുപ്പത്തിയൊൻപത് രൂപ. ഏജൻസിക്ക് ഒരു ലക്ഷം രൂപ കിട്ടാൻ, ഏകദേശം രണ്ടായിരത്തി അഞ്ഞൂറ് സിലിണ്ടർ വിൽക്കണം.
 
 ഒരു ഗ്യാസ് സിലിണ്ടർ... നമ്മൾ കൊടുക്കുന്നതിലും കൂടുതലാണ്, അതിന്റെ വില.
 ```
 
+## Gemini TTS settings (Google AI Studio, Generate speech, single speaker)
+- Voice: the same male voice you used for Kerala Yatra EP10, so the channel sounds the same.
+- Style instructions box (English, it is not read aloud):
+  `Read this Malayalam text as a calm, clear male explainer, warm and confident, at a natural pace. Pause briefly at commas, a full beat at every full stop, and longer at "...". Say every number exactly as written. Do not add or skip any words.`
+- Paste the block above as the text. Download the WAV and send it here.
+
 ## Line by line
 | # | beat | English | on screen |
 | --- | --- | --- | --- |
-| 1 | hook | One gas cylinder. We pay ₹951. But its real cost is about ₹1,260. Who pays the rest? Let's split it open. | a real 3D red LPG cylinder; title "ഒരു ഗ്യാസ് സിലിണ്ടർ · ₹951"; a second tag "REAL COST ≈ ₹1,260" pops above it |
+| 1 | hook | One gas cylinder. We pay ₹951. But its real cost is about ₹1,320. Who pays the rest? Let's split it open. | a real 3D red LPG cylinder; title "ഒരു ഗ്യാസ് സിലിണ്ടർ · ₹951"; a second tag "REAL COST ≈ ₹1,320" pops above it |
 | 2 | GST | First, GST: 5%, about ₹45. | top band + pill "+ GST 5% ≈ ₹45" |
 | 3 | agency | The gas agency's commission: about ₹73. | band + pill "+ GAS AGENCY ≈ ₹73" |
 | 4 | oil company | The rest, about ₹833, to the oil company: import at the Saudi price, shipping, filling: all of it from this. | big band + pill "+ OIL COMPANY ≈ ₹833"; small icons ship -> plant -> cylinder |
-| 5 | twist | But that isn't enough. In November, the oil companies lost about ₹309 on every cylinder. | silence beat; a red ghost band grows ABOVE the cylinder: "LOSS ≈ ₹309 / CYLINDER"; total jumps 951 -> 1,260 |
-| 6 | payoff | One more thing: of that ₹73, about ₹34 is the home-delivery charge. The agency keeps about ₹39. For ₹1 lakh, about 2,500 cylinders. | agency band splits: "DELIVERY ≈ ₹34" (delivery bike icon) + "AGENCY ≈ ₹39"; card "₹1,00,000 = ≈ 2,539 CYLINDERS" with a counter |
+| 5 | twist | But that isn't enough. This December, the oil companies estimate a loss of about ₹370 on every cylinder. | silence beat; a red ghost band grows ABOVE the cylinder: "LOSS ≈ ₹370 / CYLINDER · DEC (EST.)"; total jumps 951 -> 1,321 |
+| 6 | payoff | One more thing: of that ₹73, about ₹34 is the home-delivery charge. The agency keeps about ₹39. For the agency to earn ₹1 lakh, it must sell about 2,500 cylinders. | agency band splits: "DELIVERY ≈ ₹34" (delivery bike icon) + "AGENCY ≈ ₹39"; card "₹1,00,000 = ≈ 2,539 CYLINDERS" with a counter |
 | 7 | callback | One gas cylinder... its price is more than what we pay. | the cylinder with its red ghost band; stamp "SOLD BELOW COST"; "EXAMPLE · APPROX." |
 
 ## Sources (searched 4 Dec 2026)
@@ -62,6 +69,7 @@
 - GST 5% on domestic LPG: GST rate schedule (unchanged by the Sept 2025 GST 2.0 revision).
 
 ## Accuracy notes
+- **6 Dec update:** the domestic price was not revised on 1 Dec 2026 (BusinessToday, 1 Dec: domestic rates unchanged since 7 June; Delhi ₹942), so ₹951 still holds. The loss is now IOCL's December estimate (₹370), said as "estimate" (കണക്കാക്കുന്ന) in the voice and "EST." on screen. Sources: https://www.businesstoday.in/latest/economy/story/commercial-lpg-price-hike-december-2026-19-kg-cylinder-rates-570392-2026-12-01 ; https://www.tradingview.com/news/moodys:361dbaa6c717c:0-lpg-under-recovery-may-rise-to-370-cylinder-in-december-2026/
 - The ₹309 under-recovery is a national per-cylinder figure (Delhi-based); Kerala's price is ≈ ₹9 higher than Delhi's (₹942) for freight, so "real cost ≈ ₹1,260" is our estimate: 951 + 309, said with "about" (ഏകദേശം). Goodreturns' ₹327 would make it ≈ ₹1,278; the voice uses IOCL's own number.
 - The voice says "in November" for the loss: it changes every month with the Saudi price.
 - Commission: the Goa notice is undated; BusinessToday (Nov 2026) says about ₹75. We use ₹73.03 because it is the only source that splits out delivery; the voice says "about". If a newer official rate appears before posting, update the numbers on screen.
