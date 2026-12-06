@@ -1,7 +1,7 @@
 # Visual plan: Long video 01, Parashurama (16:9, 1920x1080)
 
 ## The look
-Real, painterly and cinematic, never cartoon: centuries-old Indian paintings and temple sculptures (public domain or CC on Wikimedia Commons) brought to life as **2.5D parallax shots**. Each painting gets a depth map, then a slow camera push-in, orbit or rise moves through it in three.js, with drifting dust, warm light sweeps, smoke or embers in the battle chapters, a film grade and grain. Chapter cards in gold. Malayalam karaoke captions at the bottom (navy box, like the series). The Kerala finale uses our own real satellite Kerala map.
+Real, painterly and cinematic, never cartoon: centuries-old Indian paintings and temple sculptures (public domain or CC on Wikimedia Commons) brought to life as **2.5D parallax shots**. Each painting gets a depth map, then a slow camera push-in, orbit or rise moves through it in three.js, with drifting dust, warm light sweeps, smoke or embers in the battle chapters, a film grade and grain. Chapter cards in gold. English karaoke captions at the bottom (navy box, like the series); English version (owner, 6 Dec 2026), Malayalam names in English spelling on the chapter cards. The Kerala finale uses our own real satellite Kerala map.
 
 ## GitHub research (searched 6 Dec 2026, sorted by stars)
 | repo | stars | licence | decision |
