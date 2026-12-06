@@ -880,3 +880,42 @@ Map: Sentinel-2 cloudless 2016 by EOX IT Services GmbH (CC BY 4.0, contains modi
 Photos (Wikimedia Commons): Vengolis (CC BY-SA 4.0), Bluemangoa2z (public domain), aryavaidyasala.com (CC BY-SA 4.0), Balasankar C (CC BY-SA 4.0), Vinayaraj (CC BY-SA 4.0). Full list: yatra/ep10_photo_credits.md.
 Narration: AI voice (Google Gemini TTS).
 #Shorts #Malappuram #KeralaYatra #KeralaTourism #Malayalam
+
+## 48. Split EP 7 "ഒരു രൂപയുടെ കണക്ക്": one 14.2 kg gas cylinder, ₹951 vs a real cost of ≈ ₹1,320 (post 7:30 PM, 6 Dec)
+
+Growth checklist: hook "You pay 951 rupees for a gas cylinder. It actually costs about 1,320" (hookscore 81.6 STRONG); title `yt-package` 98/100. Voice: Google Gemini TTS (AI Studio), so tick YouTube's "altered or synthetic content" box.
+
+**YouTube title**
+```
+Gas cylinder ₹951, real cost ₹1,320: who pays the rest?
+```
+
+**YouTube description**
+```
+One 14.2 kg gas cylinder: we pay ₹951 in Kerala. Its real cost this December is about ₹1,320. Here is where every rupee goes.
+
+ഓരോ സിലിണ്ടറിനും എണ്ണക്കമ്പനികൾക്ക് ഏകദേശം ₹370 നഷ്ടം (ഡിസംബർ, കണക്ക്). ഏജൻസിക്ക് ബാക്കി ഏകദേശം ₹39.
+
+GST 5% ≈ ₹45 · Gas agency commission ≈ ₹73 (home delivery ≈ ₹34 + agency ≈ ₹39) · Oil company ≈ ₹833
+Oil companies' loss (under-recovery), IOCL's December 2026 estimate ≈ ₹370 per cylinder → real cost ≈ ₹1,321.
+₹1 lakh for the agency ≈ 2,539 cylinders.
+
+Our own calculation from the Thiruvananthapuram price (₹951, unchanged on 1 Dec 2026), the published distributor commission and IOCL's under-recovery estimate. Example, approximate; figures change every month.
+Narration: AI voice (Google Gemini TTS).
+
+LPG cylinder price, gas cylinder price Kerala, LPG subsidy, LPG under recovery, gas agency commission
+
+#shorts #lpg #gascylinder #kerala #malayalam
+```
+
+**Instagram caption**
+```
+We pay ₹951 for a gas cylinder. It actually costs about ₹1,320. 🤔
+
+ബാക്കി ആര് കൊടുക്കുന്നു? ഓരോ സിലിണ്ടറിനും എണ്ണക്കമ്പനികൾക്ക് ഏകദേശം ₹370 നഷ്ടം.
+
+GST ≈ ₹45 · Agency ≈ ₹73 (delivery ≈ ₹34) · Oil company ≈ ₹833 · Loss ≈ ₹370 (Dec est.)
+Our calculation from IOCL & published figures. Example, approx. Voice: AI.
+
+#lpg #gascylinder #keralanews #malayalam #onerupeesplit
+```
