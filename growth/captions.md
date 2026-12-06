@@ -851,3 +851,71 @@ Lighter · no rust · see the gas level. Kerala prices, approx.
 
 #lpg #gascylinder #keralanews #malayalam #infoinmalayalam
 ```
+
+## 47. Kerala Yatra EP 10/14: Malappuram (series, Malayalam narrator, Gemini TTS voice, post 1:00 PM)
+
+Growth checklist: hooks scored "The world's first teak plantation is in Malappuram." 59.6 (picked), "5 places in Malappuram in one day. Here's the exact route." 50.6, "Malappuram in one day: teak, Ayurveda and the father of Malayalam." 40.8; title `yt-package` 98/100. Voice: Google Gemini TTS (AI Studio web UI), so tick YouTube's "altered or synthetic content" box.
+
+- YouTube Shorts title: `Malappuram in one day: 5 places | Kerala Yatra EP10 #Shorts`
+- Cover text: `TEAK · AYURVEDA`
+- Instagram caption:
+  ```
+  The world's first teak plantation is in Malappuram. 🗺️
+  നിലമ്പൂർ മുതൽ കടലുണ്ടി വരെ, ഒരു ദിവസം, അഞ്ച് സ്ഥലങ്ങൾ.
+
+  Conolly's Plot, Nilambur (teak planted in 1846; a hanging bridge over the Chaliyar) → Kottakkunnu (named after the Zamorin's fort) → Kottakkal Arya Vaidya Sala (1902, Vaidyaratnam P. S. Varier) → Thunchan Parambu, Tirur (birthplace of Thunchath Ezhuthachan) → Kadalundi Bird Sanctuary (60+ kinds of migratory birds, best Nov to Apr). About 146 km.
+
+  Kerala Yatra EP 10/14 · Next: Kozhikode
+  Malappuram tourist places, Malappuram one day trip, Nilambur teak, Kerala travel in Malayalam.
+  Map: EOX Sentinel-2, NASA, © OpenStreetMap. Photos: Wikimedia Commons (credits on YouTube). Voice: AI (Gemini TTS).
+
+  #Malappuram #Nilambur #KeralaYatra #KeralaTourism #Malayalam
+  ```
+
+### YouTube description
+5 places in Malappuram in one day. Kerala Yatra, episode 10 of 14, continuing from the Palakkad border. Conolly's Plot, Nilambur: the world's first teak plantation, planted in 1846; you cross the Chaliyar on a hanging bridge -> Kottakkunnu in the middle of Malappuram town, named after the fort the Zamorin of Kozhikode built here; today a park with a view of the whole town -> Kottakkal Arya Vaidya Sala, started in 1902 by Vaidyaratnam P. S. Varier -> Thunchan Parambu, Tirur: birthplace of Thunchath Ezhuthachan, the father of the Malayalam language; on Vijayadashami thousands of children write their first letters here -> Kadalundi Bird Sanctuary, where the river meets the sea: more than 60 kinds of migratory birds, best from November to April. About 146 km in a day. Next: Kozhikode.
+മലപ്പുറത്തെ അഞ്ച് സ്ഥലങ്ങൾ, എങ്ങനെ പോകാം, എന്ത് കാണാം.
+
+Map: Sentinel-2 cloudless 2016 by EOX IT Services GmbH (CC BY 4.0, contains modified Copernicus Sentinel data 2016); NASA Blue Marble (public domain); routes © OpenStreetMap contributors via OSRM; boundaries: datameet.
+Photos (Wikimedia Commons): Vengolis (CC BY-SA 4.0), Bluemangoa2z (public domain), aryavaidyasala.com (CC BY-SA 4.0), Balasankar C (CC BY-SA 4.0), Vinayaraj (CC BY-SA 4.0). Full list: yatra/ep10_photo_credits.md.
+Narration: AI voice (Google Gemini TTS).
+#Shorts #Malappuram #KeralaYatra #KeralaTourism #Malayalam
+
+## 48. Split EP 7 "ഒരു രൂപയുടെ കണക്ക്": one 14.2 kg gas cylinder, ₹951 vs a real cost of ≈ ₹1,320 (post 7:30 PM, 6 Dec)
+
+Growth checklist: hook "You pay 951 rupees for a gas cylinder. It actually costs about 1,320" (hookscore 81.6 STRONG); title `yt-package` 98/100. Voice: Google Gemini TTS (AI Studio), so tick YouTube's "altered or synthetic content" box.
+
+**YouTube title**
+```
+Gas cylinder ₹951, real cost ₹1,320: who pays the rest?
+```
+
+**YouTube description**
+```
+One 14.2 kg gas cylinder: we pay ₹951 in Kerala. Its real cost this December is about ₹1,320. Here is where every rupee goes.
+
+ഓരോ സിലിണ്ടറിനും എണ്ണക്കമ്പനികൾക്ക് ഏകദേശം ₹370 നഷ്ടം (ഡിസംബർ, കണക്ക്). ഏജൻസിക്ക് ബാക്കി ഏകദേശം ₹39.
+
+GST 5% ≈ ₹45 · Gas agency commission ≈ ₹73 (home delivery ≈ ₹34 + agency ≈ ₹39) · Oil company ≈ ₹833
+Oil companies' loss (under-recovery), IOCL's December 2026 estimate ≈ ₹370 per cylinder → real cost ≈ ₹1,321.
+₹1 lakh for the agency ≈ 2,539 cylinders.
+
+Our own calculation from the Thiruvananthapuram price (₹951, unchanged on 1 Dec 2026), the published distributor commission and IOCL's under-recovery estimate. Example, approximate; figures change every month.
+Narration: AI voice (Google Gemini TTS).
+
+LPG cylinder price, gas cylinder price Kerala, LPG subsidy, LPG under recovery, gas agency commission
+
+#shorts #lpg #gascylinder #kerala #malayalam
+```
+
+**Instagram caption**
+```
+We pay ₹951 for a gas cylinder. It actually costs about ₹1,320. 🤔
+
+ബാക്കി ആര് കൊടുക്കുന്നു? ഓരോ സിലിണ്ടറിനും എണ്ണക്കമ്പനികൾക്ക് ഏകദേശം ₹370 നഷ്ടം.
+
+GST ≈ ₹45 · Agency ≈ ₹73 (delivery ≈ ₹34) · Oil company ≈ ₹833 · Loss ≈ ₹370 (Dec est.)
+Our calculation from IOCL & published figures. Example, approx. Voice: AI.
+
+#lpg #gascylinder #keralanews #malayalam #onerupeesplit
+```
