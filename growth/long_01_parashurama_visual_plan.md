@@ -53,3 +53,11 @@ Low tanpura drone + soft percussion (procedural, our audio.py), building in the 
 3. One page `long01.html` with a three.js depth-parallax "painting stage", reused for every shot; chapter cards; the map finale from lib/yatra.js.
 4. Sync the three voice parts (joined with 1.2 s gaps, never re-cut inside a part), check stills per chapter, render (~4.5 min ≈ 8,000 frames, about 40 min), glitchscan, mix, verify.
 5. Thumbnail 1280x720 + title via `yt-package`.
+
+## As built (6 Dec 2026)
+- One page (`long01_src.html` → `tools/long01_build.py page` → `long01.html`): every shot is data (image, camera keyframes in image uv + visible height, rays, embers, grade, titles), rendered as a pure function of t.
+- Painting stage: depth-displaced planes (Depth Anything V2 Small), camera framing auto-clamped so no painting edge ever shows (the far plane of the displacement is accounted for).
+- Real 3D altar (three.js): two clay bowls of sacred rice with steam and fire light (the swap), reused with five oil lamps for the mother chapter (four go out, the fifth stays: no violence shown), and dimmed under a gold family tree.
+- Satellite India map (Kerala Yatra kit imagery): Samantapanchaka/Kurukshetra with five red rings (and the callback for Karna), and the Kerala legend: Gokarna, the thrown axe and a ripple, the coastal strip under "sea" receding north to south while a gold coastline draws to Kanyakumari; "LEGEND" tag throughout.
+- Commons search API was rate-limited (429), so no Shiva/Renuka/Karna paintings: those beats use the altar, typography and the paintings we had.
+- Render: 1920x1080 30 fps, `SEPARATE=1` (one browser per worker, ~8 fps on 4 cores vs ~1 fps sharing one GPU process); no MSAA; grain added at encode time.

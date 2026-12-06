@@ -958,3 +958,47 @@ Our calculation from Milma rates & news reports. Example, approx. Voice: AI.
 
 #milma #milkprice #keralanews #malayalam #onerupeesplit
 ```
+
+## §50 Long video 01: Parashurama, the full story (16:9, 5:53, English; post Sunday)
+
+**YouTube title**
+```
+Parashurama: The Full Story Behind Ramayana's Angry Sage
+```
+
+**YouTube description**
+```
+In Ramayana, Ranbir Kapoor plays Rama and also Parashurama, the furious sage with the axe. Same face, two avatars of the same god. This is his whole story: one swapped bowl of sacred rice, the axe of Shiva, the king with a thousand arms, the vow, twenty-one wars, the bow of Vishnu, the curse on Karna, and the legend of how Kerala rose from the sea.
+
+0:00 Two avatars, one face
+0:41 The swapped bowl
+1:35 The axe of Shiva
+1:49 The mother
+2:12 The king with a thousand arms
+2:46 The vow
+3:00 Twenty-one times
+3:17 The earth given away
+3:41 Rama and the bow of Vishnu
+4:35 The guru of the Mahabharata
+5:07 How Kerala rose from the sea (legend)
+
+Told from the Mahabharata, the Puranas, the Valmiki Ramayana (Bala Kanda 74-76) and, for Kerala, the Keralolpathi legend. Mythology and legend, not history.
+
+Art (Wikimedia Commons): Raja Ravi Varma, "Parashurama with axe" (public domain) · Manohar of Mewar, "Meeting of Rama and Parashurama", Mewar Ramayana (public domain) · "Paraśurāma fighting King Kartavirya Arjuna" (public domain) · "Parashurama killing Kartavirya Arjuna" (public domain) · "Parashurama" (public domain) · Gita Press Gorakhpur, "Lord Parashu Rama" (CC0) · "Parashu-Rama", Krittibasa's Bengali Ramayan (public domain) · Ambadyanands, "Statue of Parasurama at Kerala Museum, Edappally" (CC BY-SA 4.0). Maps: NASA Blue Marble. Paintings animated with depth maps (Depth Anything V2). No film footage used.
+Narration: AI voice (Google Gemini TTS).
+
+Parashurama story, Parashuram, Ramayana 2026, Ranbir Kapoor Parashurama, Kartavirya Arjuna, Karna curse, Kerala legend, Parashurama Kshetram, Dashavatara
+
+#parashurama #ramayana #mythology #kerala #hinduism
+```
+
+**Instagram caption** (for a teaser clip)
+```
+Same face. Two avatars of the same god. 🪓
+
+രാമായണത്തിലെ പരശുരാമൻ, ആരാണ്? ഒരു പാത്രം പായസത്തിൽ തുടങ്ങി, കേരളത്തിൽ അവസാനിക്കുന്ന കഥ.
+
+The full story of Parashurama: the swapped bowl, the axe of Shiva, 21 wars, the bow of Vishnu, and the legend of Kerala. The full story is on YouTube. Voice: AI. Art: public-domain paintings.
+
+#parashurama #ramayana #mythology #kerala #malayalam
+```

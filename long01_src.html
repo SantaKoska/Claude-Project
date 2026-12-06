@@ -1,0 +1,497 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Parashurama Long Video</title>
+<meta name="viewport" content="width=1920, initial-scale=1">
+<!-- SOURCE for long01.html (python3 tools/long01_build.py page fills the config + timings). Long video 01, 16:9 1920x1080.
+     Paintings as 2.5D depth-parallax shots (Depth Anything V2 Small, tools/depthmap.py); a real 3D altar (bowls, lamps); satellite India/Kerala map (NASA/Sentinel imagery from the Kerala Yatra kit).
+     Everything is a pure function of time t (window.seek). Art credits: build/long01/art/credits.json. -->
+<script id="config" type="application/json">
+%%CONFIG%%
+</script>
+<script id="timings" type="application/json">%%TIMINGS%%</script>
+<style>
+  @font-face { font-family: 'Cinzel'; src: url(fonts/cinzel-latin-700-normal.woff2) format('woff2'); font-weight: 700; }
+  @font-face { font-family: 'Cinzel'; src: url(fonts/cinzel-latin-900-normal.woff2) format('woff2'); font-weight: 900; }
+  @font-face { font-family: 'Cormorant'; src: url(fonts/cormorant-garamond-latin-600-normal.woff2) format('woff2'); font-weight: 600; }
+  @font-face { font-family: 'Cormorant'; src: url(fonts/cormorant-garamond-latin-600-italic.woff2) format('woff2'); font-weight: 600; font-style: italic; }
+  html, body { margin: 0; background: #000; }
+  #stage { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: #000; }
+  canvas { position: absolute; left: 0; top: 0; }
+  #grain { opacity: .08; mix-blend-mode: overlay; width: 1920px; height: 1080px; }
+  #vig { position: absolute; inset: 0; background: radial-gradient(ellipse 75% 70% at 50% 48%, rgba(0,0,0,0) 55%, rgba(0,0,0,.6) 100%); pointer-events: none; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="gl" width="1920" height="1080"></canvas>
+  <canvas id="fx" width="1920" height="1080"></canvas>
+</div>
+<script src="vendor/three.min.js"></script>
+<script>
+(async function () {
+const CFG = JSON.parse(document.getElementById('config').textContent);
+const TIM = JSON.parse(document.getElementById('timings').textContent);
+const DUR = TIM.duration, SFX = [], $ = id => document.getElementById(id);
+const sfx = (type, t, gain = 1, extra = {}) => SFX.push(Object.assign({ type, t: +Math.max(0, t).toFixed(3), gain }, extra));
+const PH = TIM.phrases;
+const ph = p => { const f = PH.find(x => x.text.startsWith(p)); if (!f) throw new Error('no phrase ' + p); return f; };
+const S = (p, o = 0) => ph(p).start + o, E = (p, o = 0) => ph(p).end + o;
+const Wd = (p, w, o = 0) => { const f = ph(p).words.find(x => x.w.replace(/[^\w-]/g, '').toLowerCase().startsWith(w.toLowerCase())); if (!f) throw new Error('no word ' + w + ' in ' + p); return f.t + o; };
+const cl = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), sm = u => { u = cl(u); return u * u * u * (u * (u * 6 - 15) + 10); };
+const EASE = { io: sm, lin: cl, out: u => 1 - Math.pow(1 - cl(u), 3), in: u => Math.pow(cl(u), 3) };
+const lerp = (a, b, u) => a + (b - a) * u;
+const win = (t, a, b, fi = .4, fo = .4) => cl((t - a) / fi) * cl((b - t) / fo);   // fade-in/out window
+await Promise.all(['900 80px Cinzel', '700 80px Cinzel', '600 50px Cormorant', 'italic 600 50px Cormorant'].map(f => document.fonts.load(f, 'A')));
+
+// ================================================================ images (full-image uv anchors; crop = usable area)
+const IMG = {
+  hero:   { src: 'hero_up', crop: [.055, .025, .97, .915], amt: 1.5 },
+  meet:   { src: 'meet', crop: [.068, .11, .935, .94], amt: 1.1 },
+  battle: { src: 'battle', crop: [.03, .015, .97, .9], amt: 1.3 },
+  kill:   { src: 'kill', crop: [.11, .08, .9, .88], amt: 1.1 },
+  p1:     { src: 'p1', crop: [0, .03, 1, .95], amt: .7 },
+  p2:     { src: 'p2', crop: [.02, .02, .98, .93], amt: 1.4 },
+  p3:     { src: 'p3', crop: [.03, .02, .97, .895], amt: 1.3 },
+  statue: { src: 'statue', crop: [0, .06, 1, 1], amt: 1.2 },
+  india:  { src: 'india', crop: [0, 0, 1, 1], amt: 0, map: true },
+};
+const R = new THREE.WebGLRenderer({ canvas: $('gl'), antialias: true, preserveDrawingBuffer: true });
+R.setSize(1920, 1080, false); R.setPixelRatio(1); R.autoClear = false;
+const TL = new THREE.TextureLoader();
+const loadTex = src => new Promise((res, rej) => TL.load(src, t => { t.minFilter = THREE.LinearMipmapLinearFilter; t.anisotropy = 4; res(t); }, undefined, () => rej(new Error('tex ' + src))));
+const blankDepth = new THREE.DataTexture(new Uint8Array([0, 0, 0, 255]), 1, 1); blankDepth.needsUpdate = true;
+const VS = `uniform sampler2D dmap; uniform float amt; uniform vec4 crop; varying vec2 vUv; varying float vD;
+  void main(){ vUv = crop.xy + uv * (crop.zw - crop.xy); float d = texture2D(dmap, vUv).r; vD = d;
+    vec3 p = position; p.z += (d - .5) * amt; gl_Position = projectionMatrix * modelViewMatrix * vec4(p, 1.); }`;
+const FS = `uniform sampler2D map; uniform float bright, sweep, sweepAmt, bgDark, warm, red, bw, isMap; varying vec2 vUv; varying float vD;
+  void main(){ vec3 c = texture2D(map, vUv).rgb;
+    if (isMap < .5) { c = pow(c, vec3(1.12)); float l0 = dot(c, vec3(.299,.587,.114)); c = mix(vec3(l0), c, 1.12); }
+    c *= mix(vec3(1.), vec3(1.10, .97, .82), warm);
+    float l = dot(c, vec3(.299,.587,.114)); c = mix(c, vec3(l) * vec3(1.05, .98, .9), bw);
+    c = mix(c, vec3(l * 1.25, l * .42, l * .28), red);
+    c *= mix(1., .42, (1. - smoothstep(.25, .75, vD)) * bgDark * (1. - isMap));
+    float s = exp(-pow((vUv.x * .75 + vUv.y * .25 - sweep) * 7., 2.)); c += s * sweepAmt * vec3(1., .78, .45) * (.4 + vD);
+    gl_FragColor = vec4(c * bright, 1.); }`;
+for (const [k, I] of Object.entries(IMG)) {
+  const base = I.map ? 'build/yatra/ep10/india.jpg' : `build/long01/art/${I.src}.jpg`;
+  I.tex = await loadTex(base); I.dtex = I.map ? blankDepth : await loadTex(`build/long01/depth/${I.src}.png`);
+  const c = I.crop, iw = I.tex.image.width * (c[2] - c[0]), ih = I.tex.image.height * (c[3] - c[1]);
+  I.H = 10; I.W = 10 * iw / ih;
+  I.mat = new THREE.ShaderMaterial({ vertexShader: VS, fragmentShader: FS,
+    uniforms: { map: { value: I.tex }, dmap: { value: I.dtex }, amt: { value: I.amt }, crop: { value: new THREE.Vector4(c[0], 1 - c[3], c[2], 1 - c[1]) },
+      bright: { value: 1 }, sweep: { value: -1 }, sweepAmt: { value: 0 }, bgDark: { value: .6 }, warm: { value: .6 }, red: { value: 0 }, bw: { value: 0 }, isMap: { value: I.map ? 1 : 0 } } });
+  I.mesh = new THREE.Mesh(new THREE.PlaneGeometry(I.W, I.H, I.map ? 1 : 150, I.map ? 1 : 150), I.mat);
+  I.scene = new THREE.Scene(); I.scene.add(I.mesh);
+  I.world = (u, v) => new THREE.Vector3(((u - c[0]) / (c[2] - c[0]) - .5) * I.W, (.5 - (v - c[1]) / (c[3] - c[1])) * I.H, 0);
+}
+// India satellite image: lat/lon -> full-image uv (Mercator, extents from the Kerala Yatra kit)
+const MX0 = 0.6833333333333333, MY0 = 0.38713486123796337, MX1 = 0.7763888888888889, MY1 = 0.4860934491519468;
+const ll = (lat, lon) => { const X = (lon + 180) / 360, Y = (1 - Math.log(Math.tan(Math.PI / 4 + lat * Math.PI / 360)) / Math.PI) / 2; return [(X - MX0) / (MX1 - MX0), (Y - MY0) / (MY1 - MY0)]; };
+
+// ================================================================ the altar (real 3D): two clay bowls of sacred rice, five oil lamps, fire light
+const AL = { scene: new THREE.Scene(), cam: new THREE.PerspectiveCamera(32, 16 / 9, .05, 100) };
+{
+  const s = AL.scene; s.background = new THREE.Color('#050302'); s.fog = new THREE.Fog('#050302', 6, 16);
+  const noiseTex = (w, h, base, amp, seed) => { const c = document.createElement('canvas'); c.width = w; c.height = h; const x = c.getContext('2d'); const im = x.createImageData(w, h); let r = seed;
+    for (let i = 0; i < w * h; i++) { r = (r * 16807) % 2147483647; const n = (r / 2147483647 - .5) * amp; im.data[i * 4] = cl(base[0] + n, 0, 255); im.data[i * 4 + 1] = cl(base[1] + n * .9, 0, 255); im.data[i * 4 + 2] = cl(base[2] + n * .8, 0, 255); im.data[i * 4 + 3] = 255; }
+    x.putImageData(im, 0, 0); const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; return t; };
+  const stone = noiseTex(256, 256, [70, 58, 48], 46, 7); stone.repeat.set(6, 6);
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(30, 30), new THREE.MeshStandardMaterial({ map: stone, roughness: .92, metalness: 0, bumpMap: stone, bumpScale: .02 }));
+  floor.rotation.x = -Math.PI / 2; s.add(floor);
+  // a low stone altar slab with bevelled edges
+  const slabG = new THREE.BoxGeometry(4.2, .28, 2.0, 1, 1, 1); const slab = new THREE.Mesh(slabG, new THREE.MeshStandardMaterial({ map: stone, roughness: .85, bumpMap: stone, bumpScale: .03, color: '#B9A58E' })); slab.position.y = .14; s.add(slab);
+  const clay = noiseTex(128, 128, [150, 82, 48], 34, 11);
+  const bowlPts = []; for (let i = 0; i <= 24; i++) { const a = i / 24; bowlPts.push(new THREE.Vector2(.08 + .42 * Math.sin(a * Math.PI / 2) ** .8, .02 + .3 * (1 - Math.cos(a * Math.PI / 2)))); }
+  bowlPts.push(new THREE.Vector2(.52, .32), new THREE.Vector2(.47, .31)); for (let i = 24; i >= 0; i--) { const a = i / 24; bowlPts.push(new THREE.Vector2(.06 + .40 * Math.sin(a * Math.PI / 2) ** .8, .05 + .26 * (1 - Math.cos(a * Math.PI / 2)))); }
+  const bowlG = new THREE.LatheGeometry(bowlPts, 72); const clayM = new THREE.MeshStandardMaterial({ map: clay, roughness: .78, metalness: 0, bumpMap: clay, bumpScale: .015, side: THREE.DoubleSide });
+  const riceG = new THREE.SphereGeometry(.44, 48, 16, 0, Math.PI * 2, 0, Math.PI / 2.6); const riceTex = noiseTex(128, 128, [238, 226, 198], 40, 3);
+  AL.bowls = [0, 1].map(i => { const g = new THREE.Group(); g.add(new THREE.Mesh(bowlG, clayM)); const r = new THREE.Mesh(riceG, new THREE.MeshStandardMaterial({ map: riceTex, roughness: .55, emissive: new THREE.Color('#FFC27A'), emissiveIntensity: .12, bumpMap: riceTex, bumpScale: .01 }));
+    r.scale.set(1, .32, 1); r.position.y = .2; g.add(r); g.position.set(i ? .85 : -.85, .28, .1); s.add(g); return g; });
+  // five clay oil lamps (diyas) in an arc behind
+  const diyaPts = [new THREE.Vector2(0, 0), new THREE.Vector2(.14, .01), new THREE.Vector2(.2, .06), new THREE.Vector2(.21, .1), new THREE.Vector2(.18, .1), new THREE.Vector2(.15, .06), new THREE.Vector2(0, .05)];
+  const diyaG = new THREE.LatheGeometry(diyaPts, 40);
+  const flameTex = (() => { const c = document.createElement('canvas'); c.width = 64; c.height = 128; const x = c.getContext('2d'); const g = x.createRadialGradient(32, 84, 2, 32, 74, 60); g.addColorStop(0, 'rgba(255,250,220,1)'); g.addColorStop(.25, 'rgba(255,200,90,.95)'); g.addColorStop(.6, 'rgba(255,120,30,.35)'); g.addColorStop(1, 'rgba(255,80,10,0)');
+    x.fillStyle = g; x.beginPath(); x.moveTo(32, 4); x.bezierCurveTo(56, 60, 52, 118, 32, 120); x.bezierCurveTo(12, 118, 8, 60, 32, 4); x.fill(); return new THREE.CanvasTexture(c); })();
+  const glowTex = (() => { const c = document.createElement('canvas'); c.width = c.height = 128; const x = c.getContext('2d'); const g = x.createRadialGradient(64, 64, 0, 64, 64, 64); g.addColorStop(0, 'rgba(255,190,110,.9)'); g.addColorStop(.4, 'rgba(255,130,40,.25)'); g.addColorStop(1, 'rgba(255,100,20,0)'); x.fillStyle = g; x.fillRect(0, 0, 128, 128); return new THREE.CanvasTexture(c); })();
+  AL.lamps = [0, 1, 2, 3, 4].map(i => { const a = (i - 2) * .32, g = new THREE.Group(); g.add(new THREE.Mesh(diyaG, clayM));
+    const f = new THREE.Sprite(new THREE.SpriteMaterial({ map: flameTex, blending: THREE.AdditiveBlending, depthWrite: false, transparent: true })); f.scale.set(.09, .2, 1); f.position.y = .2; g.add(f);
+    const gl = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, blending: THREE.AdditiveBlending, depthWrite: false, transparent: true, opacity: .7 })); gl.scale.set(.8, .8, 1); gl.position.y = .2; g.add(gl);
+    const L = new THREE.PointLight('#FFA54F', 0, 3.2, 2); L.position.y = .3; g.add(L);
+    g.position.set(Math.sin(a) * 1.6, .28, -.55 + (1 - Math.cos(a)) * 1.2); g.f = f; g.gl = gl; g.L = L; s.add(g); return g; });
+  // the sacrificial fire behind the altar: flickering light + glow sprites
+  AL.fire = new THREE.PointLight('#FF8A3A', 0, 12, 1.6); AL.fire.position.set(0, 1.0, -1.6); s.add(AL.fire);
+  AL.fireGlow = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, blending: THREE.AdditiveBlending, depthWrite: false, transparent: true })); AL.fireGlow.scale.set(4.5, 4.5, 1); AL.fireGlow.position.set(0, .9, -2.4); s.add(AL.fireGlow);
+  AL.key = new THREE.SpotLight('#FFE2B8', 0, 14, .5, .6, 1.5); AL.key.position.set(-2.5, 4.5, 3); AL.key.target.position.set(0, .2, 0); s.add(AL.key, AL.key.target);
+  s.add(new THREE.AmbientLight('#4A3426', .35));
+  // steam wisps
+  const steamTex = (() => { const c = document.createElement('canvas'); c.width = c.height = 64; const x = c.getContext('2d'); const g = x.createRadialGradient(32, 32, 0, 32, 32, 32); g.addColorStop(0, 'rgba(255,240,220,.35)'); g.addColorStop(1, 'rgba(255,240,220,0)'); x.fillStyle = g; x.fillRect(0, 0, 64, 64); return new THREE.CanvasTexture(c); })();
+  AL.steam = []; for (let i = 0; i < 28; i++) { const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: steamTex, transparent: true, depthWrite: false, opacity: 0 })); sp.seed = i; s.add(sp); AL.steam.push(sp); }
+}
+const flick = t => .82 + .1 * Math.sin(t * 11.3) + .06 * Math.sin(t * 23.7 + 1.3) + .05 * Math.sin(t * 5.1 + 2.2);
+function altarPose(P, t) {
+  const sw = P.swap || 0, ang = sw * Math.PI;   // the bowls trade places along an arc (left passes in front)
+  AL.bowls[0].position.set(-.85 * Math.cos(ang), .28, .1 + .55 * Math.sin(ang)); AL.bowls[1].position.set(.85 * Math.cos(ang), .28, .1 - .45 * Math.sin(ang));
+  AL.bowls.forEach(b => b.visible = (P.bowls ?? 1) > .01);
+  AL.lamps.forEach((l, i) => { const on = (i === 4 ? 1 + (P.flare || 0) * .5 : cl((P.lamps ?? 0) - i)) * (P.lampsVis ?? 0); const fl = flick(t * 1.3 + i * 1.7);
+    l.visible = (P.lampsVis ?? 0) > .01; l.f.material.opacity = on; l.f.scale.set(.09 * (1 + (i === 4 ? (P.flare || 0) * .6 : 0)), .2 * fl * (1 + (i === 4 ? (P.flare || 0) : 0)), 1); l.gl.material.opacity = .6 * on * fl; l.L.intensity = 2.2 * on * fl; });
+  AL.fire.intensity = (P.fire ?? 1) * 26 * flick(t); AL.fireGlow.material.opacity = .55 * (P.fire ?? 1) * flick(t + .5); AL.key.intensity = (P.key ?? 1) * 40;
+  AL.steam.forEach(sp => { const k = sp.seed, life = 3.2, ph = ((t + k * .37) % life) / life, b = AL.bowls[k % 2];
+    sp.position.set(b.position.x + Math.sin(k * 4.1 + t * .7) * .12 * ph, b.position.y + .3 + ph * 1.1, b.position.z + Math.cos(k * 2.3) * .1); const sc = .25 + ph * .6; sp.scale.set(sc, sc, 1);
+    sp.material.opacity = (P.steam ?? .8) * Math.sin(ph * Math.PI) * .22 * ((P.bowls ?? 1) > .01 ? 1 : 0); });
+  AL.cam.position.set(P.cx, P.cy, P.cz); AL.cam.lookAt(P.tx, P.ty, P.tz);
+}
+
+// ================================================================ shot list (times from the voice)
+const DEF = { u: .5, v: .5, h: .9, orb: 0, bright: 1, warm: .6, red: 0, bw: 0, sweep: -1, sweepAmt: 0, bgDark: .6, rays: 0, ru: .5, rv: .5, rs: 600, embers: 0, shake: 0,
+  cx: 0, cy: 1.6, cz: 4.2, tx: 0, ty: .35, tz: 0, swap: 0, lamps: 0, lampsVis: 0, flare: 0, fire: 1, key: 1, steam: .8, bowls: 1, dim: 0 };
+const SH = [];
+const shot = (o) => { SH.push(o); return o; };
+const A = (img, u, v) => ({ u, v });   // readability helper
+// ---------- HOOK
+shot({ at: 0, tr: 'black', type: 'paint', img: 'hero', k: [[0, { u: .5, v: .38, h: .42, rays: 0, ru: .508, rv: .2, rs: 900, bright: 0 }], [1.4, { bright: 1 }], [S('Everyone', .6), { rays: 0 }], [S('Everyone', 2.8), { rays: .6 }],
+  [S('Almost', -.3), { sweep: -.3, sweepAmt: .55 }], [S('Almost', 2.3), { sweep: 1.3 }], [S('In the film', -.1), { u: .505, v: .28, h: .25, embers: .9 }]],
+  text: [{ t0: S('Almost', .2), t1: S('In the film', -.3), txt: 'PARASHURAMA', x: 960, y: 190, size: 92, font: 'cinzel', track: [.6, .32], glow: 1 }] });
+sfx('shimmer', S('Everyone', .6), .6); sfx('hit', S('Almost', .2), .8);
+shot({ at: S('In the film', -.05), tr: 'flash', type: 'paint', img: 'meet', k: [[S('In the film', -.05), { u: .45, v: .5, h: .62, bgDark: .5 }], [S('he also plays', -.1), { u: .588, v: .547, h: .3 }]],
+  text: [{ t0: S('Ranbir', .5), t1: S('he also plays', -.1), txt: 'RAMA', anchor: [.588, .505], size: 30, font: 'cinzel', pin: 1 }] });
+sfx('whoosh', S('In the film', -.2), .7);
+shot({ at: S('he also plays', -.1), tr: 'cut', type: 'paint', img: 'meet', k: [[S('he also plays', -.1), { u: .588, v: .547, h: .3, rays: 0, ru: .698, rv: .29, rs: 420 }], [S('The same face', -.1), { u: .69, v: .36, h: .3, rays: .8, embers: .8 }],
+  [S('he also plays'), { sweep: .3, sweepAmt: .6 }], [S('he also plays', 2.4), { sweep: 1.2 }]],
+  text: [{ t0: S('he also plays', 1.2), t1: S('The same face', -.1), txt: 'PARASHURAMA', anchor: [.698, .23], size: 30, font: 'cinzel', pin: 1 }] });
+sfx('riser', S('he also plays'), .5, { dur: 1.6 });
+shot({ at: S('The same face', -.1), tr: 'slide', type: 'split', L: { img: 'meet', k: [[0, { u: .592, v: .565, h: .125 }], [DUR, { h: .1 }]] }, R: { img: 'hero', k: [[0, { u: .508, v: .27, h: .2, rays: .5, ru: .508, rv: .2, rs: 700 }], [DUR, { h: .17 }]] },
+  k: [[S('Two avatars'), { dim: 0 }], [S('Two avatars', .8), { dim: .45 }]],
+  text: [{ t0: S('Two avatars', -.05), t1: S('So who is', -.4), txt: 'TWO AVATARS', x: 960, y: 420, size: 64, font: 'cinzel', glow: 1 },
+         { t0: Wd('Two avatars', 'same', -.1), t1: S('So who is', -.4), txt: 'ONE GOD', x: 960, y: 530, size: 104, font: 'cinzel', glow: 1.4, color: '#FFE3A0', scale: [1.25, 1] }] });
+sfx('hit', S('The same face'), .9); sfx('whoosh', S('The same face', -.15), .6); sfx('thud', Wd('Two avatars', 'same'), .9); sfx('shimmer', Wd('Two avatars', 'same'), .6);
+shot({ at: S('So who is', -.3), tr: 'dip', type: 'paint', img: 'p2', k: [[S('So who is', -.3), { u: .5, v: .45, h: .55, rays: 0, ru: .53, rv: .19, rs: 700, warm: .7 }], [S('And why is he'), { rays: .5 }], [S('His story', -.2), { u: .55, v: .23, h: .26, rays: .7, embers: .7, red: .15 }]] });
+sfx('heartbeat', S('And why is he', .9), .7);
+// ---------- THE SWAPPED BOWL (hook beat)
+shot({ at: S('His story', -.2), tr: 'dip', type: 'altar', k: [[S('His story', -.2), { cx: 0, cy: 2.6, cz: 6.2, tx: 0, ty: .3, tz: 0, fire: .6 }], [S('One swapped bowl'), { fire: 1 }], [S('That one swap', -.1), { cx: .4, cy: 1.3, cz: 3.0, ty: .35 }],
+  [S('That one swap', .1), { swap: 0 }], [S('created a warrior', -.2), { swap: 1 }]] });
+sfx('whoosh', S('That one swap', .2), .6);
+shot({ at: S('created a warrior', -.15), tr: 'flash', type: 'paint', img: 'battle', k: [[S('created a warrior', -.15), { u: .5, v: .55, h: .5, red: .25, embers: 1, warm: .7 }], [S('And in the end', -.1), { u: .4, v: .52, h: .28, red: .4, shake: 0 }],
+  [Wd('swept the kings', 'twenty', -.05), { shake: 0 }], [Wd('swept the kings', 'twenty', .05), { shake: 1 }], [Wd('swept the kings', 'twenty', .6), { shake: 0 }]],
+  text: [{ t0: Wd('swept the kings', 'twenty', -.05), t1: S('And in the end', -.2), txt: '21', x: 1500, y: 560, size: 230, font: 'cinzel', glow: 1.5, color: '#FFD27A', scale: [1.6, 1] }] });
+sfx('hit', S('created a warrior', -.15), .8); sfx('thud', Wd('swept the kings', 'twenty'), 1);
+shot({ at: S('And in the end', -.1), tr: 'dip', type: 'map', img: 'india', k: [[S('And in the end', -.1), { u: .4, v: .6, h: .95, bright: .95 }], [S('Long ago', -.2), { u: .23, v: .9, h: .36 }]],
+  coast: { t0: S('he raised', .3), t1: S('Long ago', -.3), tease: 1 }, text: [{ t0: S('And in the end', .4), t1: S('Long ago', -.3), txt: 'LEGEND', x: 1640, y: 150, size: 30, font: 'cinzel', color: '#F7E2B4', box: 1 }] });
+sfx('whoosh', S('And in the end', -.25), .5); sfx('chime', S('he raised', .6), .6);
+// ---------- CHAPTER: THE SWAPPED BOWL
+const tagFor = (t, txt) => ({ t0: t, t1: t + 1e9, txt, tag: 1 });
+shot({ at: S('Long ago', -.3), tr: 'dip', type: 'altar', chapter: 'The swapped bowl', k: [[S('Long ago', -.3), { cx: -2.2, cy: 2.2, cz: 5.6, tx: 0, ty: .3, tz: 0 }], [S('Richika prepared'), { cx: -.6, cy: 1.5, cz: 3.4, ty: .3 }],
+  [S('One, for Satyavati', -.3), { cx: -.4, cy: 1.4, cz: 3.4, tx: -.45, ty: .55, tz: .1 }], [S('The other, for her', -.3), { cx: .4, cy: 1.4, cz: 3.4, tx: .45, ty: .55, tz: .1 }],
+  [S('But mother and', -.1), { cx: 0, cy: 1.7, cz: 3.4, tx: 0, ty: .3, tz: 0, swap: 0 }], [S('But mother and', 1.2), { swap: 0 }], [E('But mother and', .2), { swap: 1 }],
+  [S('When Richika found'), { fire: 1, cx: 0, cy: 1.2, cz: 3.0 }], [S('Let the warrior'), { fire: 1.5, cx: .2, cy: .9, cz: 2.4, tx: -.85, ty: .35, tz: .1 }], [S('So Satyavati', -.4), { fire: .9 }]],
+  text: [{ t0: S('Long ago', .9), t1: S('His wife', -.1), txt: 'RICHIKA', sub: 'a sage', x: 960, y: 230, size: 64, font: 'cinzel', glow: 1 },
+         { t0: S('His wife', .6), t1: S('Richika prepared', -.1), txt: 'SATYAVATI', sub: 'his wife, a princess', x: 960, y: 230, size: 64, font: 'cinzel', glow: 1 },
+         { t0: S('One, for Satyavati', .2), t1: S('But mother and', -.2), txt: 'FOR SATYAVATI', sub: 'a calm, gentle son · a Brahmin', bowl: 0, size: 34, font: 'cinzel' },
+         { t0: S('The other, for her', .2), t1: S('But mother and', -.2), txt: 'FOR HER MOTHER', sub: 'a fearless warrior son', bowl: 1, size: 34, font: 'cinzel' },
+         { t0: S('But mother and', 1.0), t1: S('When Richika', .3), txt: 'SWAPPED', x: 960, y: 230, size: 80, font: 'cinzel', glow: 1.2, color: '#FFB86B', scale: [1.3, 1] },
+         { t0: S('Let the warrior', -.1), t1: S('So Satyavati', -.4), txt: '“not on my son… on my grandson”', x: 960, y: 220, size: 54, font: 'cormI', color: '#F4EBDD' }] });
+sfx('whoosh', S('But mother and', 1.2), .6); sfx('hit', S('But mother and', 1.1), .7); sfx('heartbeat', S('When Richika found', .2), .6);
+// family tree over the dimmed altar
+shot({ at: S('So Satyavati', -.4), tr: 'dip', type: 'altar', k: [[S('So Satyavati', -.4), { cx: 0, cy: 2.0, cz: 4.6, tx: 0, ty: .3, tz: 0, key: .35, fire: .55, steam: .3 }], [S('A Brahmin, born', -.2), { cx: 0, cy: 1.5, cz: 3.8 }]],
+  tree: { sat: S('So Satyavati'), jam: Wd('So Satyavati', 'Jamadagni'), mom: S('And on the other side'), vis: Wd('her mother gave', 'Vishvamitra'), teach: S('the sage who would'), ren: S('Jamadagni married'), rama: Wd('Their fifth', 'Rama'), fire: S('A Brahmin, born'), end: S('Young Rama', -.4) } });
+sfx('pop', Wd('So Satyavati', 'Jamadagni'), .5); sfx('pop', Wd('her mother gave', 'Vishvamitra'), .5); sfx('pop', Wd('Their fifth', 'Rama'), .7); sfx('shimmer', S('A Brahmin, born'), .6);
+// ---------- CHAPTER: THE AXE
+shot({ at: S('Young Rama', -.4), tr: 'dip', type: 'paint', img: 'p1', chapter: 'The axe of Shiva', k: [[S('Young Rama', -.4), { u: .5, v: .5, h: .7, bright: .55, warm: .7, rays: 0, ru: .83, rv: .19, rs: 600 }], [S('Pleased with him', -.2), { bright: 1, u: .5, v: .3, h: .45 }],
+  [Wd('Pleased with him', 'divine', -.2), { u: .78, v: .22, h: .3, rays: .9, sweep: -.2, sweepAmt: .7 }], [S('From that day'), { sweep: 1.3 }], [S('Rama with the axe', -.2), { u: .55, v: .45, h: .8, rays: .4, embers: .6 }], [S('One day, Jamadagni', -.4), { h: .9 }]],
+  text: [{ t0: S('A parashu', -.1), t1: S('From that day', .2), txt: 'PARASHU', sub: 'the axe', x: 640, y: 520, size: 120, font: 'cinzel', glow: 1.4, scale: [1.3, 1] },
+         { t0: Wd('From that day', 'Parashu'), t1: S('One day, Jamadagni', -.4), txt: 'PARASHU · RAMA', sub: 'Rama with the axe', x: 960, y: 220, size: 84, font: 'cinzel', glow: 1.2, track: [.7, .25] }] });
+sfx('shimmer', Wd('Pleased with him', 'divine'), .8); sfx('hit', S('A parashu'), .9); sfx('hit', Wd('From that day', 'Parashu'), .7);
+// ---------- CHAPTER: THE MOTHER (no violence: five lamps for five sons)
+shot({ at: S('One day, Jamadagni', -.4), tr: 'dip', type: 'altar', chapter: 'The mother', k: [[S('One day, Jamadagni', -.4), { cx: 0, cy: 1.5, cz: 4.0, tx: 0, ty: .35, tz: -.5, bowls: 0, lampsVis: 1, lamps: 4, fire: .25, key: .12, steam: 0 }],
+  [S('Kill your mother', -.1), { fire: .1 }], [S('Four sons'), { lamps: 4 }], [E('Four sons', .3), { lamps: 0 }], [S('Only Parashurama', .2), { lamps: 0, flare: 0 }], [E('Only Parashurama'), { flare: 1.2, cx: .5, cy: .9, cz: 2.6, tx: .55, ty: .35, tz: .1 }],
+  [S('Pleased, Jamadagni'), { flare: .6 }], [S('was his mother', .2), { lamps: 0, cx: 0, cy: 1.4, cz: 3.6, tx: 0, ty: .35, tz: -.3 }], [E('was his mother', .4), { lamps: 4, flare: .2, fire: .6, key: .3 }], [S('In those days', -.5), { cy: 1.8, cz: 4.4 }]],
+  text: [{ t0: S('Four sons', .3), t1: S('Only Parashurama', 1.5), txt: 'FOUR REFUSED', sub: 'one obeyed', x: 960, y: 220, size: 54, font: 'cinzel' },
+         { t0: S('Renuka woke', .1), t1: S('In those days', -.6), txt: 'RENUKA LIVES', sub: 'remembering nothing', x: 960, y: 220, size: 64, font: 'cinzel', glow: 1 }] });
+sfx('dip', S('Kill your mother', -.2), .8); sfx('heartbeat', S('Kill your mother', .4), .8); sfx('shimmer', E('was his mother', .4), .8);
+// ---------- CHAPTER: THE KING WITH A THOUSAND ARMS
+shot({ at: S('In those days', -.5), tr: 'dip', type: 'paint', img: 'battle', chapter: 'The king with a thousand arms', k: [[S('In those days', -.5), { u: .5, v: .45, h: .55, warm: .7 }], [S('A king, the Puranas', -.2), { u: .34, v: .5, h: .3, sweep: -.2, sweepAmt: .5 }], [S('One day, he visited', -.2), { u: .36, v: .52, h: .26, sweep: 1.2 }]],
+  text: [{ t0: Wd('the kingdom of the Haihayas', 'Kartavirya'), t1: S('One day, he visited', -.3), txt: 'KARTAVIRYA ARJUNA', anchor: [.33, .36], size: 30, font: 'cinzel', pin: 1 },
+         { t0: Wd('A king, the Puranas', 'thousand', -.1), t1: S('One day, he visited', -.3), txt: '1000 ARMS', x: 1560, y: 520, size: 72, font: 'cinzel', glow: 1, scale: [1.3, 1] }] });
+sfx('hit', Wd('A king, the Puranas', 'thousand'), .8);
+shot({ at: S('One day, he visited', -.3), tr: 'dip', type: 'paint', img: 'kill', k: [[S('One day, he visited', -.3), { u: .74, v: .2, h: .3, warm: .5 }], [S('And as he left', -.1), { u: .53, v: .31, h: .22 }], [S('When Parashurama came', -.2), { u: .5, v: .32, h: .26 }]],
+  text: [{ t0: S('One day, he visited', .5), t1: S('And as he left', -.2), txt: 'THE HERMITAGE', x: 960, y: 220, size: 44, font: 'cinzel', glow: .8 },
+         { t0: Wd('he took the calf', 'calf'), t1: S('When Parashurama came', -.3), txt: 'THE CALF · TAKEN BY FORCE', x: 960, y: 220, size: 44, font: 'cinzel', glow: .8 }] });
+shot({ at: S('When Parashurama came', -.2), tr: 'dip', type: 'paint', img: 'hero', k: [[S('When Parashurama came', -.2), { u: .508, v: .3, h: .3, red: .1, rays: .2, ru: .508, rv: .2, rs: 900 }], [S('he picked up', -.1), { u: .508, v: .26, h: .17, red: .45, rays: .5, embers: .8 }]] });
+sfx('heartbeat', S('When Parashurama came', 1.5), .7); sfx('heartbeat', S('When Parashurama came', 3.2), .8);
+shot({ at: S('he picked up', -.05), tr: 'flash', type: 'paint', img: 'kill', k: [[S('he picked up', -.05), { u: .27, v: .45, h: .26, red: .15, embers: .9 }], [S('He cut down', -.3), { u: .3, v: .45, h: .26 }], [S('He cut down', .3), { u: .6, v: .52, h: .3, shake: 0 }],
+  [S('He cut down', .35), { shake: 1 }], [S('He cut down', 1.1), { shake: 0 }], [S('and killed', -.1), { u: .6, v: .5, h: .24, red: .3 }], [S('But the story', -.1), { h: .2 }]] });
+sfx('whoosh', S('He cut down', .1), .9); sfx('hit', S('He cut down', .35), 1); sfx('thud', S('and killed', .2), 1);
+// ---------- CHAPTER: THE VOW
+shot({ at: S('But the story', -.1), tr: 'dip', type: 'paint', img: 'battle', chapter: 'The vow', k: [[S('But the story', -.1), { u: .6, v: .62, h: .4, red: .2, bright: .85 }], [S('And they killed', -.2), { u: .5, v: .65, h: .3, red: .35 }]] });
+shot({ at: S('And they killed', -.2), tr: 'dip', type: 'paint', img: 'kill', k: [[S('And they killed', -.2), { u: .45, v: .8, h: .3, bw: .7, bright: .55, warm: .3 }], [S('Standing before', -.3), { h: .26, bright: .45 }]] });
+sfx('dip', S('And they killed', .2), .9);
+shot({ at: S('Standing before', -.3), tr: 'black', type: 'paint', img: 'hero', k: [[S('Standing before', -.3), { u: .508, v: .3, h: .32, red: .5, bright: 0, rays: 0, ru: .508, rv: .2, rs: 900 }], [S('Standing before', .4), { bright: .9 }],
+  [S('Parashurama made'), { u: .508, v: .26, h: .16, rays: .6, embers: 1, red: .6 }], [S('Twenty-one times, the', -.1), { h: .13 }]],
+  text: [{ t0: Wd('Parashurama made', 'vow'), t1: S('Twenty-one times, the', -.2), txt: 'THE VOW', x: 960, y: 220, size: 76, font: 'cinzel', glow: 1.3, color: '#FF9A6B', track: [.7, .35] }] });
+sfx('heartbeat', S('Standing before', .2), .9); sfx('heartbeat', S('Standing before', 1.2), .9); sfx('hit', Wd('Parashurama made', 'vow'), 1);
+// ---------- CHAPTER: TWENTY-ONE TIMES
+shot({ at: S('Twenty-one times, the', -.1), tr: 'flash', type: 'paint', img: 'battle', chapter: 'Twenty-one times', k: [[S('Twenty-one times, the', -.1), { u: .45, v: .55, h: .5, red: .45, embers: 1 }], [S('At a place called', -.2), { u: .4, v: .5, h: .3 }]],
+  counter: { t0: S('Twenty-one times, the', .1), t1: E('he swept the warrior', -.3), to: 21, x: 1480, y: 560 } });
+for (let i = 1; i <= 21; i++) sfx('tick', S('Twenty-one times, the', .1) + (E('he swept the warrior', -.3) - S('Twenty-one times, the', .1)) * sm((i - 1) / 20), .45);
+sfx('thud', E('he swept the warrior', -.3), 1);
+const KUR = ll(29.97, 76.85);
+shot({ at: S('At a place called', -.2), tr: 'dip', type: 'map', img: 'india', k: [[S('At a place called', -.2), { u: .45, v: .45, h: .8 }], [S('five lakes', -.2), { u: KUR[0], v: KUR[1], h: .2 }], [S('Centuries later'), { h: .22 }], [S('At last', -.3), { h: .3 }]],
+  marks: [{ ll: [29.97, 76.85], rings: [S('five lakes', .3), E('five lakes')], label: [S('At a place called', .9), S('Centuries later', .4), 'SAMANTAPANCHAKA'], label2: [S('Kurukshetra.', -.1), S('At last', -.4), 'KURUKSHETRA'] }] });
+for (let i = 0; i < 5; i++) sfx('pop', S('five lakes', .3) + i * (E('five lakes') - S('five lakes', .3)) / 5, .5);
+sfx('hit', S('Kurukshetra.', -.05), .9);
+// ---------- CHAPTER: THE EARTH GIVEN AWAY
+shot({ at: S('At last', -.3), tr: 'dip', type: 'paint', img: 'p2', chapter: 'The earth given away', k: [[S('At last', -.3), { u: .55, v: .22, h: .3, rays: .5, ru: .53, rv: .19, rs: 700 }], [S('and gave away', -.2), { u: .5, v: .55, h: .7, rays: .3 }], [S('And Kashyapa told', -.3), { u: .5, v: .55, h: .8 }]],
+  text: [{ t0: S('At last', 1.0), t1: S('and gave away', -.2), txt: 'ASHVAMEDHA', sub: 'the horse sacrifice', x: 1460, y: 300, size: 56, font: 'cinzel', glow: 1 },
+         { t0: S('to the sage Kashyapa', -.1), t1: S('And Kashyapa told', -.3), txt: 'THE WHOLE EARTH → KASHYAPA', x: 960, y: 220, size: 52, font: 'cinzel', glow: 1 }] });
+sfx('shimmer', S('and gave away', .2), .6);
+shot({ at: S('And Kashyapa told', -.3), tr: 'dip', type: 'map', img: 'india', k: [[S('And Kashyapa told', -.3), { u: .45, v: .55, h: .45, bright: 1, bw: 0 }], [S('The man who had', 0), { u: .5, v: .5, h: .97, bright: .6, bw: .7 }], [S('He went back', -.2), { bright: .5 }]] });
+shot({ at: S('He went back', -.2), tr: 'dip', type: 'paint', img: 'p3', k: [[S('He went back', -.2), { u: .5, v: .45, h: .8, bw: 1, bright: .8, warm: .2 }], [S('Ages passed', -.2), { u: .43, v: .22, h: .4, bright: .9 }]],
+  text: [{ t0: S('He went back', .6), t1: S('Ages passed', -.4), txt: 'MAHENDRA MOUNTAIN', sub: 'back to his penance', x: 1450, y: 260, size: 46, font: 'cinzel', glow: .8 }] });
+// ---------- CHAPTER: RAMA AND THE BOW OF VISHNU
+shot({ at: S('Ages passed', -.2), tr: 'white', type: 'paint', img: 'meet', chapter: 'Rama and the bow of Vishnu', k: [[S('Ages passed', -.2), { u: .3, v: .4, h: .55, bgDark: .5 }], [S('Rama, the son of', -.2), { u: .588, v: .547, h: .3 }],
+  [S('On the road back'), { u: .6, v: .5, h: .5 }], [S('by a sage with', -.2), { u: .69, v: .4, h: .45, rays: 0, ru: .698, rv: .29, rs: 520 }], [S('Parashurama.', 0), { u: .69, v: .36, h: .33, rays: .9, embers: .7 }]],
+  text: [{ t0: S('In Mithila', .2), t1: S('Rama, the son of', -.3), txt: 'MITHILA', sub: 'the court of King Janaka', x: 360, y: 230, size: 56, font: 'cinzel', glow: .8 },
+         { t0: S('Rama, the son of', .2), t1: S('On the road back', -.2), txt: 'RAMA', anchor: [.588, .505], size: 30, font: 'cinzel', pin: 1 },
+         { t0: S('Parashurama.', 0), t1: S('He held out', -.2), txt: 'PARASHURAMA', anchor: [.698, .23], size: 30, font: 'cinzel', pin: 1 }] });
+sfx('shimmer', S('Ages passed', -.1), .6); sfx('hit', S('Parashurama.', 0), .9);
+shot({ at: S('He held out', -.2), tr: 'cut', type: 'paint', img: 'meet', k: [[S('He held out', -.2), { u: .69, v: .36, h: .33, sweep: .3, sweepAmt: .6 }], [S('and challenged', -.2), { u: .66, v: .45, h: .55, sweep: 1.3 }]],
+  text: [{ t0: Wd('He held out', 'Vishnu', -.3), t1: S('Rama took', -.2), txt: 'THE BOW OF VISHNU', x: 1460, y: 230, size: 44, font: 'cinzel', glow: 1 }] });
+shot({ at: S('Rama took', -.2), tr: 'cut', type: 'paint', img: 'meet', k: [[S('Rama took', -.2), { u: .59, v: .56, h: .34, embers: .4 }], [S('He strung it', -.1), { u: .59, v: .56, h: .34 }], [S('He strung it', .15), { h: .25 }],
+  [S('He set an arrow', -.1), { h: .25 }], [S('He set an arrow', .15), { h: .18 }], [S('And that arrow', -.1), { h: .18 }]] });
+sfx('thud', S('Rama took', .1), .8); sfx('thud', S('He strung it', .1), .9); sfx('thud', S('He set an arrow', .1), 1); sfx('riser', S('He set an arrow', .3), .6, { dur: 1.8 });
+shot({ at: S('And that arrow', -.1), tr: 'flash', type: 'paint', img: 'meet', k: [[S('And that arrow', -.1), { u: .46, v: .22, h: .3, rays: 0, ru: .46, rv: .16, rs: 1100, embers: 1 }], [S('And that arrow', 1.6), { rays: 1.3, u: .46, v: .2, h: .26 }], [S('In that moment', -.3), { rays: .4, bright: .9 }]],
+  arrow: { t0: S('And that arrow', .1), t1: S('And that arrow', 1.0) }, shatter: { t0: Wd('And that arrow', 'destroyed'), t1: S('In that moment', -.3) } });
+sfx('whoosh', S('And that arrow', .1), 1); sfx('hit', Wd('And that arrow', 'destroyed'), 1); sfx('shimmer', Wd('And that arrow', 'destroyed', .2), .9);
+// ---------- RECOGNITION (the twist)
+shot({ at: S('In that moment', -.3), tr: 'dip', type: 'paint', img: 'hero', k: [[S('In that moment', -.3), { u: .508, v: .3, h: .3, rays: .3, ru: .508, rv: .2, rs: 900 }], [S('The young man', -.1), { u: .508, v: .27, h: .2, rays: .6 }]] });
+shot({ at: S('The young man', -.1), tr: 'dip', type: 'paint', img: 'meet', k: [[S('The young man', -.1), { u: .592, v: .57, h: .22, rays: 0, ru: .592, rv: .555, rs: 420 }], [Wd('The young man', 'Vishnu'), { rays: 1, embers: .6 }], [S('One avatar', -.2), { h: .16 }]],
+  text: [{ t0: Wd('The young man', 'Vishnu'), t1: S('One avatar', -.2), txt: 'VISHNU', x: 960, y: 230, size: 96, font: 'cinzel', glow: 1.5, color: '#BFD8FF', scale: [1.3, 1] }] });
+sfx('shimmer', Wd('The young man', 'Vishnu'), 1);
+shot({ at: S('One avatar', -.2), tr: 'slide', type: 'split', L: { img: 'meet', k: [[0, { u: .592, v: .565, h: .125 }], [DUR, { h: .1 }]] }, R: { img: 'hero', k: [[0, { u: .508, v: .27, h: .2, rays: .5, ru: .508, rv: .2, rs: 700 }], [DUR, { h: .16 }]] },
+  k: [[S('Maybe that is why'), { dim: 0 }], [S('both of them'), { dim: .4 }]],
+  text: [{ t0: S('One avatar', .3), t1: S('Maybe that is', -.1), txt: 'ONE AVATAR MAKES WAY FOR THE NEXT', x: 960, y: 220, size: 44, font: 'cinzel', glow: .8 },
+         { t0: S('both of them', -.1), t1: S('But Parashurama', -.4), txt: 'THE SAME FACE', x: 960, y: 500, size: 96, font: 'cinzel', glow: 1.4, color: '#FFE3A0', scale: [1.25, 1] }] });
+sfx('whoosh', S('One avatar', -.3), .7); sfx('hit', S('both of them', -.05), .9);
+// ---------- CHAPTER: THE GURU OF THE MAHABHARATA
+shot({ at: S('But Parashurama', -.4), tr: 'dip', type: 'paint', img: 'p2', chapter: 'The guru of the Mahabharata', k: [[S('But Parashurama', -.4), { u: .5, v: .45, h: .6, rays: .3, ru: .53, rv: .19, rs: 800 }], [S('He is believed'), { u: .55, v: .25, h: .3, rays: 1 }], [S('In the Mahabharata', -.3), { h: .26 }]],
+  text: [{ t0: Wd('He is believed', 'Chiranjeevis'), t1: S('In the Mahabharata', -.3), txt: 'CHIRANJEEVI', sub: 'one of the immortals', x: 1450, y: 300, size: 64, font: 'cinzel', glow: 1.3 }] });
+sfx('shimmer', Wd('He is believed', 'Chiranjeevis'), .8);
+shot({ at: S('In the Mahabharata', -.3), tr: 'dip', type: 'paint', img: 'p3', k: [[S('In the Mahabharata', -.3), { u: .5, v: .5, h: .8, bw: 1, bright: .5, warm: .3 }], [S('Karna came to', -.2), { h: .7 }], [S('When Parashurama learned'), { u: .43, v: .22, h: .32, bright: .8, red: .25 }], [S('That moment came', -.3), { h: .25, red: .4 }]],
+  plates: { t: [S('He trained Bhishma', .2), S('He trained Drona', .2), S('And he trained Karna', .4)], karna: S('Karna came to', -.2), crack: Wd('When Parashurama learned', 'cursed'), end: S('That moment came', -.3) },
+  text: [{ t0: S('At the moment you', -.1), t1: S('That moment came', -.3), txt: '“you will forget what I taught you”', x: 960, y: 230, size: 54, font: 'cormI', color: '#FFD9C8' }] });
+['He trained Bhishma', 'He trained Drona', 'And he trained Karna'].forEach(p => sfx('hit', S(p, .3), .6)); sfx('thud', Wd('When Parashurama learned', 'cursed'), 1);
+shot({ at: S('That moment came', -.3), tr: 'dip', type: 'map', img: 'india', k: [[S('That moment came', -.3), { u: .45, v: .4, h: .5, red: 0 }], [S('on the same field', -.2), { u: KUR[0], v: KUR[1], h: .2 }], [S('And there is one', -.3), { h: .22 }]],
+  marks: [{ ll: [29.97, 76.85], rings: [S('on the same field', .2), E('on the same field', .3)], label: [S('on the same field', .4), S('And there is one', -.4), 'KURUKSHETRA'] }] });
+sfx('hit', S('on the same field', .4), .8);
+// ---------- CHAPTER: KERALA (legend)
+const GOK = ll(14.55, 74.32), KAN = ll(8.08, 77.54);
+shot({ at: S('And there is one', -.3), tr: 'dip', type: 'map', img: 'india', chapter: 'How Kerala rose from the sea (legend)', k: [[S('And there is one', -.3), { u: .45, v: .55, h: .9 }], [S('the legend goes'), { u: .25, v: .85, h: .42 }], [S('Standing at Gokarna', -.2), { u: GOK[0] + .02, v: GOK[1], h: .2 }]],
+  coast: { cover: S('And there is one', 0), t0: 1e9 }, marks: [{ ll: [14.55, 74.32], label: [S('Standing at Gokarna', .2), 1e9, 'GOKARNA'], dot: 1 }],
+  text: [{ t0: S('the legend goes', -.1), t1: 1e9, txt: 'LEGEND', x: 1640, y: 150, size: 30, font: 'cinzel', color: '#F7E2B4', box: 1 }] });
+shot({ at: S('Parashurama threw', -.3), tr: 'dip', type: 'paint', img: 'statue', k: [[S('Parashurama threw', -.3), { u: .52, v: .45, h: .72, warm: .6, bgDark: .8 }], [S('Parashurama threw', 1.2), { u: .5, v: .4, h: .5, rays: .6, ru: .4, rv: .27, rs: 500 }]],
+  text: [{ t0: S('Parashurama threw', .2), t1: S('The sea drew', -.2), txt: 'Statue at the Museum of Kerala History, Kochi', x: 1880, y: 990, size: 22, font: 'corm', color: '#E8DCC8', align: 'right', noGlow: 1 }] });
+sfx('whoosh', Wd('Parashurama threw', 'axe'), .9);
+shot({ at: S('The sea drew', -.2), tr: 'dip', type: 'map', img: 'india', k: [[S('The sea drew', -.2), { u: GOK[0] + .03, v: GOK[1] + .04, h: .26 }], [S('a new land rose'), { u: .255, v: .8, h: .3 }], [S('Parashurama Kshetram', -.2), { u: .265, v: .84, h: .25 }], [S('This is legend', 0), { u: .27, v: .84, h: .28 }]],
+  coast: { cover: 0, t0: S('The sea drew', .1), t1: E('a new land rose'), axe: [S('The sea drew', -.2), S('The sea drew', .5)] },
+  marks: [{ ll: [14.55, 74.32], label: [0, S('Parashurama Kshetram', -.3), 'GOKARNA'], dot: 1 }, { ll: [8.08, 77.54], label: [Wd('And from Gokarna', 'Kanyakumari'), S('Parashurama Kshetram', -.3), 'KANYAKUMARI'], dot: 1 }],
+  text: [{ t0: S('Parashurama Kshetram', -.1), t1: S('But in Kerala', -.3), txt: 'PARASHURAMA KSHETRAM', x: 1290, y: 380, size: 56, font: 'cinzel', glow: 1.2 },
+         { t0: S('Kerala.', -.05), t1: S('But in Kerala', -.3), txt: 'KERALA', x: 1290, y: 500, size: 120, font: 'cinzel', glow: 1.5, color: '#FFE3A0', scale: [1.3, 1] },
+         { t0: 0, t1: 1e9, txt: 'LEGEND', x: 1640, y: 150, size: 30, font: 'cinzel', color: '#F7E2B4', box: 1 },
+         { t0: S('This is legend', .2), t1: S('But in Kerala', -.3), txt: 'Keralolpathi · 17th–18th century', x: 1290, y: 600, size: 34, font: 'cormI', color: '#F4EBDD' }] });
+sfx('hit', S('The sea drew', .1), .8); sfx('chime', Wd('And from Gokarna', 'Kanyakumari'), .8); sfx('thud', S('Kerala.', 0), .9); sfx('shimmer', S('Kerala.', 0), .7);
+shot({ at: S('But in Kerala', -.3), tr: 'dip', type: 'paint', img: 'statue', k: [[S('But in Kerala', -.3), { u: .52, v: .5, h: .8, warm: .7, bgDark: .8, sweep: 0, sweepAmt: .5 }], [S('One swapped bowl of rice', -.3), { u: .51, v: .42, h: .55, sweep: 1.2, rays: .5, ru: .4, rv: .27, rs: 600 }]],
+  text: [{ t0: S('people still call', .3), t1: S('One swapped bowl of rice', -.4), txt: 'THE LAND OF PARASHURAMA', x: 960, y: 220, size: 60, font: 'cinzel', glow: 1.2 }] });
+// ---------- CALLBACK
+shot({ at: S('One swapped bowl of rice', -.3), tr: 'dip', type: 'altar', k: [[S('One swapped bowl of rice', -.3), { cx: .2, cy: 1.3, cz: 3.0, tx: 0, ty: .3, tz: 0, swap: 0 }], [E('One swapped bowl of rice'), { swap: 1, cx: 0, cy: 1.1, cz: 2.6 }]] });
+shot({ at: S('one axe', -.15), tr: 'flash', type: 'paint', img: 'p1', k: [[S('one axe', -.15), { u: .8, v: .2, h: .3, rays: .9, ru: .83, rv: .19, rs: 600 }], [S('Twenty-one wars', -.1), { h: .24 }]] });
+shot({ at: S('Twenty-one wars', -.1), tr: 'flash', type: 'paint', img: 'battle', k: [[S('Twenty-one wars', -.1), { u: .4, v: .5, h: .32, red: .45, embers: 1 }], [S('Two great epics', -.1), { h: .27 }]],
+  text: [{ t0: S('Twenty-one wars'), t1: S('Two great epics', -.1), txt: '21', x: 1500, y: 560, size: 230, font: 'cinzel', glow: 1.5, color: '#FFD27A', scale: [1.4, 1] }] });
+shot({ at: S('Two great epics', -.1), tr: 'flash', type: 'paint', img: 'meet', k: [[S('Two great epics', -.1), { u: .5, v: .5, h: .75 }], [S('And in the end...', -.1), { h: .65 }]],
+  text: [{ t0: S('Two great epics', .1), t1: S('And in the end...', -.1), txt: 'RAMAYANA · MAHABHARATA', x: 960, y: 230, size: 52, font: 'cinzel', glow: 1 }] });
+shot({ at: S('And in the end...', -.1), tr: 'dip', type: 'map', img: 'india', k: [[S('And in the end...', -.1), { u: .27, v: .84, h: .34 }], [DUR, { u: .27, v: .8, h: .5, bright: .9 }]],
+  coast: { cover: 0, t0: -1, t1: 0, glow: [S('a land rising'), DUR] },
+  text: [{ t0: E('a land rising', .4), t1: DUR + 1, txt: 'PARASHURAMA', sub: 'the warrior sage with the axe', x: 1300, y: 470, size: 84, font: 'cinzel', glow: 1.3 }] });
+sfx('hit', S('one axe', -.1), .7); sfx('hit', S('Twenty-one wars', -.1), .8); sfx('hit', S('Two great epics', -.1), .7); sfx('chime', S('a land rising', .3), .8); sfx('thud', E('a land rising', .4), .7);
+// chapter transitions whoosh
+SH.forEach((s, i) => { if (i && (s.tr === 'dip' || s.tr === 'black')) sfx('whoosh', s.at - .1, .35); });
+SH.forEach((s, i) => { s.end = i + 1 < SH.length ? SH[i + 1].at : DUR + 1; s.idx = i; });
+window.CHAPTERS = SH.filter(s => s.chapter).map(s => [s.at, s.chapter]);
+
+// ================================================================ keyframe interpolation
+function params(keys, t) {
+  const P = Object.assign({}, DEF), names = new Set(); keys.forEach(k => Object.keys(k[1]).forEach(n => names.add(n)));
+  for (const n of names) { const pts = keys.filter(k => n in k[1]); let v = pts[0][1][n];
+    for (let i = 0; i < pts.length; i++) { if (t >= pts[i][0]) v = pts[i][1][n]; if (i + 1 < pts.length && t >= pts[i][0] && t < pts[i + 1][0]) { const e = EASE[pts[i + 1][2] || 'io']; v = lerp(pts[i][1][n], pts[i + 1][1][n], e((t - pts[i][0]) / (pts[i + 1][0] - pts[i][0]))); break; } }
+    P[n] = v; }
+  return P;
+}
+// ================================================================ rendering
+const rts = [0, 1].map(() => new THREE.WebGLRenderTarget(1920, 1080));
+const comp = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({ uniforms: { a: { value: null }, b: { value: null }, mixv: { value: 0 }, fade: { value: 1 }, flash: { value: 0 }, flashC: { value: new THREE.Vector3(1, .96, .87) } },
+  vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0., 1.); }',
+  fragmentShader: 'uniform sampler2D a, b; uniform float mixv, fade, flash; uniform vec3 flashC; varying vec2 vUv; void main(){ vec3 c = mix(texture2D(a, vUv).rgb, texture2D(b, vUv).rgb, mixv) * fade; vec2 q = (vUv - .5) * vec2(1. / .75, 1. / .7); c *= mix(1., .4, smoothstep(.55, 1., length(q))); c = mix(c, flashC, flash); gl_FragColor = vec4(c, 1.); }', depthTest: false }));
+const compScene = new THREE.Scene(); compScene.add(comp); const compCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+const camP = new THREE.PerspectiveCamera(30, 16 / 9, .05, 200);
+const TAN = Math.tan(15 * Math.PI / 180);
+function frameCam(I, P, aspect, t) {
+  const cw = (I.crop[2] - I.crop[0]), ch = (I.crop[3] - I.crop[1]);
+  // the far (background) part of a depth-displaced plane sits up to amt/2 behind z=0, so frame for that depth
+  const back = I.amt / 2 + .05; let h = P.h; for (let k = 0; k < 2; k++) { const zz = I.H * h / 2 / TAN, f = 1 + back / zz; h = Math.min(P.h, .985 / f, I.W * .985 / (I.H * aspect * f)); }
+  const vh = I.H * h, vw = vh * aspect, z = vh / 2 / TAN, f = 1 + back / z;
+  const c = I.world(P.u, P.v); const mx = Math.max(0, I.W / 2 - vw / 2 * f * 1.01), my = Math.max(0, I.H / 2 - vh / 2 * f * 1.01);
+  c.x = cl(c.x, -mx, mx); c.y = cl(c.y, -my, my); const sh = P.shake ? P.shake * vh * .012 : 0;
+  camP.aspect = aspect; camP.updateProjectionMatrix();
+  camP.position.set(c.x + P.orb * vh + sh * Math.sin(t * 61), c.y + sh * Math.cos(t * 53), z); camP.lookAt(c.x + sh * Math.sin(t * 61) * .5, c.y, 0);
+  return camP;
+}
+function setMat(I, P) { const u = I.mat.uniforms; u.bright.value = P.bright * (1 - P.dim * .45); u.warm.value = I.map ? 0 : P.warm; u.red.value = P.red; u.bw.value = P.bw; u.sweep.value = P.sweep; u.sweepAmt.value = P.sweepAmt; u.bgDark.value = P.bgDark; }
+const proj = (cam, v, vx = 0, vw = 1920) => { const p = v.clone().project(cam); return [vx + (p.x + 1) / 2 * vw, (1 - p.y) / 2 * 1080]; };
+function renderShot(s, t, rt) {   // draws the 3D part of a shot into rt; returns overlay info (cameras for anchors)
+  R.setRenderTarget(rt); R.setClearColor(0x000000, 1); R.clear(); const P = params(s.k || [[0, {}]], t); const info = { P, s, t };
+  if (s.type === 'paint' || s.type === 'map') { const I = IMG[s.img]; setMat(I, P); const cam = frameCam(I, P, 16 / 9, t); R.setViewport(0, 0, 1920, 1080); R.render(I.scene, cam);
+    info.cam = cam.clone(); info.I = I; }
+  else if (s.type === 'altar') { altarPose(P, t); R.render(AL.scene, AL.cam); info.cam = AL.cam.clone(); }
+  else if (s.type === 'split') { const sp = cl((t - s.at) / .55); const e = EASE.out(sp), off = (1 - e) * 960; info.halves = [];
+    R.setScissorTest(true);
+    [[s.L, -off, 0], [s.R, 960 + off, 1]].forEach(([H, x, side]) => { const I = IMG[H.img], HP = params(H.k, t); HP.dim = P.dim; setMat(I, HP); const cam = frameCam(I, HP, 8 / 9, t);
+      R.setViewport(x, 0, 960, 1080); R.setScissor(Math.max(0, x), 0, 960, 1080); R.render(I.scene, cam); info.halves.push({ cam: cam.clone(), I, P: HP, x }); });
+    R.setScissorTest(false); R.setViewport(0, 0, 1920, 1080); info.splitE = e; }
+  R.setRenderTarget(null); return info;
+}
+
+// ================================================================ 2D overlay: rays, embers, map marks, coast reveal, titles, counters, tree, plates, captions
+const fx = $('fx').getContext('2d');
+const raySprite = (() => { const c = document.createElement('canvas'); c.width = c.height = 512; const g = c.getContext('2d'); g.translate(256, 256);
+  const rg = g.createRadialGradient(0, 0, 0, 0, 0, 256); rg.addColorStop(0, 'rgba(255,214,140,.95)'); rg.addColorStop(.25, 'rgba(255,170,70,.35)'); rg.addColorStop(1, 'rgba(255,140,40,0)');
+  for (let k = 0; k < 48; k++) { g.rotate(Math.PI * 2 / 48); g.fillStyle = rg; g.beginPath(); const w = (k % 3 ? .018 : .04); g.moveTo(0, 0); g.arc(0, 0, 256, -w, w); g.fill(); }
+  const core = g.createRadialGradient(0, 0, 0, 0, 0, 120); core.addColorStop(0, 'rgba(255,236,190,.9)'); core.addColorStop(1, 'rgba(255,200,120,0)'); g.fillStyle = core; g.fillRect(-256, -256, 512, 512); return c; })();
+const emberSprite = (() => { const c = document.createElement('canvas'); c.width = c.height = 32; const x = c.getContext('2d'); const rg = x.createRadialGradient(16, 16, 0, 16, 16, 16); rg.addColorStop(0, 'rgba(255,230,170,1)'); rg.addColorStop(.3, 'rgba(255,150,50,.7)'); rg.addColorStop(1, 'rgba(255,90,20,0)'); x.fillStyle = rg; x.fillRect(0, 0, 32, 32); return c; })();
+const EMB = Array.from({ length: 220 }, (_, i) => [Math.sin(i * 12.99) * .5 + .5, Math.sin(i * 78.23) * .5 + .5, .4 + (Math.sin(i * 5.3) * .5 + .5) * .9, 6 + (Math.sin(i * 3.7) * .5 + .5) * 16]);
+function drawRays(info, a) { const P = info.P; if (P.rays <= .01 || !info.cam) return; const I = info.I; if (!I) return; const [x, y] = proj(info.cam, I.world(P.ru, P.rv)); const sz = P.rs * (.9 + .1 * Math.sin(info.t * .7));
+  fx.save(); fx.globalCompositeOperation = 'lighter'; fx.globalAlpha = cl(P.rays * a, 0, 1) * .75; fx.translate(x, y); fx.rotate(info.t * .05); fx.drawImage(raySprite, -sz / 2, -sz / 2, sz, sz); fx.restore(); }
+function drawEmbers(P, t, a) { if (P.embers <= .01) return; fx.save(); fx.globalCompositeOperation = 'lighter'; const red = P.red > .2;
+  EMB.forEach(([sx, sy, sp, sz], i) => { const y = 1080 - ((sy * 1300 + t * sp * 120) % 1300) + 110, x = sx * 1920 + Math.sin(t * .8 + i) * 30; fx.globalAlpha = cl(P.embers * a * (.5 + .5 * Math.sin(t * 3 + i)), 0, 1); fx.drawImage(emberSprite, x - sz / 2, y - sz / 2, sz, sz); }); fx.restore(); }
+const FONTS = { cinzel: s => `900 ${s}px Cinzel`, cinzel7: s => `700 ${s}px Cinzel`, corm: s => `600 ${s}px Cormorant`, cormI: s => `italic 600 ${s}px Cormorant` };
+function text(txt, x, y, o = {}) { const size = o.size || 40; fx.save(); fx.font = FONTS[o.font || 'cinzel'](size); fx.textAlign = o.align || 'center'; fx.textBaseline = 'middle'; fx.letterSpacing = (o.trackEm ?? (o.font === 'cinzel' || o.font === 'cinzel7' || !o.font ? .3 : 0)) * size + 'px';
+  fx.globalAlpha = cl(o.alpha ?? 1); fx.translate(x, y); if (o.scale) fx.scale(o.scale, o.scale);
+  if (!o.noGlow) { fx.shadowColor = o.glow ? 'rgba(255,170,60,' + (.55 * o.glow) + ')' : 'rgba(0,0,0,.9)'; fx.shadowBlur = o.glow ? 30 * o.glow : 14; }
+  fx.fillStyle = o.color || '#F2C66D'; fx.fillText(txt, 0, 0); if (o.glow) { fx.shadowColor = 'rgba(0,0,0,.85)'; fx.shadowBlur = 16; fx.shadowOffsetY = 4; fx.fillText(txt, 0, 0); } fx.restore(); }
+function drawText(info, T, a, t) {
+  for (const o of T) { const al = win(t, o.t0, o.t1, .45, .35) * a; if (al <= .003) continue; let x = o.x, y = o.y;
+    if (o.anchor && info.I) [x, y] = proj(info.cam, info.I.world(o.anchor[0], o.anchor[1]));
+    if (o.bowl !== undefined) { const b = AL.bowls[o.bowl]; [x, y] = proj(info.cam, b.position.clone().add(new THREE.Vector3(0, .62, 0))); }
+    const sc = o.scale ? lerp(o.scale[0], o.scale[1], EASE.out((t - o.t0) / 1.2)) : 1; const tr = o.track ? lerp(o.track[0], o.track[1], EASE.out((t - o.t0) / 2.4)) : undefined;
+    if (o.pin) { fx.save(); fx.globalAlpha = al; const g = fx.createLinearGradient(0, y + 22, 0, y + 92); g.addColorStop(0, '#F2C66D'); g.addColorStop(1, 'rgba(242,198,109,0)'); fx.fillStyle = g; fx.fillRect(x - 1, y + 22, 2, 70); fx.restore(); }
+    if (o.box) { fx.save(); fx.globalAlpha = al; fx.strokeStyle = '#F2C66D'; fx.lineWidth = 2; fx.font = FONTS.cinzel7(o.size); fx.letterSpacing = o.size * .3 + 'px'; const w = fx.measureText(o.txt).width + 40; fx.strokeRect(x - w / 2, y - o.size * .9, w, o.size * 1.8); fx.restore(); }
+    text(o.txt, x, y, { size: o.size, font: o.box || o.pin ? 'cinzel7' : o.font, glow: o.glow, color: o.color || (o.pin || o.box ? '#F7E2B4' : undefined), alpha: al, scale: sc, trackEm: tr, align: o.align, noGlow: o.noGlow });
+    if (o.sub) text(o.sub, x, y + o.size * .5 + 34, { size: 38, font: 'cormI', color: '#F4EBDD', alpha: al * cl((t - o.t0 - .3) / .5) });
+  } }
+function chapterCard(s, t, a) { if (!s.chapter) return; const al = win(t, s.at + .5, s.at + 4.6, .6, .6) * a; if (al <= 0) return; const n = window.CHAPTERS.findIndex(c => c[0] === s.at) + 1;
+  fx.save(); fx.globalAlpha = al; const x = 120, y = 760, w = lerp(0, 380, EASE.out((t - s.at - .5) / 1.2)); fx.fillStyle = '#F2C66D'; fx.fillRect(x, y + 30, w, 2); fx.restore();
+  text('CHAPTER ' + ['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII'][n], x, y - 6, { size: 24, font: 'cinzel7', align: 'left', color: '#E9D6AE', alpha: al });
+  text(s.chapter.toUpperCase(), x, y + 70, { size: 40, font: 'cinzel', align: 'left', alpha: al, glow: .5 }); }
+// map marks + coast
+const COAST = [[14.55, 74.32], [14.28, 74.44], [13.97, 74.56], [13.63, 74.69], [13.34, 74.7], [12.87, 74.84], [12.5, 74.99], [11.87, 75.37], [11.25, 75.77], [10.77, 75.92], [9.96, 76.24], [9.49, 76.32], [8.88, 76.59], [8.5, 76.94], [8.08, 77.54]];
+const GHAT = [[14.55, 74.95], [14.28, 75.0], [13.97, 75.05], [13.63, 75.15], [13.34, 75.3], [12.87, 75.6], [12.5, 75.75], [11.87, 75.95], [11.25, 76.3], [10.77, 76.65], [9.96, 76.95], [9.49, 77.1], [8.88, 77.15], [8.5, 77.25], [8.2, 77.55]];
+function mapXY(info, lat, lon) { const [u, v] = ll(lat, lon); return proj(info.cam, info.I.world(u, v)); }
+function drawCoast(info, C, t, a) { if (!C) return; const n = COAST.length;
+  // sea cover over the coastal strip (the sea "where Kerala is now"), receding north -> south
+  const rev = i => C.t0 > 1e8 ? 0 : cl((t - (C.t0 + (C.t1 - C.t0) * .75 * i / (n - 1))) / ((C.t1 - C.t0) * .3));
+  if (C.cover !== undefined && C.cover !== 0 || (C.t0 < 1e8 && C.t0 >= 0)) { fx.save(); fx.globalAlpha = a;
+    for (let i = 0; i < n - 1; i++) { const r = Math.min(rev(i), rev(i + 1)); if (r >= 1) continue; const p = [mapXY(info, ...COAST[i]), mapXY(info, ...COAST[i + 1]), mapXY(info, ...GHAT[i + 1]), mapXY(info, ...GHAT[i])];
+      const sh = 1 - EASE.io(r); fx.fillStyle = `rgba(6,10,34,${.94 * sh})`; fx.beginPath(); fx.moveTo(p[0][0] - 3, p[0][1]); fx.lineTo(p[1][0] - 3, p[1][1]); fx.lineTo(lerp(p[1][0], p[2][0], sh) + 3, p[2][1]); fx.lineTo(lerp(p[0][0], p[3][0], sh) + 3, p[3][1]); fx.closePath(); fx.fill(); }
+    fx.restore(); }
+  // gold coastline drawing south
+  let u = 0; if (C.tease) u = EASE.io((t - C.t0) / (C.t1 - C.t0)); else if (C.t0 < 1e8 && C.t0 >= 0) u = EASE.io((t - C.t0) / (C.t1 - C.t0)); else if (C.glow) u = 1;
+  if (u > 0) { const pts = COAST.map(p => mapXY(info, ...p)); const L = [0]; for (let i = 1; i < n; i++) L.push(L[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1])); const tgt = L[n - 1] * u;
+    const gl = C.glow ? .7 + .3 * win(t, C.glow[0], C.glow[1] + 9, 1, 1) : 1;
+    fx.save(); fx.globalAlpha = a; fx.lineCap = 'round'; fx.lineJoin = 'round';
+    for (const [w, col] of [[16, 'rgba(255,170,60,.25)'], [7, 'rgba(255,200,110,.6)'], [3, '#FFE6B0']]) { fx.lineWidth = w * gl; fx.strokeStyle = col; fx.beginPath(); fx.moveTo(...pts[0]);
+      for (let i = 1; i < n; i++) { if (L[i] <= tgt) fx.lineTo(...pts[i]); else { const f = (tgt - L[i - 1]) / (L[i] - L[i - 1]); fx.lineTo(lerp(pts[i - 1][0], pts[i][0], f), lerp(pts[i - 1][1], pts[i][1], f)); break; } } fx.stroke(); }
+    fx.restore(); }
+  // the thrown axe: a glowing arc from Gokarna out to the sea, then a ripple
+  if (C.axe) { const [a0, a1] = C.axe, p = cl((t - a0) / (a1 - a0)); const g = mapXY(info, 14.55, 74.32), s = mapXY(info, 14.2, 73.2);
+    if (p > 0 && p < 1) { fx.save(); fx.globalAlpha = a; fx.globalCompositeOperation = 'lighter'; const x = lerp(g[0], s[0], p), y = lerp(g[1], s[1], p) - Math.sin(p * Math.PI) * 160; fx.drawImage(raySprite, x - 60, y - 60, 120, 120); fx.restore(); }
+    const rp = (t - a1); if (rp > 0 && rp < 2.2) { fx.save(); fx.globalAlpha = a * (1 - rp / 2.2); fx.strokeStyle = '#BFE3FF'; fx.lineWidth = 3; for (let k = 0; k < 3; k++) { const r = (rp - k * .25) * 90; if (r > 0) { fx.beginPath(); fx.ellipse(s[0], s[1], r, r * .45, 0, 0, Math.PI * 2); fx.stroke(); } } fx.restore(); } }
+}
+function drawMarks(info, M, t, a) { if (!M) return; for (const m of M) { const [x, y] = mapXY(info, ...m.ll);
+  if (m.rings) { const [r0, r1] = m.rings; for (let k = 0; k < 5; k++) { const tk = r0 + (r1 - r0) * k / 5, p = cl((t - tk) / .5); if (p <= 0) continue; const ang = k / 5 * Math.PI * 2, rx = x + Math.cos(ang) * 26, ry = y + Math.sin(ang) * 26;
+      fx.save(); fx.globalAlpha = a * .9; fx.fillStyle = 'rgba(200,20,20,.55)'; fx.strokeStyle = '#FF5A4A'; fx.lineWidth = 3; fx.beginPath(); fx.arc(rx, ry, 16 * EASE.out(p), 0, Math.PI * 2); fx.fill(); fx.stroke(); fx.restore(); } }
+  const lab = m.label, l2 = m.label2; let al = 0;
+  if (lab) al = win(t, lab[0], lab[1], .4, .4); if (l2) al = Math.max(al, win(t, l2[0], l2[1], .4, .4));
+  if (m.dot || al > 0) { fx.save(); fx.globalAlpha = a * Math.max(al, m.dot ? cl((t - (lab ? lab[0] : 0)) / .4) : 0); fx.fillStyle = '#FFE6B0'; fx.shadowColor = '#FFB347'; fx.shadowBlur = 18; fx.beginPath(); fx.arc(x, y, 8, 0, Math.PI * 2); fx.fill(); fx.restore(); }
+  if (lab) text(lab[2], x + 40, y - 40, { size: 40, font: 'cinzel', align: 'left', glow: .9, alpha: a * win(t, lab[0], lab[1], .4, .4) });
+  if (l2) text(l2[2], x + 40, y - 40, { size: 44, font: 'cinzel', align: 'left', glow: 1, alpha: a * win(t, l2[0], l2[1], .4, .4) }); } }
+function drawCounter(C, t, a) { if (!C) return; const al = win(t, C.t0 - .1, C.t1 + 1.6, .3, .5) * a; if (al <= 0) return; const n = Math.max(1, Math.min(C.to, 1 + Math.floor(sm((t - C.t0) / (C.t1 - C.t0)) * (C.to - 1) + .0001)));
+  text(String(n), C.x, C.y, { size: 260, font: 'cinzel', glow: 1.4, color: '#FFD27A', alpha: al, scale: 1 + .08 * (1 - cl(((t - C.t0) * 20) % 1)) }); text('TIMES', C.x, C.y + 170, { size: 40, font: 'cinzel7', color: '#F7E2B4', alpha: al }); }
+function drawTree(T, t, a) { if (!T) return; const al = win(t, T.sat - .3, T.end, .5, .5) * a; if (al <= 0) return;
+  const N = { sat: [700, 300, 'SATYAVATI', ''], mom: [1320, 300, 'HER MOTHER', ''], jam: [700, 520, 'JAMADAGNI', 'the gentle sage'], vis: [1320, 520, 'VISHVAMITRA', 'later, Rama’s own teacher'], ren: [230, 520, 'RENUKA', ''], rama: [465, 720, 'RAMA', 'the fifth son'] };
+  const show = { sat: T.sat, jam: T.jam, mom: T.mom, vis: T.vis, ren: T.ren, rama: T.rama };
+  const line = (p, q, t0) => { const u = EASE.io((t - t0) / .8); if (u <= 0) return; fx.save(); fx.globalAlpha = al; fx.strokeStyle = '#F2C66D'; fx.lineWidth = 2.5; fx.shadowColor = '#FFAA40'; fx.shadowBlur = 10; fx.beginPath(); fx.moveTo(p[0], p[1] + 40); fx.lineTo(lerp(p[0], q[0], u), lerp(p[1] + 40, q[1] - 40, u)); fx.stroke(); fx.restore(); };
+  line(N.sat, N.jam, T.jam - .5); line(N.mom, N.vis, T.vis - .5); line([(N.jam[0] + N.ren[0]) / 2, N.jam[1] + 10], N.rama, T.rama - .6);
+  if (t > T.ren) { fx.save(); fx.globalAlpha = al * cl((t - T.ren) / .5); fx.strokeStyle = '#F2C66D'; fx.lineWidth = 2; fx.beginPath(); fx.moveTo(N.ren[0] + 115, N.ren[1]); fx.lineTo(N.jam[0] - 190, N.jam[1]); fx.stroke(); fx.restore(); }
+  // the swap: a crossing arrow between the two bowls' lines
+  for (const [k, n] of Object.entries(N)) { const a2 = al * cl((t - show[k]) / .5); if (a2 <= 0) continue; text(n[2], n[0], n[1], { size: k === 'rama' ? 56 : 40, font: 'cinzel', glow: k === 'rama' ? 1.3 : .7, alpha: a2, color: k === 'rama' ? '#FFE3A0' : undefined, scale: k === 'rama' ? lerp(1.3, 1, EASE.out((t - show[k]) / 1)) : 1 });
+    if (n[3]) text(n[3], n[0], n[1] + 44, { size: 30, font: 'cormI', color: '#F4EBDD', alpha: a2 }); }
+  if (t > T.fire) text('a Brahmin with a warrior’s fire', N.rama[0], N.rama[1] + 100, { size: 44, font: 'cormI', color: '#FFB27A', alpha: al * cl((t - T.fire) / .6), glow: .6 });
+  if (t > T.teach) { const a3 = al * cl((t - T.teach) / .6); fx.save(); fx.globalAlpha = a3; fx.setLineDash([8, 10]); fx.strokeStyle = 'rgba(242,198,109,.8)'; fx.lineWidth = 2; fx.beginPath(); fx.moveTo(N.vis[0], N.vis[1] + 70); fx.quadraticCurveTo(1150, 760, N.rama[0] + 110, N.rama[1]); fx.stroke(); fx.restore(); } }
+function drawPlates(Pl, t, a) { if (!Pl) return; const names = ['BHISHMA', 'DRONA', 'KARNA'], X = [560, 960, 1360];
+  names.forEach((nm, i) => { let al = win(t, Pl.t[i], Pl.end, .4, .5) * a; if (al <= 0) return; let x = X[i], y = 560, sc = 1;
+    if (t > Pl.karna) { const u = EASE.io((t - Pl.karna) / .8); if (i < 2) al *= 1 - u; else { x = lerp(X[2], 960, u); sc = lerp(1, 1.5, u); } }
+    if (al <= 0) return; fx.save(); fx.globalAlpha = al; fx.translate(x, y); fx.scale(sc, sc); fx.fillStyle = 'rgba(12,8,4,.7)'; fx.strokeStyle = '#F2C66D'; fx.lineWidth = 2; fx.fillRect(-170, -60, 340, 120); fx.strokeRect(-170, -60, 340, 120); fx.restore();
+    text(nm, x, y, { size: 44 * sc, font: 'cinzel', alpha: al, glow: .6 });
+    if (i === 2 && t > Pl.crack) { const u = cl((t - Pl.crack) / .25); fx.save(); fx.globalAlpha = al; fx.strokeStyle = '#FF4A3A'; fx.lineWidth = 4; fx.shadowColor = '#FF2A1A'; fx.shadowBlur = 16; fx.beginPath();
+      const pts = [[-170, -40], [-90, -6], [-40, -30], [30, 12], [90, -18], [170, 30]].map(([px, py]) => [x + px * sc, y + py * sc]); fx.moveTo(...pts[0]); for (let k = 1; k < pts.length && k <= u * 5 + 1; k++) fx.lineTo(...pts[k]); fx.stroke(); fx.restore(); } }); }
+function drawArrow(Ar, t, a) { if (!Ar) return; const p = (t - Ar.t0) / (Ar.t1 - Ar.t0); if (p <= 0 || p > 1.3) return; const x = lerp(-200, 2100, EASE.in(cl(p))), y = lerp(900, 120, EASE.in(cl(p)));
+  fx.save(); fx.globalAlpha = a * (p > 1 ? 1 - (p - 1) / .3 : 1); fx.globalCompositeOperation = 'lighter'; const g = fx.createLinearGradient(x - 500, y + 220, x, y); g.addColorStop(0, 'rgba(255,200,120,0)'); g.addColorStop(1, 'rgba(255,240,200,1)');
+  fx.strokeStyle = g; fx.lineWidth = 6; fx.beginPath(); fx.moveTo(x - 500, y + 220); fx.lineTo(x, y); fx.stroke(); fx.drawImage(raySprite, x - 70, y - 70, 140, 140); fx.restore(); }
+function drawShatter(Sh, t, a) { if (!Sh) return; const p = t - Sh.t0; if (p <= 0) return; const al = a * cl(1 - p / (Sh.t1 - Sh.t0)); fx.save(); fx.globalCompositeOperation = 'lighter';
+  for (let i = 0; i < 160; i++) { const ang = i * 2.399, sp = 120 + (Math.sin(i * 7.7) * .5 + .5) * 520, x = 960 + Math.cos(ang) * sp * Math.sqrt(p), y = 300 + Math.sin(ang) * sp * Math.sqrt(p) * .7 + p * p * 40, s = 6 + (i % 5) * 3;
+    fx.globalAlpha = al * (.4 + .6 * (i % 3) / 2); fx.drawImage(emberSprite, x - s, y - s, s * 2, s * 2); } fx.restore(); }
+function drawOverlay(info, a, t) { const s = info.s, P = info.P;
+  if (s.type === 'split') { info.halves.forEach(h => { if (h.P.rays > .01) { const [x, y] = proj(h.cam, h.I.world(h.P.ru, h.P.rv), h.x, 960); fx.save(); fx.beginPath(); fx.rect(h.x, 0, 960, 1080); fx.clip(); fx.globalCompositeOperation = 'lighter'; fx.globalAlpha = h.P.rays * a * .7; fx.translate(x, y); fx.rotate(t * .05); fx.drawImage(raySprite, -h.P.rs / 2, -h.P.rs / 2, h.P.rs, h.P.rs); fx.restore(); } });
+    if (info.splitE > .3) { fx.save(); fx.globalAlpha = a * cl((info.splitE - .3) / .7); const g = fx.createLinearGradient(0, 72, 0, 1008); g.addColorStop(0, 'rgba(242,198,109,0)'); g.addColorStop(.2, '#F2C66D'); g.addColorStop(.8, '#F2C66D'); g.addColorStop(1, 'rgba(242,198,109,0)'); fx.fillStyle = g; fx.shadowColor = '#F2C66D'; fx.shadowBlur = 18; fx.fillRect(959, 72, 2, 936); fx.restore(); } }
+  else drawRays(info, a);
+  if (s.type === 'map') { drawCoast(info, s.coast, t, a); drawMarks(info, s.marks, t, a); }
+  if (s.type === 'altar' && s.tree) { fx.save(); fx.globalAlpha = a * .78 * win(t, s.tree.sat - .3, s.tree.end, .5, .5); fx.fillStyle = '#000'; fx.fillRect(0, 0, 1920, 1080); fx.restore(); drawTree(s.tree, t, a); }
+  drawEmbers(P, t, a); drawCounter(s.counter, t, a); drawPlates(s.plates, t, a); drawArrow(s.arrow, t, a); drawShatter(s.shatter, t, a);
+  if (s.text) drawText(info, s.text, a, t); chapterCard(s, t, a);
+}
+// captions (word by word, gold on the current word) with a soft dark band
+function captions(t) { const i = PH.findIndex((p, k) => t >= p.start - .1 && t < (k + 1 < PH.length ? Math.min(PH[k + 1].start - .08, p.end + .8) : p.end + .8)); if (i < 0) return; const p = PH[i];
+  const nx = i + 1 < PH.length ? PH[i + 1].start : DUR; const tOut = Math.min(nx - .08, p.end + .8); const al = cl((t - p.start + .1) / .15) * cl((tOut + .2 - t) / .2);
+  const g = fx.createLinearGradient(0, 748, 0, 1008); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,.72)'); fx.save(); fx.globalAlpha = al; fx.fillStyle = g; fx.fillRect(0, 748, 1920, 260); fx.restore();
+  fx.save(); fx.font = FONTS.corm(52); fx.letterSpacing = '0px'; const sp = 14; const ws = p.words.map(w => fx.measureText(w.w).width); const total = ws.reduce((s, w) => s + w, 0) + sp * (ws.length - 1); let x = 960 - total / 2; fx.restore();
+  p.words.forEach((w, j) => { const nxt = j + 1 < p.words.length ? p.words[j + 1].t - .05 : tOut; const on = cl((t - w.t + .05) / .18); const cur = t >= w.t - .05 && t < nxt;
+    text(w.w, x + ws[j] / 2, 948, { size: 52, font: 'corm', color: cur ? '#F2C66D' : '#F4EBDD', alpha: al * on, trackEm: 0 }); x += ws[j] + sp; }); }
+function bars() { fx.fillStyle = '#000'; fx.fillRect(0, 0, 1920, 72); fx.fillRect(0, 1008, 1920, 72); }
+
+// ================================================================ frame
+function grain_unused(f) { return;  let s = (f * 9301 + 49297) % 233280; for (let i = 0; i < gim.data.length; i += 4) { s = (s * 9301 + 49297) % 233280; const v = s / 233280 * 255; gim.data[i] = gim.data[i + 1] = gim.data[i + 2] = v; gim.data[i + 3] = 255; } gctx.putImageData(gim, 0, 0); }
+const TRD = { cut: 0, flash: .02, slide: .02, dip: .7, black: .9, white: .8 };
+function render(t) {
+  let i = SH.findIndex(s => t >= s.at && t < s.end); if (i < 0) i = t < SH[0].at ? 0 : SH.length - 1;
+  const cur = SH[i], prev = i > 0 ? SH[i - 1] : null, d = TRD[cur.tr] ?? .6, u = d > 0.05 ? cl((t - cur.at) / d) : 1;
+  const iCur = renderShot(cur, t, rts[1]); let iPrev = null;
+  let mixv = 1, fade = 1, flash = 0;
+  if (cur.tr === 'dip' && prev && u < 1) { iPrev = renderShot(prev, t, rts[0]); mixv = EASE.io(u); }
+  if (cur.tr === 'black') { fade = 1; }
+  if (cur.tr === 'white' && u < 1) { iPrev = prev ? renderShot(prev, t, rts[0]) : null; mixv = EASE.io(u); flash = Math.sin(u * Math.PI) * .75; }
+  if (cur.tr === 'flash') flash = .55 * Math.max(0, 1 - (t - cur.at) / .5);
+  const lastFade = cl((DUR - t) / 1.6);
+  comp.material.uniforms.a.value = rts[iPrev ? 0 : 1].texture; comp.material.uniforms.b.value = rts[1].texture; comp.material.uniforms.mixv.value = iPrev ? mixv : 1;
+  comp.material.uniforms.fade.value = fade * lastFade; comp.material.uniforms.flash.value = flash;
+  R.setViewport(0, 0, 1920, 1080); R.render(compScene, compCam);
+  fx.clearRect(0, 0, 1920, 1080);
+  if (iPrev) drawOverlay(iPrev, (1 - mixv) * lastFade, t);
+  drawOverlay(iCur, (iPrev ? mixv : 1) * lastFade, t);
+  captions(t); bars();
+}
+render(0);
+window.seek = t => render(Math.max(0, Math.min(DUR, t)));
+window.DURATION = DUR; window.SFX = SFX.sort((a, b) => a.t - b.t); window.CONFIG = CFG; window.READY = true;
+})().catch(e => { console.error('BOOT', e.message, e.stack); });
+</script>
+</body>
+</html>
