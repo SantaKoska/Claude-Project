@@ -1,0 +1,16 @@
+{
+ "ep": 10,
+ "of": 14,
+ "district": "Malappuram",
+ "next": "Kozhikode",
+ "nextDir": "north",
+ "start": {"name": "Karinkallathani", "short": "BORDER", "lat": 10.9700, "lon": 76.3010},
+ "stops": [
+  {"n": 1, "name": "Nilambur", "card": "CONOLLY'S PLOT, NILAMBUR", "line": "The world's first teak plantation, planted in 1846", "chip": "WORLD'S FIRST TEAK PLANTATION · 1846", "lat": 11.2730, "lon": 76.2140, "legs": [{"mode": "bus"}], "photos": "Conolly's Plot Nilambur"},
+  {"n": 2, "name": "Malappuram", "card": "KOTTAKKUNNU", "line": "Named after a fort the Zamorin of Kozhikode built here", "chip": "ZAMORIN'S FORT HILL", "lat": 11.0458, "lon": 76.0784, "legs": [{"mode": "bus"}], "photos": "Kottakkunnu Malappuram"},
+  {"n": 3, "name": "Kottakkal", "card": "KOTTAKKAL ARYA VAIDYA SALA", "line": "Started in 1902 by Vaidyaratnam P. S. Varier", "chip": "1902 · P. S. VARIER", "lat": 11.0003, "lon": 75.9935, "legs": [{"mode": "bus"}], "photos": "Arya Vaidya Sala Kottakkal"},
+  {"n": 4, "name": "Tirur", "card": "THUNCHAN PARAMBU, TIRUR", "line": "Birthplace of Thunchath Ezhuthachan, father of Malayalam", "chip": "VIDYARAMBHAM · VIJAYADASHAMI", "lat": 10.9038, "lon": 75.9150, "legs": [{"mode": "bus"}], "photos": "Thunchan Parambu Tirur"},
+  {"n": 5, "name": "Kadalundi", "card": "KADALUNDI BIRD SANCTUARY", "line": "Where the river meets the sea: 60+ kinds of migratory birds", "chip": "BEST: NOV - APR", "lat": 11.1234, "lon": 75.8280, "legs": [{"mode": "bus"}], "photos": "Kadalundi Bird Sanctuary"}
+ ],
+ "nextPoint": {"lat": 11.1330, "lon": 75.8350}
+}

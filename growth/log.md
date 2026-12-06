@@ -151,3 +151,9 @@ Numbers from the owner's Instagram and YouTube insights. Add a row after every p
 - Shares predict subscribers, likes do not: tea 165 shares -> 210 subs; Doomsday 885 likes but 10 shares -> 39 subs.
 - Audiences: splits 25-44; gold 45-64 (money/price topics pull older viewers); Doomsday 18-34.
 - Decision: make the split series the main 7:30 PM show (daily); news only when it is huge; prefer "where your ₹X goes" topics with a tax or hidden-cost twist (lottery 40% GST pattern) because they get shared.
+
+## 6 Dec 2026: Kerala Yatra EP10 voiced with Google Gemini TTS (AI Studio web UI)
+- ElevenLabs free trial ended; the owner generated EP10's narration in Google AI Studio (Gemini Flash TTS) from the script's paste block and sent the WAV (99.9 s, 24 kHz).
+- It paused cleanly at full stops and "...", read the numbers as written words correctly and did not read the style prompt aloud. Energy-island sync worked first time: all 33 phrases at 11-21 chars/s, no hand fixes needed.
+- Licence: commercial use is fine on the paid API tier; free-tier terms are unclear, so check before monetising. Disclose AI voice on YouTube ("altered or synthetic content").
+- Next: compare its 24 h / 7 d retention with the ElevenLabs Yatra episodes (EP8, EP9) before choosing it for good.
