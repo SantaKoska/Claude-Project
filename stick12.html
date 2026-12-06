@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Stick Man 12: same dinner</title>
+<meta name="viewport" content="width=1080, initial-scale=1">
+<!-- Stick Man channel, relationship series (5 Dec 2026): "Same dinner. Two families." The same kid tries 6 times to share something
+     at dinner (emoji bubbles, no words). Top (PHONES ON): both parents scroll, notifications keep coming, they look up 1 of 6 times;
+     the kid's mood sinks, a tantrum at ~50%, then dad hands over a tablet and the table goes quiet: three blue faces.
+     Bottom (PHONES AWAY): phones in a basket, 6/6 answered, the family laughs.
+     End card: McDaniel & Radesky 2018, Child Development 89(1):100-109, 170 US families: parents' phone interruptions ("technoference")
+     went with more child behaviour problems (tantrums, whining); correlational. "48% of parents reported 3+ interruptions a day" is from
+     the authors' university release (Michigan Medicine, 2017). Research: growth/stickman_contrast_research.md.
+     Build: node tools/render.js stick12.html 30 4 && python3 tools/audio.py stick12 -->
+<script id="config" type="application/json">
+{
+ "title": "Stick Man 12: same dinner, two families",
+ "silent": true,
+ "music": { "style": "rise", "pulse": false, "bpm": 80, "chords": ["G", "Em", "C", "D"], "level": 0.42, "fadeOut": 1.6,
+   "curve": [[0, 0.25], [8, 0.35], [14, 0.45], [17.4, 0.25], [18.4, 1.0], [21.5, 0.55], [30, 0.3]], "climax": 18.4 }
+}
+</script>
+<style>
+  html, body { margin: 0; background: #07080D; }
+  #stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+  #c { position: absolute; left: 0; top: 0; }
+</style>
+</head>
+<body>
+<div id="stage"><canvas id="c" width="1080" height="1920"></canvas></div>
+<script src="vendor/gsap.min.js"></script>
+<script>
+(async function () {
+const CFG = JSON.parse(document.getElementById('config').textContent), SFX = [];
+const sfx = (type, t, gain = 1, extra = {}) => SFX.push(Object.assign({ type, t: +Math.max(0, t).toFixed(3), gain }, extra));
+await document.fonts.load('900 60px Inter', 'Same dinner. Two families. 0123456789/%'); await document.fonts.load('800 24px Inter', 'PHONES ON AWAY LOOKED UP NOTIFICATIONS');
+await document.fonts.load('60px "Noto Color Emoji"', '🎨😂🦖⚽🦷⭐💢🔔🍛');
+const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), lerp = (a, b, u) => a + (b - a) * u, sm = u => { u = clamp(u); return u * u * (3 - 2 * u); };
+const easeBack = u => { u = clamp(u); const c = 1.7; return 1 + (c + 1) * Math.pow(u - 1, 3) + c * Math.pow(u - 1, 2); };
+const DUR = 30;
+// ---------------- the 6 things the kid wants to share (same in both panels): emoji, time, which parent (1 = dad on the right, -1 = mum)
+const BIDS = [['🎨', 1.0, -1], ['😂', 3.8, 1], ['🦖', 6.4, -1], ['⚽', 8.8, 1], ['🦷', 11.0, -1], ['⭐', 13.0, 1]];
+const LEN = 1.8, ANSWER = [[0, 0, 1, 0, 0, 0], [1, 1, 1, 1, 1, 1]], ANSWER_WHO = [0, 0, 0, 0, 0, 0];
+const T_TANTRUM = 15.2, T_TABLET = 17.0, T_CHEER = 17.6, T_END = 23.8;
+const MUMX = 250, DADX = 830;
+const PINGS = [0.6, 2.4, 3.2, 4.9, 5.6, 7.3, 8.1, 9.5, 10.2, 11.6, 12.4, 13.6, 14.3, 15.9, 16.4, 17.8, 18.3, 19.1, 19.9, 20.6, 21.4, 22.2];
+const answered = (k, t) => BIDS.reduce((a, [, bt], i) => a + (t >= bt + .7 && ANSWER[k][i] ? 1 : 0), 0);
+const ignored = (k, t) => BIDS.reduce((a, [, bt], i) => a + (t >= bt + .7 && !ANSWER[k][i] ? 1 : 0), 0);
+// ---------------- sound: a pop per bid; answered: chime; ignored: dull thud; notification pings in the top family
+BIDS.forEach(([, bt], i) => { sfx('pop', bt, .7); sfx('chime', bt + .75, .3); if (!ANSWER[0][i]) sfx('thud', bt + 1.0, .45); });
+PINGS.forEach(p => { if (p < T_END) sfx('tick', p, .35); });
+sfx('scratch', T_TANTRUM, .5); sfx('thud', T_TANTRUM + .1, .7); sfx('hit', T_TANTRUM + .35, .4); sfx('whoosh', T_TABLET, .4); sfx('drip', T_TABLET + 1.6, .5);
+sfx('shimmer', T_CHEER + .8, .8); sfx('note', T_CHEER + .8, .6, { size: 67 }); sfx('note', T_CHEER + .82, .5, { size: 71 }); sfx('chime', T_END + .3, .8);
+// ================================================================= drawing
+const cv = document.getElementById('c'), x = cv.getContext('2d');
+const PANELS = [{ y: 330, label: 'PHONES ON', col: '#FF6B6B', bg: ['#1C1626', '#100C16'] }, { y: 925, label: 'PHONES AWAY', col: '#5BE3A0', bg: ['#2A2018', '#16110C'] }], PH = 545, PX = 40, PW = 1000;
+function rrect(X, Y, W, H, r) { x.beginPath(); x.moveTo(X + r, Y); x.arcTo(X + W, Y, X + W, Y + H, r); x.arcTo(X + W, Y + H, X, Y + H, r); x.arcTo(X, Y + H, X, Y, r); x.arcTo(X, Y, X + W, Y, r); x.closePath(); }
+// a glowing stick person; face: -1 left / 1 right; p: { sit (1 = seated/crouched), head (tilt down), hand / hand2 targets, mood, bun, glow, walk }
+function person(X, G, s, p) {
+  x.save(); x.translate(X, G); x.scale(s, s); const f = p.face || 1;
+  x.shadowColor = p.glow || 'rgba(255,255,255,.5)'; x.shadowBlur = 16; x.strokeStyle = '#F4F6FA'; x.fillStyle = '#F4F6FA'; x.lineCap = 'round'; x.lineJoin = 'round'; x.lineWidth = 14;
+  const sitU = p.sit ?? 1, hip = [0, lerp(-150, -95, sitU)], neck = [0, hip[1] - 115], w = p.walk || 0;
+  [[-1, w], [1, -w]].forEach(([side, sw]) => { const k = [hip[0] + f * lerp(10 * side + sw * 40, 70, sitU), hip[1] + lerp(75, 0, sitU)], e = k[0] + sw * 30;
+    x.beginPath(); x.moveTo(hip[0], hip[1]); x.lineTo(k[0], k[1]); x.lineTo(lerp(e, k[0] + 6 * f, sitU), 0); x.stroke(); });
+  x.beginPath(); x.moveTo(hip[0], hip[1]); x.lineTo(neck[0], neck[1]); x.stroke();
+  const sh = [neck[0], neck[1] + 14], hand = p.hand ? p.hand : [sh[0] + f * 40, sh[1] + 90];
+  const elbow = [(sh[0] + hand[0]) / 2 - f * 10, (sh[1] + hand[1]) / 2 + 22]; x.beginPath(); x.moveTo(sh[0], sh[1]); x.quadraticCurveTo(elbow[0], elbow[1], hand[0], hand[1]); x.stroke();
+  const hand2 = p.hand2 || [sh[0] - f * 26, sh[1] + 92]; x.beginPath(); x.moveTo(sh[0], sh[1]); x.quadraticCurveTo(sh[0] - f * 30, sh[1] + 50, hand2[0], hand2[1]); x.stroke();
+  const hd = p.head || 0, hx = neck[0] + f * hd * 14 + (p.lookX || 0) * 10, hy = neck[1] - 40 + Math.abs(hd) * 10;
+  x.beginPath(); x.arc(hx, hy, 36, 0, 7); x.fill(); if (p.bun) { x.beginPath(); x.arc(hx - f * 30, hy - 22, 14, 0, 7); x.fill(); }
+  x.shadowBlur = 0; x.fillStyle = '#121620'; x.strokeStyle = '#121620'; x.lineWidth = 4.5; const ex = hx + (p.lookX ?? f * .6) * 9, ey = hy - 4 + hd * 6, md = p.mood || 0;
+  x.beginPath(); x.ellipse(ex - 11, ey, 4, md < -.6 ? 1.8 : 5, 0, 0, 7); x.ellipse(ex + 11, ey, 4, md < -.6 ? 1.8 : 5, 0, 0, 7); x.fill();
+  if (p.brow) { x.lineWidth = 4; x.beginPath(); x.moveTo(ex - 18, ey - 14); x.lineTo(ex - 5, ey - 9); x.moveTo(ex + 18, ey - 14); x.lineTo(ex + 5, ey - 9); x.stroke(); x.lineWidth = 4.5; }
+  x.beginPath(); x.moveTo(ex - 10, ey + 17 - md * 3); x.quadraticCurveTo(ex, ey + 17 + md * 8, ex + 10, ey + 17 - md * 3); x.stroke();
+  x.restore();
+}
+function bubble(X, Y, emo, k, grey, col) { if (k <= .01) return; x.save(); x.translate(X, Y); x.scale(k, k); x.globalAlpha = Math.min(1, k * 1.3) * (grey ? .45 : 1);
+  x.fillStyle = col || (grey ? '#3A3F4C' : '#FFFFFF'); rrect(-48, -44, 96, 80, 26); x.fill(); x.beginPath(); x.moveTo(-6, 34); x.lineTo(-20, 56); x.lineTo(12, 34); x.fill();
+  x.font = '50px "Noto Color Emoji"'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(emo, 0, -4); x.restore(); }
+function heart(X, Y, s, a, col) { x.save(); x.globalAlpha = a; x.translate(X, Y); x.scale(s, s); x.fillStyle = col; x.beginPath(); x.moveTo(0, 8); x.bezierCurveTo(-26, -12, -12, -30, 0, -16); x.bezierCurveTo(12, -30, 26, -12, 0, 8); x.fill(); x.restore(); }
+function phone(Xp, Yp, glow, buzz) { x.save(); x.translate(Xp + (buzz ? Math.sin(buzz * 90) * 3 : 0), Yp); x.fillStyle = '#1C2230'; rrect(-14, -24, 28, 48, 6); x.fill(); x.fillStyle = `rgba(140,190,255,${.55 + .45 * glow})`; rrect(-11, -20, 22, 38, 4); x.fill(); x.restore(); }
+function faceGlow(X, Y, a) { if (a <= 0) return; const g = x.createRadialGradient(X, Y, 4, X, Y, 95); g.addColorStop(0, `rgba(110,160,255,${.32 * a})`); g.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = g; x.beginPath(); x.arc(X, Y, 95, 0, 7); x.fill(); }
+function plate(X, Y) { x.fillStyle = '#E9EDF4'; x.beginPath(); x.ellipse(X, Y, 46, 12, 0, 0, 7); x.fill(); x.fillStyle = '#C9CFDA'; x.beginPath(); x.ellipse(X, Y - 1, 32, 7, 0, 0, 7); x.fill();
+  x.font = '30px "Noto Color Emoji"'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('🍛', X, Y - 14); }
+function render(t) {
+  x.setTransform(1, 0, 0, 1, 0, 0); x.fillStyle = '#07080D'; x.fillRect(0, 0, 1080, 1920);
+  x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillStyle = '#FFFFFF'; x.font = '900 58px Inter'; x.fillText('Same dinner. Two families.', 500, 270);
+  PANELS.forEach((P, k) => {
+    const Y = P.y, G = Y + PH - 60, TOP = G - 150, bg = x.createLinearGradient(0, Y, 0, Y + PH); bg.addColorStop(0, P.bg[0]); bg.addColorStop(1, P.bg[1]); x.fillStyle = bg; rrect(PX, Y, PW, PH, 26); x.fill();
+    x.strokeStyle = 'rgba(255,255,255,.08)'; x.lineWidth = 2; rrect(PX, Y, PW, PH, 26); x.stroke();
+    x.save(); rrect(PX, Y, PW, PH, 26); x.clip();
+    // a warm hanging lamp over the table (dimmer in the phone family)
+    const silent = k === 0 ? sm((t - T_TABLET - .6) / 1) : 0, warmA = k ? .26 : .16 * (1 - silent);
+    const lamp = x.createRadialGradient(540, TOP - 120, 10, 540, TOP - 120, 360); lamp.addColorStop(0, `rgba(255,214,150,${warmA})`); lamp.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = lamp; x.fillRect(PX, Y, PW, PH);
+    x.strokeStyle = 'rgba(255,255,255,.2)'; x.lineWidth = 2; x.beginPath(); x.moveTo(540, Y); x.lineTo(540, TOP - 205); x.stroke(); x.fillStyle = k || silent < .5 ? '#FFD796' : '#6B5A40'; x.beginPath(); x.moveTo(510, TOP - 180); x.lineTo(570, TOP - 180); x.lineTo(552, TOP - 205); x.lineTo(528, TOP - 205); x.closePath(); x.fill();
+    x.fillStyle = P.col; x.font = '800 24px Inter'; x.textAlign = 'left'; x.fillText(P.label, PX + 30, Y + 44);
+    const ans = answered(k, t); x.fillStyle = 'rgba(255,255,255,.55)'; x.font = '600 20px Inter'; x.fillText('LOOKED UP', PX + 30, Y + 82); x.fillStyle = '#FFFFFF'; x.font = '900 34px Inter'; x.fillText(`${ans}/6`, PX + 160, Y + 82);
+    // notifications counter (the thing that grows from the bad choice)
+    const nc = k ? 0 : PINGS.filter(p => t >= p).length; x.textAlign = 'right'; x.fillStyle = 'rgba(255,255,255,.55)'; x.font = '600 20px Inter'; x.fillText('NOTIFICATIONS', 880, Y + 44);
+    x.fillStyle = k ? '#5BE3A0' : '#FFFFFF'; x.font = '900 40px Inter'; x.fillText(String(nc), 880, Y + 84); x.textAlign = 'center';
+    // the current bid
+    const bi = BIDS.findIndex(([, bt]) => t >= bt && t < bt + LEN), bt = bi >= 0 ? BIDS[bi][1] : -9, bu = t - bt, ansNow = bi >= 0 && ANSWER[k][bi];
+    const lookUp = ansNow && bu > .45 && bu < LEN - .1;
+    // ----- parents (mum left, dad right), seated
+    const tantrum = k === 0 && t >= T_TANTRUM && t < T_TABLET + .4, cheer = k === 1 && t >= T_CHEER;
+    const pingNow = k === 0 ? PINGS.find(p => t >= p && t < p + .35) : undefined;
+    [[MUMX, 1, true], [DADX, -1, false]].forEach(([PXp, f, isMum]) => {
+      let pose = { sit: 1, face: f, head: .9, lookX: f * .2, mood: 0, bun: isMum, glow: isMum ? 'rgba(255,170,200,.5)' : 'rgba(160,200,255,.45)', hand: [f * 40, -150], hand2: [f * 26, -152] }, ph = k === 0;
+      if (k === 1) { pose = Object.assign(pose, { head: 0, lookX: f, mood: .6, hand: [f * 70, -110], hand2: [f * 20, -100] }); if (lookUp) pose.mood = 1; if (cheer) { pose.hand = [f * 30, -300]; pose.mood = 1; } }
+      else { if (lookUp && (isMum ? ANSWER_WHO[bi] !== 1 : ANSWER_WHO[bi] !== 0)) { pose.head = 0; pose.lookX = f; pose.mood = .2; }
+        if (tantrum) { pose.head = 0; pose.lookX = f; pose.mood = -.6; pose.brow = true; }
+        if (!isMum && t >= T_TABLET && t < T_TABLET + .9) { const u = sm((t - T_TABLET) / .6); pose.hand = [f * lerp(40, 150, u), -lerp(150, 170, u)]; pose.head = .2; } }
+      person(PXp, G, .95, pose);
+      if (ph) { phone(PXp + f * 38, G - 140 * .95 - 8, 1, pingNow && ((PINGS.indexOf(pingNow) % 2 === 0) === isMum) ? t - pingNow : 0); faceGlow(PXp + f * 18, G - 305 * .95, 1); }
+      if (k === 0 && pingNow && ((PINGS.indexOf(pingNow) % 2 === 0) === isMum)) { const u = (t - pingNow) / .35; x.globalAlpha = 1 - u; x.font = '28px "Noto Color Emoji"'; x.fillText('🔔', PXp + f * 38, G - 200 - u * 30); x.globalAlpha = 1; }
+    });
+    // ----- the kid, behind the table in the middle
+    let kid = { sit: 0, face: 1, head: 0, lookX: 0, mood: .6, glow: 'rgba(255,220,140,.55)' }, kidX = 540, shake = 0;
+    if (bi >= 0) { kid.face = BIDS[bi][2]; kid.lookX = kid.face; kid.mood = .9; kid.hand = [kid.face * 60, -250]; if (!ansNow && bu > 1) { kid.mood = -.5; kid.head = .5; kid.hand = null; } }
+    if (k === 0) { const ign = ignored(0, t); if (bi < 0 && ign >= 2) { kid.mood = -.3 - ign * .08; kid.head = .4; } }
+    if (k === 0 && tantrum) { kid.mood = -1; kid.hand = [-60, -290]; kid.hand2 = [60, -290]; kid.brow = true; shake = Math.sin(t * 50) * 5 * (1 - sm((t - T_TANTRUM - 1.2) / .6)); }
+    let tab = 0; if (k === 0 && t >= T_TABLET + .5) { tab = sm((t - T_TABLET - .5) / .4); kid.head = lerp(kid.head, .9, tab); kid.mood = lerp(kid.mood, 0, tab); kid.brow = false; kid.hand = [30, -150]; kid.hand2 = [10, -152]; kid.lookX = .2; }
+    if (cheer) { kid.mood = 1; kid.hand = [-50, -300]; kid.hand2 = [50, -300]; }
+    person(kidX + shake, G, .78, kid);
+    // the tablet goes from dad to kid; then the kid's face lights blue too
+    if (k === 0 && t >= T_TABLET) { const u = sm((t - T_TABLET) / .9), tx = lerp(DADX - 140, kidX + 10, u), ty = lerp(G - 170, G - 150 * .78 - 20, u);
+      x.save(); x.translate(tx, ty); x.fillStyle = '#1C2230'; rrect(-26, -20, 52, 40, 6); x.fill(); x.fillStyle = 'rgba(140,190,255,.95)'; rrect(-22, -16, 44, 32, 4); x.fill(); x.restore(); if (tab > 0) faceGlow(kidX + 10, G - 305 * .78, tab); }
+    // ----- the table, in front of laps and the kid's legs
+    x.fillStyle = k ? '#6A4A34' : '#4A3A30'; rrect(300, TOP, 480, 26, 8); x.fill(); x.fillStyle = k ? '#553A28' : '#3A2D25'; x.fillRect(330, TOP + 26, 24, 124); x.fillRect(726, TOP + 26, 24, 124);
+    plate(410, TOP - 2); plate(670, TOP - 2); plate(540, TOP - 2);
+    if (k === 1) { x.fillStyle = '#8A6A44'; rrect(700, TOP - 34, 70, 34, 8); x.fill(); x.fillStyle = '#1C2230'; rrect(712, TOP - 46, 18, 30, 4); x.fill(); rrect(736, TOP - 44, 18, 30, 4); x.fill(); }   // phones in a basket
+    if (k === 0 && tantrum) { const u = sm((t - T_TANTRUM) / .4); x.save(); x.translate(540 + u * 40, TOP - 2 - Math.sin(u * Math.PI) * 30); x.rotate(u * .6); x.fillStyle = '#E9EDF4'; x.fillRect(-28, -3, 56, 6); x.restore(); }   // the spoon flies
+    // the bid bubble
+    if (bi >= 0) { const kk = easeBack(bu / .3) * (1 - sm((bu - LEN + .25) / .25)); bubble(kidX + BIDS[bi][2] * 95, G - 345, BIDS[bi][0], kk, bu > 1 && !ansNow);
+      if (ansNow && bu > .6) { const hu = (bu - .6) / 1.1; heart(kidX - BIDS[bi][2] * 110, G - 280 - hu * 110, .9 + hu * .5, clamp(1 - hu), P.col); } }
+    if (k === 0 && tantrum) bubble(kidX - 95, G - 345, '💢', easeBack((t - T_TANTRUM) / .3) * (1 - sm((t - T_TABLET) / .3)), false, '#3A2228');
+    // bottom: everyone laughs, hearts rise
+    if (cheer) { bubble(kidX + 95, G - 345, '😂', easeBack((t - T_CHEER) / .3), false); for (let q = 0; q < 12; q++) { const u = ((t - T_CHEER) * .45 + q / 12) % 1; heart(380 + (q * 61) % 320, TOP - 60 - u * 250, .5 + (q % 3) * .2, (1 - u) * .9, '#FF7A9C'); } }
+    // top: the room goes quiet and dark, three blue faces
+    if (k === 0 && silent > 0) { x.fillStyle = `rgba(0,0,0,${.35 * silent})`; x.fillRect(PX, Y, PW, PH); [MUMX + 18, DADX - 18, kidX + 10].forEach((hx, j) => faceGlow(hx, G - (j < 2 ? 305 * .95 : 305 * .78), silent * .9)); }
+    x.restore();
+  });
+  // the end card: the real study
+  if (t >= T_END) { const a = sm((t - T_END) / .5); x.globalAlpha = a; x.fillStyle = 'rgba(7,8,13,.92)'; x.fillRect(0, 0, 1080, 1920); x.textAlign = 'center';
+    x.fillStyle = '#FF6B6B'; x.font = '900 150px Inter'; x.fillText('48%', 500, 560);
+    x.fillStyle = 'rgba(255,255,255,.8)'; x.font = '700 32px Inter'; x.fillText('OF PARENTS SAID PHONES INTERRUPTED', 500, 670); x.fillText('TIME WITH THEIR CHILD 3+ TIMES A DAY', 500, 715);
+    x.fillStyle = '#FFFFFF'; x.font = '800 38px Inter'; x.fillText('More interruptions went with', 500, 850); x.fillText('more tantrums and whining.', 500, 900);
+    x.fillStyle = 'rgba(255,255,255,.45)'; x.font = '600 22px Inter'; x.fillText('McDANIEL & RADESKY 2018 · 170 FAMILIES', 500, 1010); x.fillText('A LINK, NOT PROOF OF CAUSE', 500, 1048); x.globalAlpha = 1; }
+}
+const tl = gsap.timeline({ paused: true }); tl.to({}, { duration: DUR }, 0);
+window.seek = tt => { tt = Math.max(0, Math.min(DUR, tt)); tl.seek(tt, false); render(tt); };
+render(0); window.DURATION = DUR; window.SFX = SFX.sort((a, b) => a.t - b.t); window.CONFIG = CFG; window.READY = true;
+const q = new URLSearchParams(location.search); if (q.has('t')) window.seek(parseFloat(q.get('t')));
+})();
+</script>
+</body>
+</html>

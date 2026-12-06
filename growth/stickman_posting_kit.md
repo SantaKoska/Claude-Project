@@ -456,5 +456,28 @@ Knockout tournament. First ball out of the spinning ring goes through. Every bou
 first ball through the gap wins · every bounce makes it bigger · no skill, just bounces
 #satisfying #oddlysatisfying #simulation #satisfyingvideos #physics
 
+## SATISFYING #10: Ball Duel (red vs blue, hearts + items; owner's reference 55K likes; skill score 22/24) · 4 Dec 2026
+File: `out/satisfying_10_ball_duel.mp4` (29.7 s). Deterministic (lib/duelsim.js, seed 114547084): 7 lead changes; red falls to 1 heart, grabs spikes and wins in slow motion.
+**YouTube title:** Red vs Blue: 10 hearts each 🔴🔵 Pick a side
+**Description:**
+Spikes, shields, darts, lightning. The lead changes 7 times.
+#shorts #satisfying #oddlysatisfying #redvsblue #simulation
+**Instagram caption:**
+Red or blue? Pick before it starts. 🔴🔵
+10 hearts each · spikes, shields, darts · the lead changes 7 times
+#satisfying #oddlysatisfying #redvsblue #simulation #satisfyingvideos
+
+## STICK MAN #12: Same dinner. Two families. (relationship series; McDaniel & Radesky 2018 "technoference") · 5 Dec 2026
+File: `out/stick_man_12_same_dinner.mp4` (30 s, one version, our music). Same kid, 6 things to share at dinner. Top: phones on, 22 notifications, looked up 1/6, tantrum, then a tablet and three blue faces. Bottom: phones in a basket, 6/6, the family laughs.
+**YouTube title:** Same dinner. Two families. One difference 📱
+**Description:**
+Six times the kid tries to share something. One family has phones on the table. One has them in a basket.
+170-family study (McDaniel & Radesky 2018): 48% of parents said phones interrupted time with their child 3+ times a day; more interruptions went with more tantrums and whining. A link, not proof of cause.
+#shorts #parenting #family #phoneaddiction #stickman
+**Instagram caption:**
+Same dinner. Two families. One difference. 📱🍛
+6 tries to share · 1 look up vs 6 · 48% of parents say phones interrupt 3+ times a day
+#parenting #family #screentime #phoneaddiction #stickman
+
 ### Daily plan for the silent channel (owner, 2 Dec 2026)
 Two a day: one relationship contrast (Stick Man series, growth/stickman_contrast_research.md) + one satisfying video (satisfying skill). Idea bank with scores: layer race (22, done #08), ball tournament (21, done #09), shrinking gap (20), escape-spawns-two (19), rotating maze (19), gravity flip (18), magnet (18), colour sort (17).
