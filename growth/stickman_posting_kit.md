@@ -491,5 +491,17 @@ Hero or villain? Pick before it starts. 🛡️🎭
 The Shield vs The Mask · 10 hearts each · the lead changes 5 times
 #satisfying #oddlysatisfying #herovsvillain #simulation #satisfyingvideos
 
+## SATISFYING #12: Ball Duel #3, THE SOLDIER vs THE TYRANT (owner: must feel like the famous shield-hero vs masked-tyrant fight) · 6 Dec 2026
+File: `out/satisfying_12_soldier_vs_tyrant.mp4` (28.9 s). Our own characters: a helmeted soldier whose round shield (navy/silver, chevron) is thrown and ricochets off the ring twice, vs an iron-masked tyrant with red eyes, a crimson cape and crimson blasts. No Marvel names, star shield, flag colours or green hood; keep #doom/#captainamerica out of titles and tags.
+lib/duelsim.js opts throws [5,3], ricochet [0,2]; seed 931378752: tyrant dominates, soldier falls to 1 heart, two ricocheting shield throws finish the tyrant.
+**YouTube title:** The Soldier vs The Tyrant 🛡️ 1 heart left
+**Description:**
+A thrown shield that bounces off the walls vs crimson blasts. 10 hearts each, the lead changes 5 times.
+#shorts #satisfying #herovsvillain #oddlysatisfying #simulation
+**Instagram caption:**
+Soldier or Tyrant? Pick before it starts. 🛡️🔥
+a shield that ricochets · crimson blasts · 10 hearts each · 1 heart left
+#satisfying #oddlysatisfying #herovsvillain #simulation #satisfyingvideos
+
 ### Daily plan for the silent channel (owner, 2 Dec 2026)
 Two a day: one relationship contrast (Stick Man series, growth/stickman_contrast_research.md) + one satisfying video (satisfying skill). Idea bank with scores: layer race (22, done #08), ball tournament (21, done #09), shrinking gap (20), escape-spawns-two (19), rotating maze (19), gravity flip (18), magnet (18), colour sort (17).
