@@ -479,5 +479,17 @@ Same dinner. Two families. One difference. 📱🍛
 6 tries to share · 1 look up vs 6 · 48% of parents say phones interrupt 3+ times a day
 #parenting #family #screentime #phoneaddiction #stickman
 
+## SATISFYING #11: Ball Duel #2, THE SHIELD vs THE MASK (hero vs villain; our own characters) · 6 Dec 2026
+File: `out/satisfying_11_shield_vs_mask.mp4` (31.8 s). Owner asked for "Doom vs Captain America"; we never use Marvel names, masks or shields, so this is our own pair: a navy-and-gold hero that throws gold discs vs an iron-masked villain that fires purple orbs. Same rules as #10 (lib/duelsim.js), seed 54063521: 5 lead changes, the hero falls to 1 heart, grabs spikes and wins.
+Do not tag or title it with Marvel names (#doom, #captainamerica): trademark risk and misleading.
+**YouTube title:** Hero vs Villain: 10 hearts each 🛡️ Who wins?
+**Description:**
+The Shield vs The Mask. Gold discs vs purple orbs, spikes, shields and lightning. The lead changes 5 times.
+#shorts #satisfying #herovsvillain #oddlysatisfying #simulation
+**Instagram caption:**
+Hero or villain? Pick before it starts. 🛡️🎭
+The Shield vs The Mask · 10 hearts each · the lead changes 5 times
+#satisfying #oddlysatisfying #herovsvillain #simulation #satisfyingvideos
+
 ### Daily plan for the silent channel (owner, 2 Dec 2026)
 Two a day: one relationship contrast (Stick Man series, growth/stickman_contrast_research.md) + one satisfying video (satisfying skill). Idea bank with scores: layer race (22, done #08), ball tournament (21, done #09), shrinking gap (20), escape-spawns-two (19), rotating maze (19), gravity flip (18), magnet (18), colour sort (17).
