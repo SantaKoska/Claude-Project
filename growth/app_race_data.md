@@ -1,5 +1,7 @@
 # App download race (silent channel): data and method
 
+App logos: Simple Icons 13.21.0 glyphs (CC0) in `lib/app_logos.js`, shown unmodified to name each app. The logos are trademarks of their owners. Skype, CapCut, Temu and UC Browser have no Simple Icons glyph and keep letter tiles.
+
 Videos: `out/app_race_play.mp4` (Google Play) and `out/app_race_ios.mp4` (App Store). Pages: `apprace_play.html` and `apprace_ios.html`, using `lib/apprace.js` and `lib/app_race_data.js`.
 
 ## Honesty note
