@@ -71,3 +71,8 @@
 - The shop buys nendran at ≈ ₹75/kg (near the wholesale price); a shop buying retail pays more, which leaves it even less.
 - "The farmer gets ₹7" is his sale price, not profit (his own costs are not deducted); "the shop keeps ₹3" is also before wages, rent and power. The voice says "കിട്ടുന്നത്" for both, never "profit".
 - Payoff: 1,000 / 3 = 333.3 → "about 334"; 334 over an 11-hour day (660 min) ≈ one every 2 minutes.
+
+## Refinements this episode (same look, a little more)
+1. The object comes alive first: a nendran is sliced lengthwise, dipped in batter and dropped into a pan of oil (bubbles, sizzle), then lifted out golden onto the paper plate. Only then does it split into cost layers.
+2. Money moves: ₹15 starts as a coin stack; coins fly into each layer as it is named (banana takes half the stack), leaving 3 coins for the shop.
+3. Life in every shot: rising steam and an oil sheen on the pazhampori, leader lines that draw themselves to each label, a slow push-in on each new layer, a sizzle under the frying.
