@@ -1002,3 +1002,44 @@ The full story of Parashurama: the swapped bowl, the axe of Shiva, 21 wars, the 
 
 #parashurama #ramayana #mythology #kerala #malayalam
 ```
+
+## 51. Split EP 9 "ഒരു രൂപയുടെ കണക്ക്": one biryani on a food app, ₹249, the restaurant gets ≈ ₹155 (post 7:30 PM, 8 Dec)
+
+Growth checklist: hook "Of every ₹249 you pay on a food app, ₹94 never reaches the restaurant" (hookscore 73.0 STRONG, best of 4). Voice: Google Gemini TTS (AI Studio), so tick YouTube's "altered or synthetic content" box. Length 84.8 s (the voice is longer than usual; not re-cut).
+
+**YouTube title**
+```
+Food app biryani ₹249: the restaurant gets only ₹155
+```
+
+**YouTube description**
+```
+You pay ₹249 for a biryani on a food-delivery app. About ₹94 of it never reaches the restaurant. Here is where every rupee goes.
+
+ഫുഡ് ആപ്പിൽ ഒരു ബിരിയാണി ₹249. ഹോട്ടലിന് കിട്ടുന്നത് ഏകദേശം ₹155. ബാക്കി, വഴിയിൽ.
+
+You pay: app price ₹220 + GST 5% ₹11 + platform fee ₹17.58 = ₹248.58
+Restaurant: ₹220 − commission 25% (₹55) − 18% GST on it (₹9.90) = ₹155.10
+App ≈ ₹69.90 (the delivery partner is paid from this) · Taxes ≈ ₹23.58
+At the counter: ₹200 menu + GST = ₹210, the restaurant keeps ₹200 (₹45 more).
+₹1 lakh for the restaurant ≈ 645 app orders vs 500 at the counter, before food, staff and other costs.
+
+Our own calculation, one example, approximate. Commissions vary (reported 16-30%); delivery fee extra, if any. Platform fee: March 2026 reports. "8 in 10 restaurants price higher on apps, average ~10%": Jefferies study.
+Narration: AI voice (Google Gemini TTS).
+
+food delivery app charges, biryani price, platform fee, restaurant commission, food app GST, Swiggy Zomato commission explained
+
+#shorts #fooddelivery #biryani #kerala #malayalam
+```
+
+**Instagram caption**
+```
+You paid ₹249. The restaurant got ₹155. 🍛
+
+ഫുഡ് ആപ്പിൽ ഒരു ബിരിയാണി. ബാക്കി ₹94, എവിടെ പോകുന്നു?
+
+App ≈ ₹69.90 · Taxes ≈ ₹23.58 · Restaurant ₹155.10
+Our calculation from reported fees & commissions. Example, approx. Voice: AI.
+
+#fooddelivery #biryani #keralafood #malayalam #onerupeesplit
+```
