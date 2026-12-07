@@ -503,5 +503,17 @@ Soldier or Tyrant? Pick before it starts. 🛡️🔥
 a shield that ricochets · crimson blasts · 10 hearts each · 1 heart left
 #satisfying #oddlysatisfying #herovsvillain #simulation #satisfyingvideos
 
+## STICK MAN #13: Same evening. Two partners. (relationship series; Roberts & David 2016 partner phubbing) · 7 Dec 2026
+File: `out/stick_man_13_same_evening.mp4` (30 s, one version, our music). Date night; he tries 6 times (toast, photo, joke, dessert, a memory, a gift). Top: she scrolls, 1/6, a fight, he gives up and takes out his own phone, the candle goes out. Bottom: phone face-down, 6/6, they clink glasses.
+**YouTube title:** Same date night. One phone. Two endings 📱🕯️
+**Description:**
+He tries six times. In one evening the phone stays out. In the other it stays face-down.
+Roberts & David 2016 (453 US adults): 46% said their partner snubs them for the phone; 22.6% said it caused fights. More snubbing went with less happy couples. A link, not proof of cause.
+#shorts #relationships #couples #phubbing #stickman
+**Instagram caption:**
+Same evening. Two partners. One phone. 🕯️📱
+6 tries · 1 look up vs 6 · 46% say their partner snubs them for the phone
+#relationships #couples #relationshipgoals #phubbing #stickman
+
 ### Daily plan for the silent channel (owner, 2 Dec 2026)
 Two a day: one relationship contrast (Stick Man series, growth/stickman_contrast_research.md) + one satisfying video (satisfying skill). Idea bank with scores: layer race (22, done #08), ball tournament (21, done #09), shrinking gap (20), escape-spawns-two (19), rotating maze (19), gravity flip (18), magnet (18), colour sort (17).
