@@ -515,5 +515,29 @@ Same evening. Two partners. One phone. 🕯️📱
 6 tries · 1 look up vs 6 · 46% say their partner snubs them for the phone
 #relationships #couples #relationshipgoals #phubbing #stickman
 
+### App race: Google Play (out/app_race_play.mp4)
+YouTube title: Most Downloaded Apps on Google Play 2010-2026 (Monthly Race)
+YouTube description:
+Facebook vs WhatsApp vs Instagram vs TikTok vs ChatGPT: all-time Google Play downloads, month by month, to December 2026. The ending is closer than you think.
+Estimates built from Sensor Tower / AppMagic yearly reports (method in our notes).
+#apps #googleplay #barchartrace #whatsapp #shorts
+
+Instagram caption:
+16 years of Google Play downloads, one month at a time. Watch the top two at the end.
+Estimates from Sensor Tower / AppMagic reports.
+#barchartrace #googleplay #apps #whatsapp #dataviz
+
+### App race: App Store (out/app_race_ios.mp4)
+YouTube title: Most Downloaded iPhone Apps 2008-2026 (Monthly Race)
+YouTube description:
+Every month of the App Store from July 2008 to December 2026: Facebook, YouTube, Instagram, TikTok, WhatsApp, ChatGPT. Who ends on top?
+Estimates built from Sensor Tower / AppMagic yearly reports (method in our notes).
+#iphone #appstore #barchartrace #instagram #shorts
+
+Instagram caption:
+18 years of App Store downloads in 44 seconds. One app held No. 1 for 17 of them.
+Estimates from Sensor Tower / AppMagic reports.
+#barchartrace #appstore #iphone #instagram #dataviz
+
 ### Daily plan for the silent channel (owner, 2 Dec 2026)
 Two a day: one relationship contrast (Stick Man series, growth/stickman_contrast_research.md) + one satisfying video (satisfying skill). Idea bank with scores: layer race (22, done #08), ball tournament (21, done #09), shrinking gap (20), escape-spawns-two (19), rotating maze (19), gravity flip (18), magnet (18), colour sort (17).

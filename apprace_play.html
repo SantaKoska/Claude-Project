@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>App race: Google Play</title>
+<meta name="viewport" content="width=1080, initial-scale=1">
+<!-- Most downloaded apps, month by month bar chart race (play). ESTIMATES: yearly figures spread over months, see growth/app_race_data.md.
+     Build: node tools/render.js apprace_play.html 30 4 && python3 tools/audio.py apprace_play -->
+<script id="config" type="application/json">
+{
+ "title": "App race: Google Play",
+ "silent": true,
+ "music": { "style": "rise", "pulse": true, "bpm": 118, "chords": ["Am", "F", "C", "G"], "level": 0.3, "fadeOut": 1.6,
+   "curve": [[0, 0.35], [10, 0.45], [22, 0.6], [32, 0.8], [38.5, 1.0], [40, 0.45], [44.5, 0.25]], "climax": 38.5 }
+}
+</script>
+<style>
+  html, body { margin: 0; background: #0A0E1E; }
+  #stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+  #c { position: absolute; left: 0; top: 0; }
+</style>
+</head>
+<body>
+<div id="stage"><canvas id="c" width="1080" height="1920"></canvas></div>
+<script src="vendor/gsap.min.js"></script>
+<script src="lib/app_race_data.js"></script>
+<script src="lib/apprace.js"></script>
+<script>AppRaceRun({ store: 'play', end: { big: ["TOO CLOSE", "TO CALL"], l1: "Facebook 8.06B · WhatsApp 8.03B", l2: "a 30M gap after 17 years (estimates)" } });</script>
+</body>
+</html>
