@@ -919,3 +919,86 @@ Our calculation from IOCL & published figures. Example, approx. Voice: AI.
 
 #lpg #gascylinder #keralanews #malayalam #onerupeesplit
 ```
+
+## 49. Split EP 8 "ഒരു രൂപയുടെ കണക്ക്": one Milma milk packet, ₹28 for 450 ml from 7 Dec (post 7:30 PM, 7 Dec)
+
+Growth checklist: hook "Your Milma milk packet costs 28 rupees. From 7 December it has 50 ml less." (hookscore 59.8, best of 4; trending news hook); title `yt-package` 94/100. Voice: Google Gemini TTS (AI Studio), so tick YouTube's "altered or synthetic content" box.
+
+**YouTube title**
+```
+Milma milk ₹28 packet now 450 ml: 11% costlier
+```
+
+**YouTube description**
+```
+Milma's ₹28 half-litre packet becomes 450 ml from 7 December 2026, at the same price. Here is where the money in a litre of milk goes.
+
+ഒരു ലിറ്റർ പാലിന് ₹56. ക്ഷീരകർഷകന് ശരാശരി ₹43.39. പുതിയ പാക്കറ്റിൽ, ഒരു ലിറ്ററിന് ഏകദേശം ₹62.
+
+Farmer (average procurement price) ₹43.39 · Society, Milma processing, packing, transport and shop ≈ ₹12.61 (no official breakdown)
+New packet: 450 ml for ₹28 = ≈ ₹62.22 a litre (+11%). Milma says the extra funds a ₹4/litre interim incentive for farmers, until a price hike is allowed.
+Farmer now ≈ ₹47.39 a litre; ₹1 lakh ≈ 2,110 litres, before feed and other costs.
+
+Our own calculation from Milma's June 2026 rates and procurement price and the December 2026 reports. Example, approximate.
+Narration: AI voice (Google Gemini TTS).
+
+Milma milk price, Milma 450 ml, milk price Kerala, dairy farmer Kerala, shrinkflation
+
+#shorts #milma #milkprice #kerala #malayalam
+```
+
+**Instagram caption**
+```
+Same ₹28. 50 ml less. Your Milma packet shrinks from 7 December. 🥛
+
+ഒരു ലിറ്ററിന് ഇപ്പോൾ ഏകദേശം ₹62. കർഷകന് ലിറ്ററിന് ₹4 ഇൻസെന്റീവ്.
+
+Farmer ₹43.39 · Everything else ≈ ₹12.61 · New: ≈ ₹62.22 a litre (+11%)
+Our calculation from Milma rates & news reports. Example, approx. Voice: AI.
+
+#milma #milkprice #keralanews #malayalam #onerupeesplit
+```
+
+## §50 Long video 01: Parashurama, the full story (16:9, 5:53, English; post Sunday)
+
+**YouTube title**
+```
+Parashurama: The Full Story Behind Ramayana's Angry Sage
+```
+
+**YouTube description**
+```
+In Ramayana, Ranbir Kapoor plays Rama and also Parashurama, the furious sage with the axe. Same face, two avatars of the same god. This is his whole story: one swapped bowl of sacred rice, the axe of Shiva, the king with a thousand arms, the vow, twenty-one wars, the bow of Vishnu, the curse on Karna, and the legend of how Kerala rose from the sea.
+
+0:00 Two avatars, one face
+0:41 The swapped bowl
+1:35 The axe of Shiva
+1:49 The mother
+2:12 The king with a thousand arms
+2:46 The vow
+3:00 Twenty-one times
+3:17 The earth given away
+3:41 Rama and the bow of Vishnu
+4:35 The guru of the Mahabharata
+5:07 How Kerala rose from the sea (legend)
+
+Told from the Mahabharata, the Puranas, the Valmiki Ramayana (Bala Kanda 74-76) and, for Kerala, the Keralolpathi legend. Mythology and legend, not history.
+
+Art (Wikimedia Commons): Raja Ravi Varma, "Parashurama with axe" (public domain) · Manohar of Mewar, "Meeting of Rama and Parashurama", Mewar Ramayana (public domain) · "Paraśurāma fighting King Kartavirya Arjuna" (public domain) · "Parashurama killing Kartavirya Arjuna" (public domain) · "Parashurama" (public domain) · Gita Press Gorakhpur, "Lord Parashu Rama" (CC0) · "Parashu-Rama", Krittibasa's Bengali Ramayan (public domain) · Ambadyanands, "Statue of Parasurama at Kerala Museum, Edappally" (CC BY-SA 4.0). Maps: NASA Blue Marble. Paintings animated with depth maps (Depth Anything V2). No film footage used.
+Narration: AI voice (Google Gemini TTS).
+
+Parashurama story, Parashuram, Ramayana 2026, Ranbir Kapoor Parashurama, Kartavirya Arjuna, Karna curse, Kerala legend, Parashurama Kshetram, Dashavatara
+
+#parashurama #ramayana #mythology #kerala #hinduism
+```
+
+**Instagram caption** (for a teaser clip)
+```
+Same face. Two avatars of the same god. 🪓
+
+രാമായണത്തിലെ പരശുരാമൻ, ആരാണ്? ഒരു പാത്രം പായസത്തിൽ തുടങ്ങി, കേരളത്തിൽ അവസാനിക്കുന്ന കഥ.
+
+The full story of Parashurama: the swapped bowl, the axe of Shiva, 21 wars, the bow of Vishnu, and the legend of Kerala. The full story is on YouTube. Voice: AI. Art: public-domain paintings.
+
+#parashurama #ramayana #mythology #kerala #malayalam
+```

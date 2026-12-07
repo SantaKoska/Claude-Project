@@ -158,3 +158,9 @@ Numbers from the owner's Instagram and YouTube insights. Add a row after every p
 - Licence: commercial use is fine on the paid API tier; free-tier terms are unclear, so check before monetising. Disclose AI voice on YouTube ("altered or synthetic content").
 - Next: compare its 24 h / 7 d retention with the ElevenLabs Yatra episodes (EP8, EP9) before choosing it for good.
 - Split EP7 (LPG) also used the Gemini voice (6 Dec). Gemini reads short lines very fast (25-31 chars/s on "ഒരു ഗ്യാസ് സിലിണ്ടർ.", "ബാക്കി ആര് കൊടുക്കുന്നു?"); the islands still matched the full stops, so no re-timing. Its quieter master needed a two-pass loudnorm (I -10, TP -1.5) after AAC: a plain +1 dB limiter overshot to +1.6 dBTP.
+
+## 6 Dec 2026: first long-form video (Parashurama, 16:9, 5:53, English)
+- Owner loved the depth-parallax painting preview ("they should see the God"): public-domain paintings + depth maps + god rays + embers + gold Cinzel titles read as cinematic, no AI images needed.
+- Render speed: one browser per worker (`SEPARATE=1` in tools/render.js) is ~8x faster for heavy WebGL pages; MSAA render targets are very slow on SwiftShader.
+- Disk: 1080p frames are ~0.4 MB each (10.6k frames ≈ 4.4 GB). Delete frames of delivered videos before a long render.
+- Gemini voice reads some clauses in one breath; check every phrase against its length (fixed 21 of 132 by hand from the islands, `FIX` in tools/long01_build.py).

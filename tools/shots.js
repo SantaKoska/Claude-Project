@@ -8,7 +8,7 @@ const path = require('path');
   const guides = rest.includes('guides');
   const times = rest.filter(x => x !== 'guides').map(Number);
   const b = await chromium.launch({ args: ['--allow-file-access-from-files', '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--disable-gpu-rasterization', '--disable-zero-copy', '--run-all-compositor-stages-before-draw'] });
-  const p = await b.newPage({ viewport: { width: 1080, height: 1920 } });
+  const p = await b.newPage({ viewport: { width: +(process.env.W || 1080), height: +(process.env.H || 1920) } });
   p.on('console', m => console.log('[page]', m.type(), m.text()));
   p.on('pageerror', e => console.log('[pageerror]', e.message));
   await p.goto('file://' + path.resolve(__dirname, '..', process.env.PAGE || 'index.html') + (guides ? '?guides' : ''));

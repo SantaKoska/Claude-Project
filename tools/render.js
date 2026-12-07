@@ -17,8 +17,11 @@ const FR = path.join(BUILD, 'frames');
   if (!process.env.RESUME) fs.rmSync(FR, { recursive: true, force: true });
   fs.mkdirSync(FR, { recursive: true });
   const browser = await chromium.launch({ args: ['--allow-file-access-from-files', '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--disable-gpu-rasterization', '--disable-zero-copy', '--run-all-compositor-stages-before-draw'] });
+  const extra = []; const launchExtra = async o => { const x = await chromium.launch(o); extra.push(x); return x; };
+  // SEPARATE=1: one browser (own GPU process) per worker, so SwiftShader work runs on all cores instead of queueing in one GPU process
   const open = async () => {
-    const p = await browser.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: 1 });
+    const br = process.env.SEPARATE ? await launchExtra({ args: ['--allow-file-access-from-files', '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--disable-gpu-rasterization', '--disable-zero-copy', '--run-all-compositor-stages-before-draw'] }) : browser;
+    const p = await br.newPage({ viewport: { width: +(process.env.W || 1080), height: +(process.env.H || 1920) }, deviceScaleFactor: 1 });
     p.on('pageerror', e => { console.error('[pageerror]', e.message); process.exit(1); });
     await p.goto('file://' + HTML);
     await p.waitForFunction(() => window.READY === true, null, { timeout: 30000 });
@@ -56,6 +59,7 @@ const FR = path.join(BUILD, 'frames');
     }
     console.log(`glitch check: ${flagged.length} flagged, ${fixed} re-shot (real glitches), ${flagged.length - fixed} were motion`);
   }
+  for (const x of extra) await x.close();
   await browser.close();
   const r = spawnSync('ffmpeg', ['-v', 'error', '-y', '-framerate', String(FPS), '-i', path.join(FR, 'f%05d.jpg'),
     '-c:v', 'libx264', '-preset', 'slow', '-crf', '17', '-pix_fmt', 'yuv420p', '-movflags', '+faststart',
