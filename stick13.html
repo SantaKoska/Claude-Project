@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Stick Man 13: same evening</title>
+<meta name="viewport" content="width=1080, initial-scale=1">
+<!-- Stick Man channel, relationship series (7 Dec 2026): "Same evening. Two partners." Date night at a restaurant; he tries 6 times
+     to connect (toast, photo, joke, dessert, a memory, a gift), no words. Top (PHONE OUT): she scrolls, notifications keep coming, she
+     looks up 1 of 6 times; a fight at ~50%, then he gives up and takes out his own phone, the candle goes out, two blue faces.
+     Bottom (PHONE DOWN): her phone face-down, 6/6, they clink glasses. Roles swapped from #10 on purpose.
+     End card: Roberts & David 2016, Computers in Human Behavior 54:134-141 (453 US adults, two surveys): 46.3% reported being phubbed by
+     their partner, 22.6% said it caused conflict; phubbing went with lower relationship satisfaction through that conflict. Correlational.
+     Figures from the Baylor University release. Research: growth/stickman_contrast_research.md.
+     Build: node tools/render.js stick13.html 30 4 && python3 tools/audio.py stick13 -->
+<script id="config" type="application/json">
+{
+ "title": "Stick Man 13: same evening, two partners",
+ "silent": true,
+ "music": { "style": "rise", "pulse": false, "bpm": 80, "chords": ["D", "Bm", "G", "A"], "level": 0.42, "fadeOut": 1.6,
+   "curve": [[0, 0.25], [8, 0.35], [14, 0.45], [17.4, 0.25], [18.4, 1.0], [21.5, 0.55], [30, 0.3]], "climax": 18.4 }
+}
+</script>
+<style>
+  html, body { margin: 0; background: #07080D; }
+  #stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+  #c { position: absolute; left: 0; top: 0; }
+</style>
+</head>
+<body>
+<div id="stage"><canvas id="c" width="1080" height="1920"></canvas></div>
+<script src="vendor/gsap.min.js"></script>
+<script>
+(async function () {
+const CFG = JSON.parse(document.getElementById('config').textContent), SFX = [];
+const sfx = (type, t, gain = 1, extra = {}) => SFX.push(Object.assign({ type, t: +Math.max(0, t).toFixed(3), gain }, extra));
+await document.fonts.load('900 60px Inter', 'Same evening. Two partners. 0123456789/%'); await document.fonts.load('800 24px Inter', 'PHONE OUT DOWN LOOKED UP NOTIFICATIONS');
+await document.fonts.load('60px "Noto Color Emoji"', '🥂📸😂🍰💭🎁💢🔔🍝');
+const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), lerp = (a, b, u) => a + (b - a) * u, sm = u => { u = clamp(u); return u * u * (3 - 2 * u); };
+const easeBack = u => { u = clamp(u); const c = 1.7; return 1 + (c + 1) * Math.pow(u - 1, 3) + c * Math.pow(u - 1, 2); };
+const DUR = 30;
+// ---------------- the 6 things he tries (same in both panels)
+const BIDS = [['🥂', 1.0], ['📸', 3.8], ['😂', 6.4], ['🍰', 8.8], ['💭', 11.0], ['🎁', 13.0]];
+const LEN = 1.8, ANSWER = [[0, 0, 1, 0, 0, 0], [1, 1, 1, 1, 1, 1]];
+const T_ARGUE = 15.2, T_GIVEUP = 17.0, T_CHEER = 17.6, T_END = 23.8;
+const HERX = 250, HIMX = 830;
+const PINGS = [0.6, 2.4, 3.2, 4.9, 5.6, 7.3, 8.1, 9.5, 10.2, 11.6, 12.4, 13.6, 14.3, 15.9, 16.4, 17.8, 18.3, 19.1, 19.9, 20.6, 21.4, 22.2];
+const answered = (k, t) => BIDS.reduce((a, [, bt], i) => a + (t >= bt + .7 && ANSWER[k][i] ? 1 : 0), 0);
+const ignored = (k, t) => BIDS.reduce((a, [, bt], i) => a + (t >= bt + .7 && !ANSWER[k][i] ? 1 : 0), 0);
+BIDS.forEach(([, bt], i) => { sfx('pop', bt, .7); sfx('chime', bt + .75, .3); if (!ANSWER[0][i]) sfx('thud', bt + 1.0, .45); });
+PINGS.forEach(p => { if (p < T_END) sfx('tick', p, .35); });
+sfx('sting', T_ARGUE, .5); sfx('thud', T_ARGUE + .1, .6); sfx('thud', T_ARGUE + .75, .5); sfx('hiss', T_GIVEUP + .4, .25); sfx('drip', T_GIVEUP + 1.6, .5);
+sfx('coin', T_CHEER + .5, .7); sfx('shimmer', T_CHEER + .6, .8); sfx('note', T_CHEER + .6, .6, { size: 66 }); sfx('note', T_CHEER + .62, .5, { size: 69 }); sfx('chime', T_END + .3, .8);
+const cv = document.getElementById('c'), x = cv.getContext('2d');
+const PANELS = [{ y: 330, label: 'PHONE OUT', col: '#FF6B6B', bg: ['#1C1626', '#100C16'] }, { y: 925, label: 'PHONE DOWN', col: '#5BE3A0', bg: ['#2A1A1E', '#160D10'] }], PH = 545, PX = 40, PW = 1000;
+function rrect(X, Y, W, H, r) { x.beginPath(); x.moveTo(X + r, Y); x.arcTo(X + W, Y, X + W, Y + H, r); x.arcTo(X + W, Y + H, X, Y + H, r); x.arcTo(X, Y + H, X, Y, r); x.arcTo(X, Y, X + W, Y, r); x.closePath(); }
+// a glowing stick person; face: -1 left / 1 right; p: { sit (1 = seated/crouched), head (tilt down), hand / hand2 targets, mood, bun, glow, walk }
+function person(X, G, s, p) {
+  x.save(); x.translate(X, G); x.scale(s, s); const f = p.face || 1;
+  x.shadowColor = p.glow || 'rgba(255,255,255,.5)'; x.shadowBlur = 16; x.strokeStyle = '#F4F6FA'; x.fillStyle = '#F4F6FA'; x.lineCap = 'round'; x.lineJoin = 'round'; x.lineWidth = 14;
+  const sitU = p.sit ?? 1, hip = [0, lerp(-150, -95, sitU)], neck = [0, hip[1] - 115], w = p.walk || 0;
+  [[-1, w], [1, -w]].forEach(([side, sw]) => { const k = [hip[0] + f * lerp(10 * side + sw * 40, 70, sitU), hip[1] + lerp(75, 0, sitU)], e = k[0] + sw * 30;
+    x.beginPath(); x.moveTo(hip[0], hip[1]); x.lineTo(k[0], k[1]); x.lineTo(lerp(e, k[0] + 6 * f, sitU), 0); x.stroke(); });
+  x.beginPath(); x.moveTo(hip[0], hip[1]); x.lineTo(neck[0], neck[1]); x.stroke();
+  const sh = [neck[0], neck[1] + 14], hand = p.hand ? p.hand : [sh[0] + f * 40, sh[1] + 90];
+  const elbow = [(sh[0] + hand[0]) / 2 - f * 10, (sh[1] + hand[1]) / 2 + 22]; x.beginPath(); x.moveTo(sh[0], sh[1]); x.quadraticCurveTo(elbow[0], elbow[1], hand[0], hand[1]); x.stroke();
+  const hand2 = p.hand2 || [sh[0] - f * 26, sh[1] + 92]; x.beginPath(); x.moveTo(sh[0], sh[1]); x.quadraticCurveTo(sh[0] - f * 30, sh[1] + 50, hand2[0], hand2[1]); x.stroke();
+  const hd = p.head || 0, hx = neck[0] + f * hd * 14 + (p.lookX || 0) * 10, hy = neck[1] - 40 + Math.abs(hd) * 10;
+  x.beginPath(); x.arc(hx, hy, 36, 0, 7); x.fill(); if (p.bun) { x.beginPath(); x.arc(hx - f * 30, hy - 22, 14, 0, 7); x.fill(); }
+  x.shadowBlur = 0; x.fillStyle = '#121620'; x.strokeStyle = '#121620'; x.lineWidth = 4.5; const ex = hx + (p.lookX ?? f * .6) * 9, ey = hy - 4 + hd * 6, md = p.mood || 0;
+  x.beginPath(); x.ellipse(ex - 11, ey, 4, md < -.6 ? 1.8 : 5, 0, 0, 7); x.ellipse(ex + 11, ey, 4, md < -.6 ? 1.8 : 5, 0, 0, 7); x.fill();
+  if (p.brow) { x.lineWidth = 4; x.beginPath(); x.moveTo(ex - 18, ey - 14); x.lineTo(ex - 5, ey - 9); x.moveTo(ex + 18, ey - 14); x.lineTo(ex + 5, ey - 9); x.stroke(); x.lineWidth = 4.5; }
+  x.beginPath(); x.moveTo(ex - 10, ey + 17 - md * 3); x.quadraticCurveTo(ex, ey + 17 + md * 8, ex + 10, ey + 17 - md * 3); x.stroke();
+  x.restore();
+}
+function bubble(X, Y, emo, k, grey, col) { if (k <= .01) return; x.save(); x.translate(X, Y); x.scale(k, k); x.globalAlpha = Math.min(1, k * 1.3) * (grey ? .45 : 1);
+  x.fillStyle = col || (grey ? '#3A3F4C' : '#FFFFFF'); rrect(-48, -44, 96, 80, 26); x.fill(); x.beginPath(); x.moveTo(-6, 34); x.lineTo(-20, 56); x.lineTo(12, 34); x.fill();
+  x.font = '50px "Noto Color Emoji"'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(emo, 0, -4); x.restore(); }
+function heart(X, Y, s, a, col) { x.save(); x.globalAlpha = a; x.translate(X, Y); x.scale(s, s); x.fillStyle = col; x.beginPath(); x.moveTo(0, 8); x.bezierCurveTo(-26, -12, -12, -30, 0, -16); x.bezierCurveTo(12, -30, 26, -12, 0, 8); x.fill(); x.restore(); }
+function phone(Xp, Yp, glow, buzz) { x.save(); x.translate(Xp + (buzz ? Math.sin(buzz * 90) * 3 : 0), Yp); x.fillStyle = '#1C2230'; rrect(-14, -24, 28, 48, 6); x.fill(); x.fillStyle = `rgba(140,190,255,${.55 + .45 * glow})`; rrect(-11, -20, 22, 38, 4); x.fill(); x.restore(); }
+function faceGlow(X, Y, a) { if (a <= 0) return; const g = x.createRadialGradient(X, Y, 4, X, Y, 95); g.addColorStop(0, `rgba(110,160,255,${.32 * a})`); g.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = g; x.beginPath(); x.arc(X, Y, 95, 0, 7); x.fill(); }
+function plate(X, Y) { x.fillStyle = '#E9EDF4'; x.beginPath(); x.ellipse(X, Y, 46, 12, 0, 0, 7); x.fill(); x.fillStyle = '#C9CFDA'; x.beginPath(); x.ellipse(X, Y - 1, 32, 7, 0, 0, 7); x.fill();
+  x.font = '30px "Noto Color Emoji"'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('🍝', X, Y - 14); }
+function glass(X, Y, tilt) { x.save(); x.translate(X, Y); x.rotate(tilt); x.strokeStyle = 'rgba(230,240,255,.85)'; x.lineWidth = 3; x.beginPath(); x.moveTo(-12, -50); x.quadraticCurveTo(-12, -22, 0, -20); x.quadraticCurveTo(12, -22, 12, -50); x.stroke();
+  x.fillStyle = 'rgba(170,30,60,.85)'; x.beginPath(); x.moveTo(-11, -38); x.quadraticCurveTo(-10, -22, 0, -21); x.quadraticCurveTo(10, -22, 11, -38); x.closePath(); x.fill(); x.beginPath(); x.moveTo(0, -20); x.lineTo(0, 0); x.moveTo(-10, 0); x.lineTo(10, 0); x.stroke(); x.restore(); }
+function candle(X, Y, t, h, out) { x.fillStyle = '#F2EBDC'; x.fillRect(X - 9, Y - h, 18, h); x.fillStyle = '#C9B98F'; x.fillRect(X - 9, Y - 4, 18, 4);
+  if (out < 1) { const fl = 1 + .12 * Math.sin(t * 23) + .08 * Math.sin(t * 37), a = 1 - out; const g = x.createRadialGradient(X, Y - h - 14, 2, X, Y - h - 14, 120); g.addColorStop(0, `rgba(255,200,120,${.35 * a})`); g.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = g; x.beginPath(); x.arc(X, Y - h - 14, 120, 0, 7); x.fill();
+    x.globalAlpha = a; x.fillStyle = '#FFD27A'; x.beginPath(); x.ellipse(X, Y - h - 14 * fl, 7, 14 * fl, 0, 0, 7); x.fill(); x.fillStyle = '#FFF6D8'; x.beginPath(); x.ellipse(X, Y - h - 10, 3, 7, 0, 0, 7); x.fill(); x.globalAlpha = 1; }
+  if (out > 0 && out < 3) { for (let q = 0; q < 6; q++) { const u = ((out * .6 + q / 6) % 1); x.globalAlpha = (1 - u) * .45 * clamp(3 - out); x.fillStyle = '#9AA0AE'; x.beginPath(); x.arc(X + Math.sin(u * 8 + q) * 10, Y - h - 10 - u * 120, 5 + u * 10, 0, 7); x.fill(); } x.globalAlpha = 1; } }
+function render(t) {
+  x.setTransform(1, 0, 0, 1, 0, 0); x.fillStyle = '#07080D'; x.fillRect(0, 0, 1080, 1920);
+  x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillStyle = '#FFFFFF'; x.font = '900 56px Inter'; x.fillText('Same evening. Two partners.', 500, 270);
+  PANELS.forEach((P, k) => {
+    const Y = P.y, G = Y + PH - 60, TOP = G - 150, bg = x.createLinearGradient(0, Y, 0, Y + PH); bg.addColorStop(0, P.bg[0]); bg.addColorStop(1, P.bg[1]); x.fillStyle = bg; rrect(PX, Y, PW, PH, 26); x.fill();
+    x.strokeStyle = 'rgba(255,255,255,.08)'; x.lineWidth = 2; rrect(PX, Y, PW, PH, 26); x.stroke();
+    x.save(); rrect(PX, Y, PW, PH, 26); x.clip();
+    const silent = k === 0 ? sm((t - T_GIVEUP - .4) / 1) : 0;
+    // restaurant: a window with city lights behind them
+    x.fillStyle = 'rgba(255,255,255,.04)'; rrect(380, Y + 70, 320, 170, 10); x.fill(); for (let q = 0; q < 14; q++) { x.fillStyle = `rgba(255,${200 + (q * 37) % 50},${120 + (q * 53) % 90},${.35 * (1 - silent * .6)})`; x.beginPath(); x.arc(400 + (q * 83) % 290, Y + 120 + (q * 41) % 100, 3 + q % 3, 0, 7); x.fill(); }
+    x.fillStyle = P.col; x.font = '800 24px Inter'; x.textAlign = 'left'; x.fillText(P.label, PX + 30, Y + 44);
+    const ans = answered(k, t); x.fillStyle = 'rgba(255,255,255,.55)'; x.font = '600 20px Inter'; x.fillText('LOOKED UP', PX + 30, Y + 82); x.fillStyle = '#FFFFFF'; x.font = '900 34px Inter'; x.fillText(`${ans}/6`, PX + 160, Y + 82);
+    const nc = k ? 0 : PINGS.filter(p => t >= p).length; x.textAlign = 'right'; x.fillStyle = 'rgba(255,255,255,.55)'; x.font = '600 20px Inter'; x.fillText('NOTIFICATIONS', 880, Y + 44);
+    x.fillStyle = k ? '#5BE3A0' : '#FFFFFF'; x.font = '900 40px Inter'; x.fillText(String(nc), 880, Y + 84); x.textAlign = 'center';
+    const bi = BIDS.findIndex(([, bt]) => t >= bt && t < bt + LEN), bt = bi >= 0 ? BIDS[bi][1] : -9, bu = t - bt, ansNow = bi >= 0 && ANSWER[k][bi], lookUp = ansNow && bu > .45 && bu < LEN - .1;
+    const argue = k === 0 && t >= T_ARGUE && t < T_GIVEUP, giveup = k === 0 && t >= T_GIVEUP, cheer = k === 1 && t >= T_CHEER;
+    const pingNow = k === 0 ? PINGS.find(p => t >= p && t < p + .35) : undefined;
+    // ----- her (left): top on the phone; bottom present
+    let her = { sit: 1, face: 1, head: .9, lookX: .2, mood: 0, bun: true, glow: 'rgba(255,170,200,.5)', hand: [40, -150], hand2: [26, -152] };
+    if (k === 1) { her = Object.assign(her, { head: 0, lookX: 1, mood: .6, hand: [70, -110], hand2: [20, -100] }); if (lookUp) her.mood = 1; }
+    else { if (lookUp) { her.head = 0; her.lookX = 1; her.mood = .2; } if (argue) { her.head = 0; her.lookX = 1; her.mood = -.6; her.brow = true; if (t > T_ARGUE + .7) her.hand = [90, -230]; } }
+    // ----- him (right): always turned to her
+    let him = { sit: 1, face: -1, head: 0, lookX: -1, mood: .5, glow: 'rgba(160,200,255,.45)', hand: [-70, -110], hand2: [-20, -100] };
+    if (bi >= 0) { him.mood = .9; him.hand = [-90, -210]; if (!ansNow && bu > 1) { him.mood = -.5; him.head = .4; him.lookX = -.3; him.hand = [-70, -110]; } }
+    if (k === 0 && bi < 0 && ignored(0, t) >= 2) { him.mood = -.3 - ignored(0, t) * .08; him.head = .3; }
+    if (argue) { him.mood = -.8; him.brow = true; him.hand = [-110, -250]; him.head = 0; }
+    if (giveup) { const u = sm((t - T_GIVEUP) / .6); him.head = lerp(0, .9, u); him.mood = lerp(-.6, -.1, u); him.brow = false; him.hand = [-40, -150]; him.hand2 = [-26, -152]; him.lookX = -.2; }
+    if (cheer) { const u = sm((t - T_CHEER) / .5); her.hand = [lerp(70, 150, u), lerp(-110, -215, u)]; him.hand = [lerp(-70, -150, u), lerp(-110, -215, u)]; her.mood = 1; him.mood = 1; }
+    person(HERX, G, .95, her); person(HIMX, G, .95, him);
+    if (k === 0) { phone(HERX + 38, G - 140 * .95 - 8, 1, pingNow ? t - pingNow : 0); faceGlow(HERX + 18, G - 305 * .95, 1);
+      if (pingNow) { const u = (t - pingNow) / .35; x.globalAlpha = 1 - u; x.font = '28px "Noto Color Emoji"'; x.fillText('🔔', HERX + 38, G - 200 - u * 30); x.globalAlpha = 1; }
+      if (giveup) { const u = sm((t - T_GIVEUP) / .6); x.globalAlpha = u; phone(HIMX - 38, G - 140 * .95 - 8, 1, 0); faceGlow(HIMX - 18, G - 305 * .95, u); x.globalAlpha = 1; } }
+    // ----- the table with a candle that burns down as the evening passes
+    x.fillStyle = k ? '#5A2E2E' : '#3A2A30'; rrect(300, TOP, 480, 26, 8); x.fill(); x.fillStyle = '#F2F2F6'; x.fillRect(300, TOP + 8, 480, 6);
+    x.fillStyle = k ? '#45222A' : '#2C1F25'; x.fillRect(330, TOP + 26, 24, 124); x.fillRect(726, TOP + 26, 24, 124);
+    plate(400, TOP - 2); plate(680, TOP - 2);
+    const out = k === 0 && t > T_GIVEUP + .4 ? Math.min(3, (t - T_GIVEUP - .4) * 2) : 0; candle(540, TOP, t, lerp(70, 34, clamp(t / T_END)), out);
+    if (cheer) { const u = sm((t - T_CHEER) / .5); glass(lerp(460, 528, u), TOP - lerp(0, 75, u), u * .3); glass(lerp(620, 552, u), TOP - lerp(0, 75, u), -u * .3);
+      if (t > T_CHEER + .5) { const u2 = clamp((t - T_CHEER - .5) / .5); x.globalAlpha = 1 - u2; x.strokeStyle = '#FFF2C0'; x.lineWidth = 4; x.beginPath(); x.arc(540, TOP - 125, 10 + u2 * 50, 0, 7); x.stroke(); x.globalAlpha = 1; } }
+    else { glass(460, TOP, 0); glass(620, TOP, 0); }
+    if (k === 1) { x.fillStyle = '#1C2230'; rrect(320, TOP - 9, 46, 10, 3); x.fill(); }   // her phone face-down on the table
+    // ----- bubbles
+    if (bi >= 0) { const kk = easeBack(bu / .3) * (1 - sm((bu - LEN + .25) / .25)); bubble(HIMX - 140, G - 335, BIDS[bi][0], kk, bu > 1 && !ansNow);
+      if (ansNow && bu > .6) { const hu = (bu - .6) / 1.1; heart(540, TOP - 150 - hu * 110, .9 + hu * .5, clamp(1 - hu), P.col); } }
+    if (argue) { bubble(HIMX - 140, G - 335, '💢', easeBack((t - T_ARGUE) / .3) * (1 - sm((t - T_GIVEUP + .3) / .3)), false, '#3A2228');
+      if (t > T_ARGUE + .7) bubble(HERX + 140, G - 335, '💢', easeBack((t - T_ARGUE - .7) / .3) * (1 - sm((t - T_GIVEUP + .3) / .3)), false, '#3A2228'); }
+    if (cheer) { bubble(HIMX - 140, G - 335, '🥂', easeBack((t - T_CHEER) / .3), false); for (let q = 0; q < 12; q++) { const u = ((t - T_CHEER) * .45 + q / 12) % 1; heart(380 + (q * 61) % 320, TOP - 80 - u * 230, .5 + (q % 3) * .2, (1 - u) * .9, '#FF7A9C'); } }
+    if (k === 0 && silent > 0) { x.fillStyle = `rgba(0,0,0,${.4 * silent})`; x.fillRect(PX, Y, PW, PH); faceGlow(HERX + 18, G - 305 * .95, silent * .9); faceGlow(HIMX - 18, G - 305 * .95, silent * .9); }
+    x.restore();
+  });
+  if (t >= T_END) { const a = sm((t - T_END) / .5); x.globalAlpha = a; x.fillStyle = 'rgba(7,8,13,.92)'; x.fillRect(0, 0, 1080, 1920); x.textAlign = 'center';
+    x.fillStyle = '#FF6B6B'; x.font = '900 150px Inter'; x.fillText('46%', 500, 560);
+    x.fillStyle = 'rgba(255,255,255,.8)'; x.font = '700 32px Inter'; x.fillText('SAID THEIR PARTNER SNUBS THEM', 500, 670); x.fillText('FOR THEIR PHONE', 500, 715);
+    x.fillStyle = '#FFFFFF'; x.font = '800 38px Inter'; x.fillText('22.6% said it caused fights.', 500, 850); x.fillText('More snubbing, less happy couples.', 500, 900);
+    x.fillStyle = 'rgba(255,255,255,.45)'; x.font = '600 22px Inter'; x.fillText('ROBERTS & DAVID 2016 · 453 US ADULTS', 500, 1010); x.fillText('A LINK, NOT PROOF OF CAUSE', 500, 1048); x.globalAlpha = 1; }
+}
+const tl = gsap.timeline({ paused: true }); tl.to({}, { duration: DUR }, 0);
+window.seek = tt => { tt = Math.max(0, Math.min(DUR, tt)); tl.seek(tt, false); render(tt); };
+render(0); window.DURATION = DUR; window.SFX = SFX.sort((a, b) => a.t - b.t); window.CONFIG = CFG; window.READY = true;
+const q = new URLSearchParams(location.search); if (q.has('t')) window.seek(parseFloat(q.get('t')));
+})();
+</script>
+</body>
+</html>
