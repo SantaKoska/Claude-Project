@@ -164,3 +164,4 @@ Numbers from the owner's Instagram and YouTube insights. Add a row after every p
 - Render speed: one browser per worker (`SEPARATE=1` in tools/render.js) is ~8x faster for heavy WebGL pages; MSAA render targets are very slow on SwiftShader.
 - Disk: 1080p frames are ~0.4 MB each (10.6k frames ≈ 4.4 GB). Delete frames of delivered videos before a long render.
 - Gemini voice reads some clauses in one breath; check every phrase against its length (fixed 21 of 132 by hand from the islands, `FIX` in tools/long01_build.py).
+- 7 Dec 2026 (owner): the tea (₹15) and lottery (₹50) splits are our top-viewed videos; make more of the same kind. What they share: a cheap thing bought every day in Kerala, a small local seller we can picture (the chaya kada, the lottery seller), a hidden cut (milk/sugar/gas; 40% GST), and a "how many must he sell" payoff. Next topics in that mould: porotta, private bus ₹10 fare, tender coconut, parippu vada / pazhampori, auto minimum fare.
