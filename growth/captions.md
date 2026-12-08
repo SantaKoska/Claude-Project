@@ -1046,7 +1046,7 @@ Our calculation from reported fees & commissions. Example, approx. Voice: AI.
 
 ## 52. Split EP 10 "ഒരു രൂപയുടെ കണക്ക്": one pazhampori at the tea shop, ₹15, the shop keeps ≈ ₹3 (post 7:30 PM, 8 Dec)
 
-Growth checklist: hook "Your ₹15 pazhampori: the tea shop keeps only ₹3" (hookscore 80.8 STRONG, best of 3); same tea-shop world as EP1 (our top split). Refinements: pazhampori made on screen, coins fly into each layer, steam/bubbles/flame. Voice: Google Gemini TTS, so tick YouTube's "altered or synthetic content" box. Length 84.2 s (voice not re-cut).
+Growth checklist: hook "Your ₹15 pazhampori: the tea shop keeps only ₹3" (hookscore 80.8 STRONG, best of 3); same tea-shop world as EP1 (our top split). Refinements: real photos of the pazhampori being made (Commons, CC BY-SA 4.0; owner rejected the drawn banana/pazhampori), coins fly into each layer. Voice: Google Gemini TTS, so tick YouTube's "altered or synthetic content" box. Length 84.2 s (voice not re-cut).
 
 **YouTube title**
 ```
@@ -1064,6 +1064,7 @@ Shop keeps ≈ ₹3, before wages, rent and power. Farmer's share of the banana 
 ₹1,000 a day for the shop ≈ 334 pazhamporis, about one every 2 minutes.
 
 Our own calculation, one example, approximate. Sources: VFPCK Ernakulam nendran price (Nov 2026), commercial LPG ₹2,840 Kochi (Nov 2026), sugar price reports. Batter, oil and gas per piece are our estimates; prices vary by shop.
+Photos (Wikimedia Commons, CC BY-SA 4.0): "Pazham pori making" series by Vis M; "Banana Fritters and tea" by Iloveporotta.
 Narration: AI voice (Google Gemini TTS).
 
 pazhampori, pazham pori, banana fritter, tea shop Kerala, nendran price, chayakada, small business Kerala

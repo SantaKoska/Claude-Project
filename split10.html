@@ -1054,6 +1054,18 @@ const MONEY = { o: 0 };
 const approx = pill(tSet, 80, 262, 'EXAMPLE · APPROX.', { size: 26, bg: '#FFFFFF', fg: '#5A6070', anchor: 'start', pad: 22 });
 const before = pill(tSet, 640, 560, 'BEFORE WAGES · RENT · POWER', { size: 28, bg: '#FFFFFF', fg: C.ink });
 
+// real photos (Wikimedia Commons, CC BY-SA 4.0; credits in assets/split10/credits.json) in a white frame, the series look
+let PFID = 0;
+function photoFrame(parent, x, y, w, h, hrefs, rot = 0, credit = '') {
+  const o = el('g', {}, parent); const g = el('g', { transform: `translate(${x} ${y}) rotate(${rot})` }, o);
+  el('rect', { x: -w / 2 - 14, y: -h / 2 - 14, width: w + 28, height: h + 28 + (credit ? 26 : 0), rx: 10, fill: '#FFFFFF', filter: 'url(#shadow)' }, g);
+  const id = 'pf' + (PFID++); el('clipPath', { id }, D).innerHTML = `<rect x="${-w / 2}" y="${-h / 2}" width="${w}" height="${h}" rx="4"/>`;
+  const inner = el('g', { 'clip-path': `url(#${id})` }, g); const imgs = {};
+  [].concat(hrefs).forEach(hr => { imgs[hr] = el('image', { href: hr, x: -w / 2, y: -h / 2, width: w, height: h, preserveAspectRatio: 'xMidYMid slice' }, inner); });
+  if (credit) text(g, w / 2, h / 2 + 22, credit, 15, '#7A808E', 'end', { 'font-weight': 700, 'letter-spacing': .5 });
+  o.imgs = imgs; o.inner = inner; return o;
+}
+const PH = n => 'assets/split10/' + n + '.jpg';
 // ---- the kitchen strip (y 300-580): the pazhampori is made on screen (EP10 refinement)
 const kit = el('g', {}, tSet);
 const banW = el('g', {}, kit); const ban = el('g', { transform: 'translate(540 420) scale(1.05 1.45)' }, banW);   // a peeled nendran, then its two halves
@@ -1068,8 +1080,8 @@ const halfA = el('g', {}, ban), halfB = el('g', {}, ban);
 const cutFace = el('rect', { x: -186, y: -9, width: 0, height: 6, rx: 3, fill: '#FFF2C4' }, ban);
 const knife = el('g', { opacity: 0 }, ban); el('path', { d: 'M -10 -70 L 14 -70 L 6 40 L -4 40 Z', fill: 'url(#steel)', stroke: '#7E8892', 'stroke-width': 2 }, knife); el('rect', { x: -9, y: -130, width: 22, height: 62, rx: 6, fill: '#5A3A22' }, knife);
 const KN = { u: -.1 };
-const p200 = pill(kit, 540, 330, '≈ 200 g → 2 പഴംപൊരി', { size: 34, bg: '#FFFFFF', fg: C.ink });
-const p75 = pill(kit, 540, 530, 'ഏത്തക്കായ ≈ ₹75 / KG', { size: 34, bg: C.navy, fg: C.lime });
+const p200 = pill(kit, 700, 690, '≈ 200 g → 2 പഴംപൊരി', { size: 34, bg: '#FFFFFF', fg: C.ink });
+const p75 = pill(kit, 700, 690, 'ഏത്തക്കായ ≈ ₹75 / KG', { size: 34, bg: C.navy, fg: C.lime });
 // batter bowl, the kadai of oil, the flame
 const bowlW = el('g', {}, kit); const bowl = el('g', { transform: 'translate(300 470)' }, bowlW);
 el('ellipse', { cx: 0, cy: 30, rx: 150, ry: 26, fill: 'url(#softShadow)' }, bowl);
@@ -1088,6 +1100,9 @@ const bubG = el('g', {}, pan); const BUB = [];
 for (let k = 0; k < 18; k++) BUB.push(el('circle', { cx: -130 + (k * 53 % 260), cy: -16 + (k * 17 % 30) - 15, r: 3 + k % 4, fill: 'none', stroke: '#FFE7A8', 'stroke-width': 2, opacity: 0 }, bubG));
 text(pan, 0, 110, 'എണ്ണ · ഗ്യാസ്', 34, C.ink, 'middle');
 const FRY = { boil: 0, gold: 0, batter: 0 };
+const KF = photoFrame(kit, 580, 450, 560, 290, ['p1', 'p2', 'p3', 'p4', 'p4b'].map(PH), 0, 'PHOTOS: VIS M · CC BY-SA 4.0 · WIKIMEDIA COMMONS');
+Object.entries(KF.imgs).forEach(([k, im]) => { if (k !== PH('p1')) im.style.opacity = .001; });
+const kshow = (n, t) => { Object.entries(KF.imgs).forEach(([k, im]) => tl.to(im, { opacity: k === PH(n) ? 1 : .001, duration: .35 }, t)); };
 // the piece that travels: one banana half -> battered -> fried golden
 const piece = el('g', { opacity: 0 }, kit);
 const pRaw = el('path', { d: banPath, fill: 'url(#nendran)', stroke: '#B88A2E', 'stroke-width': 3, transform: 'scale(.62 .5)' }, piece);
@@ -1097,7 +1112,8 @@ const PC = { x: 540, y: 440, r: 0 };
 
 // ================================================================= FARM SET (twist): the farmer who grew the banana
 const fSet = set('farm'); tl.set(fSet, { opacity: 0 }, 0);
-const plant = el('g', { transform: 'translate(250 1166)' }, fSet);
+const fPhoto = photoFrame(fSet, 270, 840, 360, 270, PH('p1'), -3, 'PHOTO: VIS M · CC BY-SA 4.0');
+const plant = el('g', { transform: 'translate(250 1166)', display: 'none' }, fSet);
 el('ellipse', { cx: 0, cy: 0, rx: 150, ry: 18, fill: 'url(#softShadow)' }, plant);
 el('path', { d: 'M -34 0 L -24 -520 L 24 -520 L 34 0 Z', fill: '#6E8A3E', stroke: '#4E6A2A', 'stroke-width': 3 }, plant);
 for (let k = 0; k < 6; k++) el('path', { d: `M -30 ${-60 - k * 80} Q 0 ${-80 - k * 80} 30 ${-60 - k * 80}`, fill: 'none', stroke: '#5A7432', 'stroke-width': 3, opacity: .6 }, plant);
@@ -1137,7 +1153,7 @@ const dNote = text(dSet, 540, 1110, 'MORNING TO EVENING · BEFORE WAGES & RENT',
 // ================================================================= CALLBACK
 const cSet = set('callback'); tl.set(cSet, { opacity: 0 }, 0);
 const cTitle = titleBar(cSet, 540, 300, 'ചായക്കടയിലെ ഒരു പഴംപൊരി', '₹15', { bigSize: 130, gap: 128 });
-const cPlate = plateWithPz(cSet, 540, 1060, 1.15); STEAMS.push(cPlate.steam);
+photoFrame(cSet, 540, 1000, 820, 461, PH('tea'), 2, 'PHOTO: ILOVEPOROTTA · CC BY-SA 4.0 · WIKIMEDIA COMMONS');
 const cShop = pill(cSet, 300, 580, 'കടക്കാരന് ₹3', { size: 44, bg: C.lime, fg: C.ink });
 const cFarm = pill(cSet, 780, 580, 'കർഷകന് ≈ ₹7', { size: 44, bg: '#5CC28A', fg: C.ink });
 const cRest = pill(cSet, 540, 690, 'ബാക്കി · മാവ് · എണ്ണ · ഗ്യാസ്', { size: 40, bg: C.navy, fg: '#FFFFFF' });
@@ -1178,41 +1194,37 @@ const scenes = {
   hook(si) {
     tl.set([money, approx, before, kit, banW, p200, p75, bowlW, panW, mLab], { opacity: 0 }, 0);
     const T = ov(true); titleBar(T, 540, 296, 'ചായക്കടയിലെ ഒരു പഴംപൊരി', '₹15', { bigSize: 130, gap: 128 });
-    const hero = el('g', {}, front); const hp = plateWithPz(hero, 540, 1010, 1.6); STEAMS.push(hp.steam);
-    tl.fromTo(hero, { scale: 1, svgOrigin: '540 1010' }, { scale: 1.06, svgOrigin: '540 1010', duration: pS(si, 4), ease: 'none', immediateRender: false }, 0);
+    const hero = el('g', {}, front); photoFrame(hero, 540, 960, 860, 484, PH('tea'), -2, 'PHOTO: ILOVEPOROTTA · CC BY-SA 4.0 · WIKIMEDIA COMMONS');
+    tl.fromTo(hero, { scale: 1, svgOrigin: '540 960' }, { scale: 1.06, svgOrigin: '540 960', duration: pS(si, 4), ease: 'none', immediateRender: false }, 0);
     const q = ov(); const qp = pill(q, 540, 548, 'കടക്കാരന് ≈ ₹3 മാത്രം', { size: 46, bg: C.lime, fg: C.ink }); tl.set(q, { opacity: 1 }, pS(si, 2)); slam(qp, wAt(si, 'മൂന്ന്'));
     const q2 = ov(); const qp2 = pill(q2, 540, 650, 'ബാക്കി എവിടെ?', { size: 44, bg: '#E5383B', fg: '#FFFFFF' }); tl.set(q2, { opacity: 1 }, pS(si, 3)); pop(qp2, pS(si, 3));
     const t3 = pS(si, 4) + .3;
     tl.to(T, { opacity: 0, y: -40, duration: .3 }, t3 - .3); tl.to([q, q2], { opacity: 0, duration: .25 }, t3 - .3);
-    tl.to(hero, { opacity: 0, scale: .7, svgOrigin: '540 1010', duration: .45, ease: 'power2.in' }, t3 - .1);
+    tl.to(hero, { opacity: 0, scale: .7, svgOrigin: '540 960', duration: .45, ease: 'power2.in' }, t3 - .1);
     flash(t3 + .3, .35); sfx('hit', t3 + .3, .9); sfx('whoosh', t3 + .2, .5);
     tl.to(TK, { vis: 1, duration: .3 }, t3 + .2); tl.fromTo(TK, { E: 0 }, { E: 1, duration: .9, ease: 'power3.out', immediateRender: false }, t3 + .3);
     tl.to(money, { opacity: 1, duration: .3 }, t3 + .6); tl.to(MONEY, { o: 1, duration: .3 }, t3 + .7); tl.to(approx, { opacity: 1, duration: .3 }, t3 + .9);
     COINS.forEach((c, k) => sfx('tick', t3 + .75 + k * .03, .12));
   },
   banana(si) { const t0 = sStart(si);
-    tl.set(kit, { opacity: 1 }, t0); tl.fromTo(banW, { opacity: 0, x: 200 }, { opacity: 1, x: 0, duration: .5, ease: 'power3.out', immediateRender: false }, t0); sfx('whoosh', t0, .4);
+    tl.set(kit, { opacity: 1 }, t0); 
+    tl.fromTo(KF, { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: .5, ease: 'power3.out', immediateRender: false }, t0); sfx('whoosh', t0, .4);
+    tl.fromTo(KF.inner, { scale: 1 }, { scale: 1.08, svgOrigin: '580 450', duration: sEnd(si) - t0, ease: 'none', immediateRender: false }, t0);
     pop(p200, wAt(si, 'ഇരുനൂറ്'));
-    const tc = wAt(si, 'നീളത്തിൽ'); tl.to(KN, { u: 1.15, duration: .9, ease: 'power1.inOut' }, tc); sfx('shutter', tc + .1, .5);
-    tl.to(halfA, { y: -26, duration: .4, ease: 'back.out(2)' }, tc + .95); tl.to(halfB, { y: 26, duration: .4, ease: 'back.out(2)' }, tc + .95); tl.to(cutFace, { opacity: 0, duration: .2 }, tc + .95);
+    const tc = wAt(si, 'നീളത്തിൽ'); kshow('p2', tc); sfx('shutter', tc + .1, .5);
     tl.to(p200, { opacity: 0, duration: .2 }, pS(si, 2) - .1); pop(p75, wAt(si, 'എഴുപത്തിയഞ്ച്'));
     const tb = pS(si, 3); reveal('banana', tb); tl.to(BS[BI.banana], { glow: .5, duration: .3 }, wAt(si, 'ഏഴര') - .2); tl.to(BS[BI.banana], { glow: 0, duration: .4 }, sEnd(si) - .2);
     lab('banana', tb + .2); pay('banana', 7, 7.5, wAt(si, 'ഏഴര'));
     camTo(t0, { s: 1.02, oy: 760 }, sEnd(si) - t0); },
   fry(si) { const t0 = sStart(si);
-    tl.to([p75], { opacity: 0, duration: .2 }, t0); tl.to(halfA, { opacity: 0, duration: .3 }, t0); tl.to(halfB, { opacity: 0, duration: .25 }, t0 + .25);
-    tl.set(piece, { opacity: 1 }, t0 + .25); tl.set(PC, { x: 540, y: 446, r: 0 }, 0);
-    tl.fromTo(bowlW, { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: .4, ease: 'power2.out', immediateRender: false }, t0); tl.fromTo(panW, { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: .4, ease: 'power2.out', immediateRender: false }, t0 + .15);
-    const tm = pS(si, 0) + .3; tl.to(PC, { x: 300, y: 330, r: -10, duration: .45, ease: 'power2.out' }, tm); tl.to(PC, { y: 448, duration: .3, ease: 'power2.in' }, tm + .45); sfx('pop', tm + .75, .3);
-    tl.to(FRY, { batter: 1, duration: .25 }, tm + .8); tl.to(PC, { y: 360, r: 0, duration: .35, ease: 'power2.out' }, tm + 1.1);
-    reveal('batter', wAt(si, 'മാവ്')); lab('batter', wAt(si, 'മാവ്') + .1); pay('batter', 2, 1.5, wAt(si, 'ഒന്നര'));
-    const to = pS(si, 1); tl.to(PC, { x: 790, y: 330, r: 8, duration: .45, ease: 'power2.inOut' }, to - .5); tl.to(PC, { y: 448, r: 0, duration: .25, ease: 'power2.in' }, to - .05);
-    tl.to(FRY, { boil: 1, duration: .4 }, to + .15); sfx('hiss', to + .2, .6); sfx('hiss', to + .9, .4); sfx('hiss', to + 1.6, .35);
-    tl.to(FRY, { gold: 1, duration: 1.4, ease: 'power1.inOut' }, to + .3);
+    tl.to([p75], { opacity: 0, duration: .2 }, t0);
+    tl.fromTo(KF.inner, { scale: 1 }, { scale: 1.1, svgOrigin: '580 450', duration: sEnd(si) - t0, ease: 'none', immediateRender: false }, t0);
+    const tm = wAt(si, 'മാവ്'); kshow('p3', tm - .3); sfx('pop', tm - .1, .3);
+    reveal('batter', tm); lab('batter', tm + .1); pay('batter', 2, 1.5, wAt(si, 'ഒന്നര'));
+    const to = pS(si, 1); kshow('p4', to - .25); sfx('hiss', to, .6); sfx('hiss', to + .8, .4); sfx('hiss', to + 1.6, .35);
     reveal('oil', to); lab('oil', to + .1); pay('oil', 2, 2.25, wAt(si, 'രണ്ടേകാൽ'));
-    const tg = pS(si, 2); tl.to(flame, { opacity: 1, duration: .3 }, tg - .2); sfx('fire', tg, .35, { dur: 1.5 });
+    const tg = pS(si, 2); kshow('p4b', tg - .25); sfx('fire', tg, .35, { dur: 1.5 });
     reveal('gas', tg); lab('gas', tg + .1); pay('gas', 1, .75, wAt(si, 'മുക്കാൽ'));
-    tl.to(PC, { y: 340, r: -4, duration: .5, ease: 'power2.out' }, sEnd(si) - .5);
     camTo(t0, { s: 1.0, oy: 800 }, sEnd(si) - t0); },
   split(si) { const t0 = sStart(si);
     tl.to(kit, { opacity: 0, duration: .35 }, t0); tl.to(FRY, { boil: 0, duration: .3 }, t0 + .3);
@@ -1277,6 +1289,7 @@ function render(t) {
 }
 tl.seek(DUR, false); tl.seek(0, false); render(0);
 window.seek = t => { tl.seek(Math.max(0, Math.min(DUR, t)), false); render(t); };
+await Promise.all(['p1', 'p2', 'p3', 'p4', 'p4b', 'p5', 'tea'].map(PH).map(h => { const i = new Image(); i.src = h; return i.decode().catch(() => {}); }));
 window.DURATION = DUR; window.SFX = SFX.sort((a, b) => a.t - b.t); window.CONFIG = CFG; window.READY = true;
 const q = new URLSearchParams(location.search);
 if (q.has('guides')) { const st = $('stage'); [['0', '0', '1080px', '230px'], ['0', '1520px', '1080px', '400px'], ['940px', '0', '140px', '1920px']].forEach(([l, tp, w, h]) => { const d = document.createElement('div'); d.className = 'guide'; Object.assign(d.style, { left: l, top: tp, width: w, height: h }); st.appendChild(d); }); }
