@@ -17,7 +17,7 @@
 | 5 | Thusharagiri -> Adivaram (foot of the ghat) | 6 km | 8 min | taxi, twenty minutes (rounded up for hill roads) |
 | next | Adivaram -> Lakkidi (top of the ghat, Wayanad) | 11 km | 19 min | the marker climbs the nine hairpins |
 
-Today's odometer (legs 1-5 + ghat): ≈ 106 km (screen only).
+Today's odometer (legs 1-5 + ghat, from the built route data): ≈ 115 km (screen only). Note: the built route for leg 1 is 14.8 km / 20 min by car (the road goes inland via Feroke, there is no bridge at the Chaliyar mouth), so "fifteen minutes by auto" in the voice is optimistic; the nav bar shows only "15 km · AUTO".
 
 ## Voice paste block
 
@@ -71,3 +71,7 @@ Animated moment: the climb up the nine hairpins (the EP9 hairpin engine), with a
 - Ghat length differs by source (12 vs 14 km): no length in the voice; Lakkidi is just over the border in Wayanad, so it is the handoff.
 - Bus and taxi times rounded up from OSRM car times; no fares, no opening hours.
 - Left out: Kozhikode beach, Mananchira, Tali temple, Kuttichira mosques, Kakkayam dam, Peruvannamuzhi, Lokanarkavu, Iringal craft village.
+
+## Voice as recorded (8 Dec 2026, Gemini TTS, 100.6 s)
+- The take skips the three waterfall names ("ഇരട്ടമുക്ക്, മഴവിൽ ചാട്ടം, തുമ്പിതുള്ളുംപാറ."): stop 4's speech islands are "ഇനി ബസിൽ," / "ഒന്നര മണിക്കൂർ," / "മലയോരത്തേക്ക്." / "തുഷാരഗിരി." then two islands with a comma pause that fit "മൂന്ന് വെള്ളച്ചാട്ടങ്ങൾ, കാട്ടിലൂടെ നടന്നു കാണാം." (syllable peaks 7 and 7). Captions follow the take; the names are shown in the trail-sign photo at the stop.
+- Stop 4 islands and "ഇനി ബസിൽ, അര മണിക്കൂർ." were re-assigned by hand after sync.
