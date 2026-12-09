@@ -13,7 +13,7 @@ def get(url):
         except urllib.error.HTTPError as e:
             if e.code != 429 and e.code < 500: raise
             ra = e.headers.get('retry-after'); w = int(ra) + 5 if ra and ra.isdigit() else 60
-            w = min(w * 2 ** n, 3600); n += 1   # back off: retrying right at Retry-After seems to restart the window
+            w = min(w * 2 ** min(n, int(os.environ.get("BACKOFF", 9))), 3600); n += 1   # BACKOFF=0: wait exactly what Retry-After asks
             body = re.sub(r'\s+', ' ', re.sub(r'(?s)<style.*?</style>|<[^>]+>', ' ', e.read().decode('utf8', 'replace')))[:400]
             print('  wait', w, e.code, body, flush=True); time.sleep(w)
         except Exception as e: print('  err', e, flush=True); time.sleep(30)
