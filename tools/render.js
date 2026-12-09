@@ -61,6 +61,7 @@ const FR = path.join(BUILD, 'frames');
   }
   for (const x of extra) await x.close();
   await browser.close();
+  if (process.env.SKIPENC) { console.log('frames done (SKIPENC: no encode)'); return; }
   const r = spawnSync('ffmpeg', ['-v', 'error', '-y', '-framerate', String(FPS), '-i', path.join(FR, 'f%05d.jpg'),
     '-c:v', 'libx264', '-preset', 'slow', '-crf', '17', '-pix_fmt', 'yuv420p', '-movflags', '+faststart',
     path.join(BUILD, 'video.mp4')], { stdio: 'inherit' });
