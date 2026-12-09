@@ -1,0 +1,966 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Floor Zero 01: the button</title>
+<meta name="viewport" content="width=1080, initial-scale=1">
+<!-- FLOOR ZERO, Part 1 (story series, 2nd channel). Script and shots: growth/floor_zero_01_script.md; series plan: growth/story_series_plan.md.
+     Everything is drawn in code: storybook ink + paint look on Canvas 2D. Shots start on their sentence, so the video follows the voice.
+     Build: python3 tools/sync.py floorzero01.html && node tools/render.js floorzero01.html 30 4 && python3 tools/audio.py floorzero01 -->
+<script id="config" type="application/json">
+{
+ "title": "Floor Zero 01: the button",
+ "voice": "audio/floor_zero_01.mp3",
+ "timing": { "phraseGap": 10, "sentenceGap": 10, "head": 0.3, "tail": 2.8 },
+ "music": { "style": "dark", "key": "D", "level": 0.32, "bpm": 70, "fadeOut": 1.5 },
+ "say": { "11:58 PM.": "eleven fifty eight pee em", "11:59.": "eleven fifty nine" },
+ "sentences": [
+  { "phrases": ["It's 11:58 PM."] },
+  { "phrases": ["You're the last one left in the building."] },
+  { "phrases": ["And tonight, the lift has a button that was never there."] },
+  { "phrases": ["Zero."] },
+  { "phrases": ["You press it."] },
+  { "phrases": ["The lift goes down."] },
+  { "phrases": ["And down."] },
+  { "phrases": ["Far longer than it should."] },
+  { "phrases": ["The doors open on your own lobby."] },
+  { "phrases": ["But it's been empty for a long time."] },
+  { "phrases": ["Outside, the city is silent."] },
+  { "phrases": ["No cars.", "No people.", "Nothing."] },
+  { "phrases": ["Every clock you can find says the same thing."] },
+  { "phrases": ["11:59."] },
+  { "phrases": ["Behind you, the doors close."] },
+  { "phrases": ["And the lift goes up."] },
+  { "phrases": ["Without you."] },
+  { "phrases": ["Then you see the note on the desk."] },
+  { "phrases": ["It's in your handwriting."] }
+ ]
+}
+</script>
+<script id="timings" type="application/json">
+{
+ "duration": 56.904,
+ "audio": null,
+ "phrases": [
+  {
+   "text": "It's 11:58 PM.",
+   "sentence": 0,
+   "start": 0.3,
+   "end": 1.377,
+   "words": [
+    {
+     "w": "It's",
+     "t": 0.3
+    },
+    {
+     "w": "11:58",
+     "t": 0.659
+    },
+    {
+     "w": "PM.",
+     "t": 1.09
+    }
+   ]
+  },
+  {
+   "text": "You're the last one left in the building.",
+   "sentence": 1,
+   "start": 2.127,
+   "end": 5.281,
+   "words": [
+    {
+     "w": "You're",
+     "t": 2.127
+    },
+    {
+     "w": "the",
+     "t": 2.653
+    },
+    {
+     "w": "last",
+     "t": 2.953
+    },
+    {
+     "w": "one",
+     "t": 3.328
+    },
+    {
+     "w": "left",
+     "t": 3.629
+    },
+    {
+     "w": "in",
+     "t": 4.004
+    },
+    {
+     "w": "the",
+     "t": 4.229
+    },
+    {
+     "w": "building.",
+     "t": 4.53
+    }
+   ]
+  },
+  {
+   "text": "And tonight, the lift has a button that was never there.",
+   "sentence": 2,
+   "start": 6.031,
+   "end": 10.338,
+   "words": [
+    {
+     "w": "And",
+     "t": 6.031
+    },
+    {
+     "w": "tonight,",
+     "t": 6.333
+    },
+    {
+     "w": "the",
+     "t": 7.013
+    },
+    {
+     "w": "lift",
+     "t": 7.316
+    },
+    {
+     "w": "has",
+     "t": 7.693
+    },
+    {
+     "w": "a",
+     "t": 7.996
+    },
+    {
+     "w": "button",
+     "t": 8.147
+    },
+    {
+     "w": "that",
+     "t": 8.676
+    },
+    {
+     "w": "was",
+     "t": 9.054
+    },
+    {
+     "w": "never",
+     "t": 9.356
+    },
+    {
+     "w": "there.",
+     "t": 9.809
+    }
+   ]
+  },
+  {
+   "text": "Zero.",
+   "sentence": 3,
+   "start": 11.088,
+   "end": 11.538,
+   "words": [
+    {
+     "w": "Zero.",
+     "t": 11.088
+    }
+   ]
+  },
+  {
+   "text": "You press it.",
+   "sentence": 4,
+   "start": 12.288,
+   "end": 13.288,
+   "words": [
+    {
+     "w": "You",
+     "t": 12.288
+    },
+    {
+     "w": "press",
+     "t": 12.574
+    },
+    {
+     "w": "it.",
+     "t": 13.003
+    }
+   ]
+  },
+  {
+   "text": "The lift goes down.",
+   "sentence": 5,
+   "start": 14.038,
+   "end": 15.5,
+   "words": [
+    {
+     "w": "The",
+     "t": 14.038
+    },
+    {
+     "w": "lift",
+     "t": 14.331
+    },
+    {
+     "w": "goes",
+     "t": 14.696
+    },
+    {
+     "w": "down.",
+     "t": 15.062
+    }
+   ]
+  },
+  {
+   "text": "And down.",
+   "sentence": 6,
+   "start": 16.25,
+   "end": 16.942,
+   "words": [
+    {
+     "w": "And",
+     "t": 16.25
+    },
+    {
+     "w": "down.",
+     "t": 16.527
+    }
+   ]
+  },
+  {
+   "text": "Far longer than it should.",
+   "sentence": 7,
+   "start": 17.692,
+   "end": 19.692,
+   "words": [
+    {
+     "w": "Far",
+     "t": 17.692
+    },
+    {
+     "w": "longer",
+     "t": 17.989
+    },
+    {
+     "w": "than",
+     "t": 18.507
+    },
+    {
+     "w": "it",
+     "t": 18.877
+    },
+    {
+     "w": "should.",
+     "t": 19.1
+    }
+   ]
+  },
+  {
+   "text": "The doors open on your own lobby.",
+   "sentence": 8,
+   "start": 20.442,
+   "end": 22.981,
+   "words": [
+    {
+     "w": "The",
+     "t": 20.442
+    },
+    {
+     "w": "doors",
+     "t": 20.741
+    },
+    {
+     "w": "open",
+     "t": 21.189
+    },
+    {
+     "w": "on",
+     "t": 21.562
+    },
+    {
+     "w": "your",
+     "t": 21.786
+    },
+    {
+     "w": "own",
+     "t": 22.16
+    },
+    {
+     "w": "lobby.",
+     "t": 22.458
+    }
+   ]
+  },
+  {
+   "text": "But it's been empty for a long time.",
+   "sentence": 9,
+   "start": 23.731,
+   "end": 26.5,
+   "words": [
+    {
+     "w": "But",
+     "t": 23.731
+    },
+    {
+     "w": "it's",
+     "t": 24.03
+    },
+    {
+     "w": "been",
+     "t": 24.404
+    },
+    {
+     "w": "empty",
+     "t": 24.779
+    },
+    {
+     "w": "for",
+     "t": 25.228
+    },
+    {
+     "w": "a",
+     "t": 25.527
+    },
+    {
+     "w": "long",
+     "t": 25.677
+    },
+    {
+     "w": "time.",
+     "t": 26.051
+    }
+   ]
+  },
+  {
+   "text": "Outside, the city is silent.",
+   "sentence": 10,
+   "start": 27.25,
+   "end": 29.404,
+   "words": [
+    {
+     "w": "Outside,",
+     "t": 27.25
+    },
+    {
+     "w": "the",
+     "t": 27.918
+    },
+    {
+     "w": "city",
+     "t": 28.216
+    },
+    {
+     "w": "is",
+     "t": 28.587
+    },
+    {
+     "w": "silent.",
+     "t": 28.81
+    }
+   ]
+  },
+  {
+   "text": "No cars.",
+   "sentence": 11,
+   "start": 30.154,
+   "end": 30.769,
+   "words": [
+    {
+     "w": "No",
+     "t": 30.154
+    },
+    {
+     "w": "cars.",
+     "t": 30.359
+    }
+   ]
+  },
+  {
+   "text": "No people.",
+   "sentence": 11,
+   "start": 31.319,
+   "end": 32.088,
+   "words": [
+    {
+     "w": "No",
+     "t": 31.319
+    },
+    {
+     "w": "people.",
+     "t": 31.529
+    }
+   ]
+  },
+  {
+   "text": "Nothing.",
+   "sentence": 11,
+   "start": 32.638,
+   "end": 33.254,
+   "words": [
+    {
+     "w": "Nothing.",
+     "t": 32.638
+    }
+   ]
+  },
+  {
+   "text": "Every clock you can find says the same thing.",
+   "sentence": 12,
+   "start": 34.004,
+   "end": 37.465,
+   "words": [
+    {
+     "w": "Every",
+     "t": 34.004
+    },
+    {
+     "w": "clock",
+     "t": 34.455
+    },
+    {
+     "w": "you",
+     "t": 34.907
+    },
+    {
+     "w": "can",
+     "t": 35.208
+    },
+    {
+     "w": "find",
+     "t": 35.509
+    },
+    {
+     "w": "says",
+     "t": 35.885
+    },
+    {
+     "w": "the",
+     "t": 36.261
+    },
+    {
+     "w": "same",
+     "t": 36.562
+    },
+    {
+     "w": "thing.",
+     "t": 36.939
+    }
+   ]
+  },
+  {
+   "text": "11:59.",
+   "sentence": 13,
+   "start": 38.215,
+   "end": 39.523,
+   "words": [
+    {
+     "w": "11:59.",
+     "t": 38.215
+    }
+   ]
+  },
+  {
+   "text": "Behind you, the doors close.",
+   "sentence": 14,
+   "start": 40.273,
+   "end": 42.427,
+   "words": [
+    {
+     "w": "Behind",
+     "t": 40.273
+    },
+    {
+     "w": "you,",
+     "t": 40.793
+    },
+    {
+     "w": "the",
+     "t": 41.164
+    },
+    {
+     "w": "doors",
+     "t": 41.461
+    },
+    {
+     "w": "close.",
+     "t": 41.907
+    }
+   ]
+  },
+  {
+   "text": "And the lift goes up.",
+   "sentence": 15,
+   "start": 43.177,
+   "end": 44.792,
+   "words": [
+    {
+     "w": "And",
+     "t": 43.177
+    },
+    {
+     "w": "the",
+     "t": 43.471
+    },
+    {
+     "w": "lift",
+     "t": 43.764
+    },
+    {
+     "w": "goes",
+     "t": 44.131
+    },
+    {
+     "w": "up.",
+     "t": 44.499
+    }
+   ]
+  },
+  {
+   "text": "Without you.",
+   "sentence": 16,
+   "start": 45.542,
+   "end": 46.465,
+   "words": [
+    {
+     "w": "Without",
+     "t": 45.542
+    },
+    {
+     "w": "you.",
+     "t": 46.11
+    }
+   ]
+  },
+  {
+   "text": "Then you see the note on the desk.",
+   "sentence": 17,
+   "start": 47.765,
+   "end": 50.381,
+   "words": [
+    {
+     "w": "Then",
+     "t": 47.765
+    },
+    {
+     "w": "you",
+     "t": 48.139
+    },
+    {
+     "w": "see",
+     "t": 48.438
+    },
+    {
+     "w": "the",
+     "t": 48.737
+    },
+    {
+     "w": "note",
+     "t": 49.036
+    },
+    {
+     "w": "on",
+     "t": 49.409
+    },
+    {
+     "w": "the",
+     "t": 49.634
+    },
+    {
+     "w": "desk.",
+     "t": 49.932
+    }
+   ]
+  },
+  {
+   "text": "It's in your handwriting.",
+   "sentence": 18,
+   "start": 51.681,
+   "end": 53.604,
+   "words": [
+    {
+     "w": "It's",
+     "t": 51.681
+    },
+    {
+     "w": "in",
+     "t": 52.051
+    },
+    {
+     "w": "your",
+     "t": 52.272
+    },
+    {
+     "w": "handwriting.",
+     "t": 52.642
+    }
+   ]
+  }
+ ],
+ "estimate": true
+}
+</script>
+<style>
+  @font-face { font-family: 'Baloo'; src: url(fonts/baloo-chettan-2-latin-800-normal.woff2) format('woff2'); font-weight: 800; }
+  @font-face { font-family: 'Caveat'; src: url(fonts/caveat-latin-700-normal.woff2) format('woff2'); font-weight: 700; }
+  html, body { margin: 0; background: #0B0B0F; }
+  #stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+  #c { position: absolute; left: 0; top: 0; }
+</style>
+</head>
+<body>
+<div id="stage"><canvas id="c" width="1080" height="1920"></canvas></div>
+<script src="vendor/gsap.min.js"></script>
+<script>
+(async function () {
+const CFG = JSON.parse(document.getElementById('config').textContent), TIM = JSON.parse(document.getElementById('timings').textContent), SFX = [];
+const sfx = (type, t, gain = 1, extra = {}) => SFX.push(Object.assign({ type, t: +Math.max(0, t).toFixed(3), gain }, extra));
+await Promise.all([document.fonts.load('800 40px Baloo', 'The lift'), document.fonts.load('700 60px Caveat', "Don't wait"), document.fonts.load('900 80px Inter', 'PART 1'), document.fonts.load('800 60px "JetBrains Mono"', '0123456789:')]);
+const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), lerp = (a, b, u) => a + (b - a) * u, sm = u => { u = clamp(u); return u * u * (3 - 2 * u); };
+const eo = u => 1 - Math.pow(1 - clamp(u), 3);
+const cv = document.getElementById('c'), g = cv.getContext('2d');
+// ---------------------------------------------------------------- timing (from tools/sync.py)
+const PH = TIM.phrases, NS = CFG.sentences.length;
+const sS = i => PH.find(p => p.sentence === i).start, sE = i => { const a = PH.filter(p => p.sentence === i); return a[a.length - 1].end; };
+const DUR = Math.max(TIM.duration, sE(NS - 1) + 2.8);
+const SH = [0, 2, 5, 8, 10, 12, 14, 17];                       // first sentence of each shot
+const shotStart = k => k === 0 ? 0 : sS(SH[k]) - .25, shotEnd = k => k + 1 < SH.length ? shotStart(k + 1) : DUR;
+const PRESS = sS(4) + .55;
+// ---------------------------------------------------------------- seeded random
+const rng = (s => () => { s |= 0; s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; })(41);
+const RN = Array.from({ length: 4000 }, rng); const rn = i => RN[((i % 4000) + 4000) % 4000];
+const noise1 = (t, k = 0) => { const i = Math.floor(t), f = t - i, a = rn(i * 7 + k * 131), b = rn(i * 7 + 7 + k * 131); return lerp(a, b, f * f * (3 - 2 * f)); };
+// ---------------------------------------------------------------- panel + paper grain
+const PY = 450, PW = 1080, PHh = 860;
+const grain = document.createElement('canvas'); grain.width = 540; grain.height = 430;
+{ const q = grain.getContext('2d'), im = q.createImageData(540, 430); for (let i = 0; i < im.data.length; i += 4) { const v = 128 + (rng() - .5) * 120; im.data[i] = im.data[i + 1] = im.data[i + 2] = v; im.data[i + 3] = 255; } q.putImageData(im, 0, 0); }
+const INK = '#1B1A22', SKIN = '#F3EFE6';
+// ---------------------------------------------------------------- ink helpers (double, slightly offset stroke = hand-drawn feel)
+function ink(build, w = 4, col = INK) {
+  g.save(); g.lineCap = 'round'; g.lineJoin = 'round'; g.strokeStyle = col; g.lineWidth = w; g.beginPath(); build(); g.stroke();
+  g.globalAlpha *= .3; g.lineWidth = w * .55; g.translate(1.6, -1.1); g.beginPath(); build(); g.stroke(); g.restore();
+}
+function shape(build, fill, w = 4) { g.save(); g.beginPath(); build(); g.fillStyle = fill; g.fill(); g.restore(); if (w) ink(build, w); }
+const rectP = (x, y, w, h) => () => g.rect(x, y, w, h);
+const rr = (x, y, w, h, r) => () => { r = Math.min(r, h / 2, w / 2); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); };
+const poly = pts => () => { g.moveTo(pts[0][0], pts[0][1]); pts.slice(1).forEach(p => g.lineTo(p[0], p[1])); g.closePath(); };
+const lin = (x0, y0, x1, y1, stops) => { const gr = g.createLinearGradient(x0, y0, x1, y1); stops.forEach((c, i) => gr.addColorStop(i / (stops.length - 1), c)); return gr; };
+function glow(x, y, r, col) { const gr = g.createRadialGradient(x, y, 0, x, y, r); gr.addColorStop(0, col); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gr; g.fillRect(x - r, y - r, 2 * r, 2 * r); }
+// ---------------------------------------------------------------- the hero (you): round doodle head, shirt, tie, lanyard, bag
+function hero(X, FY, s, o = {}) {
+  g.save(); g.translate(X, FY); g.scale(s, s);
+  g.fillStyle = 'rgba(0,0,0,.22)'; g.beginPath(); g.ellipse(0, 2, 62, 12, 0, 0, 7); g.fill();
+  const back = !!o.back;
+  // legs + shoes
+  [[-15, -24], [15, 24]].forEach(([a, b]) => { ink(() => { g.moveTo(a, -118); g.lineTo(b, -6); }, 10); shape(() => g.ellipse(b + (b > 0 ? 6 : -6), -3, 14, 7, 0, 0, 7), '#23232B', 3); });
+  // arms (behind torso when back view handled by order)
+  const shL = [-36, -222], shR = [36, -222];
+  const hL = o.armL || [-50, -124], hR = o.armR || [50, -124];
+  const arm = (sh, h, side) => { const el = [(sh[0] + h[0]) / 2 + side * 10, (sh[1] + h[1]) / 2 + 6]; ink(() => { g.moveTo(sh[0], sh[1]); g.quadraticCurveTo(el[0], el[1], h[0], h[1]); }, 10); shape(() => g.arc(h[0], h[1], 10, 0, 7), SKIN, 3); };
+  // torso: shirt
+  shape(poly([[-38, -234], [38, -234], [46, -114], [-46, -114]]), lin(0, -234, 0, -114, ['#EEF3F8', '#BFCBD8']), 4);
+  if (!back) {
+    ink(() => { g.moveTo(-14, -234); g.lineTo(0, -214); g.lineTo(14, -234); }, 3);
+    shape(poly([[0, -216], [7, -204], [3, -158], [0, -150], [-3, -158], [-7, -204]]), '#8E2B2B', 2.5);
+    ink(() => { g.moveTo(-14, -232); g.lineTo(-20, -178); g.moveTo(14, -232); g.lineTo(-12, -178); }, 1.8, '#2B5BB0');
+    shape(rr(-30, -180, 24, 30, 3), '#FFFFFF', 2.5); g.fillStyle = '#2B5BB0'; g.fillRect(-27, -177, 18, 7);
+    ink(() => { g.moveTo(34, -230); g.lineTo(-42, -126); }, 5, '#5A3A26');
+  } else {
+    ink(() => { g.moveTo(-16, -234); g.quadraticCurveTo(0, -226, 16, -234); }, 3);
+    ink(() => { g.moveTo(-34, -230); g.lineTo(42, -126); }, 5, '#5A3A26');
+    shape(rr(26, -150, 40, 46, 8), '#6B4630', 3);
+  }
+  arm(shL, hL, -1); arm(shR, hR, 1);
+  // head
+  const hx = (o.headX || 0), hy = -284;
+  shape(() => g.arc(hx, hy, 50, 0, 7), SKIN, 4.5);
+  g.save(); g.beginPath(); g.arc(hx, hy, 48, 0, 7); g.clip(); g.fillStyle = 'rgba(80,70,90,.12)'; g.beginPath(); g.arc(hx + 22, hy + 18, 50, 0, 7); g.fill(); g.restore();
+  if (!back) {
+    const lk = o.look || [0, 0], ex = hx + lk[0] * 10, ey = hy - 4 + lk[1] * 7, md = o.mood || 0;
+    g.fillStyle = INK; [-16, 16].forEach(d => { g.beginPath(); g.ellipse(ex + d, ey, 5.2, o.wide ? 8 : 7, 0, 0, 7); g.fill(); });
+    if (o.worried) ink(() => { g.moveTo(ex - 26, ey - 14); g.lineTo(ex - 8, ey - 20); g.moveTo(ex + 26, ey - 14); g.lineTo(ex + 8, ey - 20); }, 3.5);
+    if (o.oh) shape(() => g.ellipse(ex, ey + 24, 6, 8, 0, 0, 7), '#3A2A2A', 2.5);
+    else ink(() => { g.moveTo(ex - 9, ey + 24 - md * 2); g.quadraticCurveTo(ex, ey + 24 + md * 6, ex + 9, ey + 24 - md * 2); }, 3.5);
+  }
+  g.restore();
+}
+// ---------------------------------------------------------------- shot 1: office corridor, 11:58 PM
+function shot1(t, lt, D) {
+  g.fillStyle = lin(0, 0, 0, 640, ['#1E2536', '#141927']); g.fillRect(-200, -200, 1500, 900);
+  g.fillStyle = lin(0, 640, 0, 900, ['#232B3E', '#0D1019']); g.fillRect(-200, 640, 1500, 400);
+  // windows with the night city
+  shape(rectP(30, 120, 400, 440), lin(0, 120, 0, 560, ['#0C1430', '#24305A']), 5);
+  for (let i = 0; i < 14; i++) { const bw = 40 + rn(i) * 50, bh = 120 + rn(i + 50) * 260, bx = 30 + i * 30; g.fillStyle = '#0A0F20'; g.fillRect(bx, 560 - bh, bw, bh);
+    for (let k = 0; k < 18; k++) if (rn(i * 40 + k) > .55) { g.fillStyle = `rgba(255,${190 + rn(k) * 50 | 0},120,${.5 + rn(k + i) * .5})`; g.fillRect(bx + 6 + (k % 3) * 12, 560 - bh + 10 + Math.floor(k / 3) * 20, 6, 9); } }
+  ink(() => { g.moveTo(163, 120); g.lineTo(163, 560); g.moveTo(296, 120); g.lineTo(296, 560); }, 6);
+  // wall clock 11:58 PM
+  shape(rr(470, 70, 150, 64, 8), '#0B0B10', 4); g.save(); g.font = '800 40px "JetBrains Mono"'; g.fillStyle = '#FF4A3A'; g.shadowColor = '#FF4A3A'; g.shadowBlur = 14; g.textAlign = 'center'; g.fillText('11:58', 527, 117); g.font = '700 14px Inter'; g.fillText('PM', 600, 128); g.restore();
+  // ceiling light over the lift
+  glow(790, 40, 520, 'rgba(255,214,150,.22)');
+  // lift
+  shape(rectP(640, 170, 300, 475), '#4C5361', 5);
+  shape(rectP(660, 190, 130, 455), lin(660, 0, 790, 0, ['#7E8797', '#B4BCC9', '#7A8292']), 3);
+  shape(rectP(790, 190, 130, 455), lin(790, 0, 920, 0, ['#7A8292', '#B4BCC9', '#7E8797']), 3);
+  shape(rr(740, 118, 100, 42, 6), '#0B0B10', 3); g.save(); g.font = '800 30px "JetBrains Mono"'; g.fillStyle = '#FFB547'; g.shadowColor = '#FFB547'; g.shadowBlur = 10; g.textAlign = 'center'; g.fillText('14', 790, 150); g.restore();
+  shape(rr(962, 380, 40, 76, 8), '#9AA2AF', 3); g.save(); g.beginPath(); g.arc(982, 418, 12, 0, 7); g.fillStyle = '#FFB547'; g.shadowColor = '#FFB547'; g.shadowBlur = 16; g.fill(); g.restore();
+  g.fillStyle = 'rgba(255,220,170,.10)'; g.beginPath(); g.moveTo(640, 645); g.lineTo(940, 645); g.lineTo(1060, 860); g.lineTo(520, 860); g.fill();
+  hero(500, 770, 1.3, { back: true });
+}
+// ---------------------------------------------------------------- shot 2: the button plate, 0 glows, you press it
+function shot2(t, lt, D) {
+  g.fillStyle = lin(0, 0, 1080, 0, ['#5A6270', '#8D96A4', '#5E6674']); g.fillRect(-200, -200, 1500, 1300);
+  for (let i = 0; i < 160; i++) { g.fillStyle = `rgba(255,255,255,${.03 + rn(i) * .05})`; g.fillRect(-200, -200 + i * 8 + rn(i + 9) * 4, 1500, 1); }
+  shape(rr(300, 40, 480, 790, 26), lin(300, 0, 780, 0, ['#9AA3B1', '#C9D0DA', '#949DAB']), 5);
+  [[330, 70], [750, 70], [330, 800], [750, 800]].forEach(([x, y]) => shape(() => g.arc(x, y, 9, 0, 7), '#6D7584', 2));
+  g.textAlign = 'center';
+  for (let r = 0; r < 7; r++) for (let c = 0; c < 2; c++) {
+    const n = 14 - 2 * r - (1 - c), x = c ? 630 : 450, y = 110 + r * 86;
+    shape(() => g.arc(x, y, 33, 0, 7), lin(x - 33, y - 33, x + 33, y + 33, ['#E4E8EE', '#9AA2AE']), 3);
+    shape(() => g.arc(x, y, 24, 0, 7), '#2A2F3A', 0); g.fillStyle = '#E9EDF3'; g.font = '700 26px Inter'; g.fillText(String(n), x, y + 9);
+  }
+  // the old brass 0
+  const gl = t < sS(3) ? 0 : t < PRESS ? .35 + .25 * Math.sin((t - sS(3)) * 6) : 1 - .25 * clamp((t - PRESS) / 1.2);
+  if (gl > 0) glow(540, 735, 150, `rgba(90,255,220,${.45 * gl})`);
+  shape(() => g.arc(540, 735, 40, 0, 7), lin(500, 695, 580, 775, ['#E2BE6A', '#8F6A26']), 3.5);
+  ink(() => { g.moveTo(518, 712); g.lineTo(530, 718); g.moveTo(560, 758); g.lineTo(552, 750); }, 1.5, 'rgba(60,40,10,.6)');
+  const pressed = t >= PRESS ? clamp((t - PRESS) / .15) : 0;
+  shape(() => g.arc(540, 735, 29 - pressed * 2, 0, 7), t >= PRESS ? '#0E3B36' : '#17181D', 0);
+  g.save(); g.font = '800 34px Inter'; g.fillStyle = t >= PRESS ? '#7DFFE6' : `rgba(226,190,106,${.75 + .25 * gl})`; if (gl > .3) { g.shadowColor = '#5AFFDC'; g.shadowBlur = 18 * gl; } g.fillText('0', 540, 747); g.restore();
+  // your hand
+  const a0 = sS(4) - .2;
+  if (t > a0) {
+    const u = t < PRESS ? eo((t - a0) / (PRESS - a0)) : 1 - .12 * sm((t - PRESS - .25) / .5), push = t >= PRESS && t < PRESS + .25 ? 8 : 0;
+    const tip = [lerp(1180, 572 + push, u), lerp(920, 748 + push * .4, u)];
+    g.save(); g.translate(tip[0], tip[1]); g.rotate(-.42);
+    shape(rr(150, -46, 380, 92, 30), lin(0, -46, 0, 46, ['#EEF3F8', '#B9C6D4']), 5);
+    shape(rr(16, -40, 150, 80, 38), SKIN, 5);
+    shape(rr(-44, -16, 90, 32, 16), SKIN, 5);
+    ink(() => { g.moveTo(70, 26); g.quadraticCurveTo(96, 36, 120, 30); }, 3);
+    g.restore();
+  }
+  if (t >= PRESS && t < PRESS + .2) { g.fillStyle = `rgba(150,255,235,${.35 * (1 - (t - PRESS) / .2)})`; g.fillRect(-200, -200, 1500, 1300); }
+}
+// ---------------------------------------------------------------- shot 3: inside the lift, going down too long
+function shot3(t, lt, D) {
+  const t0 = shotStart(2), flick = t > sS(7) ? (noise1(t * 9, 3) > .78 ? .45 : 0) : (noise1(t * 6, 2) > .9 ? .25 : 0);
+  g.fillStyle = lin(0, 0, 1080, 0, ['#3E4452', '#737C8C', '#424856']); g.fillRect(-200, -200, 1500, 1300);
+  for (let i = 0; i < 5; i++) ink(() => { g.moveTo(-100 + i * 300, 40); g.lineTo(-100 + i * 300, 760); }, 3, 'rgba(20,20,30,.6)');
+  // light bands sliding up through the door gap: the fall
+  for (let k = 0; k < 4; k++) { const y = 860 - (((t - t0) * 900 + k * 260) % 1100); g.fillStyle = 'rgba(255,240,210,.10)'; g.fillRect(-200, y, 1500, 26); }
+  g.fillStyle = lin(0, 760, 0, 900, ['#2A2D35', '#15171C']); g.fillRect(-200, 760, 1500, 300);
+  g.fillStyle = lin(0, 0, 0, 50, ['#FFF4D8', '#E8D6AA']); g.fillRect(-200, -200, 1500, 240);
+  ink(() => { g.moveTo(-100, 520); g.lineTo(1200, 520); }, 12, '#C9CFDA'); ink(() => { g.moveTo(-100, 520); g.lineTo(1200, 520); }, 3);
+  // floor display
+  const n = t < sS(6) ? Math.max(0, Math.round(lerp(14, 0, clamp((t - t0) / (sS(6) - t0 - .2))))) : 0;
+  shape(rr(90, 100, 250, 140, 12), '#0A0A0E', 4);
+  g.save(); g.font = '800 104px "JetBrains Mono"'; g.textAlign = 'center'; g.fillStyle = '#FFB547'; g.shadowColor = '#FFB547'; g.shadowBlur = 18; g.fillText(String(n), 190, 208);
+  const blink = (t * (t > sS(7) ? 5 : 2.5)) % 1 < .55; if (blink) { g.font = '800 46px Inter'; g.fillText('▼', 300, 192); } g.restore();
+  hero(640, 800, 1.45, { look: [-.9, -.8], worried: t > sS(6), armR: [118, -196], mood: -.5 });
+  if (flick) { g.fillStyle = `rgba(0,0,0,${flick})`; g.fillRect(-200, -200, 1500, 1300); }
+}
+// ---------------------------------------------------------------- shot 4: the lobby, empty for a long time
+function motes(t, n, area, seed) { for (let i = 0; i < n; i++) { const x = area[0] + rn(seed + i) * area[2] + Math.sin(t * .4 + i) * 14, y = area[1] + ((rn(seed + i + 300) * area[3] - t * (6 + rn(i) * 10)) % area[3] + area[3]) % area[3]; g.fillStyle = `rgba(255,250,235,${.25 + .5 * noise1(t * .8 + i, 5)})`; g.beginPath(); g.arc(x, y, 1.5 + rn(i + 77) * 2.2, 0, 7); g.fill(); } }
+function lobby(t, deskNote = true) {
+  g.fillStyle = lin(0, 40, 0, 560, ['#D3DADC', '#AEB8BC']); g.fillRect(-200, -200, 1500, 760);
+  for (let i = 0; i < 9; i++) { g.fillStyle = 'rgba(150,160,165,.5)'; const h = 90 + rn(i + 20) * 170; g.fillRect(-100 + i * 150, 560 - h, 110, h); }
+  for (let i = 0; i < 9; i++) ink(() => { g.moveTo(-120 + i * 180, 40); g.lineTo(-120 + i * 180, 560); }, 7, '#3B3F46');
+  ink(() => { g.moveTo(-200, 40); g.lineTo(1300, 40); g.moveTo(-200, 560); g.lineTo(1300, 560); }, 8, '#3B3F46');
+  ink(() => { g.moveTo(20, 50); g.quadraticCurveTo(70, 70, 60, 130); g.moveTo(20, 80); g.quadraticCurveTo(50, 90, 80, 60); g.moveTo(30, 110); g.quadraticCurveTo(60, 105, 100, 50); }, 1.4, 'rgba(255,255,255,.7)');
+  g.fillStyle = lin(0, 560, 0, 900, ['#BDB6AA', '#8A8378']); g.fillRect(-200, 560, 1500, 500);
+  for (let i = 0; i < 260; i++) { g.fillStyle = `rgba(240,236,226,${.15 + rn(i + 900) * .3})`; g.fillRect(-200 + rn(i + 500) * 1500, 570 + rn(i + 700) * 320, 2 + rn(i) * 4, 1.5); }
+  // reception desk + the note (tiny, already there)
+  shape(rectP(200, 452, 440, 22), '#A88462', 4);
+  shape(rectP(214, 474, 412, 170), lin(0, 474, 0, 644, ['#7E5D40', '#5C4230']), 4);
+  ink(() => { g.moveTo(240, 520); g.lineTo(600, 520); }, 2, 'rgba(30,20,10,.4)');
+  if (deskNote) { g.save(); g.translate(520, 449); g.rotate(-.12); g.fillStyle = '#F6D84A'; g.fillRect(-13, -6, 26, 8); g.restore(); }
+  // dead plants
+  [[95, 700], [985, 700]].forEach(([x, y], j) => {
+    shape(poly([[x - 46, y - 80], [x + 46, y - 80], [x + 36, y], [x - 36, y]]), '#6E6A64', 4);
+    for (let k = 0; k < 6; k++) { const a = -2.2 + k * .5 + rn(k + j * 9) * .2; ink(() => { g.moveTo(x, y - 80); g.quadraticCurveTo(x + Math.cos(a) * 60, y - 180, x + Math.cos(a) * 90, y - 120 + rn(k) * 40); }, 4, '#7A5A33'); }
+  });
+  // light beams + dust
+  g.save(); g.globalCompositeOperation = 'lighter'; g.fillStyle = 'rgba(255,248,225,.09)';
+  [[620, 760], [860, 1000]].forEach(([a, b]) => { g.beginPath(); g.moveTo(a, 40); g.lineTo(b, 40); g.lineTo(b - 360, 860); g.lineTo(a - 360, 860); g.fill(); }); g.restore();
+  motes(t, 60, [0, 40, 1080, 800], 1200);
+}
+function shot4(t, lt, D) {
+  lobby(t);
+  const fl = noise1(t * 7, 8) > .7 ? 1 : .25; g.fillStyle = `rgba(255,255,240,${.5 * fl})`; g.fillRect(140, -40, 220, 26);
+  hero(780, 960, 1.75, { back: true });
+  // lift door frame around us (we look out of the lift)
+  const dop = sm((lt - .1) / .9);
+  g.fillStyle = lin(0, 0, 120, 0, ['#2A2E36', '#4A505C']);
+  g.fillRect(-200, -200, 290 - dop * 0 , 1300); g.fillRect(990, -200, 400, 1300); g.fillRect(-200, -200, 1500, 250);
+  // doors sliding open at the start
+  const leaf = (1 - dop) * 450; if (leaf > 1) { g.fillStyle = lin(0, 0, 900, 0, ['#7E8797', '#B4BCC9', '#7A8292']); g.fillRect(90, 50, leaf, 810); g.fillRect(990 - leaf, 50, leaf, 810); }
+  ink(() => { g.moveTo(90, 50); g.lineTo(90, 900); g.moveTo(990, 50); g.lineTo(990, 900); g.moveTo(90, 50); g.lineTo(990, 50); }, 6);
+}
+// ---------------------------------------------------------------- shot 5: the city, silent
+function car(x, y, s, col, rot, door) { g.save(); g.translate(x, y); g.rotate(rot); g.scale(s, s);
+  shape(rr(-60, -26, 120, 30, 10), col, 3); shape(poly([[-34, -26], [26, -26], [16, -48], [-24, -48]]), col, 3); g.fillStyle = 'rgba(200,215,225,.7)'; g.fillRect(-26, -44, 22, 15); g.fillRect(0, -44, 18, 15);
+  [-34, 34].forEach(w => shape(() => g.arc(w, 4, 11, 0, 7), '#2A2A30', 3)); if (door) shape(poly([[0, -26], [30, -40], [32, -6], [2, 2]]), col, 3);
+  g.fillStyle = 'rgba(225,220,205,.35)'; g.fillRect(-60, -48, 120, 52); g.restore(); }
+function shot5(t, lt, D) {
+  const u = sm(lt / D), px = -200 * u;
+  g.save(); g.translate(px * .6, 0);
+  g.fillStyle = lin(0, 0, 0, 600, ['#D7DCDD', '#C2CACC']); g.fillRect(-300, -200, 1900, 900);
+  for (let i = 0; i < 18; i++) { const h = 140 + rn(i + 40) * 300, x = -250 + i * 95; g.fillStyle = '#B0B8BB'; g.fillRect(x, 520 - h, 80, h); for (let k = 0; k < 10; k++) { g.fillStyle = 'rgba(90,100,105,.35)'; g.fillRect(x + 10 + (k % 3) * 22, 520 - h + 14 + Math.floor(k / 3) * 30, 12, 16); } }
+  for (let i = 0; i < 9; i++) { const h = 200 + rn(i + 90) * 230, x = -260 + i * 200; g.fillStyle = '#929CA1'; g.fillRect(x, 560 - h, 150, h); ink(rectP(x, 560 - h, 150, h), 3, 'rgba(40,45,50,.5)'); }
+  // overpass with stopped cars
+  g.fillStyle = '#9C9A93'; g.fillRect(-300, 470, 1900, 40); ink(rectP(-300, 470, 1900, 40), 4);
+  for (let i = 0; i < 8; i++) { g.fillStyle = '#8A8882'; g.fillRect(-200 + i * 240, 510, 30, 160); ink(rectP(-200 + i * 240, 510, 30, 160), 3); }
+  const cols = ['#8B5A4A', '#4E6A7E', '#9C8E5A', '#5E6E5A', '#7D7F86', '#A0643F'];
+  for (let i = 0; i < 9; i++) car(-150 + i * 190 + rn(i) * 60, 470, .8, cols[i % 6], (rn(i + 5) - .5) * .25, i === 4);
+  g.fillStyle = lin(0, 640, 0, 760, ['#A39F95', '#8E8A80']); g.fillRect(-300, 640, 1900, 200);
+  for (let i = 0; i < 6; i++) car(-100 + i * 300 + rn(i + 20) * 80, 720, 1.1, cols[(i + 2) % 6], (rn(i + 30) - .5) * .5, i === 2);
+  g.fillStyle = 'rgba(240,242,240,.18)'; g.fillRect(-300, -200, 1900, 1000);
+  g.restore();
+  // glass, mullions, sill (nearer: move more)
+  g.save(); g.translate(px, 0);
+  for (let i = 0; i < 7; i++) { g.fillStyle = '#2C3038'; g.fillRect(-60 + i * 280, -200, 22, 1100); }
+  g.fillStyle = 'rgba(255,255,255,.07)'; for (let i = 0; i < 5; i++) { g.beginPath(); g.moveTo(i * 330, 0); g.lineTo(i * 330 + 120, 0); g.lineTo(i * 330 - 180, 760); g.lineTo(i * 330 - 300, 760); g.fill(); }
+  g.restore();
+  g.fillStyle = lin(0, 760, 0, 860, ['#2A2D33', '#15171B']); g.fillRect(-200, 760, 1500, 300);
+  hero(210 + px * 1.15, 1010, 2.0, { back: true, armR: [70, -268] });
+}
+// ---------------------------------------------------------------- shot 6: every clock says 11:59
+function clockHands(cx, cy, r, tr) {
+  const hA = ((11 + 59 / 60) / 12) * Math.PI * 2 - Math.PI / 2, mA = (59 / 60) * Math.PI * 2 - Math.PI / 2, sA = (59 / 60) * Math.PI * 2 - Math.PI / 2 + tr;
+  ink(() => { g.moveTo(cx, cy); g.lineTo(cx + Math.cos(hA) * r * .5, cy + Math.sin(hA) * r * .5); }, r * .07);
+  ink(() => { g.moveTo(cx, cy); g.lineTo(cx + Math.cos(mA) * r * .78, cy + Math.sin(mA) * r * .78); }, r * .045);
+  g.strokeStyle = '#D23B2E'; g.lineWidth = r * .02; g.beginPath(); g.moveTo(cx, cy); g.lineTo(cx + Math.cos(sA) * r * .86, cy + Math.sin(sA) * r * .86); g.stroke();
+  shape(() => g.arc(cx, cy, r * .06, 0, 7), INK, 0);
+}
+function clockFace(cx, cy, r, tr) {
+  shape(() => g.arc(cx, cy, r, 0, 7), '#FBFAF5', r * .05);
+  for (let k = 0; k < 12; k++) { const a = k / 12 * Math.PI * 2; ink(() => { g.moveTo(cx + Math.cos(a) * r * .8, cy + Math.sin(a) * r * .8); g.lineTo(cx + Math.cos(a) * r * .92, cy + Math.sin(a) * r * .92); }, k % 3 ? r * .02 : r * .045); }
+  clockHands(cx, cy, r, tr);
+}
+function shot6(t, lt, D) {
+  g.fillStyle = '#14161C'; g.fillRect(-200, -200, 1500, 1300);
+  const s0 = sS(12), tr = Math.sin(t * 40) * .012 * (noise1(t * 3, 9) > .5 ? 1 : 0), pulse = t > sS(13) ? Math.max(0, 1 - (t - sS(13)) / 1.2) : 0;
+  [[30, 0], [380, 1], [730, 2]].forEach(([x, k]) => {
+    const a = eo((t - s0 + .15 - k * .55) / .45); if (a <= 0) return;
+    g.save(); g.globalAlpha = a; g.translate(0, (1 - a) * 60);
+    shape(rectP(x, 120, 320, 620), '#F4F1EA', 5);
+    g.save(); g.beginPath(); g.rect(x + 12, 132, 296, 596); g.clip();
+    if (k === 0) { g.fillStyle = lin(0, 132, 0, 728, ['#CBD2D4', '#A9B2B5']); g.fillRect(x, 132, 320, 600); for (let i = 0; i < 40; i++) { g.fillStyle = 'rgba(255,255,255,.25)'; g.fillRect(x + rn(i) * 300, 140 + rn(i + 3) * 580, 2, 2); } clockFace(x + 160, 400, 118, tr); ink(() => { g.moveTo(x + 160, 282); g.lineTo(x + 160, 140); }, 6); }
+    if (k === 1) { g.fillStyle = lin(0, 132, 0, 728, ['#C9BBA6', '#9C8D78']); g.fillRect(x, 132, 320, 600);
+      ink(() => { g.moveTo(x - 20, 700); g.lineTo(x + 340, 220); }, 36); ink(() => { g.moveTo(x - 20, 700); g.lineTo(x + 340, 220); }, 26, SKIN);
+      shape(rr(x + 60, 560, 120, 160, 20), lin(0, 560, 0, 720, ['#EEF3F8', '#BCC8D6']), 4);
+      g.save(); g.translate(x + 160, 430); g.rotate(-.93); shape(rr(-40, -150, 80, 300, 16), '#4A3426', 4); g.restore();
+      shape(() => g.arc(x + 160, 430, 92, 0, 7), lin(0, 338, 0, 522, ['#D9DEE6', '#8E96A4']), 5); clockFace(x + 160, 430, 76, tr); }
+    if (k === 2) { g.fillStyle = '#2A2C33'; g.fillRect(x, 132, 320, 600);
+      shape(rr(x + 70, 210, 180, 380, 30), '#0D0E12', 5); g.fillStyle = lin(0, 226, 0, 574, ['#2B3B78', '#6A3E7E']); rr(x + 82, 226, 156, 348, 20)(); g.beginPath(); rr(x + 82, 226, 156, 348, 20)(); g.fill();
+      g.fillStyle = '#FFFFFF'; g.textAlign = 'center'; g.font = '800 58px Inter'; g.fillText('11:59', x + 160, 330); g.font = '600 18px Inter'; g.fillStyle = 'rgba(255,255,255,.75)'; g.fillText('No Service', x + 160, 262); g.fillText('— — —', x + 160, 362); }
+    g.restore();
+    if (pulse > 0) { g.strokeStyle = `rgba(255,70,55,${pulse})`; g.lineWidth = 8; g.strokeRect(x - 6, 114, 332, 632); }
+    g.restore();
+  });
+}
+// ---------------------------------------------------------------- shot 7: behind you, the doors close, the lift goes up
+function shot7(t, lt, D) {
+  g.fillStyle = lin(0, 0, 0, 600, ['#B3ADA4', '#9A948B']); g.fillRect(-200, -200, 1500, 840);
+  g.fillStyle = lin(0, 600, 0, 900, ['#BDB6AA', '#8A8378']); g.fillRect(-200, 640, 1500, 400);
+  for (let i = 0; i < 200; i++) { g.fillStyle = `rgba(240,236,226,${.15 + rn(i + 1900) * .3})`; g.fillRect(-200 + rn(i + 1500) * 1500, 650 + rn(i + 1700) * 240, 2 + rn(i) * 4, 1.5); }
+  shape(rectP(360, 140, 360, 505), '#4C5361', 5);
+  g.fillStyle = lin(0, 160, 0, 645, ['#F2E2BA', '#C9B48A']); g.fillRect(380, 160, 320, 485); glow(540, 200, 260, 'rgba(255,240,200,.35)');
+  const c = sm((t - sS(14) - .25) / 1.3), leaf = c * 160;
+  if (leaf > .5) { shape(rectP(380, 160, leaf, 485), lin(380, 0, 540, 0, ['#7E8797', '#B4BCC9', '#7A8292']), 3); shape(rectP(700 - leaf, 160, leaf, 485), lin(540, 0, 700, 0, ['#7A8292', '#B4BCC9', '#7E8797']), 3); }
+  const fl = t < sS(15) ? 0 : 1 + Math.floor((t - sS(15)) / .42);
+  shape(rr(490, 86, 100, 42, 6), '#0B0B10', 3); g.save(); g.font = '800 30px "JetBrains Mono"'; g.textAlign = 'center'; g.fillStyle = '#FFB547'; g.shadowColor = '#FFB547'; g.shadowBlur = 10; g.fillText((fl ? '▲' : '') + fl, 540, 118); g.restore();
+  motes(t, 40, [0, 0, 1080, 860], 2400);
+  hero(820, 960, 1.8, { look: [-1, -.25], worried: true, oh: t > sS(16), wide: t > sS(16), headX: -6 });
+}
+// ---------------------------------------------------------------- shot 8: the note, in your handwriting
+function shot8(t, lt, D) {
+  g.fillStyle = '#86633F'; g.fillRect(-300, -300, 1700, 1500);
+  for (let i = 0; i < 60; i++) ink(() => { const y = -300 + i * 26 + rn(i) * 10; g.moveTo(-300, y); g.bezierCurveTo(200, y + rn(i + 1) * 30 - 15, 700, y + rn(i + 2) * 30 - 15, 1400, y); }, 2, `rgba(60,38,20,${.25 + rn(i + 3) * .3})`);
+  g.fillStyle = 'rgba(222,214,198,.5)'; g.fillRect(-300, -300, 1700, 1500);
+  for (let i = 0; i < 500; i++) { g.fillStyle = `rgba(245,240,230,${rn(i + 3000) * .35})`; g.fillRect(-300 + rn(i + 3100) * 1700, -300 + rn(i + 3200) * 1500, 3, 2); }
+  // a finger streak through the dust (someone was here)
+  g.save(); g.globalCompositeOperation = 'destination-out'; g.restore();
+  ink(() => { g.moveTo(80, 760); g.quadraticCurveTo(220, 650, 330, 690); }, 26, 'rgba(134,99,63,.85)');
+  g.save(); g.translate(860, 700); g.rotate(.6); shape(rr(-120, -12, 240, 24, 12), '#1E2230', 4); shape(rr(100, -12, 30, 24, 6), '#C9A64A', 3); g.restore();
+  // the sticky note
+  g.save(); g.translate(540, 410); g.rotate(-.06);
+  g.fillStyle = 'rgba(0,0,0,.25)'; g.fillRect(-196, -186, 400, 400);
+  shape(() => { g.moveTo(-205, -200); g.lineTo(205, -200); g.lineTo(205, 150); g.lineTo(150, 205); g.lineTo(-205, 205); g.closePath(); }, lin(0, -200, 0, 205, ['#FBE16A', '#EFC93A']), 4);
+  shape(poly([[205, 150], [160, 160], [150, 205]]), '#D4AE2C', 3);
+  g.fillStyle = '#1D3A8F'; g.textAlign = 'left'; g.font = '700 64px Caveat';
+  ["Don't wait", 'for the lift.', "It's not coming", 'back.'].forEach((s, i) => g.fillText(s, -172, -118 + i * 70));
+  g.font = '700 58px Caveat'; g.fillText('– You, day 41', -150, 166); ink(() => { g.moveTo(-150, 178); g.quadraticCurveTo(-20, 188, 110, 174); }, 3, '#1D3A8F');
+  g.restore();
+  // your hand reaching, trembling
+  const a = sm((t - sS(17) - .4) / 1.6), tr = Math.sin(t * 23) * 2.2;
+  if (a > 0) { g.save(); g.translate(lerp(900, 800, a) + tr, lerp(1150, 860, a)); g.rotate(-.62);
+    shape(rr(40, -44, 400, 88, 30), lin(0, -44, 0, 44, ['#EEF3F8', '#B9C6D4']), 5); shape(rr(-80, -40, 150, 80, 38), SKIN, 5); g.restore(); }
+}
+const SHOTS = [shot1, shot2, shot3, shot4, shot5, shot6, shot7, shot8];
+// camera per shot: [zoom at start, zoom at end, focus x0,y0 -> x1,y1]
+const CAM = [[1, 1.16, 540, 430, 700, 420], [1, 1.22, 540, 430, 540, 640], [1.04, 1.14, 560, 430, 520, 420], [1, 1.1, 540, 430, 470, 470],
+  [1, 1.04, 540, 430, 540, 430], [1, 1.16, 540, 430, 540, 430], [1, 1.25, 540, 430, 760, 420], [.86, 1.18, 540, 430, 540, 420]];
+function drawShot(k, t, alpha) {
+  const t0 = shotStart(k), D = shotEnd(k) - t0, lt = t - t0, u = sm(lt / D), c = CAM[k];
+  let z = lerp(c[0], c[1], u), fx = lerp(c[2], c[4], u), fy = lerp(c[3], c[5], u);
+  if (k === 7) { z = lerp(c[0], c[1], sm((t - sS(17)) / (sS(18) + 1.4 - sS(17)))); }
+  if (k === 6) { z = t < sS(16) ? lerp(1, 1.06, u) : lerp(1.06, 1.3, sm((t - sS(16)) / 1.2)); fx = lerp(540, 790, sm((t - sS(16)) / 1.2)); fy = lerp(430, 470, sm((t - sS(16)) / 1.2)); }
+  let sx = 0, sy = 0;
+  if (k === 2) { const amp = 2 + 7 * sm((t - sS(5)) / (sE(7) - sS(5))); sx = (noise1(t * 14, 1) - .5) * amp * 2; sy = (noise1(t * 15, 4) - .5) * amp * 2; }
+  if (k === 1 && t >= PRESS && t < PRESS + .3) { sy = Math.sin((t - PRESS) * 60) * 4; }
+  g.save(); g.globalAlpha = alpha; g.beginPath(); g.rect(0, PY, PW, PHh); g.clip();
+  g.translate(540 + sx, PY + 430 + sy); g.scale(z, z); g.translate(-fx, -fy);
+  SHOTS[k](t, lt, D);
+  g.restore();
+}
+// ---------------------------------------------------------------- sound
+sfx('hum', 0, .35); sfx('tick', .4, .35); sfx('tick', 1.4, .3);
+sfx('shimmer', sS(3), .45); sfx('click', PRESS, 1); sfx('thud', PRESS + .02, .45); sfx('hum', PRESS + .1, .5);
+sfx('whoosh', shotStart(2) + .1, .5); sfx('creak', sS(5) + .3, .6); sfx('creak', sS(7) + .2, .5); sfx('heartbeat', sS(7) + .1, .35);
+for (let k = 0; k < 6; k++) sfx('tick', shotStart(2) + .2 + k * (sS(6) - shotStart(2) - .4) / 6, .25);
+sfx('ping', shotStart(3) + .05, .7); sfx('door', shotStart(3) + .2, .55); sfx('ghost', shotStart(3) + .8, .3); sfx('drip', sS(9) + .6, .3);
+sfx('hiss', shotStart(4) + .1, .22);
+for (let k = 0; k < 3; k++) sfx('tick', sS(12) - .15 + k * .55, .55);
+sfx('sting', sS(13), .5);
+sfx('door', sS(14) + .25, .65); sfx('hum', sS(15), .45); sfx('whoosh', sS(16) - .1, .35);
+sfx('heartbeat', sS(17) + .1, .6); sfx('heartbeat', sS(17) + 1.0, .65); sfx('heartbeat', sS(18) - .1, .7);
+sfx('riser', sS(18) - 1.6, .4); sfx('sting', sE(18) + .25, .8); sfx('boom', DUR - 1.0, .5);
+// ---------------------------------------------------------------- frame
+const TITLE = "THE BUTTON THAT WASN'T THERE";
+function captions(t) {
+  let cur = null; PH.forEach((p, i) => { const nx = PH[i + 1] ? PH[i + 1].start : DUR; if (t >= p.start - .08 && t < Math.min(nx - .05, p.end + 1.2)) cur = p; });
+  if (!cur) return;
+  g.save(); g.font = '800 40px Baloo'; g.textAlign = 'center';
+  const words = cur.text.split(' '), lines = [''];
+  words.forEach(w => { const tryL = (lines[lines.length - 1] + ' ' + w).trim(); if (g.measureText(tryL).width > 860 && lines[lines.length - 1]) lines.push(w); else lines[lines.length - 1] = tryL; });
+  const lh = 50, H = lines.length * lh + 22, W = Math.max(...lines.map(l => g.measureText(l).width)) + 56, y0 = PY + PHh - 34 - H;
+  g.fillStyle = 'rgba(14,14,18,.72)'; rr(540 - W / 2, y0, W, H, 20)(); g.beginPath(); rr(540 - W / 2, y0, W, H, 20)(); g.fill();
+  g.fillStyle = '#FFFFFF'; lines.forEach((l, i) => g.fillText(l, 540, y0 + 47 + i * lh));
+  g.restore();
+}
+function render(t) {
+  g.fillStyle = '#0B0B0F'; g.fillRect(0, 0, 1080, 1920);
+  // title block
+  g.save(); g.textAlign = 'center'; g.font = '900 140px Inter'; g.fillStyle = '#FFFFFF'; g.shadowColor = 'rgba(0,0,0,.6)'; g.shadowBlur = 12; g.fillText('PART 1', 540, 372);
+  g.font = '800 44px Inter'; g.fillStyle = '#E8664F'; g.fillText(TITLE, 540, 428); g.restore();
+  // panel
+  let k = SHOTS.length - 1; for (let i = 0; i < SHOTS.length; i++) if (t < shotEnd(i)) { k = i; break; }
+  const X = .35, into = t - shotStart(k);
+  if (k > 0 && into < X) { drawShot(k - 1, t, 1); drawShot(k, t, sm(into / X)); } else drawShot(k, t, 1);
+  // paper grain + vignette on the panel
+  g.save(); g.beginPath(); g.rect(0, PY, PW, PHh); g.clip();
+  g.globalCompositeOperation = 'overlay'; g.globalAlpha = .22; g.drawImage(grain, 0, PY, PW, PHh); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over';
+  const vg = g.createRadialGradient(540, PY + 430, 300, 540, PY + 430, 760); vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(0,0,0,.45)'); g.fillStyle = vg; g.fillRect(0, PY, PW, PHh);
+  const endA = sm((t - (DUR - 1.1)) / .5); if (endA > 0) { g.fillStyle = `rgba(0,0,0,${endA})`; g.fillRect(0, PY, PW, PHh); }
+  g.restore();
+  captions(t);
+  // series line under the panel
+  g.save(); g.textAlign = 'center'; g.font = '900 52px Inter'; g.fillStyle = '#FFFFFF'; if (g.letterSpacing !== undefined) g.letterSpacing = '10px'; g.fillText('FLOOR ZERO', 545, PY + PHh + 98);
+  g.font = '700 26px Inter'; g.fillStyle = 'rgba(255,255,255,.5)'; if (g.letterSpacing !== undefined) g.letterSpacing = '4px'; g.fillText('PART 1 OF 10', 542, PY + PHh + 142); g.restore();
+}
+const tl = gsap.timeline({ paused: true }); tl.to({}, { duration: DUR });
+window.seek = tt => { tt = Math.max(0, Math.min(DUR, tt)); tl.seek(tt, false); render(tt); };
+render(0); window.DURATION = DUR; window.SFX = SFX.sort((a, b) => a.t - b.t); window.CONFIG = CFG; window.READY = true;
+const q = new URLSearchParams(location.search); if (q.has('t')) window.seek(parseFloat(q.get('t')));
+})();
+</script>
+</body>
+</html>
