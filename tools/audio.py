@@ -440,6 +440,7 @@ def main():
     meta = json.load(open(B("sfx.json")))
     dur = meta["duration"]; N = int(dur * SR)
     silent = not os.path.exists(B("voice_cut.wav"))      # no-voice series: music + sfx only
+    print("NO VOICE: build/<page>/voice_cut.wav missing, mixing music + sfx only" if silent else "voice: " + B("voice_cut.wav"), flush=True)
     if silent: v = np.zeros(N)
     else:
         v = decode(B("voice_cut.wav"))[:N]
