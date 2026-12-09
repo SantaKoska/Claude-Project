@@ -3,7 +3,7 @@
 **Format:** second long-form YouTube video (horizontal 1920x1080, English), posted Sunday. Story pattern (house rule): small cause → giant effect in the first breath, then how, a silence beat, one twist, payoff and a callback to the hook.
 **Why this topic:** the owner asked for it (9 Dec 2026). Partition, Kashmir and the wars are the most searched India-Pakistan questions every year, and the May 2025 conflict plus the September 2026 naval incident keep the topic live.
 **Tone:** a history documentary, not a side. Every contested claim is attributed ("India says", "Pakistan says"). No casualty number that only one side gives is stated as fact. No invented dialogue or quotes.
-**Length:** about 1,560 words, about 10-11 min at a documentary pace (~150 words/min). Nine chapters (YouTube chapters in the description, timestamps filled after the voice arrives).
+**Length:** about 1,360 words, about 9-10 min at a documentary pace (~150 words/min). Nine chapters (YouTube chapters in the description, timestamps filled after the voice arrives).
 
 ## Hook options (hookscore)
 | score | hook |
