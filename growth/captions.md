@@ -1160,3 +1160,47 @@ Our calculation from sourced prices. Example, approx. Photos: Wikimedia Commons.
 
 #porotta #keralafood #malayalam #onerupeesplit #kerala
 ```
+
+## §55 Long video 02: India and Pakistan, from Partition to the last war (16:9, 9:39, English; post Sunday)
+
+Growth checklist: hook "Two days after India became free, millions still did not know which country they lived in." (hookscore 59.5 OK, best of 4). Voice: Google Gemini TTS, so tick YouTube's "altered or synthetic content" box. Master −14 LUFS (long-form, same as Long 01). Photo credits below list the photos in this cut; update the list if more photos are added.
+
+**YouTube title**
+```
+India Pakistan Partition to Operation Sindoor: Every War Explained
+```
+
+**YouTube description**
+```
+Two days after India became free, millions still did not know which country they lived in. The border was published on 17 August 1947. This is the whole story on real satellite maps: why British India was split, the Radcliffe Line, Kashmir, the Indus rivers, the wars of 1947, 1965, 1971 and Kargil, Siachen and the bombs, the attacks and the strikes, and the four days of May 2025.
+
+0:00 The line nobody had seen
+0:26 Why it happened
+2:16 The line
+2:55 Kashmir
+3:50 Rivers and the 1965 war
+4:54 1971: a new country
+6:09 Siachen, the bomb, Kargil
+7:07 Attacks and strikes
+8:09 The last war
+9:01 Where it stands
+
+Maps: India's official boundary as published by the Survey of India (datameet). The Line of Control is shown dashed; areas are labelled by who administers them. Satellite imagery: NASA Blue Marble (NASA Earth Observatory, via NASA GIBS) and Sentinel-2 cloudless by EOX IT Services GmbH (contains modified Copernicus Sentinel data, CC BY 4.0). Rivers and borders: Natural Earth (public domain). Strike locations in May 2025 are approximate.
+Photos (Wikimedia Commons, public domain): "Gandhi Jinnah Sept 1944" · "Lord Mountbatten meets Nehru, Jinnah and other leaders to plan Partition" · "Map of Sir Cyril Radcliffe's award of August 1947 for the Punjab" (Research Dept., F.O., 1948) · "PM Nehru addresses the nation from the Red Fort on 15 August 1947" · "Columns of refugees from West Punjab" (Photo Division, Govt. of India) · "A refugee train, Punjab, 1947" · "Sir Hari Singh, Maharaja of Jammu and Kashmir, 1944" (Bassano Ltd.). Photos animated with depth maps (Depth Anything V2).
+Narration: AI voice (Google Gemini TTS). Sources are listed in the script notes; dates and numbers are from government records, the UN and standard histories.
+
+India Pakistan history, Partition 1947, Radcliffe Line, Kashmir conflict, Indus Waters Treaty, 1965 war, 1971 war, Bangladesh Liberation War, Kargil war, Siachen, Operation Sindoor, Pahalgam attack, Line of Control
+
+#indiapakistan #partition #history #kashmir #operationsindoor
+```
+
+**Instagram caption** (for a teaser clip)
+```
+The border was published two days after freedom. 🗺️
+
+ഇന്ത്യ സ്വതന്ത്രമായി രണ്ട് ദിവസം കഴിഞ്ഞിട്ടും ലക്ഷക്കണക്കിന് ആളുകൾക്ക് അറിയില്ലായിരുന്നു, അവർ ഏത് രാജ്യത്താണെന്ന്.
+
+India and Pakistan, from Partition to the last war, on real satellite maps: the Radcliffe Line, Kashmir, the rivers, 1965, 1971, Kargil and May 2025. The full story is on YouTube. Voice: AI.
+
+#indiapakistan #partition #history #kashmir #malayalam
+```
