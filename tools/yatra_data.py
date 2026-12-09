@@ -122,6 +122,8 @@ img['kerala'] = eox_mosaic('kerala', 74.7, 8.05, 77.6, 12.9, 9)
 img['district'] = eox_mosaic('district', min(lons) - .12, min(lats) - .08, max(lons) + .12, max(lats) + .14, 12)
 cl = [s for s in EP['stops'] if s['n'] <= 3] + [EP['start']]
 img['city'] = eox_mosaic('city', min(s['lon'] for s in cl) - .03, min(s['lat'] for s in cl) - .03, max(s['lon'] for s in cl) + .03, max(s['lat'] for s in cl) + .03, 14)
+if 'detail' in EP:  # optional sharper close-up box, e.g. a ghat road: [lon0, lat0, lon1, lat1]
+    img['detail'] = eox_mosaic('detail', *EP['detail'], EP.get('detailZoom', 15))
 if not os.path.exists(os.path.join(OUT, 'globe.jpg')): gibs_globe()
 
 # ---- 3. outlines

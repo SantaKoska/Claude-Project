@@ -1043,3 +1043,81 @@ Our calculation from reported fees & commissions. Example, approx. Voice: AI.
 
 #fooddelivery #biryani #keralafood #malayalam #onerupeesplit
 ```
+
+## 52. Split EP 10 "ഒരു രൂപയുടെ കണക്ക്": one pazhampori at the tea shop, ₹15, the shop keeps ≈ ₹3 (post 7:30 PM, 8 Dec)
+
+Growth checklist: hook "Your ₹15 pazhampori: the tea shop keeps only ₹3" (hookscore 80.8 STRONG, best of 3); same tea-shop world as EP1 (our top split). Refinements: real photos of the pazhampori being made (Commons, CC BY-SA 4.0; owner rejected the drawn banana/pazhampori), coins fly into each layer. Voice: Google Gemini TTS, so tick YouTube's "altered or synthetic content" box. Length 84.2 s (voice not re-cut).
+
+**YouTube title**
+```
+₹15 pazhampori: the tea shop keeps only ₹3
+```
+
+**YouTube description**
+```
+One pazhampori at the tea shop costs ₹15. The shop keeps only about ₹3. And from the same pazhampori, the banana farmer gets more than the shop.
+
+ചായക്കടയിലെ ഒരു പഴംപൊരി ₹15. കടക്കാരന് ഏകദേശം ₹3. കർഷകന് ഏകദേശം ₹7.
+
+Banana (200 g nendran, 2 pieces, ≈ ₹75/kg) ₹7.50 · Batter ₹1.50 · Oil ₹2.25 · Gas ₹0.75 = ≈ ₹12
+Shop keeps ≈ ₹3, before wages, rent and power. Farmer's share of the banana ≈ ₹7.30 (sale price, before his own costs).
+₹1,000 a day for the shop ≈ 334 pazhamporis, about one every 2 minutes.
+
+Our own calculation, one example, approximate. Sources: VFPCK Ernakulam nendran price (Nov 2026), commercial LPG ₹2,840 Kochi (Nov 2026), sugar price reports. Batter, oil and gas per piece are our estimates; prices vary by shop.
+Photos (Wikimedia Commons, CC BY-SA 4.0): "Pazham pori making" series by Vis M; "Banana Fritters and tea" by Iloveporotta.
+Narration: AI voice (Google Gemini TTS).
+
+pazhampori, pazham pori, banana fritter, tea shop Kerala, nendran price, chayakada, small business Kerala
+
+#shorts #pazhampori #chayakada #kerala #malayalam
+```
+
+**Instagram caption**
+```
+₹15 pazhampori. The shop keeps ₹3. 🍌
+
+ഒരു പഴംപൊരിയിൽ നിന്ന്, കടക്കാരനെക്കാൾ കൂടുതൽ കിട്ടുന്നത് കർഷകന്.
+
+Banana ₹7.50 · Batter ₹1.50 · Oil ₹2.25 · Gas ₹0.75 · Shop ≈ ₹3
+Our calculation from market prices. Example, approx. Voice: AI.
+
+#pazhampori #chayakada #keralafood #malayalam #onerupeesplit
+```
+
+## 53. Kerala Yatra EP 11/14: Kozhikode (series, Malayalam narrator, Gemini TTS voice, post 1:00 PM)
+
+Growth checklist: hooks scored "Kozhikode's 1,500-year-old shipyard still builds wooden ships by hand." 58.2 (picked, worded accurately below: a 1,500-year-old craft), "5 places in Kozhikode in one day. Here's the exact route." 50.6, "Nine hairpin bends: Kozhikode in one day, from the sea to the ghat." 47.8. Voice: Google Gemini TTS (AI Studio web UI), so tick YouTube's "altered or synthetic content" box.
+
+**YouTube title**
+```
+Kozhikode in one day: 5 places | Kerala Yatra EP11 #Shorts
+```
+
+**YouTube description**
+```
+In Kozhikode, huge wooden ships are still built by hand: a 1,500-year-old craft. Kerala Yatra, episode 11 of 14, continuing from Kadalundi.
+Beypore: uru building, wooden ships built by hand -> S. M. Street (Mittai Theruvu, the Sweet Meat Street): don't leave without Kozhikodan halwa -> Kappad Beach: a memorial stone marks Vasco da Gama's landing in 1498 (historians debate the exact spot) -> Thusharagiri: three waterfalls on a forest walk -> Thamarassery Churam: nine hairpin bends from Adivaram up to the Lakkidi viewpoint. About 115 km in a day. Next: Wayanad.
+കോഴിക്കോട്ടെ അഞ്ച് സ്ഥലങ്ങൾ, എങ്ങനെ പോകാം, എന്ത് കാണാം.
+
+Kozhikode tourist places, Kozhikode one day trip, Beypore uru, Thamarassery churam, Kerala travel in Malayalam
+
+Map: Sentinel-2 cloudless 2016 by EOX IT Services GmbH (CC BY 4.0, contains modified Copernicus Sentinel data 2016); NASA Blue Marble (public domain); routes © OpenStreetMap contributors via OSRM; boundaries: datameet.
+Photos (Wikimedia Commons): Vicharam (CC BY-SA 4.0), Ziegler175 (CC BY-SA 3.0), Prof tpms (CC0), Vengolis (CC BY-SA 3.0), Gannu03 (CC BY-SA 4.0), PP Yoonus (CC BY-SA 3.0), Shijan Kaakkara (CC BY-SA 4.0), Sreeraj PS aka Ezhuttukari (CC BY-SA 3.0), Keerikkadanjose (CC BY-SA 4.0). Full list: yatra/ep11_photo_credits.md.
+Narration: AI voice (Google Gemini TTS).
+
+#Shorts #Kozhikode #KeralaYatra #KeralaTourism #Malayalam
+```
+
+**Instagram caption**
+```
+In Kozhikode, huge wooden ships are still built by hand. A 1,500-year-old craft. 🗺️
+ബേപ്പൂർ മുതൽ താമരശ്ശേരി ചുരം വരെ, ഒരു ദിവസം, അഞ്ച് സ്ഥലങ്ങൾ.
+
+Beypore (uru building) → S. M. Street (Kozhikodan halwa) → Kappad Beach (the 1498 Vasco da Gama memorial stone) → Thusharagiri (3 waterfalls, forest walk) → Thamarassery Churam (9 hairpins up to Lakkidi). About 115 km.
+
+Kerala Yatra EP 11/14 · Next: Wayanad
+Kozhikode tourist places, Kozhikode one day trip, Beypore uru, Kerala travel in Malayalam.
+Map: EOX Sentinel-2, NASA, © OpenStreetMap. Photos: Wikimedia Commons (credits on YouTube). Voice: AI (Gemini TTS).
+
+#Kozhikode #Beypore #KeralaYatra #KeralaTourism #Malayalam
+```

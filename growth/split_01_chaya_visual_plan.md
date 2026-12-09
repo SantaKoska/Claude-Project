@@ -29,3 +29,5 @@ Owner, 26 Nov 2026: "the best video so far", using the editing, colour and layou
 ## Notes
 - "EXAMPLE · APPROX." chip on the split scenes; no total start-up figure, no payback promise, no calls to action.
 - Photo: "A village tea shop in Kerala", Shagil Kannur, CC BY-SA 4.0 (build/split01/photos/credits.json).
+
+> 9 Dec 2026 (owner): the navy caption box with karaoke words is no longer used. No on-screen captions of the voice.

@@ -1,0 +1,100 @@
+{
+ "ep": 11,
+ "of": 14,
+ "district": "Kozhikode",
+ "next": "Wayanad",
+ "nextDir": "up the ghat",
+ "start": {
+  "name": "Kadalundi",
+  "short": "BORDER",
+  "lat": 11.13,
+  "lon": 75.833
+ },
+ "stops": [
+  {
+   "n": 1,
+   "name": "Beypore",
+   "card": "BEYPORE",
+   "line": "Uru building: huge wooden ships, built by hand for 1,500 years",
+   "chip": "URU BUILDING · 1,500 YEARS",
+   "lat": 11.17,
+   "lon": 75.807,
+   "legs": [
+    {
+     "mode": "auto"
+    }
+   ],
+   "photos": "Beypore uru"
+  },
+  {
+   "n": 2,
+   "name": "Kozhikode",
+   "card": "S. M. STREET",
+   "line": "Mittai Theruvu, the Sweet Meat Street",
+   "chip": "KOZHIKODAN HALWA",
+   "lat": 11.253,
+   "lon": 75.783,
+   "legs": [
+    {
+     "mode": "bus"
+    }
+   ],
+   "photos": "SM Street Kozhikode"
+  },
+  {
+   "n": 3,
+   "name": "Kappad",
+   "card": "KAPPAD BEACH",
+   "line": "A memorial stone marks Vasco da Gama's landing in 1498",
+   "chip": "1498 · VASCO DA GAMA MEMORIAL",
+   "lat": 11.383,
+   "lon": 75.718,
+   "legs": [
+    {
+     "mode": "bus"
+    }
+   ],
+   "photos": "Kappad beach"
+  },
+  {
+   "n": 4,
+   "name": "Thusharagiri",
+   "card": "THUSHARAGIRI FALLS",
+   "line": "Three waterfalls, seen on a walk through the forest",
+   "chip": "3 WATERFALLS · TREK",
+   "lat": 11.471,
+   "lon": 76.053,
+   "legs": [
+    {
+     "mode": "bus"
+    }
+   ],
+   "photos": "Thusharagiri waterfalls"
+  },
+  {
+   "n": 5,
+   "name": "Adivaram",
+   "card": "THAMARASSERY CHURAM",
+   "line": "Nine hairpin bends up to the Lakkidi viewpoint",
+   "chip": "9 HAIRPINS · NH 766",
+   "lat": 11.489,
+   "lon": 76.029,
+   "legs": [
+    {
+     "mode": "taxi"
+    }
+   ],
+   "photos": "Thamarassery Churam"
+  }
+ ],
+ "nextPoint": {
+  "lat": 11.518,
+  "lon": 76.017
+ },
+ "detail": [
+  75.99,
+  11.46,
+  76.06,
+  11.535
+ ]
+}
