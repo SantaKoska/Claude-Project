@@ -52,7 +52,7 @@ Road order: 1 Thiruvananthapuram · 2 Kollam · 3 Pathanamthitta · 4 Alappuzha 
 
 ## 5. Safe zones, captions, checks
 
-- Same house rules: text out of the top 230 px, bottom 400 px, right 140 px; Malayalam captions for the voice; English names on the map and cards; about -10 LUFS; bright first frame.
+- Same house rules: text out of the top 230 px, bottom 400 px, right 140 px; no on-screen captions of the voice (owner, 9 Dec 2026: remove the captions block and the caption shade from the page); English names on the map and cards; about -10 LUFS; bright first frame.
 - Credits for every episode in the YouTube description: Sentinel-2 cloudless (EOX, CC BY 4.0), NASA Blue Marble (public domain), © OpenStreetMap contributors, datameet, and each photo's author + licence.
 - Before the full render: screenshot every stop and check readability; run the stride check (0 mismatches).
 
