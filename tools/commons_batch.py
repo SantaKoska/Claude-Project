@@ -39,6 +39,9 @@ for key, title in want.items():
     ii = info.get('File:' + title)
     if not ii: continue
     th = ii['url'] if os.environ.get('ORIG') else (ii.get('thumburl') or ii['url']); ext = os.path.splitext(th.split('?')[0])[1].lower() or '.jpg'
-    data = get(th); open(os.path.join(out, key + ext), 'wb').write(data); md = ii.get('extmetadata', {})
+    local = os.environ.get('LOCAL') and os.path.exists(os.path.join(out, key + '.jpg'))   # LOCAL=1: file was supplied by hand, record credits only
+    if local: ext = '.jpg'
+    else: data = get(th); open(os.path.join(out, key + ext), 'wb').write(data)
+    md = ii.get('extmetadata', {})
     cred[key] = {'file': key + ext, 'title': title, 'license': strip(md.get('LicenseShortName', {}).get('value')), 'author': strip(md.get('Artist', {}).get('value'))[:100], 'page': ii.get('descriptionurl')}
-    shrink(os.path.join(out, key + ext)); json.dump(cred, open(cp, 'w'), indent=1, ensure_ascii=False); print(key, cred[key]['license'], '|', cred[key]['author'][:50], flush=True); time.sleep(8)
+    local or shrink(os.path.join(out, key + ext)); json.dump(cred, open(cp, 'w'), indent=1, ensure_ascii=False); print(key, cred[key]['license'], '|', cred[key]['author'][:50], flush=True); local or time.sleep(8)
