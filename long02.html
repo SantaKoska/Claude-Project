@@ -507,7 +507,23 @@ const ring = (p, t0, o = {}) => Object.assign({ k: 'ring', ll: PL[p] || p, t0 },
 const IOUT = { k: 'line', g: 'india', t0: 0, w: 1.6, thin: 1, col: '#E8C27A', a: .75 };   // India's official outline
 const LOC = (t0, o = {}) => Object.assign({ k: 'line', g: 'loc', t0, w: 2.6, dash: [12, 9], col: '#FF8A6A', spark: false }, o);
 const RAD = (t0, d = 0, o = {}) => [Object.assign({ k: 'line', g: 'punjab', t0, d, w: 3.2, col: '#FFD27A' }, o), Object.assign({ k: 'line', g: 'bengal', t0: t0 + (o.lag ?? 0), d, w: 3.2, col: '#FFD27A' }, o)];
+// map shots for the moments with no free photo (text stays as written in each PHOTO call)
+const FB = {
+  sri47: { m: 'kashmir', k: a => [[a, MC('kashmir', 34.05, 74.8, .95, .45, .45, { bright: .75 })], [a + 4, MC('kashmir', 34.1, 74.8, .78, .52, .45, { bright: .75 })]],
+    L: a => [IOUT, ring('srinagar', a + .6, { col: RED, r: 120 }), pin('srinagar', a + .6, 1e9, 'SRINAGAR', { col: RED, sub: 'October 1947' }),
+      arrow([34.3, 73.4], [34.12, 74.5], a + 1.2, { col: '#FF9A7A', d: 1.4 }), arrow([33.6, 73.9], [33.95, 74.6], a + 1.6, { col: '#FF9A7A', d: 1.4 })] },
+  iwt: { m: 'sasia', k: a => [[a, MC('sasia', 29.5, 71, .55, .5, .45, { bright: .8 })], [a + 5, MC('sasia', 27.6, 71, .5, .55, .45, { bright: .8 })]],
+    L: a => [IOUT, { k: 'river', names: RIV, t0: a + .3, col: BLUE, w: 3 }, pin('karachi', a + .8, 1e9, 'KARACHI', { col: '#CFEAFF' })] },
+  tash: { m: 'sasia', k: a => [[a, MC('sasia', 33, 72, .42, .5, .5, { bright: .75 })], [a + 6, MC('sasia', 33.8, 71.5, .5, .55, .55, { bright: .65 })]],
+    L: a => [IOUT, LOC(0, { w: 2.6 })] },
+  ref71: { m: 'sasia', k: a => [[a, MC('sasia', 23.6, 89.6, .32, .5, .55, { bright: .8 })], [a + 5, MC('sasia', 23.4, 89.2, .27, .55, .55, { bright: .8 })]],
+    L: a => [IOUT, { k: 'fill', g: 'bangladesh', t0: a, col: '#C8553D', fa: .25 },
+      { k: 'flow', t0: a + .4, pairs: [[[24.0, 90.0], [23.2, 88.2]], [[23.0, 89.6], [22.6, 88.3]], [[24.6, 90.5], [25.6, 91.8]], [[23.5, 91.0], [23.8, 91.5]], [[24.6, 89.4], [25.2, 88.4]]], col: '#FFD27A', n: 90, spread: 60 }] },
+  simla: { m: 'sasia', k: a => [[a, MC('sasia', 31.6, 76.4, .42, .5, .45, { bright: .8 })], [a + 5, MC('sasia', 31.4, 76.9, .34, .56, .45, { bright: .8 })]],
+    L: a => [IOUT, LOC(0, { w: 2.6 }), ring([31.1, 77.17], a + .5, { col: GOLD, r: 110 }), pin([31.1, 77.17], a + .5, 1e9, 'SIMLA', { col: GOLD, sub: 'July 1972' })] },
+};
 const PHOTO = (img, at, tr, k, text = [], x = {}) => IMG[img] ? shot(Object.assign({ at, tr, type: 'paint', img, k, text }, x))
+  : FB[img] ? MAP(FB[img].m, at, tr, FB[img].k(at), FB[img].L(at), text, Object.assign({ missing: img }, x))   // no Commons photo: a deliberate map shot
   : shot(Object.assign({ at, tr, type: 'map', img: 'sasia', k: [[at, MC('sasia', 24, 79, .7, .4, .8, { bright: .4, warm: 0, bw: 0 })]], text, missing: img }, x));   // placeholder until the photo exists
 const MAP = (img, at, tr, k, L = [], text = [], x = {}) => shot(Object.assign({ at, tr, type: 'map', img, k: k.map(q => [q[0], Object.assign({ warm: 0, bw: 0 }, q[1]), q[2]]), L, text }, x));
 // pencil attempts across Punjab: wobbly offset copies of the line
