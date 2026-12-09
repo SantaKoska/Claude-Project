@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>India Pakistan Long Video</title>
+<meta name="viewport" content="width=1920, initial-scale=1">
+<!-- SOURCE for long02.html (python3 tools/long02_build.py page fills config, timings, geo, map bounds). Long video 02, 16:9 1920x1080.
+     Archival photos as 2.5D depth-parallax shots (Depth Anything V2 Small); a tilted satellite map (NASA Blue Marble NG, Sentinel-2 cloudless)
+     with real borders (Natural Earth, datameet official boundary) and the Indus rivers. No narration captions (owner rule 9 Dec 2026).
+     Everything is a pure function of time t (window.seek). Photo credits: build/long02/art/credits.json. -->
+<script id="config" type="application/json">
+%%CONFIG%%
+</script>
+<script id="timings" type="application/json">%%TIMINGS%%</script>
+<script id="geo" type="application/json">%%GEO%%</script>
+<script id="mapb" type="application/json">%%MAPB%%</script>
+<script id="art" type="application/json">%%ART%%</script>
+<style>
+  @font-face { font-family: 'Oswald'; src: url(fonts/oswald-latin-500-normal.woff2) format('woff2'); font-weight: 500; }
+  @font-face { font-family: 'Oswald'; src: url(fonts/oswald-latin-700-normal.woff2) format('woff2'); font-weight: 700; }
+  @font-face { font-family: 'Cormorant'; src: url(fonts/cormorant-garamond-latin-600-italic.woff2) format('woff2'); font-weight: 600; font-style: italic; }
+  html, body { margin: 0; background: #000; }
+  #stage { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: #000; }
+  canvas { position: absolute; left: 0; top: 0; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="gl" width="1920" height="1080"></canvas>
+  <canvas id="fx" width="1920" height="1080"></canvas>
+</div>
+<script src="vendor/three.min.js"></script>
+<script>
+(async function () {
+const CFG = JSON.parse(document.getElementById('config').textContent);
+const TIM = JSON.parse(document.getElementById('timings').textContent);
+const GEO = JSON.parse(document.getElementById('geo').textContent);
+const MAPB = JSON.parse(document.getElementById('mapb').textContent);
+const ART = JSON.parse(document.getElementById('art').textContent);
+const DUR = TIM.duration, SFX = [], $ = id => document.getElementById(id);
+const sfx = (type, t, gain = 1, extra = {}) => SFX.push(Object.assign({ type, t: +Math.max(0, t).toFixed(3), gain }, extra));
+const PH = TIM.phrases;
+const ph = p => { const f = PH.find(x => x.text.startsWith(p)); if (!f) throw new Error('no phrase ' + p); return f; };
+const S = (p, o = 0) => ph(p).start + o, E = (p, o = 0) => ph(p).end + o;
+const Wd = (p, w, o = 0) => { const f = ph(p).words.find(x => x.w.replace(/[^\w-]/g, '').toLowerCase().startsWith(w.toLowerCase())); if (!f) throw new Error('no word ' + w + ' in ' + p); return f.t + o; };
+const cl = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), sm = u => { u = cl(u); return u * u * u * (u * (u * 6 - 15) + 10); };
+const EASE = { io: sm, lin: cl, out: u => 1 - Math.pow(1 - cl(u), 3), in: u => Math.pow(cl(u), 3) };
+const lerp = (a, b, u) => a + (b - a) * u;
+const win = (t, a, b, fi = .4, fo = .4) => cl((t - a) / fi) * cl((b - t) / fo);
+await Promise.all(['700 80px Oswald', '500 80px Oswald', 'italic 600 50px Cormorant'].map(f => document.fonts.load(f, 'A')));
+
+// ================================================================ images
+const IMG = {};
+for (const [k, a] of Object.entries(ART)) IMG[k] = { src: k, crop: a.crop || [0, 0, 1, 1], amt: a.amt ?? 1.0 };
+for (const k of Object.keys(MAPB)) IMG[k] = { src: k, crop: [0, 0, 1, 1], amt: 0, map: true, B: MAPB[k] };
+const R = new THREE.WebGLRenderer({ canvas: $('gl'), antialias: true, preserveDrawingBuffer: true });
+R.setSize(1920, 1080, false); R.setPixelRatio(1); R.autoClear = false;
+const TL = new THREE.TextureLoader();
+const loadTex = src => new Promise((res, rej) => TL.load(src, t => { t.minFilter = THREE.LinearMipmapLinearFilter; t.anisotropy = 4; res(t); }, undefined, () => rej(new Error('tex ' + src))));
+const blankDepth = new THREE.DataTexture(new Uint8Array([0, 0, 0, 255]), 1, 1); blankDepth.needsUpdate = true;
+const VS = `uniform sampler2D dmap; uniform float amt; uniform vec4 crop; varying vec2 vUv; varying float vD;
+  void main(){ vUv = crop.xy + uv * (crop.zw - crop.xy); float d = texture2D(dmap, vUv).r; vD = d;
+    vec3 p = position; p.z += (d - .5) * amt; gl_Position = projectionMatrix * modelViewMatrix * vec4(p, 1.); }`;
+const FS = `uniform sampler2D map; uniform float bright, sweep, sweepAmt, bgDark, warm, red, bw, isMap, night; varying vec2 vUv; varying float vD;
+  void main(){ vec3 c = texture2D(map, vUv).rgb;
+    if (isMap < .5) { c = pow(c, vec3(1.1)); float l0 = dot(c, vec3(.299,.587,.114)); c = mix(vec3(l0), c, 1.1); }
+    float l = dot(c, vec3(.299,.587,.114)); c = mix(c, vec3(l) * vec3(1.06, .99, .88), bw);
+    c *= mix(vec3(1.), vec3(1.10, .97, .82), warm);
+    c = mix(c, vec3(l * 1.25, l * .42, l * .28), red);
+    c = mix(c, vec3(l * .32, l * .42, l * .62) * .8, night);
+    c *= mix(1., .45, (1. - smoothstep(.25, .75, vD)) * bgDark * (1. - isMap));
+    float s = exp(-pow((vUv.x * .75 + vUv.y * .25 - sweep) * 7., 2.)); c += s * sweepAmt * vec3(1., .86, .62) * (.4 + vD);
+    gl_FragColor = vec4(c * bright, 1.); }`;
+for (const [k, I] of Object.entries(IMG)) {
+  I.tex = await loadTex(I.map ? `build/long02/maps/${k}.jpg` : `build/long02/art/${I.src}.jpg`);
+  I.dtex = I.map ? blankDepth : await loadTex(`build/long02/depth/${I.src}.png`);
+  const c = I.crop, iw = I.tex.image.width * (c[2] - c[0]), ih = I.tex.image.height * (c[3] - c[1]);
+  I.H = 10; I.W = 10 * iw / ih;
+  I.mat = new THREE.ShaderMaterial({ vertexShader: VS, fragmentShader: FS,
+    uniforms: { map: { value: I.tex }, dmap: { value: I.dtex }, amt: { value: I.amt }, crop: { value: new THREE.Vector4(c[0], 1 - c[3], c[2], 1 - c[1]) },
+      bright: { value: 1 }, sweep: { value: -1 }, sweepAmt: { value: 0 }, bgDark: { value: .6 }, warm: { value: .5 }, red: { value: 0 }, bw: { value: 0 }, isMap: { value: I.map ? 1 : 0 }, night: { value: 0 } } });
+  I.mesh = new THREE.Mesh(new THREE.PlaneGeometry(I.W, I.H, I.map ? 1 : 150, I.map ? 1 : 150), I.mat);
+  I.scene = new THREE.Scene(); I.scene.add(I.mesh);
+  I.world = (u, v) => new THREE.Vector3(((u - c[0]) / (c[2] - c[0]) - .5) * I.W, (.5 - (v - c[1]) / (c[3] - c[1])) * I.H, 0);
+  if (I.map) I.ll = (lat, lon) => { const X = (lon + 180) / 360, Y = (1 - Math.log(Math.tan(Math.PI / 4 + lat * Math.PI / 360)) / Math.PI) / 2; return [(X - I.B.X0) / (I.B.X1 - I.B.X0), (Y - I.B.Y0) / (I.B.Y1 - I.B.Y0)]; };
+}
+const LL = (m, lat, lon) => { const [u, v] = IMG[m].ll(lat, lon); return { u, v }; };   // camera target helper
+
+// ================================================================ places
+const GOLD = '#F2C66D', CREAM = '#F4EBDD', RED = '#FF5A4A', IND = '#FFB547', PAK = '#5FD38A', BLUE = '#7FC8FF';
+const PL = { lahore: [31.55, 74.34], amritsar: [31.63, 74.87], delhi: [28.61, 77.21], karachi: [24.86, 67.0], calcutta: [22.57, 88.36], dhaka: [23.81, 90.41],
+  srinagar: [34.08, 74.80], muzaffarabad: [34.37, 73.47], jammu: [32.73, 74.86], patna: [25.6, 85.1], pokhran: [27.07, 71.72], chagai: [28.79, 64.95],
+  siachen: [35.42, 77.1], kargil: [34.56, 76.13], drass: [34.43, 75.75], uri: [34.08, 74.03], pulwama: [33.87, 74.9], balakot: [34.55, 73.35], pahalgam: [34.01, 75.32],
+  mumbai: [18.94, 72.83], simla: [31.1, 77.17], pathankot: [32.27, 75.65], agra: [27.16, 78.0], wagah: [31.6, 74.57], sea: [21.5, 65.5],
+  bahawalpur: [29.4, 71.68], muridke: [31.8, 74.26], kotli: [33.5, 73.9], sialkot: [32.5, 74.5], rawalpindi: [33.62, 73.1], sargodha: [32.05, 72.67], udhampur: [32.93, 75.14] };
+
+// ================================================================ shots
+const DEF = { u: .5, v: .5, h: .9, orb: 0, tilt: 0, bright: 1, warm: .5, red: 0, bw: .85, sweep: -1, sweepAmt: 0, bgDark: .55, night: 0, shake: 0, dim: 0 };
+const SH = []; const shot = o => { SH.push(o); return o; };
+const MAPK = (o) => Object.assign({ warm: 0, bw: 0 }, o);
+%%SHOTS%%
+SH.forEach((s, i) => { s.end = i + 1 < SH.length ? SH[i + 1].at : DUR + 1; s.idx = i; });
+window.CHAPTERS = SH.filter(s => s.chapter).map(s => [s.at, s.chapter]);
+
+// ================================================================ keyframes
+function params(keys, t) {
+  const P = Object.assign({}, DEF), names = new Set(); keys.forEach(k => Object.keys(k[1]).forEach(n => names.add(n)));
+  for (const n of names) { const pts = keys.filter(k => n in k[1]); let v = pts[0][1][n];
+    for (let i = 0; i < pts.length; i++) { if (t >= pts[i][0]) v = pts[i][1][n]; if (i + 1 < pts.length && t >= pts[i][0] && t < pts[i + 1][0]) { const e = EASE[pts[i + 1][2] || 'io']; v = lerp(pts[i][1][n], pts[i + 1][1][n], e((t - pts[i][0]) / (pts[i + 1][0] - pts[i][0]))); break; } }
+    P[n] = v; }
+  return P;
+}
+// ================================================================ rendering
+const rts = [0, 1].map(() => new THREE.WebGLRenderTarget(1920, 1080));
+const comp = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({ uniforms: { a: { value: null }, b: { value: null }, mixv: { value: 0 }, fade: { value: 1 }, flash: { value: 0 }, flashC: { value: new THREE.Vector3(1, .97, .9) } },
+  vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0., 1.); }',
+  fragmentShader: 'uniform sampler2D a, b; uniform float mixv, fade, flash; uniform vec3 flashC; varying vec2 vUv; void main(){ vec3 c = mix(texture2D(a, vUv).rgb, texture2D(b, vUv).rgb, mixv) * fade; vec2 q = (vUv - .5) * vec2(1. / .75, 1. / .7); c *= mix(1., .45, smoothstep(.55, 1., length(q))); c = mix(c, flashC, flash); gl_FragColor = vec4(c, 1.); }', depthTest: false }));
+const compScene = new THREE.Scene(); compScene.add(comp); const compCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+const camP = new THREE.PerspectiveCamera(30, 16 / 9, .05, 400);
+const TAN = Math.tan(15 * Math.PI / 180);
+function frameCam(I, P, aspect, t) {
+  const back = I.amt / 2 + .05; let h = P.h; const tf = 1 + P.tilt * .3;
+  for (let k = 0; k < 2; k++) { const zz = I.H * h / 2 / TAN, f = (1 + back / zz) * tf; h = Math.min(P.h, .985 / f, I.W * .985 / (I.H * aspect * f)); }
+  const vh = I.H * h, vw = vh * aspect, z = vh / 2 / TAN, f = (1 + back / z) * tf;
+  const c = I.world(P.u, P.v); const mx = Math.max(0, I.W / 2 - vw / 2 * f * 1.01), my = Math.max(0, I.H / 2 - vh / 2 * f * 1.01);
+  c.x = cl(c.x, -mx, mx); c.y = cl(c.y, -my, my); const sh = P.shake ? P.shake * vh * .01 : 0;
+  camP.aspect = aspect; camP.updateProjectionMatrix();
+  const ox = P.orb * vh + sh * Math.sin(t * 61), oy = sh * Math.cos(t * 53);
+  camP.position.set(c.x + ox, c.y + oy - z * Math.sin(P.tilt), z * Math.cos(P.tilt)); camP.up.set(0, 1, 0); camP.lookAt(c.x + ox * .3, c.y, 0);
+  return camP;
+}
+function setMat(I, P) { const u = I.mat.uniforms; u.bright.value = P.bright * (1 - P.dim * .5); u.warm.value = I.map ? 0 : P.warm; u.red.value = P.red; u.bw.value = I.map ? 0 : P.bw; u.sweep.value = P.sweep; u.sweepAmt.value = P.sweepAmt; u.bgDark.value = P.bgDark; u.night.value = I.map ? P.night : 0; }
+const proj = (cam, v) => { const p = v.clone().project(cam); return [(p.x + 1) / 2 * 1920, (1 - p.y) / 2 * 1080]; };
+function renderShot(s, t, rt) {
+  R.setRenderTarget(rt); R.setClearColor(0x000000, 1); R.clear(); const P = params(s.k || [[0, {}]], t); const info = { P, s, t };
+  if (s.type === 'paint' || s.type === 'map') { const I = IMG[s.img]; setMat(I, P); const cam = frameCam(I, P, 16 / 9, t); R.setViewport(0, 0, 1920, 1080); R.render(I.scene, cam); info.cam = cam.clone(); info.I = I; }
+  R.setRenderTarget(null); return info;
+}
+
+// ================================================================ 2D overlay
+const fx = $('fx').getContext('2d');
+const FONTS = { osw7: s => `700 ${s}px Oswald`, osw5: s => `500 ${s}px Oswald`, cormI: s => `italic 600 ${s}px Cormorant` };
+function text(txt, x, y, o = {}) { const size = o.size || 40; fx.save(); fx.font = FONTS[o.font || 'osw7'](size); fx.textAlign = o.align || 'center'; fx.textBaseline = 'middle';
+  fx.letterSpacing = (o.trackEm ?? (o.font === 'cormI' ? 0 : .08)) * size + 'px';
+  fx.globalAlpha = cl(o.alpha ?? 1); fx.translate(x, y); if (o.scale) fx.scale(o.scale, o.scale);
+  fx.shadowColor = o.glow ? 'rgba(255,190,90,' + (.5 * o.glow) + ')' : 'rgba(0,0,0,.9)'; fx.shadowBlur = o.glow ? 26 * o.glow : 14;
+  fx.fillStyle = o.color || CREAM; fx.fillText(txt, 0, 0); if (o.glow) { fx.shadowColor = 'rgba(0,0,0,.85)'; fx.shadowBlur = 14; fx.shadowOffsetY = 3; fx.fillText(txt, 0, 0); } fx.restore(); }
+function measure(txt, size, font = 'osw7', tr = .08) { fx.save(); fx.font = FONTS[font](size); fx.letterSpacing = tr * size + 'px'; const w = fx.measureText(txt).width; fx.restore(); return w; }
+function drawText(info, T, a, t) {
+  for (const o of T) { const al = win(t, o.t0, o.t1 ?? 1e9, o.fi ?? .4, .35) * a; if (al <= .003) continue; let x = o.x, y = o.y;
+    if (o.at && info.I && info.I.map) [x, y] = mapXY(info, ...o.at);
+    if (o.anchor && info.I) [x, y] = proj(info.cam, info.I.world(o.anchor[0], o.anchor[1]));
+    x += o.dx || 0; y += o.dy || 0;
+    const sc = o.scale ? lerp(o.scale[0], o.scale[1], EASE.out((t - o.t0) / 1.0)) : 1; const tr = o.track ? lerp(o.track[0], o.track[1], EASE.out((t - o.t0) / 2.2)) : undefined;
+    const size = o.size || 40, font = o.font || 'osw7';
+    if (o.chip || o.box) { const w = measure(o.txt, size, font, tr ?? .08) + size * 1.1, hh = size * 1.55; const x0 = o.align === 'left' ? x - size * .55 : x - w / 2;
+      fx.save(); fx.globalAlpha = al; if (o.chip) { fx.fillStyle = o.chipBg || 'rgba(10,10,12,.72)'; fx.fillRect(x0, y - hh / 2, w, hh); } fx.strokeStyle = o.line || GOLD; fx.lineWidth = 2; fx.strokeRect(x0, y - hh / 2, w, hh); fx.restore(); }
+    text(o.txt, x, y, { size, font, glow: o.glow, color: o.color || (o.chip || o.box ? CREAM : undefined), alpha: al, scale: sc, trackEm: tr, align: o.align });
+    if (o.strike !== undefined && t > o.strike) { const u = EASE.out((t - o.strike) / .35), w = measure(o.txt, size, font) * sc; const x0 = o.align === 'left' ? x : x - w / 2;
+      fx.save(); fx.globalAlpha = al; fx.strokeStyle = RED; fx.lineWidth = Math.max(4, size * .07); fx.shadowColor = 'rgba(255,40,30,.7)'; fx.shadowBlur = 10; fx.beginPath(); fx.moveTo(x0 - 10, y + size * .05); fx.lineTo(x0 - 10 + (w + 20) * u, y - size * .05); fx.stroke(); fx.restore(); }
+    if (o.sub) text(o.sub, x + (o.align === 'left' ? 0 : 0), y + size * .62 + 30, { size: o.subSize || 38, font: 'cormI', color: CREAM, alpha: al * cl((t - o.t0 - .3) / .5), align: o.align, trackEm: 0 });
+    if (o.stamp !== undefined && t > o.stamp) { const u = cl((t - o.stamp) / .18); const s2 = lerp(1.8, 1, EASE.out(u));
+      fx.save(); fx.globalAlpha = al * u; fx.translate(o.sx ?? x, o.sy ?? (y + size * 1.2)); fx.rotate(-.12); fx.scale(s2, s2); fx.font = FONTS.osw7(o.stampSize || 64); fx.letterSpacing = '6px'; fx.textAlign = 'center'; fx.textBaseline = 'middle';
+      const w = fx.measureText(o.stampTxt).width + 40; fx.strokeStyle = RED; fx.lineWidth = 5; fx.strokeRect(-w / 2, -(o.stampSize || 64) * .7, w, (o.stampSize || 64) * 1.4); fx.fillStyle = RED; fx.fillText(o.stampTxt, 0, 0); fx.restore(); }
+  } }
+function chapterCard(s, t, a) { if (!s.chapter) return; const al = win(t, s.at + .5, s.at + 4.8, .6, .6) * a; if (al <= 0) return; const n = window.CHAPTERS.findIndex(c => c[0] === s.at) + 1;
+  fx.save(); fx.globalAlpha = al; const x = 130, y = 820, w = lerp(0, 420, EASE.out((t - s.at - .5) / 1.2)); fx.fillStyle = GOLD; fx.fillRect(x, y + 36, w, 3); fx.restore();
+  text('CHAPTER ' + n, x, y - 10, { size: 28, font: 'osw5', align: 'left', color: '#E9D6AE', alpha: al, trackEm: .3 });
+  text(s.chapter.toUpperCase(), x, y + 84, { size: 54, font: 'osw7', align: 'left', alpha: al, glow: .4, trackEm: .06 }); }
+function drawCounter(C, t, a) { if (!C) return; for (const c of [].concat(C)) { const al = win(t, c.t0 - .1, c.t1 ?? 1e9, .3, .4) * a; if (al <= 0) return;
+  const u = EASE.out((t - c.t0) / (c.d || 1.6)); const v = lerp(c.from || 0, c.to, u); const s = c.fmt ? c.fmt(v) : Math.round(v).toLocaleString('en-US');
+  text(s, c.x, c.y, { size: c.size || 200, font: 'osw7', glow: c.glow ?? 1, color: c.color || '#FFD27A', alpha: al, trackEm: .02 });
+  if (c.label) text(c.label, c.x, c.y + (c.size || 200) * .62 + 10, { size: c.lsize || 40, font: 'osw5', color: CREAM, alpha: al, trackEm: .25 }); } }
+
+// ---------- map layers
+function mapXY(info, lat, lon) { const [u, v] = info.I.ll(lat, lon); const p = info.I.world(u, v).project(info.cam); if (p.z > 1 || p.z < -1) return [NaN, NaN]; return [(p.x + 1) / 2 * 1920, (1 - p.y) / 2 * 1080]; }
+const okPt = p => isFinite(p[0]) && Math.abs(p[0]) < 6000 && Math.abs(p[1]) < 6000;
+const splitPts = pts => { const out = []; let cur = []; for (const p of pts) { if (okPt(p)) cur.push(p); else { if (cur.length > 1) out.push(cur); cur = []; } } if (cur.length > 1) out.push(cur); return out; };
+const geoLines = g => { const L = typeof g === 'string' ? GEO[g] : g; return typeof L[0][0] === 'number' ? [L] : L; };   // -> list of polylines [lon, lat]
+function strokePath(pts, u, styles, dash, dashOff) {
+  if (pts.length < 2 || u <= 0) return; const L = [0]; for (let i = 1; i < pts.length; i++) L.push(L[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1])); const tgt = L[L.length - 1] * u;
+  const path = new Path2D(); path.moveTo(...pts[0]); let tip = pts[0];
+  for (let i = 1; i < pts.length; i++) { if (L[i] <= tgt) { path.lineTo(...pts[i]); tip = pts[i]; } else { const f = (tgt - L[i - 1]) / Math.max(1e-6, L[i] - L[i - 1]); tip = [lerp(pts[i - 1][0], pts[i][0], f), lerp(pts[i - 1][1], pts[i][1], f)]; path.lineTo(...tip); break; } }
+  for (const [w, col, blur] of styles) { fx.lineWidth = w; fx.strokeStyle = col; fx.shadowColor = col; fx.shadowBlur = blur || 0; if (dash) { fx.setLineDash(dash); fx.lineDashOffset = dashOff || 0; } else fx.setLineDash([]); fx.stroke(path); }
+  fx.setLineDash([]); return tip; }
+const glowStyles = (col, w = 3) => [[w * 5, col.replace(')', ',.18)').replace('rgb', 'rgba'), 0], [w * 2.2, col.replace(')', ',.5)').replace('rgb', 'rgba'), 10], [w, '#FFF6E0', 0]];
+function hexA(h, a) { const n = parseInt(h.slice(1), 16); return `rgba(${n >> 16},${(n >> 8) & 255},${n & 255},${a})`; }
+function drawLayers(info, Ls, t, a) { if (!Ls) return; const I = info.I; if (!I || !I.map) return;
+  for (const l of Ls) { const al = win(t, l.t0, l.t1 ?? 1e9, l.fi ?? .35, l.fo ?? .5) * a * (l.a ?? 1); if (al <= .003) continue; fx.save(); fx.globalAlpha = al; fx.lineCap = 'round'; fx.lineJoin = 'round';
+    const col = l.col || GOLD;
+    if (l.k === 'line') { const u = l.d ? EASE.io((t - l.t0) / l.d) : 1;
+      for (let pl of geoLines(l.g)) { if (l.rev) pl = pl.slice().reverse(); const pts0 = pl.map(p => mapXY(info, p[1], p[0])); const parts = l.d ? [pts0.filter(okPt)] : splitPts(pts0); for (const pts of parts) {
+        const w = l.w || 3; const st = l.thin ? [[w * 3, hexA(col, .25), 6], [w, col, 0]] : [[w * 6, hexA(col, .16), 0], [w * 2.4, hexA(col, .55), 12], [w, l.core || '#FFF4DA', 0]];
+        const tip = strokePath(pts, u, st, l.dash, l.dash ? -t * 30 : 0);
+        if (l.d && u > 0 && u < 1 && tip && l.spark !== false) { fx.globalCompositeOperation = 'lighter'; const g = fx.createRadialGradient(tip[0], tip[1], 0, tip[0], tip[1], 40); g.addColorStop(0, 'rgba(255,250,230,.95)'); g.addColorStop(1, 'rgba(255,200,120,0)'); fx.fillStyle = g; fx.fillRect(tip[0] - 40, tip[1] - 40, 80, 80); fx.globalCompositeOperation = 'source-over'; } } } }
+    else if (l.k === 'fill') { for (const r of geoLines(l.g)) { const pts = r.map(p => mapXY(info, p[1], p[0])).filter(okPt); if (pts.length < 3) continue; fx.beginPath(); fx.moveTo(...pts[0]); pts.forEach(p => fx.lineTo(...p)); fx.closePath();
+        fx.fillStyle = hexA(col, (l.fa ?? .28) * (l.pulse ? .75 + .25 * Math.sin(t * 3) : 1)); fx.fill(); if (l.edge !== false) { fx.strokeStyle = hexA(col, .9); fx.lineWidth = 2.5; fx.shadowColor = col; fx.shadowBlur = 10; fx.stroke(); } } }
+    else if (l.k === 'pin') { const [x, y] = mapXY(info, ...l.ll); const p = EASE.out((t - l.t0) / .5);
+      if (l.pulse) for (let q = 0; q < 2; q++) { const ph = ((t - l.t0) * .8 + q * .5) % 1; fx.strokeStyle = hexA(col, (1 - ph) * .8); fx.lineWidth = 3; fx.beginPath(); fx.arc(x, y, 12 + ph * 46, 0, 7); fx.stroke(); }
+      fx.fillStyle = l.dotCol || '#FFF1D2'; fx.shadowColor = col; fx.shadowBlur = 18; fx.beginPath(); fx.arc(x, y, (l.r || 9) * p, 0, 7); fx.fill(); fx.shadowBlur = 0;
+      if (l.txt) { const dx = l.dx ?? 30, dy = l.dy ?? -34, left = dx >= 0; fx.strokeStyle = hexA(col, .9); fx.lineWidth = 2; fx.beginPath(); fx.moveTo(x, y); fx.lineTo(x + dx * .8 * p, y + dy * .8 * p); fx.stroke();
+        text(l.txt, x + dx, y + dy - 6, { size: l.size || 34, font: 'osw7', align: left ? 'left' : 'right', color: l.tcol || CREAM, alpha: al * p, trackEm: .08 });
+        if (l.sub) text(l.sub, x + dx, y + dy + (l.size || 34) * .55 + 16, { size: l.subSize || 30, font: 'cormI', align: left ? 'left' : 'right', color: '#EADBC0', alpha: al * cl((t - l.t0 - .3) / .4), trackEm: 0 }); } }
+    else if (l.k === 'arrow') { const A = mapXY(info, ...l.a), B = mapXY(info, ...l.b), u = EASE.io((t - l.t0) / (l.d || 1.2)); const n = 40, bend = l.bend ?? .18;
+      const mx = (A[0] + B[0]) / 2 - (B[1] - A[1]) * bend, my = (A[1] + B[1]) / 2 + (B[0] - A[0]) * bend; const pts = []; for (let i = 0; i <= n; i++) { const s = i / n; pts.push([(1 - s) * (1 - s) * A[0] + 2 * s * (1 - s) * mx + s * s * B[0], (1 - s) * (1 - s) * A[1] + 2 * s * (1 - s) * my + s * s * B[1]]); }
+      const w = l.w || 5; const tip = strokePath(pts, u, [[w * 3.2, hexA(col, .22), 0], [w, col, 12]]);
+      if (tip && u > .05 && l.head !== false) { const k = Math.max(1, Math.floor(u * n)); const pa = pts[k - 1], ang = Math.atan2(tip[1] - pa[1], tip[0] - pa[0]); fx.save(); fx.translate(...tip); fx.rotate(ang); fx.fillStyle = col; fx.shadowColor = col; fx.shadowBlur = 12; fx.beginPath(); fx.moveTo(w * 3.2, 0); fx.lineTo(-w * 2, w * 2.4); fx.lineTo(-w * 2, -w * 2.4); fx.closePath(); fx.fill(); fx.restore(); }
+      if (l.boom && t > l.t0 + (l.d || 1.2)) { const q = (t - l.t0 - (l.d || 1.2)); fx.globalCompositeOperation = 'lighter'; const r = 10 + q * 90; if (q < 1.2) { fx.strokeStyle = hexA(col, (1 - q / 1.2)); fx.lineWidth = 4; fx.beginPath(); fx.arc(...B, r, 0, 7); fx.stroke(); }
+        const g = fx.createRadialGradient(...B, 0, ...B, 36); g.addColorStop(0, hexA('#FFF0C8', .9 * cl(1 - q / 2.5) + .2)); g.addColorStop(1, hexA(col, 0)); fx.fillStyle = g; fx.fillRect(B[0] - 36, B[1] - 36, 72, 72); fx.globalCompositeOperation = 'source-over'; } }
+    else if (l.k === 'flow') { fx.globalCompositeOperation = 'lighter'; const N = l.n || 60;
+      l.pairs.forEach(([a0, b0], j) => { const A = mapXY(info, ...a0), B = mapXY(info, ...b0); for (let i = 0; i < N; i++) { const sd = Math.sin(i * 12.9898 + j * 78.233) * 43758.5453, r = sd - Math.floor(sd); const ph = ((t - l.t0) * (l.sp || .22) + r) % 1;
+        const off = (Math.sin(i * 3.7 + j) * .5) * (l.spread || 60); const nx = -(B[1] - A[1]), ny = B[0] - A[0], nl = Math.hypot(nx, ny) || 1; const x = lerp(A[0], B[0], ph) + nx / nl * off, y = lerp(A[1], B[1], ph) + ny / nl * off;
+        fx.globalAlpha = al * Math.sin(ph * Math.PI) * .9; fx.fillStyle = j % 2 ? (l.col2 || col) : col; fx.beginPath(); fx.arc(x, y, 2.6, 0, 7); fx.fill(); } }); fx.globalCompositeOperation = 'source-over'; }
+    else if (l.k === 'ring') { const [x, y] = mapXY(info, ...l.ll); fx.globalCompositeOperation = 'lighter'; for (let q = 0; q < (l.n || 3); q++) { const p = (t - l.t0 - q * .35) / (l.dur || 2.2); if (p <= 0 || p >= 1) continue; fx.strokeStyle = hexA(col, (1 - p) * .9); fx.lineWidth = 4 * (1 - p) + 1; fx.beginPath(); fx.arc(x, y, p * (l.r || 160), 0, 7); fx.stroke(); }
+      const f = cl(1 - (t - l.t0) / 1.4); if (f > 0) { const g = fx.createRadialGradient(x, y, 0, x, y, 60); g.addColorStop(0, hexA('#FFF4D6', f)); g.addColorStop(1, hexA(col, 0)); fx.fillStyle = g; fx.fillRect(x - 60, y - 60, 120, 120); } fx.globalCompositeOperation = 'source-over'; }
+    else if (l.k === 'span') { const A = mapXY(info, ...l.a), B = mapXY(info, ...l.b), u = EASE.io((t - l.t0) / (l.d || 1)); const pts = [A, B]; strokePath(pts, u, [[3, hexA(col, .9), 8]], [14, 10], 0);
+      [A, B].forEach(P => { fx.fillStyle = col; fx.beginPath(); fx.arc(...P, 7, 0, 7); fx.fill(); }); if (l.txt) text(l.txt, (A[0] + B[0]) / 2 + (l.dx || 0), (A[1] + B[1]) / 2 + (l.dy || -36), { size: l.size || 44, font: 'osw7', color: col, alpha: al * cl((t - l.t0 - .6) / .5), trackEm: .1 }); }
+    else if (l.k === 'river') { const u = l.d ? EASE.io((t - l.t0) / l.d) : 1; for (const nm of l.names) for (const pl of GEO.rivers[nm] || []) { const pts = pl.map(p => mapXY(info, p[1], p[0])).filter(okPt); const c2 = (l.cols && l.cols[nm]) || col;
+        strokePath(pts, u, [[l.w ? l.w * 3 : 9, hexA(c2, .2), 0], [l.w || 3, hexA(c2, .95), 10]], l.flow ? [10, 14] : null, l.flow ? -t * 40 : 0); } }
+    else if (l.k === 'shade') { fx.fillStyle = `rgba(0,0,0,${l.fa ?? .55})`; fx.fillRect(0, 0, 1920, 1080); }
+    fx.restore(); } }
+function drawOverlay(info, a, t) { const s = info.s; drawLayers(info, s.L, t, a); drawCounter(s.counter, t, a); if (s.text) drawText(info, s.text, a, t); chapterCard(s, t, a); }
+function bars() { fx.fillStyle = '#000'; fx.fillRect(0, 0, 1920, 60); fx.fillRect(0, 1020, 1920, 60); }
+
+// ================================================================ frame
+const TRD = { cut: 0, flash: .02, dip: .7, black: .9, white: .8, slow: 1.4 };
+function render(t) {
+  let i = SH.findIndex(s => t >= s.at && t < s.end); if (i < 0) i = t < SH[0].at ? 0 : SH.length - 1;
+  const cur = SH[i], prev = i > 0 ? SH[i - 1] : null, d = TRD[cur.tr] ?? .6, u = d > 0.05 ? cl((t - cur.at) / d) : 1;
+  const iCur = renderShot(cur, t, rts[1]); let iPrev = null; let mixv = 1, fade = 1, flash = 0;
+  if ((cur.tr === 'dip' || cur.tr === 'slow') && prev && u < 1) { iPrev = renderShot(prev, t, rts[0]); mixv = EASE.io(u); }
+  if (cur.tr === 'black') fade = EASE.io(u);
+  if (cur.tr === 'white' && u < 1) { iPrev = prev ? renderShot(prev, t, rts[0]) : null; mixv = EASE.io(u); flash = Math.sin(u * Math.PI) * .75; }
+  if (cur.tr === 'flash') flash = .5 * Math.max(0, 1 - (t - cur.at) / .5);
+  const lastFade = cl((DUR - t) / 2.2), firstFade = cl(t / .6);
+  comp.material.uniforms.a.value = rts[iPrev ? 0 : 1].texture; comp.material.uniforms.b.value = rts[1].texture; comp.material.uniforms.mixv.value = iPrev ? mixv : 1;
+  comp.material.uniforms.fade.value = fade * lastFade * firstFade; comp.material.uniforms.flash.value = flash;
+  R.setViewport(0, 0, 1920, 1080); R.render(compScene, compCam);
+  fx.clearRect(0, 0, 1920, 1080);
+  if (iPrev) drawOverlay(iPrev, (1 - mixv) * lastFade, t);
+  drawOverlay(iCur, (iPrev ? mixv : 1) * lastFade * (cur.tr === 'black' ? EASE.io(u) : 1) * firstFade, t);
+  bars();
+}
+render(0);
+window.seek = t => render(Math.max(0, Math.min(DUR, t)));
+window.DURATION = DUR; window.SFX = SFX.sort((a, b) => a.t - b.t); window.CONFIG = CFG; window.READY = true;
+})().catch(e => { console.error('BOOT', e.message, e.stack); });
+</script>
+</body>
+</html>
