@@ -6,12 +6,16 @@ Usage: python3 tools/commons_batch.py out_dir 'key=File title' ...  -> out_dir/<
 import json, os, re, sys, time, html, urllib.parse, urllib.request, urllib.error
 UA = {'User-Agent': 'reel-map-builder/1.0 (educational short videos)'}
 def get(url):
+    n = 0
     while True:
         try:
             with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=90) as r: return r.read()
         except urllib.error.HTTPError as e:
             if e.code != 429 and e.code < 500: raise
-            ra = e.headers.get('retry-after'); w = int(ra) + 5 if ra and ra.isdigit() else 60; print('  wait', w, flush=True); time.sleep(w)
+            ra = e.headers.get('retry-after'); w = int(ra) + 5 if ra and ra.isdigit() else 60
+            w = min(w * 2 ** n, 3600); n += 1   # back off: retrying right at Retry-After seems to restart the window
+            body = re.sub(r'\s+', ' ', re.sub(r'(?s)<style.*?</style>|<[^>]+>', ' ', e.read().decode('utf8', 'replace')))[:400]
+            print('  wait', w, e.code, body, flush=True); time.sleep(w)
         except Exception as e: print('  err', e, flush=True); time.sleep(30)
 def shrink(p):   # ORIG=1 downloads originals; keep them at most 1600 px wide
     from PIL import Image
