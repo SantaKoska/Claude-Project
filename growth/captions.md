@@ -1121,3 +1121,42 @@ Map: EOX Sentinel-2, NASA, © OpenStreetMap. Photos: Wikimedia Commons (credits 
 
 #Kozhikode #Beypore #KeralaYatra #KeralaTourism #Malayalam
 ```
+
+## 54. Split EP 11 "ഒരു രൂപയുടെ കണക്ക്": one hotel porotta, ₹15, the maida costs ≈ ₹3 (post 7:30 PM, 9 Dec)
+
+Growth checklist: hook "Your ₹15 porotta: the maida in it costs only ₹3" (hookscore 84.4 STRONG, our best split hook); no on-screen captions (owner, 9 Dec). Voice: Google Gemini TTS (AI Studio), so tick YouTube's "altered or synthetic content" box.
+
+**YouTube title**
+```
+₹15 porotta: the maida in it costs only ₹3
+```
+
+**YouTube description**
+```
+One porotta at a hotel: ₹15. The maida in it costs only about ₹3. Here is where the rest goes.
+
+ഒരു പൊറോട്ടയിൽ, മാവിന് മൂന്ന് രൂപ, മാസ്റ്ററുടെ കൈകൾക്കും മൂന്ന് രൂപ.
+
+Dough (60 g maida + salt, sugar) ≈ ₹3 · Oil ≈ ₹1.50 · Gas ≈ ₹1 · Porotta master ≈ ₹3 (₹30,000+ a month ÷ 400 porottas a day) → costs ≈ ₹8.50; the hotel keeps ≈ ₹6.50, before rent, power and other staff.
+₹1,000 a day for the hotel ≈ 154 porottas.
+
+Our own calculation from sourced prices (maida listings, commercial LPG Kochi, porotta master job listings) and our estimates. Example, approximate; your hotel's numbers will differ.
+Photos (Wikimedia Commons, CC BY-SA 4.0): Vis M, Rajettan, P Jeganathan.
+Narration: AI voice (Google Gemini TTS).
+
+porotta price Kerala, parotta cost, porotta master salary, hotel business Kerala, maida price
+
+#shorts #porotta #kerala #malayalam #keralafood
+```
+
+**Instagram caption**
+```
+Your ₹15 porotta: the maida in it costs only ₹3. 🫓
+
+ബാക്കി എവിടെ? മാസ്റ്ററുടെ കൈകൾക്ക് മൂന്ന് രൂപ, ഹോട്ടലിന് ആറര.
+
+Dough ≈ ₹3 · Oil ≈ ₹1.50 · Gas ≈ ₹1 · Porotta master ≈ ₹3 · Hotel keeps ≈ ₹6.50 (before rent, power, staff)
+Our calculation from sourced prices. Example, approx. Photos: Wikimedia Commons. Voice: AI.
+
+#porotta #keralafood #malayalam #onerupeesplit #kerala
+```

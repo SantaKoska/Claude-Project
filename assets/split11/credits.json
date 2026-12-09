@@ -1,0 +1,44 @@
+{
+ "hero": {
+  "file": "stack.jpg",
+  "title": "Kerala porottas stacked.jpg",
+  "license": "CC BY-SA 4.0",
+  "author": "Vis M",
+  "page": "https://commons.wikimedia.org/wiki/File:Kerala_porottas_stacked.jpg"
+ },
+ "k1": {
+  "file": "m01a.jpg",
+  "title": "Porotta making 01a dough.jpg",
+  "license": "CC BY-SA 4.0",
+  "author": "Vis M",
+  "page": "https://commons.wikimedia.org/wiki/File:Porotta_making_01a_dough.jpg"
+ },
+ "k2": {
+  "file": "ball.jpg",
+  "title": "Round spiralled ball of dough.jpg",
+  "license": "CC BY-SA 4.0",
+  "author": "Rajettan",
+  "page": "https://commons.wikimedia.org/wiki/File:Round_spiralled_ball_of_dough.jpg"
+ },
+ "k3": {
+  "file": "m01b.jpg",
+  "title": "Porotta making 01b.jpg",
+  "license": "CC BY-SA 4.0",
+  "author": "Vis M",
+  "page": "https://commons.wikimedia.org/wiki/File:Porotta_making_01b.jpg"
+ },
+ "k4": {
+  "file": "k02.jpg",
+  "title": "Kerala Porotta making 02.jpg",
+  "license": "CC BY-SA 4.0",
+  "author": "Vis M",
+  "page": "https://commons.wikimedia.org/wiki/File:Kerala_Porotta_making_02.jpg"
+ },
+ "m1": {
+  "file": "j2814.jpg",
+  "title": "Parotta (deep fried) in making in Tuticorin district JEG2814.JPG",
+  "license": "CC BY-SA 4.0",
+  "author": "P Jeganathan",
+  "page": "https://commons.wikimedia.org/wiki/File:Parotta_(deep_fried)_in_making_in_Tuticorin_district_JEG2814.JPG"
+ }
+}
