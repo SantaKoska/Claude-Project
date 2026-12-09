@@ -23,7 +23,7 @@ cfg = {"title": "India and Pakistan: from Partition to the last war", "voice": "
 CJ = json.dumps(cfg, ensure_ascii=False, indent=1)
 FIX = {}
 # per-photo crop [x0, y0, x1, y1] (usable area) and depth amount
-ART = {'gj': {'crop': [0, 0, .86, 1]}, 'refug1': {'crop': [0, 0, .9, .68]}}
+ART = {'gj': {'crop': [0, 0, .93, 1]}, 'refug1': {'crop': [0, 0, .9, .54]}}
 def fix():
     d = json.load(open('build/long02/timings.json')); n = 0
     for ph in d['phrases']:

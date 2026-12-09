@@ -53,8 +53,8 @@ PHOTO('crowd', Si(12, -.2), 'dip', [[Si(12, -.2), { h: .9 }], [Si(15, -.3), { h:
 PHOTO('crowd2', Si(15, -.2), 'dip', [[Si(15, -.2), { h: .85 }], [Si(18, -.3), { h: .65 }]],
   [T(Si(16, .2), Si(18, -.3), 'IN A FREE INDIA,', { x: 960, y: 450, size: 70, glow: .6 }), T(Si(17, .3), Si(18, -.3), 'WHO WOULD HOLD POWER?', { x: 960, y: 560, size: 96, glow: 1, color: '#FFE3A0', scale: [1.2, 1] })]);
 sfx('hit', Si(17, .3), .8);
-PHOTO('gj', Si(18, -.2), 'dip', [[Si(18, -.2), { h: .8, u: .7 }], [Si(20, -.2), { h: .62, u: .72 }], [Si(20, .4), { h: .62, u: .32 }], [Si(23, -.3), { h: .55, u: .3 }]],
-  [T(Si(18, .2), Si(20, -.1), 'INDIAN NATIONAL CONGRESS', { x: 1790, y: 760, size: 56, align: 'right', color: '#FFD27A' }), T(Si(19, .2), Si(20, -.1), 'Gandhi and Nehru · one united India', { x: 1790, y: 840, size: 42, font: 'cormI', align: 'right' }),
+PHOTO('gj', Si(18, -.2), 'dip', [[Si(18, -.2), { h: .55, u: .78, v: .55 }], [Si(20, -.2), { h: .45, u: .8, v: .55 }], [Si(20, .5), { h: .48, u: .3, v: .45 }], [Si(23, -.3), { h: .42, u: .3, v: .42 }]],
+  [T(Si(18, .2), Si(20, -.1), 'INDIAN NATIONAL CONGRESS', { x: 1790, y: 200, size: 56, align: 'right', color: '#FFD27A' }), T(Si(19, .2), Si(20, -.1), 'Gandhi and Nehru · one united India', { x: 1790, y: 280, size: 42, font: 'cormI', align: 'right' }),
    T(Si(20, .5), Si(23, -.3), 'MUSLIM LEAGUE', { x: 130, y: 760, size: 56, align: 'left', color: '#BFF2CF' }), T(Si(20, 1.2), Si(23, -.3), 'Muhammad Ali Jinnah', { x: 130, y: 840, size: 42, font: 'cormI', align: 'left' }),
    T(Si(21, .3), Si(23, -.3), 'FEAR: OUTVOTED AS A MINORITY', { x: 130, y: 200, size: 40, align: 'left', chip: 1, trackEm: .15 })]);
 PHOTO('lahore40', Si(23, -.2), 'dip', [[Si(23, -.2), { h: .85 }], [Si(25, -.2), { h: .7 }]],
