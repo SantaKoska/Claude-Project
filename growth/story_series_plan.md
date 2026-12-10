@@ -63,3 +63,6 @@ Top card: "PART 1" with "THE BUTTON THAT WASN'T THERE" in red.
    - (a) the owner makes the stills with an image tool from prompts we write, and we animate them (camera moves, parallax, subtitles, sound);
    - (b) we draw everything in code, with a doodle stick-man style on painted canvas backgrounds. This is fully ours, but simpler than theirs.
 2. **Voice.** The format needs a narrator. ElevenLabs in English (the same workflow as the main channel), or captions only to keep the 2nd channel silent?
+
+## Workflow (owner, 10 Dec 2026)
+Script first, nothing else: give the owner the Gemini/Charon audio script (style line plus text) and wait. Build, sync and render the video only after the voice file arrives. No preview renders before the audio.
