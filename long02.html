@@ -573,7 +573,9 @@ PHOTO('gj', Si(18, -.2), 'dip', [[Si(18, -.2), { h: .55, u: .78, v: .55 }], [Si(
 PHOTO('lahore40', Si(23, -.2), 'dip', [[Si(23, -.2), { h: .85 }], [Si(25, -.2), { h: .7 }]],
   [DATE(Si(23, .2), Si(25, -.2), 'LAHORE · 23 MARCH 1940'), T(Si(24, .6), Si(25, -.2), 'separate states for the Muslim-majority regions', { x: 960, y: 900, size: 42, font: 'cormI' })]);
 MAP(M, Si(25, -.2), 'dip', [[Si(25, -.2), MC(M, 25, 78, .78, .4, .3)], [Si(26, -.2), MC(M, 26, 77, .72, .45, .3)]],
-  [IOUT, { k: 'fill', g: 'pakistan', t0: Si(25, .2), col: PAK, fa: .3, pulse: 1 }, { k: 'fill', g: 'bangladesh', t0: Si(25, .4), col: PAK, fa: .3, pulse: 1 }],
+  [IOUT, { k: 'fill', g: 'pakistan', t0: Si(25, .2), col: PAK, fa: .3, pulse: 1 }, { k: 'fill', g: 'bangladesh', t0: Si(25, .4), col: PAK, fa: .3, pulse: 1 },
+   { k: 'pin', ll: [27.6, 68.6], t0: Si(25, .5), t1: 1e9, txt: 'WEST PAKISTAN', col: PAK, r: 0, dx: 0, dy: 0, size: 38, tcol: '#BFF2CF' },
+   { k: 'pin', ll: [24.0, 90.2], t0: Si(25, .8), t1: 1e9, txt: 'EAST PAKISTAN', sub: 'today Bangladesh', col: PAK, r: 0, dx: -190, dy: 40, size: 38, tcol: '#BFF2CF' }],
   [T(Wi(25, 'pakistan', -.1), Si(26, -.3), 'PAKISTAN', { x: 960, y: 190, size: 100, glow: 1, color: '#BFF2CF', scale: [1.25, 1] })]);
 sfx('hit', Wi(25, 'pakistan', -.1), .9);
 MAP(M, Si(26, -.2), 'dip', [[Si(26, -.2), MC(M, 24, 80, .7, .4, .55, { bright: .7 })], [Si(31, -.2), MC(M, 24, 81, .6, .5, .6, { bright: .6 })]],
@@ -699,7 +701,7 @@ sfx('dip', Si(117, .2), .7);
 MAP(M, Si(119, -.3), 'dip', [[Si(119, -.3), MC(M, 25, 80, .82, .4, .3)], [Si(124, -.3), MC(M, 25, 80.5, .74, .45, .3)]],
   [IOUT, { k: 'fill', g: 'pakistan', t0: Si(119, .5), col: PAK, fa: .3 }, { k: 'fill', g: 'bangladesh', t0: Si(120, 0), col: PAK, fa: .3 },
    { k: 'span', a: [29.5, 74.2], b: [24.2, 88.7], t0: Si(121, .2), d: 1.6, txt: '≈ 1,600 KM OF INDIA', col: '#FFE3A0', dy: -40 }],
-  [T(Si(119, .3), Si(124, -.3), 'PAKISTAN, 1947', { x: 960, y: 170, size: 60, glow: .5, trackEm: .25 }), T(Si(120, .1), Si(124, -.3), 'WEST', { x: 330, y: 470, size: 70, color: '#BFF2CF' }), T(Si(120, .4), Si(124, -.3), 'EAST', { x: 1630, y: 560, size: 70, color: '#BFF2CF' }),
+  [T(Si(119, .3), Si(124, -.3), 'PAKISTAN, 1947', { x: 960, y: 170, size: 60, glow: .5, trackEm: .25 }), T(Si(120, .1), Si(124, -.3), 'WEST PAKISTAN', { x: 330, y: 470, size: 54, color: '#BFF2CF' }), T(Si(120, .4), Si(124, -.3), 'EAST PAKISTAN', { x: 1630, y: 560, size: 54, color: '#BFF2CF' }),
    T(Si(122, .2), Si(124, -.3), 'held the power', { x: 330, y: 545, size: 42, font: 'cormI' }), T(Si(123, .3), Si(124, -.3), 'more of the people', { x: 1630, y: 635, size: 42, font: 'cormI' })], { chapter: '1971: a new country' });
 PHOTO('mujib', Si(124, -.2), 'dip', [[Si(124, -.2), { h: .85, v: .4 }], [Si(128, -.3), { h: .65, v: .35 }]],
   [DATE(Si(124, .1), Si(128, -.3), '1970 ELECTION'), T(Si(125, .2), Si(128, -.3), 'SHEIKH MUJIBUR RAHMAN', { x: 960, y: 800, size: 64, color: '#BFF2CF' }), T(Si(126, .2), Si(128, -.3), 'Awami League, from the east, wins a majority', { x: 960, y: 880, size: 42, font: 'cormI' }),
