@@ -1204,3 +1204,41 @@ India and Pakistan, from Partition to the last war, on real satellite maps: the 
 
 #indiapakistan #partition #history #kashmir #malayalam
 ```
+
+## 56. Split EP 12 "ഒരു രൂപയുടെ കണക്ക്": one ₹10 private bus ticket; the first 7 tickets of every 2.5 km pay for diesel (post 7:30 PM, 10 Dec)
+
+Growth checklist: hook "Your ₹10 bus ticket: the first 7 passengers only pay for the diesel" (hookscore 81.6 STRONG); no on-screen captions; new object: a bus seat map filling orange (diesel), blue (crew), lime (owner). No photo was supplied, so the bus is our own flat-vector illustration (no photo credit needed). Voice: Google Gemini TTS, so tick YouTube's "altered or synthetic content" box.
+
+**YouTube title**
+```
+₹10 bus ticket: the first 7 passengers only pay for diesel
+```
+
+**YouTube description**
+```
+A ₹10 private bus ticket takes you 2.5 km. In those 2.5 km, the bus burns about ₹74 of diesel: 7 tickets. The crew costs about ₹47 more: 5 tickets. The owner gets something only from passenger 13.
+
+പത്ത് രൂപയുടെ ബസ് ടിക്കറ്റ്: ആദ്യത്തെ ഏഴ് പേർ ഡീസലിന്, അടുത്ത അഞ്ച് പേർ ജീവനക്കാർക്ക്, പതിമൂന്നാമൻ മുതൽ ഉടമയ്ക്ക്.
+
+Per 2.5 km stage: diesel 0.71 L × ₹104 ≈ ₹74 (≈3.5 km a litre) · crew (driver, conductor, cleaner, ≈ ₹1,000 a day each, ≈160 km a day) ≈ ₹47 → ≈ ₹121 = 12 tickets. Only 6 on board? The diesel isn't covered.
+One day of diesel + wages ≈ ₹7,760 ≈ 775 ten-rupee tickets, before tax, insurance, tyres and the loan.
+
+Our own calculation from sourced figures (minimum fare ₹10 for 2.5 km; operators' mileage and diesel figures; Kerala diesel price, Nov 2026; reported crew wages). Example, approximate; a ticket here means ₹10 of fare. Real buses differ.
+Illustration: our own. Narration: AI voice (Google Gemini TTS).
+
+private bus fare Kerala, bus ticket price, diesel cost bus, private bus owner income, KSRTC vs private bus
+
+#shorts #privatebus #kerala #malayalam #busfare
+```
+
+**Instagram caption**
+```
+Your ₹10 bus ticket: the first 7 passengers only pay for the diesel. 🚌
+
+ആദ്യത്തെ ഏഴ് പേർ ഡീസലിന്. അടുത്ത അഞ്ച് പേർ ജീവനക്കാർക്ക്. പതിമൂന്നാമൻ മുതൽ ഉടമയ്ക്ക്.
+
+Per 2.5 km: diesel ≈ ₹74 (7 tickets) · crew ≈ ₹47 (5 tickets) · owner from ticket 13, and from that: tax, insurance, tyres, loan.
+Our calculation from sourced figures. Example, approx. Voice: AI.
+
+#privatebus #kerala #malayalam #onerupeesplit #keralabus
+```
