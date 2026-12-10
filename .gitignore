@@ -5,3 +5,5 @@ teardown-out/
 
 # long-form videos exceed GitHub's 100 MB file limit; delivered directly
 out/long01_parashurama.mp4
+out/long02_india_pakistan*.mp4
+out/long02_*.mp4

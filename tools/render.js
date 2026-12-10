@@ -41,7 +41,7 @@ const FR = path.join(BUILD, 'frames');
       if (process.env.ONLY && (f < +process.env.ONLY.split('-')[0] || f > +process.env.ONLY.split('-')[1])) continue;
       if (process.env.RESUME && fs.existsSync(fp) && fs.statSync(fp).size > 0) { done++; continue; }
       await p.evaluate(t => window.seek(t), f / FPS);
-      await p.screenshot({ path: path.join(FR, `f${String(f).padStart(5, '0')}.jpg`), type: 'jpeg', quality: 95, timeout: 180000 });
+      await p.screenshot({ path: path.join(FR, `f${String(f).padStart(5, '0')}.jpg`), type: 'jpeg', quality: +(process.env.JPEGQ || 95), timeout: 180000 });
       if (++done % 100 === 0) console.log(`  ${done}/${N}  ${((Date.now() - t0) / 1000).toFixed(0)}s`);
     }
   }));
@@ -61,6 +61,7 @@ const FR = path.join(BUILD, 'frames');
   }
   for (const x of extra) await x.close();
   await browser.close();
+  if (process.env.SKIPENC) { console.log('frames done (SKIPENC: no encode)'); return; }
   const r = spawnSync('ffmpeg', ['-v', 'error', '-y', '-framerate', String(FPS), '-i', path.join(FR, 'f%05d.jpg'),
     '-c:v', 'libx264', '-preset', 'slow', '-crf', '17', '-pix_fmt', 'yuv420p', '-movflags', '+faststart',
     path.join(BUILD, 'video.mp4')], { stdio: 'inherit' });
