@@ -1280,3 +1280,38 @@ Map: EOX Sentinel-2, NASA, © OpenStreetMap. Photos: Wikimedia Commons (credits 
 
 #Wayanad #Chembra #KeralaYatra #KeralaTourism #Malayalam
 ```
+
+## 58. Split EP 15 "ഒരു രൂപയുടെ കണക്ക്": one ₹450 Christmas plum cake (1 kg); about ₹250 to make, and there's no plum in it (post 7:30 PM, between 15 and 24 Dec)
+
+Growth checklist: hook "Christmas: the ₹450 plum cake you carry to every house costs about ₹250 to make" (hookscore 73.0 STRONG; the owner's Christmas opener); twist: tutti-frutti is raw papaya, and the "plum" is the raisin (77.8 as a hook); spoken + on-screen disclaimer (online information, our own sums). No on-screen captions. Voice: Google Gemini TTS, so tick YouTube's "altered or synthetic content" box.
+
+**YouTube title**
+```
+₹450 Christmas plum cake: what it really costs to make
+```
+
+**YouTube description**
+```
+Christmas is here, and everyone carries a plum cake to every house. A 1 kg cake is about ₹450 at the bakery. What does it cost to make?
+Maida + sugar ₹27 · margarine ₹28 · 4 eggs ₹36 · raisins ₹81 (the costliest part) · cashew ₹29 · tutti-frutti ₹12 (it's candied raw papaya) · spices, oven and box ₹40 → about ₹253. About ₹200 is left for the bakers' wages, rent and the selling shop's margin.
+And there's no plum in a plum cake: in old English, raisins were called "plums".
+ക്രിസ്മസ് പ്ലം കേക്ക്: ₹450 വില, ഉണ്ടാക്കാൻ ഏകദേശം ₹250. അതിലെ പ്ലം, ശരിക്കും ഉണക്കമുന്തിരി.
+
+These are our own sums from prices found online (Nov-Dec 2026 listings and reports; Kerala cake sales estimate from Onmanorama, 2022). Every bakery's recipe and price differ; example, approximate.
+Photos (Wikimedia Commons): Kashmira3091, Billjones94 (CC BY-SA 4.0), Paweł Kuźniar (CC BY-SA 3.0), pfctdayelise (CC BY-SA 2.5), George Chernilevsky (CC BY-SA 4.0), Forest & Kim Starr (CC BY 3.0), Evan-Amos (CC0). Narration: AI voice (Google Gemini TTS).
+
+plum cake price Kerala, Christmas cake cost, plum cake making cost, tutti frutti papaya, why plum cake has no plums
+
+#shorts #plumcake #christmas #kerala #malayalam
+```
+
+**Instagram caption**
+```
+Christmas: the ₹450 plum cake you carry to every house costs about ₹250 to make. 🎄
+
+ഉണക്കമുന്തിരി ₹81, ഏറ്റവും വിലയുള്ള ഭാഗം. ടൂട്ടി ഫ്രൂട്ടി? പച്ച പപ്പായ. പ്ലം കേക്കിൽ പ്ലം ഇല്ല!
+
+Maida + sugar ₹27 · margarine ₹28 · eggs ₹36 · raisins ₹81 · cashew ₹29 · tutti-frutti ₹12 · spices, oven, box ₹40 → ≈ ₹253. ≈ ₹200 left for wages, rent, the shop.
+Our sums from online prices; every bakery differs. Example, approx. Photos: Wikimedia Commons (credits on YouTube). Voice: AI.
+
+#plumcake #christmas #kerala #malayalam #onerupeesplit

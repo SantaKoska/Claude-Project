@@ -26,5 +26,33 @@
   "license": "CC BY-SA 4.0",
   "author": "Billjones94",
   "page": "https://commons.wikimedia.org/wiki/File:Cashew_nuts_in_West_Bengal_of_India.jpg"
+ },
+ "batter": {
+  "file": "batter.jpg",
+  "title": "Cake mixture in tin.JPG",
+  "license": "CC BY-SA 2.5",
+  "author": "me (w:User:pfctdayelise)",
+  "page": "https://commons.wikimedia.org/wiki/File:Cake_mixture_in_tin.JPG"
+ },
+ "eggs": {
+  "file": "eggs.jpg",
+  "title": "Eggs in basket 2020 G1.jpg",
+  "license": "CC BY-SA 4.0",
+  "author": "George Chernilevsky",
+  "page": "https://commons.wikimedia.org/wiki/File:Eggs_in_basket_2020_G1.jpg"
+ },
+ "papaya": {
+  "file": "papaya.jpg",
+  "title": "Starr-091211-0444-Carica papaya-green fruit-Kula-Maui (24898706441).jpg",
+  "license": "CC BY 3.0 us",
+  "author": "Forest and Kim Starr",
+  "page": "https://commons.wikimedia.org/wiki/File:Starr-091211-0444-Carica_papaya-green_fruit-Kula-Maui_(24898706441).jpg"
+ },
+ "plums": {
+  "file": "plums.jpg",
+  "title": "Red-Plums.jpg",
+  "license": "CC0",
+  "author": "Evan-Amos",
+  "page": "https://commons.wikimedia.org/wiki/File:Red-Plums.jpg"
  }
 }
