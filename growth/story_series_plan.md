@@ -49,6 +49,38 @@ Each shot is one illustration with a slow camera move. The subtitle is the narra
 
 Top card: "PART 1" with "THE BUTTON THAT WASN'T THERE" in red.
 
+## Final arc (11 Dec 2026): replaces the draft table above for Parts 3–10
+The draft table above was a first pitch. Parts 3–10 follow this bible instead, so every clue from Parts 1–2 pays off.
+
+**The truth (revealed bit by bit):**
+- Floor Zero is a copy of the city frozen at 11:59. Nothing moves and nobody ages, except once a night when the sun sets and the **hospital lift** goes up.
+- The lift **takes you back to the minute you came down**, and **you forget whatever you leave behind**.
+- **Meera** is a girl of ten who came down from the hospital lift on 14 Mar 1996 while waiting for her mum, a night nurse. She has been alone here ever since.
+- She is **the one who calls the lift**. Every night, after you go up, she presses the button and a 0 appears for whoever is last in their building at 11:58. That's you.
+- You have done this **41 times**. Every night you go up alone, so you leave her behind and forget.
+  - The 41 tally marks are every time you left. Meera made the fresh 41st seconds before you saw it; she was the shadow in the tunnel.
+  - The footprints in your size are your own from earlier nights ("You haven't walked here yet" was wrong).
+  - Each night you write a note for the next you, and Meera puts it on the lobby desk. "Day 41" was yesterday's.
+  - "You're early" means that every other night you waited at the lobby for hours.
+- The loop breaks when nobody is left behind. You choose to stay with her (P9), she pulls you both in, and the panel shows 14 (you) and G (her hospital, 1996).
+  - You arrive at 11:58 tonight and remember everything.
+  - She goes home to 1996, grows up, and leaves the note on your desk: "Thank you for staying. You were early. – Meera, age 40".
+  - The clock finally turns to midnight, the first midnight you have ever reached.
+
+| Part | Title | Ends on |
+|---|---|---|
+| 3 | You're early | The shelter map with every lift crossed out except the hospital, then a small voice: "You're early." |
+| 4 | The forty-second time | Meera, with a visitor badge dated 1996: "This is the forty-second." |
+| 5 | Forty-one notes | A tin of your notes stating the rules. The back of the desk note: "She's the one who calls the lift." |
+| 6 | When the sun moves | The first sunset, the hospital lights coming on top to bottom, "Ding." Meera: "Every night... I let go." |
+| 7 | The one who calls | Her story and confession, "I didn't want to be alone." A clock starts: ten seconds left. |
+| 8 | Ten seconds | The countdown. She steps in, shakes, lets go, and the doors begin to close. |
+| 9 | Two buttons | You step out to stay. She pulls you both in. The panel lights 14 and G. |
+| 10 | Midnight | 11:58, you remember. The 0 is gone. "Thank you for staying. You were early. – Meera, age 40." Midnight. |
+
+**Meera's look** (our own design): round doodle head like the hero, short bob with a red hair clip, a huge grey hoodie, red sneakers, and a hospital visitor badge.
+Scripts: `growth/floor_zero_03_script.md` … `growth/floor_zero_10_script.md`.
+
 ## Two other ideas (backups)
 - **THE TOWN THAT FORGOT YOU.** You come home after a 3-day trek. Your village says you never existed. Another family lives in your house. Only your dog runs to you. Each part adds one clue to who erased you.
 - **LAST TRAIN, 11:59.** You catch the last train home. It never stops. Every passenger is someone who once missed something important: a goodbye, a flight, a chance. Each part is one passenger's story, and the twist is why you're on it.
