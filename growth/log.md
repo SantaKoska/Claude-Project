@@ -196,3 +196,4 @@ Numbers from the owner's Instagram and YouTube insights. Add a row after every p
 ## 11 Dec 2026: Split EP15 script (₹450 plum cake)
 - First seasonal split: post 15-24 Dec. A name twist ("no plum in a plum cake", hookscore 77.8) beat the cost twists (52.0, 47.7); a surprising fact about the name works as a hook when the price is in the same line.
 - Kerala plum cake shelf prices are poorly documented online (marketplace listings ₹240-450/kg, 2022 news ₹400-500); say "EXAMPLE" and keep one dated listing as the source.
+- Owner (11 Dec): open seasonal splits with the moment people live ("plum cake rules the world now; everyone carries it house to house; what does it cost to make?"), and say in the voice that the numbers are our sums from online information and we don't claim they are exact. Keep that disclaimer line in future splits.

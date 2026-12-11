@@ -2,12 +2,15 @@
 
 **Series rules:** hook = the price everyone knows; twist = the surprising part; payoff = what the seller keeps and the scale; our own calculation from sourced prices; "EXAMPLE · APPROX." on screen; no advice, no income promises.
 **Why this topic:** it's in season. Post between 15 and 24 Dec, when every Kerala bakery has plum cake on the counter. It's in the cheap-food-a-seller-we-can-picture mould (tea, porotta, pazhampori), and it has a name-twist no other split had: there's no plum in a plum cake.
-**Length:** about 125 Malayalam words, about 70 s with the Gemini voice.
+**Owner's direction (11 Dec):** open with "plum cake rules the world now": it's Christmas, everyone carries a plum cake from house to house; how much does that cake cost to make? Say clearly that these are our sums from information found online, and that we don't claim it is exactly so.
+**Length:** about 165 Malayalam words, about 85-90 s with the Gemini voice.
 
 ## Hooks (hookscore, English versions)
 | score | hook |
 | --- | --- |
-| **77.8 STRONG (chosen)** | Your ₹450 plum cake: there's not a single plum in it. |
+| **73.0 STRONG (chosen, owner's angle 11 Dec)** | Christmas: the ₹450 plum cake you carry to every house costs about ₹250 to make. |
+| 77.8 STRONG (moved to the twist) | Your ₹450 plum cake: there's not a single plum in it. |
+| 50.2 OK | It's Christmas: everyone carries a ₹450 plum cake to every house. What does it cost to make? |
 | 52.0 OK | Your ₹450 Christmas cake: the costliest thing in it is the raisins, ₹81. |
 | 47.7 WEAK | Your ₹450 plum cake: the red and green cherries in it are raw papaya. (kept as the twist) |
 
@@ -29,13 +32,15 @@
 ## Voice paste block (Gemini TTS in Google AI Studio)
 
 ```
-ഒരു കിലോ പ്ലം കേക്ക്. നാനൂറ്റി അമ്പത് രൂപ. പക്ഷേ, അതിൽ, ഒരൊറ്റ പ്ലം പോലും ഇല്ല. പിന്നെ എന്താണ് അകത്ത്? നമുക്കൊന്ന് പിളർന്ന് നോക്കാം.
+ഇനി ഇപ്പോൾ, പ്ലം കേക്ക്, ലോകം ഭരിക്കുന്ന കാലം ആണ്. ക്രിസ്മസ് ആയി. എല്ലാ വീട്ടിലേക്കും, എല്ലാവരും, പ്ലം കേക്കുമായി, അങ്ങോട്ടും ഇങ്ങോട്ടും പോകുന്നു. ഒരു കിലോ കേക്കിന്, ബേക്കറിയിൽ, ഏകദേശം നാനൂറ്റി അമ്പത് രൂപ. പക്ഷേ, നമ്മൾ കൊണ്ടുപോകുന്ന ആ കേക്ക്, ഉണ്ടാക്കിയെടുക്കാൻ, എത്ര രൂപ ആകും? നമുക്കൊന്ന് പിളർന്ന് നോക്കാം.
 
 ആദ്യം, മൈദയും പഞ്ചസാരയും, ഏകദേശം ഇരുപത്തിയേഴ് രൂപ. മാർജറിൻ, ഇരുപത്തിയെട്ട് രൂപ. നാല് മുട്ട, മുപ്പത്തിയാറ് രൂപ.
 
-ഇനി, ഏറ്റവും വിലയുള്ള ഭാഗം. ഉണക്കമുന്തിരി, എൺപത്തിയൊന്ന് രൂപ. കശുവണ്ടി, ഇരുപത്തിയൊമ്പത്. പഴയ ഇംഗ്ലീഷിൽ, ഈ ഉണക്കമുന്തിരിയെ ആണ്, പ്ലം എന്ന് വിളിച്ചിരുന്നത്.
+ഇനി, ഏറ്റവും വിലയുള്ള ഭാഗം. ഉണക്കമുന്തിരി, എൺപത്തിയൊന്ന് രൂപ. കശുവണ്ടി, ഇരുപത്തിയൊമ്പത്.
 
 പിന്നെ, ആ ചുവപ്പും പച്ചയും കഷണങ്ങൾ... ടൂട്ടി ഫ്രൂട്ടി. അത്, പച്ച പപ്പായ ആണ്. പന്ത്രണ്ട് രൂപ മാത്രം.
+
+ഇനി ഒരു രസം. ഈ പ്ലം കേക്കിൽ, ഒരൊറ്റ പ്ലം പോലും ഇല്ല. പഴയ ഇംഗ്ലീഷിൽ, ഉണക്കമുന്തിരിയെ ആണ്, പ്ലം എന്ന് വിളിച്ചിരുന്നത്.
 
 മസാലയും, ഓവനും, പെട്ടിയും കൂടി, നാല്പത് രൂപ. ആകെ ചെലവ്, ഏകദേശം ഇരുനൂറ്റി അമ്പത്തിമൂന്ന് രൂപ.
 
@@ -43,7 +48,9 @@
 
 രണ്ടായിരത്തി ഇരുപത്തിരണ്ടിലെ ഒരു കണക്ക് പ്രകാരം, ഒരു ക്രിസ്മസ് കാലത്ത്, കേരളത്തിൽ വിറ്റത്, ഏകദേശം അമ്പത് ലക്ഷം കിലോ കേക്ക്.
 
-നാനൂറ്റി അമ്പത് രൂപയുടെ പ്ലം കേക്ക്... അതിൽ പ്ലം ഇല്ല. ആ പേരിലെ പ്ലം, ഉണക്കമുന്തിരി ആണ്. കേക്കിലെ, ഏറ്റവും വിലയുള്ള ഭാഗം.
+ഒരു കാര്യം. ഈ കണക്കുകൾ, ഓൺലൈനിൽ നമുക്ക് കിട്ടിയ വിവരങ്ങൾ വെച്ച്, നമ്മൾ കൂട്ടിനോക്കിയതാണ്. ഓരോ ബേക്കറിയിലും, ഇത് മാറാം. ഇങ്ങനെ തന്നെ ആണെന്ന്, നമ്മൾ പറയുന്നില്ല.
+
+അങ്ങോട്ടും ഇങ്ങോട്ടും കൊണ്ടുപോകുന്ന ആ പ്ലം കേക്ക്... നാനൂറ്റി അമ്പത് രൂപ. ഉണ്ടാക്കാൻ, ഏകദേശം ഇരുനൂറ്റി അമ്പത്. അതിലെ പ്ലം, ശരിക്കും ഉണക്കമുന്തിരി ആണ്.
 ```
 
 ## Gemini TTS settings (same as EP7-EP14)
@@ -53,17 +60,20 @@
 ## Line by line
 | # | beat | English | on screen |
 | --- | --- | --- | --- |
-| 1 | hook | One kilo of plum cake. ₹450. But there isn't a single plum in it. So what's inside? Let's split it open. | real photo of a sliced plum cake in the white frame; lime title "ഒരു പ്ലം കേക്ക് · ₹450"; a plum icon struck through "0 PLUMS" |
-| 2 | base | First, maida and sugar, about ₹27. Margarine ₹28. Four eggs ₹36. | the cake slice separates into layers; pills "+ മൈദ, പഞ്ചസാര ₹27", "+ മാർജറിൻ ₹28", "+ 4 മുട്ട ₹36"; coins fly from the ₹450 stack |
-| 3 | fruit | Now the costliest part. Raisins ₹81. Cashew ₹29. In old English, these raisins were what people called "plums". | the raisin layer lifts out biggest; navy card "PLUM = RAISIN (old English)"; pill "+ ഉണക്കമുന്തിരി ₹81" in lime |
-| 4 | twist | And those red and green bits... tutti-frutti. It's raw papaya. Only ₹12. | silence beat; push-in on a red cube, which turns into a papaya cube; "+ ടൂട്ടി ഫ്രൂട്ടി ₹12 · PAPAYA" |
-| 5 | total | Spices, oven and box, ₹40. Total cost, about ₹253. | tally card ₹253; stack of 10 layers |
-| 6 | left | About ₹200 is left. From that come the bakers' wages, the rent and the selling shop's margin. | lime "ബാക്കി ≈ ₹200" with three chips biting into it: WAGES · RENT · SHOP |
-| 7 | scale | By one 2022 estimate, Kerala sold about 50 lakh kg of cake in one Christmas season. | a counter rolling to 50,00,000 kg; a grid of cake boxes filling |
-| 8 | callback | A ₹450 plum cake... no plum in it. The plum in its name is the raisin, the costliest part of the cake. | the photo again; struck plum turns into a raisin; tag EP 15 |
+| 1 | hook | Now is the season plum cake rules the world. It's Christmas. Everyone carries plum cake to every house. ₹450 a kilo at the bakery. But what does it cost to make the cake we carry? Let's split it open. | real photo of a sliced plum cake in the white frame; lime title "ക്രിസ്മസ് പ്ലം കേക്ക് · ₹450"; small boxed cakes sliding between little house icons; "ഉണ്ടാക്കാൻ ₹?" |
+| 2 | base | First, maida and sugar, about ₹27. Margarine ₹28. Four eggs ₹36. | the slice separates into layers; pills "+ മൈദ, പഞ്ചസാര ₹27", "+ മാർജറിൻ ₹28", "+ 4 മുട്ട ₹36"; coins fly from the ₹450 stack |
+| 3 | fruit | Now the costliest part. Raisins ₹81. Cashew ₹29. | the raisin layer lifts out thickest; pill "+ ഉണക്കമുന്തിരി ₹81" in lime |
+| 4 | papaya | And those red and green bits... tutti-frutti. It's raw papaya. Only ₹12. | silence beat; push-in on a red cube that turns into a papaya cube; "+ ടൂട്ടി ഫ്രൂട്ടി ₹12 · PAPAYA" |
+| 5 | twist | Here's a fun one. There isn't a single plum in this plum cake. In old English, raisins were called plums. | a plum icon struck through "0 PLUMS"; navy card "PLUM = RAISIN (old English)" |
+| 6 | total | Spices, oven and box, ₹40. Total cost about ₹253. | tally card ₹253; stack of layers |
+| 7 | left | About ₹200 left. From that come the bakers' wages, the rent and the selling shop's margin. | lime "ബാക്കി ≈ ₹200" with three chips: WAGES · RENT · SHOP |
+| 8 | scale | By one 2022 estimate, Kerala sold about 50 lakh kg of cake in one Christmas season. | counter rolling to 50,00,000 kg; grid of cake boxes filling |
+| 9 | disclaimer | One thing: these are our sums from information we found online. It changes from bakery to bakery. We're not saying it is exactly so. | navy card "ONLINE INFO · OUR SUMS · EXAMPLE · APPROX." |
+| 10 | callback | The plum cake we carry from house to house... ₹450. About ₹250 to make. And its plum is really a raisin. | the photo again with the boxes between houses; struck plum turns into a raisin; tag EP 15 |
 
 ## Refinements this episode (keep everything from EP14, add)
-1. A name twist on screen: a plum icon struck through in the hook comes back in the callback and turns into a raisin, so the first and last frames rhyme.
+1. A Christmas opener: cake boxes travelling between little houses (the owner's "everyone carries it house to house"), back again in the callback.
+4. A spoken and on-screen disclaimer card: online information, our own sums, it varies by bakery.
 2. The cost layers are sized by rupees (raisins the thickest, tutti-frutti the thinnest), so the costliest part is seen before it is said.
 3. A festive touch that stays in the split look: a thin red-and-gold ribbon on the lime title bar and the photo frame, no other decoration.
 
