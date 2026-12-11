@@ -1242,3 +1242,41 @@ Our calculation from sourced figures. Example, approx. Voice: AI.
 
 #privatebus #kerala #malayalam #onerupeesplit #keralabus
 ```
+
+## 57. Kerala Yatra EP 12/14: Wayanad (series, Malayalam narrator, Gemini TTS voice, post 1:00 PM)
+
+Growth checklist: hooks scored "India's largest earth dam is hidden in Wayanad, and most people drive past it." 51.9 (dropped: "most people drive past it" can't be sourced), "Wayanad in one day: 5 places, from a heart-shaped lake to India's largest earth dam." 41.6, "On Wayanad's highest peak, there's a lake shaped like a heart." 37.8 (picked: the most visual true line; travel hooks score low, as in EP11). No on-screen captions (first Yatra without them). Voice: Google Gemini TTS, so tick YouTube's "altered or synthetic content" box.
+
+**YouTube title**
+```
+Wayanad in one day: 5 places | Kerala Yatra EP12 #Shorts
+```
+
+**YouTube description**
+```
+On Wayanad's highest peak, there's a lake shaped like a heart. Kerala Yatra, episode 12 of 14, continuing from the top of the Thamarassery ghat.
+Pookode Lake: a freshwater lake in the forest, said to be shaped like India's map -> Chembra Peak: Wayanad's highest peak (≈ 2,100 m), with a heart-shaped lake on the climb; go with the Forest Department's permit, start early -> Edakkal Caves: carvings thousands of years old on the cave wall; closed on Mondays -> Banasura Sagar: India's largest earth dam, with little islands in the water -> Pazhassi Tomb, Mananthavady: the memorial of Pazhassi Raja on the bank of the Kabini (1805). About 115 km in a day. Next: Kannur.
+വയനാട്ടിലെ അഞ്ച് സ്ഥലങ്ങൾ, എങ്ങനെ പോകാം, എന്ത് കാണാം.
+
+Wayanad tourist places, Wayanad one day trip, Chembra heart lake, Edakkal caves, Banasura Sagar dam, Kerala travel in Malayalam
+
+Map: Sentinel-2 cloudless 2016 by EOX IT Services GmbH (CC BY 4.0, contains modified Copernicus Sentinel data 2016); NASA Blue Marble (public domain); routes © OpenStreetMap contributors via OSRM; boundaries: datameet.
+Photos (Wikimedia Commons): Ingo Mehling (CC BY-SA 4.0), Premdasan (CC BY-SA 4.0), Ravi Dwivedi (CC BY-SA 4.0), Athulvis (CC BY-SA 4.0), Mullookkaaran (CC BY-SA 3.0), Arav (CC BY-SA 3.0). Full list: yatra/ep12_photo_credits.md.
+Narration: AI voice (Google Gemini TTS).
+
+#Shorts #Wayanad #KeralaYatra #KeralaTourism #Malayalam
+```
+
+**Instagram caption**
+```
+On Wayanad's highest peak, there's a lake shaped like a heart. 🗺️
+പൂക്കോട് തടാകം മുതൽ പഴശ്ശി സ്മാരകം വരെ, ഒരു ദിവസം, അഞ്ച് സ്ഥലങ്ങൾ.
+
+Pookode Lake (said to be shaped like India's map) → Chembra Peak (heart-shaped lake, forest permit) → Edakkal Caves (ancient carvings, closed Mondays) → Banasura Sagar (India's largest earth dam) → Pazhassi Tomb, Mananthavady (1805). About 115 km.
+
+Kerala Yatra EP 12/14 · Next: Kannur
+Wayanad tourist places, Wayanad one day trip, Chembra heart lake, Kerala travel in Malayalam.
+Map: EOX Sentinel-2, NASA, © OpenStreetMap. Photos: Wikimedia Commons (credits on YouTube). Voice: AI (Gemini TTS).
+
+#Wayanad #Chembra #KeralaYatra #KeralaTourism #Malayalam
+```
