@@ -72,5 +72,7 @@ Animated moment: at Pookode, the lake's outline (from OpenStreetMap) draws itsel
 - Pazhassi: sources differ on whether he was cremated or buried at the tomb site, so the voice says "memorial" (സ്മാരകം), not "tomb" or "buried here". The 1805 death in the Wayanad forest is from Wikipedia.
 - Left out: Soochipara and Meenmutty falls, Kuruva Dweep, Thirunelli temple, Tholpetty and Muthanga wildlife sanctuaries, Phantom Rock, Kalpetta.
 
-## Voice as recorded
-(fill in after the WAV arrives)
+## Voice as recorded (11 Dec 2026, Gemini TTS, 99.3 s)
+- All 33 phrases matched the take; no hand fixes. Synced length 101.8 s.
+- Pookode: Sentinel-2 (10 m) is too coarse to show the lake's outline, so instead of a satellite zoom the page shows India's official outline next to the lake card while the voice says "said to be".
+- First Yatra without on-screen captions (removed the captions block and the caption shade).

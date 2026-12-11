@@ -186,3 +186,9 @@ Numbers from the owner's Instagram and YouTube insights. Add a row after every p
 - Gemini voice ran 73 s for about 125 words (the script estimated 55-60 s). Budget about 1.7 words a second for Gemini Malayalam, or cut 20 words to land near 60 s.
 - Matching Malayalam words: "ടയറും" does not contain "ടയർ" (the chillu ർ changes to റ before a suffix). Match on the stem without the chillu ("ടയറ", "ലോണ").
 - The disk filled mid-render (long02 frames, 5.5 GB). Delete a long video's frames as soon as it's delivered; RESUME=1 picks up where the render stopped.
+
+## 11 Dec 2026: Kerala Yatra EP12 (Wayanad)
+- First Yatra without on-screen captions; yatra11.html still had the captions block, so copying an older Yatra page means deleting it (CSS, the two divs and the captions loop).
+- Commons photo search worked again today (about 2 photos a minute). A plain place word can pull the wrong place: "Pazhassi" returned Pazhassi Dam (Kannur); "Pazhassi tomb" found the memorial.
+- Sentinel-2 cloudless (10 m) can't show a small lake's shape; don't promise "see the shape from space" for anything under about 1 km.
+- Gemini read 135 words in 99 s for the Yatra (calm style), about 1.35 words a second.
