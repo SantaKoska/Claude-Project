@@ -192,3 +192,7 @@ Numbers from the owner's Instagram and YouTube insights. Add a row after every p
 - Commons photo search worked again today (about 2 photos a minute). A plain place word can pull the wrong place: "Pazhassi" returned Pazhassi Dam (Kannur); "Pazhassi tomb" found the memorial.
 - Sentinel-2 cloudless (10 m) can't show a small lake's shape; don't promise "see the shape from space" for anything under about 1 km.
 - Gemini read 135 words in 99 s for the Yatra (calm style), about 1.35 words a second.
+
+## 11 Dec 2026: Split EP15 script (₹450 plum cake)
+- First seasonal split: post 15-24 Dec. A name twist ("no plum in a plum cake", hookscore 77.8) beat the cost twists (52.0, 47.7); a surprising fact about the name works as a hook when the price is in the same line.
+- Kerala plum cake shelf prices are poorly documented online (marketplace listings ₹240-450/kg, 2022 news ₹400-500); say "EXAMPLE" and keep one dated listing as the source.
