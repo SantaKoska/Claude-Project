@@ -1,0 +1,30 @@
+{
+ "hero": {
+  "file": "hero.jpg",
+  "title": "Christmas Fruit Cake.jpg",
+  "license": "CC BY-SA 4.0",
+  "author": "Kashmira3091",
+  "page": "https://commons.wikimedia.org/wiki/File:Christmas_Fruit_Cake.jpg"
+ },
+ "tutti": {
+  "file": "tutti.jpg",
+  "title": "A photo of fruit cake, taken by Yogabrata Chakraborty, on the day of Christmas, December 25, 2022.jpg",
+  "license": "CC BY-SA 4.0",
+  "author": "Billjones94",
+  "page": "https://commons.wikimedia.org/wiki/File:A_photo_of_fruit_cake,_taken_by_Yogabrata_Chakraborty,_on_the_day_of_Christmas,_December_25,_2022.jpg"
+ },
+ "raisins": {
+  "file": "raisins.jpg",
+  "title": "Raisins 01.jpg",
+  "license": "CC BY-SA 3.0",
+  "author": "Paweł Kuźniar (Jojo_1, Jojo)",
+  "page": "https://commons.wikimedia.org/wiki/File:Raisins_01.jpg"
+ },
+ "cashew": {
+  "file": "cashew.jpg",
+  "title": "Cashew nuts in West Bengal of India.jpg",
+  "license": "CC BY-SA 4.0",
+  "author": "Billjones94",
+  "page": "https://commons.wikimedia.org/wiki/File:Cashew_nuts_in_West_Bengal_of_India.jpg"
+ }
+}
