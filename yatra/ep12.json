@@ -1,0 +1,11 @@
+{"ep": 12, "of": 14, "district": "Wayanad", "next": "Kannur", "nextDir": "down the ghat",
+ "start": {"name": "Lakkidi", "short": "GHAT TOP", "lat": 11.518, "lon": 76.017},
+ "nextPoint": {"lat": 11.856, "lon": 75.907},
+ "detail": [76.018, 11.534, 76.037, 11.550], "detailZoom": 16,
+ "stops": [
+  {"n": 1, "name": "Pookode", "card": "POOKODE LAKE", "line": "A freshwater lake in the forest, said to be shaped like India's map", "chip": "SHAPED LIKE INDIA'S MAP", "lat": 11.5418, "lon": 76.0273, "legs": [{"mode": "taxi"}], "photos": "Pookode lake"},
+  {"n": 2, "name": "Chembra", "card": "CHEMBRA PEAK", "line": "Wayanad's highest peak, with a heart-shaped lake on the climb", "chip": "≈ 2,100 m · HEART LAKE · FOREST PERMIT", "lat": 11.547, "lon": 76.0965, "legs": [{"mode": "jeep"}], "photos": "Chembra peak heart lake"},
+  {"n": 3, "name": "Edakkal", "card": "EDAKKAL CAVES", "line": "Carvings thousands of years old on the cave wall", "chip": "STONE AGE CARVINGS · CLOSED MONDAYS", "lat": 11.6256, "lon": 76.235, "legs": [{"mode": "bus"}], "photos": "Edakkal caves petroglyphs"},
+  {"n": 4, "name": "Banasura", "card": "BANASURA SAGAR", "line": "India's largest earth dam, with little islands in the water", "chip": "INDIA'S LARGEST EARTH DAM", "lat": 11.671, "lon": 75.955, "legs": [{"mode": "bus"}], "photos": "Banasura Sagar dam"},
+  {"n": 5, "name": "Mananthavady", "card": "PAZHASSI TOMB", "line": "The memorial of Pazhassi Raja on the bank of the Kabini", "chip": "PAZHASSI RAJA · 1805", "lat": 11.8, "lon": 76.002, "legs": [{"mode": "bus"}], "photos": "Pazhassi tomb Mananthavady"}
+ ]}
