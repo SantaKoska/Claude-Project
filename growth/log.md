@@ -203,3 +203,8 @@ Numbers from the owner's Instagram and YouTube insights. Add a row after every p
 - First Yatra with a voice generated in-session (Gemini Flash TTS, Charon). The "steady pace" style prompt gave 99.9 s; "unhurried" gave 132 s with 1.5 s pauses, too slow.
 - Commons rate-limited us (429) for ~25 min; tools/yatra_photos.py with N=2 per stop finished in one pass once the limit lifted. Check each photo's subject: one "Muthappan" file was really a nearby Bhagavathi shrine, so stop 4 uses a single Theyyam photo.
 - Render: 101.9 s, 88 MB (under GitHub's 100 MB), −10.3 LUFS, glitch check 25 flagged / 0 real, voice correlation 0.89-0.95.
+
+## 12 Dec 2026: Split EP16 table fan vs ceiling fan (versus split)
+- First "versus" split: three bars (night -> month) instead of one stacked bill; the "seller" is the electricity bill. Hook 52.2 (lower than food splits); watch whether a comparison holds like a price split.
+- Gemini voice take 1 ran 101 s (25 s of pauses); the "brisk, natural pace" style gave 77 s. Checked the take by transcribing it with gemini-3-flash-preview (audio in, text out): word for word. gemini-2.5-flash returned 404 for that call and gemini-flash-latest 503.
+- No real BLDC fan photo on Commons; used a plain modern ceiling fan, credited "illustrative".
