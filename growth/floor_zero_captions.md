@@ -27,3 +27,17 @@ Instagram caption:
 Same size. Same pattern. And the chalk dust was still falling.
 Floor Zero, part 2 of 10. An original mystery.
 #floorzero #mystery #storytime #animatedstory #creepy
+
+## Part 3: You're early (out/floor_zero_03.mp4, 51 s, voice: Gemini TTS Charon via API)
+YouTube title:
+A Child Was Living Alone in the Metro Tunnel | Floor Zero Part 3
+
+YouTube description:
+You chase the shadow into the tunnel and find small footprints, a hidden room lit by candles, and a map where every lift in the city is crossed out except one. Then a voice behind you says: "You're early."
+An original illustrated mystery told in 10 parts.
+#floorzero #mystery #storytime #animation #shorts
+
+Instagram caption:
+Every lift in the city crossed out. Except one. Then a small voice behind you: "You're early."
+Floor Zero, part 3 of 10. An original mystery.
+#floorzero #mystery #storytime #animatedstory #creepy
