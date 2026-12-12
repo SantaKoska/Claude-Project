@@ -1,0 +1,11 @@
+{"ep": 13, "of": 14, "district": "Kannur", "next": "Kasaragod", "nextDir": "north",
+ "start": {"name": "Boys Town", "short": "GHAT TOP", "lat": 11.856, "lon": 75.907},
+ "nextPoint": {"lat": 12.17, "lon": 75.165},
+ "detail": [75.435, 11.775, 75.47, 11.815], "detailZoom": 15,
+ "stops": [
+  {"n": 1, "name": "Thalassery", "card": "THALASSERY FORT", "line": "Fortified by the British East India Company in 1708", "chip": "1708 · PEPPER & CARDAMOM VAULTS", "lat": 11.7496, "lon": 75.4892, "legs": [{"mode": "bus"}], "photos": "Thalassery fort"},
+  {"n": 2, "name": "Muzhappilangad", "card": "MUZHAPPILANGAD BEACH", "line": "About 4 km of sand you can drive on", "chip": "≈ 4 km · DRIVE-IN BEACH", "lat": 11.7965, "lon": 75.4495, "legs": [{"mode": "auto"}], "photos": "Muzhappilangad beach"},
+  {"n": 3, "name": "Kannur", "card": "ST. ANGELO FORT", "line": "Built by the Portuguese by the sea in 1505", "chip": "PORTUGUESE · 1505", "lat": 11.8556, "lon": 75.3713, "legs": [{"mode": "bus"}], "photos": "St. Angelo Fort Kannur"},
+  {"n": 4, "name": "Parassinikadavu", "card": "MUTHAPPAN TEMPLE", "line": "Muthappan Theyyam every day, morning and evening", "chip": "THEYYAM · EVERY DAY", "lat": 11.9837, "lon": 75.4027, "legs": [{"mode": "bus"}], "photos": "Parassinikadavu Muthappan"},
+  {"n": 5, "name": "Payyanur", "card": "KAVVAYI BACKWATERS", "line": "North Kerala's largest backwater, full of small islands", "chip": "ISLANDS · COUNTRY BOAT · KAYAK", "lat": 12.0905, "lon": 75.1835, "legs": [{"mode": "bus"}], "photos": "Kavvayi backwaters"}
+ ]}
