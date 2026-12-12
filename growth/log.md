@@ -198,3 +198,8 @@ Numbers from the owner's Instagram and YouTube insights. Add a row after every p
 - Kerala plum cake shelf prices are poorly documented online (marketplace listings ₹240-450/kg, 2022 news ₹400-500); say "EXAMPLE" and keep one dated listing as the source.
 - Owner (11 Dec): open seasonal splits with the moment people live ("plum cake rules the world now; everyone carries it house to house; what does it cost to make?"), and say in the voice that the numbers are our sums from online information and we don't claim they are exact. Keep that disclaimer line in future splits.
 - 11 Dec 2026: Split EP15 built and rendered (92 s, -10.9 LUFS, glitch check 47 flagged / 0 real, voice correlation 0.82/0.87/0.83). Commons search was heavily rate-limited (429s for ~40 min); one metadata batch of guessed titles (tools/commons_batch.py) beat many searches. Gotcha: titleBar() makes its own <g>, so animate the returned group, not the overlay that holds it. GSAP x/y on a pill whose <g> already has a translate replaces that translate: wrap the pill in a plain <g> before sliding it.
+
+## 12 Dec 2026: Kerala Yatra EP13 Kannur (Charon voice, made here)
+- First Yatra with a voice generated in-session (Gemini Flash TTS, Charon). The "steady pace" style prompt gave 99.9 s; "unhurried" gave 132 s with 1.5 s pauses, too slow.
+- Commons rate-limited us (429) for ~25 min; tools/yatra_photos.py with N=2 per stop finished in one pass once the limit lifted. Check each photo's subject: one "Muthappan" file was really a nearby Bhagavathi shrine, so stop 4 uses a single Theyyam photo.
+- Render: 101.9 s, 88 MB (under GitHub's 100 MB), −10.3 LUFS, glitch check 25 flagged / 0 real, voice correlation 0.89-0.95.
