@@ -1315,3 +1315,41 @@ Maida + sugar ₹27 · margarine ₹28 · eggs ₹36 · raisins ₹81 · cashew 
 Our sums from online prices; every bakery differs. Example, approx. Photos: Wikimedia Commons (credits on YouTube). Voice: AI.
 
 #plumcake #christmas #kerala #malayalam #onerupeesplit
+
+## 59. Kerala Yatra EP 13/14: Kannur (series, Malayalam narrator, Gemini TTS voice Charon, post 1:00 PM)
+
+Hook line (travel style, as EP11-12): "In Kannur, Theyyam isn't only for the festival season: at one temple it happens every day." No on-screen captions. Voice: Google Gemini TTS (Charon), so tick YouTube's "altered or synthetic content" box.
+
+**YouTube title**
+```
+Kannur in one day: 5 places | Kerala Yatra EP13 #Shorts
+```
+
+**YouTube description**
+```
+In Kannur, Theyyam isn't only for the festival season: at Parassinikadavu it happens every day. Kerala Yatra, episode 13 of 14, continuing from the Palchuram ghat.
+Thalassery Fort: fortified by the British East India Company in 1708, with two underground vaults once used for pepper and cardamom -> Muzhappilangad: about 4 km of beach you can drive on, known as Asia's longest drive-in beach -> St. Angelo Fort, Kannur: built by the Portuguese in 1505, right by the sea -> Parassinikadavu Muthappan Temple: Muthappan Theyyam every day, morning and evening -> Kavvayi backwaters, Payyanur: North Kerala's largest backwater, full of small islands; go round by country boat or kayak. About 140 km in a day. Next: Kasaragod, the last district.
+കണ്ണൂരിലെ അഞ്ച് സ്ഥലങ്ങൾ, എങ്ങനെ പോകാം, എന്ത് കാണാം.
+
+Kannur tourist places, Kannur one day trip, Muzhappilangad drive-in beach, Parassinikadavu Muthappan Theyyam, Thalassery fort, Kavvayi backwaters, Kerala travel in Malayalam
+
+Map: Sentinel-2 cloudless 2016 by EOX IT Services GmbH (CC BY 4.0, contains modified Copernicus Sentinel data 2016); NASA Blue Marble (public domain); routes © OpenStreetMap contributors via OSRM; boundaries: datameet.
+Photos (Wikimedia Commons): Gautham Koorma (CC BY-SA 4.0), Shagil Kannur (CC BY 3.0, CC BY-SA 4.0), Rajesh Kakkanatt (CC BY-SA 3.0), Mujeebcpy (CC BY-SA 4.0), Manojk (CC BY-SA 4.0). Full list: yatra/ep13_photo_credits.md.
+Narration: AI voice (Google Gemini TTS).
+
+#Shorts #Kannur #KeralaYatra #KeralaTourism #Malayalam
+```
+
+**Instagram caption**
+```
+In Kannur, Theyyam isn't only for the festival season: at one temple it happens every day. 🗺️
+തലശ്ശേരി കോട്ട മുതൽ കവ്വായി കായൽ വരെ, ഒരു ദിവസം, അഞ്ച് സ്ഥലങ്ങൾ.
+
+Thalassery Fort (1708, pepper vaults) → Muzhappilangad (drive on the sand) → St. Angelo Fort (Portuguese, 1505) → Parassinikadavu (Muthappan Theyyam every day) → Kavvayi backwaters (islands, kayak). About 140 km.
+
+Kerala Yatra EP 13/14 · Next: Kasaragod
+Kannur tourist places, Kannur one day trip, Muzhappilangad drive-in beach, Kerala travel in Malayalam.
+Map: EOX Sentinel-2, NASA, © OpenStreetMap. Photos: Wikimedia Commons (credits on YouTube). Voice: AI (Gemini TTS).
+
+#Kannur #Theyyam #KeralaYatra #KeralaTourism #Malayalam
+```
