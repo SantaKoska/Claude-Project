@@ -1353,3 +1353,39 @@ Map: EOX Sentinel-2, NASA, © OpenStreetMap. Photos: Wikimedia Commons (credits 
 
 #Kannur #Theyyam #KeralaYatra #KeralaTourism #Malayalam
 ```
+
+## 60. Split EP 16 "ഒരു രൂപയുടെ കണക്ക്": table fan vs ceiling fan, one night of current; the BLDC ceiling fan beats both (post 7:30 PM)
+
+Growth checklist: hooks scored "Your ceiling fan costs ₹3 a night. A table fan, ₹2.20. The surprise is the third fan." 52.2 (picked), "₹66 a month vs ₹90, but 3x the air" 50.1, "3x the air for ₹0.80 more" 48.6. Example rate ₹5 a unit, 8 h a night. No brand named. Voice: Google Gemini TTS (Charon), so tick YouTube's "altered or synthetic content" box.
+
+**YouTube title**
+```
+Table fan vs ceiling fan: current bill for one night #Shorts
+```
+
+**YouTube description**
+```
+Your ceiling fan costs about ₹3 a night. A table fan, ₹2.20. The cheapest is neither.
+Ordinary ceiling fan ≈ 75 W: 8 hours = 0.6 unit ≈ ₹3 a night (₹90 a month). Table fan ≈ 55 W: ₹2.20 a night (₹66). But the ceiling fan moves 3x the air (≥ 210 m³/min, BEE minimum for 1200 mm, vs ≈ 67). A BLDC ceiling fan ≈ 30 W: ₹1.20 a night (₹36), less than the table fan, though it costs more to buy.
+ടേബിൾ ഫാനോ സീലിംഗ് ഫാനോ? ഒരു രാത്രിയിലെ കറന്റ് കണക്ക്.
+
+Our own example calculation at ₹5 a unit from online sources (BEE star-label rules, makers' ratings, KSEB tariff calculators); your fan and your bill will differ.
+Photos (Wikimedia Commons): Noah Wulf (CC BY-SA 4.0), Gunnar Creutz (CC BY-SA 4.0), MrFlyingPies23 (CC BY 4.0, illustrative), GautamSudhanshu (CC BY-SA 4.0).
+Narration: AI voice (Google Gemini TTS).
+
+#Shorts #ceilingfan #electricitybill #kerala #malayalam
+```
+
+**Instagram caption**
+```
+Your ceiling fan costs about ₹3 a night. A table fan, ₹2.20. The cheapest is neither. 💡
+ടേബിൾ ഫാനോ സീലിംഗ് ഫാനോ? ഒരു രാത്രിയിലെ കറന്റ് കണക്ക്.
+
+Ceiling fan 75 W ≈ ₹90 a month · table fan 55 W ≈ ₹66 · BLDC ceiling fan 30 W ≈ ₹36, with 3x the table fan's air. (8 h a night, example ₹5 a unit; your bill will differ.)
+
+ഒരു രൂപയുടെ കണക്ക് · EP 16
+table fan vs ceiling fan, BLDC fan current bill, KSEB bill, Kerala electricity.
+Photos: Wikimedia Commons (credits on YouTube). Voice: AI (Gemini TTS).
+
+#ceilingfan #electricitybill #kerala #malayalam #onerupeesplit
+```
