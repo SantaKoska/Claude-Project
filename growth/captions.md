@@ -1409,7 +1409,7 @@ Ranipuram: Kasaragod's highest hills, shola forest and grassland; start the trek
 Kasaragod tourist places, Kasaragod one day trip, Bekal Fort, Ranipuram trekking, Ananthapura lake temple Babiya, Chandragiri fort, Thalappady, Kerala travel in Malayalam
 
 Map: Sentinel-2 cloudless 2016 by EOX IT Services GmbH (CC BY 4.0, contains modified Copernicus Sentinel data 2016); NASA Blue Marble (public domain); routes © OpenStreetMap contributors via OSRM; boundaries: datameet.
-Photos (Wikimedia Commons): PHOTO_CREDITS. Full list: yatra/ep14_photo_credits.md.
+Photos (Wikimedia Commons): Rajeshodayanchal, Sugeesh, Phadke09, M agnihotri, Pavanaja (all CC BY-SA 4.0); Niraksharan (public domain). Full list: yatra/ep14_photo_credits.md.
 Narration: AI voice (Google Gemini TTS).
 
 #Shorts #Kasaragod #KeralaYatra #KeralaTourism #Malayalam

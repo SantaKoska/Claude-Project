@@ -985,7 +985,7 @@
  }
 }
 </script>
-<script id="photos" type="application/json">{"1": [2, 1], "2": [1, 0], "3": [0, 1], "4": [1, 1], "5": [0, 1]}</script>
+<script id="photos" type="application/json">{"1": [1, 2], "2": [1, 0], "3": [2], "4": [1, 0], "5": []}</script>
 <style>
   html, body { margin: 0; background: #071A2E; }
   #stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: radial-gradient(ellipse at 50% 40%, #12335A 0%, #071A2E 70%); }
@@ -1072,15 +1072,15 @@ function navBar(title, sub, t0, t1) {
 // ---- the place card: photos (slow Ken Burns, crossfading), number + name, one line, chips below
 let clipN = 0;
 function placeCard(stop, photos, t0, t1, chips = []) {
-  const g = el('g', {}, UI), X = 60, Y = 250, W = 880, PH = 520;
+  const g = el('g', {}, UI), X = 60, Y = 250, W = 880, PH = photos.length ? 520 : 0; // no photo (Thalappady): a compact title card, the map stays in view
   el('rect', { x: X, y: Y, width: W, height: PH + 200, rx: 30, fill: '#FFFFFF', filter: 'url(#shadowC)' }, g);
-  const cid = 'pc' + (clipN++); const cp = el('clipPath', { id: cid }, $('defs')); el('path', { d: `M${X} ${Y + PH} L${X} ${Y + 30} Q${X} ${Y} ${X + 30} ${Y} L${X + W - 30} ${Y} Q${X + W} ${Y} ${X + W} ${Y + 30} L${X + W} ${Y + PH} Z` }, cp);
+  if (PH) { const cid = 'pc' + (clipN++); const cp = el('clipPath', { id: cid }, $('defs')); el('path', { d: `M${X} ${Y + PH} L${X} ${Y + 30} Q${X} ${Y} ${X + 30} ${Y} L${X + W - 30} ${Y} Q${X + W} ${Y} ${X + W} ${Y + 30} L${X + W} ${Y + PH} Z` }, cp);
   const ph = el('g', { 'clip-path': `url(#${cid})` }, g); el('rect', { x: X, y: Y, width: W, height: PH, fill: '#CCD6DD' }, ph);
   const n = photos.length, seg = (t1 - t0) / n;
   photos.forEach((p, i) => { const im = el('image', { href: p.src, x: X, y: Y, width: W, height: PH, preserveAspectRatio: 'xMidYMid slice' }, ph);
     const a = t0 + i * seg, z0 = i % 2 ? 1.12 : 1.0, z1 = i % 2 ? 1.0 : 1.12; tl.set(im, { opacity: i ? 0 : 1, scale: z0, transformOrigin: `${X + W / 2}px ${Y + PH / 2}px` }, 0);
     tl.to(im, { scale: z1, duration: seg + .6, ease: 'none' }, a - .3); if (i) tl.to(im, { opacity: 1, duration: .5 }, a - .25); });
-  const cr = el('rect', { x: X + W - 18, y: Y + PH - 42, width: 0, height: 0 }, ph); // (credits live in the description)
+  } // (credits live in the description)
   el('circle', { cx: X + 70, cy: Y + PH + 82, r: 40, fill: '#EA4335' }, g); text(g, X + 70, Y + PH + 84, String(stop.n), 44, '#FFFFFF');
   const tt = text(g, X + 132, Y + PH + 62, stop.card, 44, '#14110C', 'start'); const ln = text(g, X + 132, Y + PH + 124, stop.line, 30, '#5F6368', 'start', { 'font-weight': 600 });
   [tt, ln].forEach(e => { const w = e.getBBox().width; if (w > 700) e.setAttribute('font-size', (+e.getAttribute('font-size') * 700 / w).toFixed(1)); });
@@ -1207,7 +1207,7 @@ function stopScene(si, k, legs, tArrive, tEnd, chips = [], opt = {}) {
   else { v3(T0 - .05, { follow: 1 }); camTo(T0 - .05, { h: 1.2, tilt: 34 }, .9, 'power2.inOut'); }
   arrive(k, tArrive - .05);
   const photos = (PH[stop.n] || []).map(i => photo(stop.n, i));
-  placeCard(stop, photos.length ? photos : [photo(stop.n, 0)], tArrive, tEnd ?? sEnd(si), chips);
+  placeCard(stop, photos, tArrive, tEnd ?? sEnd(si), chips);
 }
 sentences.forEach((s, si) => scenes[s.scene](si));
 
