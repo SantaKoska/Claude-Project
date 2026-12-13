@@ -1,0 +1,30 @@
+{
+ "ceiling": {
+  "file": "c1.jpg",
+  "title": "Ceiling Fan Mid-Spin.jpg",
+  "license": "CC BY-SA 4.0",
+  "author": "Noah Wulf",
+  "page": "https://commons.wikimedia.org/wiki/File:Ceiling_Fan_Mid-Spin.jpg"
+ },
+ "table": {
+  "file": "t2.jpg",
+  "title": "Table fan FT-1201 II 30 cm 9186.jpg",
+  "license": "CC BY-SA 4.0",
+  "author": "Gunnar Creutz",
+  "page": "https://commons.wikimedia.org/wiki/File:Table_fan_FT-1201_II_30_cm_9186.jpg"
+ },
+ "bldc": {
+  "file": "c3.jpg",
+  "title": "Fan on the ceiling.jpg",
+  "license": "CC BY 4.0",
+  "author": "MrFlyingPies23",
+  "page": "https://commons.wikimedia.org/wiki/File:Fan_on_the_ceiling.jpg"
+ },
+ "meter": {
+  "file": "m1.jpg",
+  "title": "Electricity meter in India.jpg",
+  "license": "CC BY-SA 4.0",
+  "author": "GautamSudhanshu",
+  "page": "https://commons.wikimedia.org/wiki/File:Electricity_meter_in_India.jpg"
+ }
+}

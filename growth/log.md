@@ -198,3 +198,19 @@ Numbers from the owner's Instagram and YouTube insights. Add a row after every p
 - Kerala plum cake shelf prices are poorly documented online (marketplace listings ₹240-450/kg, 2022 news ₹400-500); say "EXAMPLE" and keep one dated listing as the source.
 - Owner (11 Dec): open seasonal splits with the moment people live ("plum cake rules the world now; everyone carries it house to house; what does it cost to make?"), and say in the voice that the numbers are our sums from online information and we don't claim they are exact. Keep that disclaimer line in future splits.
 - 11 Dec 2026: Split EP15 built and rendered (92 s, -10.9 LUFS, glitch check 47 flagged / 0 real, voice correlation 0.82/0.87/0.83). Commons search was heavily rate-limited (429s for ~40 min); one metadata batch of guessed titles (tools/commons_batch.py) beat many searches. Gotcha: titleBar() makes its own <g>, so animate the returned group, not the overlay that holds it. GSAP x/y on a pill whose <g> already has a translate replaces that translate: wrap the pill in a plain <g> before sliding it.
+
+## 12 Dec 2026: Kerala Yatra EP13 Kannur (Charon voice, made here)
+- First Yatra with a voice generated in-session (Gemini Flash TTS, Charon). The "steady pace" style prompt gave 99.9 s; "unhurried" gave 132 s with 1.5 s pauses, too slow.
+- Commons rate-limited us (429) for ~25 min; tools/yatra_photos.py with N=2 per stop finished in one pass once the limit lifted. Check each photo's subject: one "Muthappan" file was really a nearby Bhagavathi shrine, so stop 4 uses a single Theyyam photo.
+- Render: 101.9 s, 88 MB (under GitHub's 100 MB), −10.3 LUFS, glitch check 25 flagged / 0 real, voice correlation 0.89-0.95.
+
+## 12 Dec 2026: Split EP16 table fan vs ceiling fan (versus split)
+- First "versus" split: three bars (night -> month) instead of one stacked bill; the "seller" is the electricity bill. Hook 52.2 (lower than food splits); watch whether a comparison holds like a price split.
+- Gemini voice take 1 ran 101 s (25 s of pauses); the "brisk, natural pace" style gave 77 s. Checked the take by transcribing it with gemini-3-flash-preview (audio in, text out): word for word. gemini-2.5-flash returned 404 for that call and gemini-flash-latest 503.
+- No real BLDC fan photo on Commons; used a plain modern ceiling fan, credited "illustrative".
+
+## 13 Dec 2026: Kerala Yatra EP14 Kasaragod (finale, 14/14)
+- Gemini TTS long takes can drift into a hiss: the 100 s take's noise floor rose from -69 dB to -42 dB after ~66 s, and sync.py then found no silences (phrases piled up). Check the floor per 10 s (5th-percentile dB) on every take; fix by regenerating only the noisy part as a separate shorter take and joining at a sentence gap (here: take 1 up to 55.85 s + a clean second-half take, 0.35 s silence). STT-check the new part.
+- The finale's whole-Kerala view needs h ~34 with the camera offset south (KC[0]+.0010, KC[1]-.0025) so Kasaragod clears the top pills and Thiruvananthapuram stays above the bottom safe zone.
+- Commons has no verified Thalappady (Kerala side) photo; "Talapady" results are in Karnataka, and "Chandragiri Fort" results include the Andhra Pradesh fort. Check every candidate's place; a map-only title card is better than a wrong photo (placeCard now supports zero photos).
+- "Unable to capture screenshot" / screenshot timeouts mid-render = the disk is full. Delete old build/*/frames of delivered videos, drop truncated JPEGs (no FFD9 end marker), then RESUME=1.
