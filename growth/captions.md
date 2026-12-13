@@ -1389,3 +1389,42 @@ Photos: Wikimedia Commons (credits on YouTube). Voice: AI (Gemini TTS).
 
 #ceilingfan #electricitybill #kerala #malayalam #onerupeesplit
 ```
+
+## 61. Kerala Yatra EP 14/14: Kasaragod, the finale (series, Malayalam narrator, Gemini TTS voice Charon, post 1:00 PM)
+
+Hook line (travel style): "Kerala's biggest fort, a lake temple, and the last village before Karnataka: the 14th and final district." No on-screen captions. Voice: Google Gemini TTS (Charon), so tick YouTube's "altered or synthetic content" box.
+
+**YouTube title**
+```
+Kasaragod in one day: 5 places | Kerala Yatra EP14 (Finale) #Shorts
+```
+
+**YouTube description**
+```
+The 14th and last district of Kerala Yatra: Kasaragod, from the hills to the Karnataka border.
+Ranipuram: Kasaragod's highest hills, shola forest and grassland; start the trek before 3 PM -> Bekal Fort: over 40 acres, Kerala's largest fort, completed by Shivappa Nayaka in 1650 -> Chandragiri Fort: a 17th-century hill fort where the Chandragiri river meets the Arabian Sea -> Ananthapura Lake Temple: Kerala's only lake temple; the crocodile Babiya lived in its lake for over 70 years, and a year after she died (2022) another crocodile was seen there -> Thalappady: Kerala's northernmost village, Karnataka just beyond. About 180 km in a day.
+14 districts, 70 places, Thiruvananthapuram to Thalappady: Kerala Yatra is complete.
+കാസർകോട്ടെ അഞ്ച് സ്ഥലങ്ങൾ, എങ്ങനെ പോകാം, എന്ത് കാണാം.
+
+Kasaragod tourist places, Kasaragod one day trip, Bekal Fort, Ranipuram trekking, Ananthapura lake temple Babiya, Chandragiri fort, Thalappady, Kerala travel in Malayalam
+
+Map: Sentinel-2 cloudless 2016 by EOX IT Services GmbH (CC BY 4.0, contains modified Copernicus Sentinel data 2016); NASA Blue Marble (public domain); routes © OpenStreetMap contributors via OSRM; boundaries: datameet.
+Photos (Wikimedia Commons): PHOTO_CREDITS. Full list: yatra/ep14_photo_credits.md.
+Narration: AI voice (Google Gemini TTS).
+
+#Shorts #Kasaragod #KeralaYatra #KeralaTourism #Malayalam
+```
+
+**Instagram caption**
+```
+Kerala's biggest fort, a lake temple, and the last village before Karnataka: the 14th and final district. 🗺️
+റാണിപുരം മുതൽ തലപ്പാടി വരെ, ഒരു ദിവസം, അഞ്ച് സ്ഥലങ്ങൾ.
+
+Ranipuram (hills, start before 3 PM) → Bekal Fort (40+ acres, 1650) → Chandragiri Fort (river meets sea) → Ananthapura Lake Temple (Babiya's lake) → Thalappady (Kerala ends here). About 180 km.
+
+Kerala Yatra EP 14/14 · 14 districts, 70 places, complete.
+Kasaragod tourist places, Bekal Fort, Kasaragod one day trip, Kerala travel in Malayalam.
+Map: EOX Sentinel-2, NASA, © OpenStreetMap. Photos: Wikimedia Commons (credits on YouTube). Voice: AI (Gemini TTS).
+
+#Kasaragod #BekalFort #KeralaYatra #KeralaTourism #Malayalam
+```
