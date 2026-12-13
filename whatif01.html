@@ -1,0 +1,1380 @@
+<!doctype html>
+<html lang="ml"><head><meta charset="utf-8"><title>What If Light Speed</title>
+<meta name="viewport" content="width=1080, initial-scale=1">
+<!-- What If? EP1 (13 Dec 2026): at light speed, how long to each planet, and what would it take to reach light speed?
+     Script + sources: growth/whatif_01_lightspeed_script.md. Voice: Gemini TTS (Charon), 3 takes joined (audio/whatif01_gemini.wav).
+     Real 3D space (three r186): Solar System Scope 2k textures (CC BY 4.0, assets/whatif01/tex), bloom, Earth clouds + atmosphere,
+     Saturn ring, a light pulse that really takes 1.28 s from Earth to the Moon. No on-screen captions.
+     Build: WORKERS=3 bash tools/build.sh whatif01.html out/whatif01_lightspeed.mp4 -->
+<script id="config" type="application/json">
+{
+ "title": "What If? EP1: at light speed, how long to each planet?",
+ "voice": "audio/whatif01_gemini.wav",
+ "voiceTempo": 1.0,
+ "timing": {
+  "phraseGap": 10,
+  "sentenceGap": 10,
+  "head": 0.3,
+  "tail": 2.0
+ },
+ "music": {
+  "bpm": 84,
+  "chords": [
+   "Am",
+   "F",
+   "C",
+   "G"
+  ],
+  "level": 0.45
+ },
+ "font": "Baloo Chettan 2",
+ "palette": {
+  "lime": "#C8F53A",
+  "navy": "#141A3C",
+  "ink": "#10131F",
+  "gold": "#FFC94A",
+  "cyan": "#7FE3FF",
+  "red": "#FF5A5F"
+ },
+ "sentences": [
+  {
+   "scene": "hook",
+   "phrases": [
+    "പ്രകാശവേഗത്തിൽ പോയാൽ, ചന്ദ്രനിലെത്താൻ, ഏകദേശം ഒരു സെക്കൻഡ് മതി.",
+    "പക്ഷേ, നെപ്ട്യൂണിലെത്താൻ, നാല് മണിക്കൂർ വേണം."
+   ]
+  },
+  {
+   "scene": "light",
+   "phrases": [
+    "പ്രകാശം, ഒരു സെക്കൻഡിൽ, ഏകദേശം മൂന്ന് ലക്ഷം കിലോമീറ്റർ പോകും.",
+    "ഭൂമിയെ, ഏഴര തവണ ചുറ്റുന്ന ദൂരം."
+   ]
+  },
+  {
+   "scene": "tour",
+   "phrases": [
+    "ഇനി, ഓരോ ഗ്രഹവും ഭൂമിയോട് ഏറ്റവും അടുത്തുവരുമ്പോൾ, പ്രകാശവേഗത്തിൽ ഒരു യാത്ര.",
+    "ശുക്രൻ, രണ്ട് മിനിറ്റ്.",
+    "ചൊവ്വ, മൂന്ന് മിനിറ്റ്.",
+    "ബുധൻ, നാല് മിനിറ്റ്.",
+    "സൂര്യൻ, എട്ട് മിനിറ്റ്.",
+    "വ്യാഴം, മുപ്പത്തിമൂന്ന് മിനിറ്റ്.",
+    "ശനി, ഒരു മണിക്കൂറിലധികം.",
+    "യുറാനസ്, രണ്ടര മണിക്കൂറിനടുത്ത്.",
+    "നെപ്ട്യൂൺ, നാല് മണിക്കൂർ."
+   ]
+  },
+  {
+   "scene": "beat",
+   "phrases": [
+    "പക്ഷേ... പ്രകാശവേഗത്തിലെത്താൻ, എന്ത് വേണം?"
+   ]
+  },
+  {
+   "scene": "energy",
+   "phrases": [
+    "വേഗം കൂടും തോറും, ഓരോ ചെറിയ വേഗത്തിനും, കൂടുതൽ കൂടുതൽ ഊർജ്ജം വേണം.",
+    "പ്രകാശവേഗത്തിൽ, അത് അനന്തമാകും.",
+    "അതുകൊണ്ട്, ഭാരമുള്ള ഒന്നിനും, പ്രകാശവേഗത്തിലെത്താൻ കഴിയില്ല."
+   ]
+  },
+  {
+   "scene": "lhc",
+   "phrases": [
+    "ലോകത്തിലെ ഏറ്റവും വലിയ യന്ത്രം, ഇരുപത്തേഴ് കിലോമീറ്റർ നീളമുള്ള, ലാർജ് ഹാഡ്രോൺ കൊളൈഡർ.",
+    "അതിൽ, പ്രോട്ടോണുകൾ, പ്രകാശവേഗത്തിന്റെ, നൂറ് ശതമാനത്തിന് തൊട്ടടുത്ത് വരെ എത്തും.",
+    "പക്ഷേ, ഒരിക്കലും നൂറിൽ എത്തില്ല."
+   ]
+  },
+  {
+   "scene": "parker",
+   "phrases": [
+    "നമ്മുടെ ഏറ്റവും വേഗമേറിയ പേടകം, പാർക്കർ സോളാർ പ്രോബ്.",
+    "മണിക്കൂറിൽ, ആറ് ലക്ഷത്തി തൊണ്ണൂറ്റിരണ്ടായിരം കിലോമീറ്റർ.",
+    "എന്നിട്ടും, പ്രകാശവേഗത്തിന്റെ, ആയിരത്തിൽ ഒന്ന് പോലുമില്ല."
+   ]
+  },
+  {
+   "scene": "twist",
+   "phrases": [
+    "ഇനി, ഏറ്റവും വലിയ അത്ഭുതം.",
+    "ആ പ്രോട്ടോണുകളുടെ വേഗത്തിൽ, നെപ്ട്യൂണിലേക്ക് പോയാൽ, പുറത്ത്, നാല് മണിക്കൂർ കഴിയും.",
+    "പക്ഷേ, നിങ്ങൾക്ക്, വെറും രണ്ട് സെക്കൻഡ്."
+   ]
+  },
+  {
+   "scene": "voyager",
+   "phrases": [
+    "മനുഷ്യൻ ഉണ്ടാക്കിയതിൽ, ഏറ്റവും ദൂരെയുള്ളത്, വോയേജർ ഒന്ന്.",
+    "നാൽപ്പത്തിയൊൻപത് വർഷത്തെ യാത്രയ്ക്ക് ശേഷം, കഴിഞ്ഞ മാസം, അത് ഒരു പ്രകാശദിനം അകലെയെത്തി.",
+    "പ്രകാശം, ഒരു ദിവസം കൊണ്ട് പോകുന്ന ദൂരം."
+   ]
+  },
+  {
+   "scene": "callback",
+   "phrases": [
+    "ചന്ദ്രൻ, ഒരു സെക്കൻഡ്.",
+    "നെപ്ട്യൂൺ, നാല് മണിക്കൂർ.",
+    "നമുക്ക്, അത് ഇപ്പോഴും, ഒരു \"വാട്ട് ഇഫ്\" മാത്രം."
+   ]
+  }
+ ]
+}
+</script>
+<script id="timings" type="application/json">{
+ "duration": 112.22,
+ "audio": "build/whatif01/voice_cut.wav",
+ "phrases": [
+  {
+   "text": "പ്രകാശവേഗത്തിൽ പോയാൽ, ചന്ദ്രനിലെത്താൻ, ഏകദേശം ഒരു സെക്കൻഡ് മതി.",
+   "sentence": 0,
+   "start": 0.34,
+   "end": 4.18,
+   "words": [
+    {
+     "w": "പ്രകാശവേഗത്തിൽ",
+     "t": 0.34
+    },
+    {
+     "w": "പോയാൽ,",
+     "t": 1.347
+    },
+    {
+     "w": "ചന്ദ്രനിലെത്താൻ,",
+     "t": 1.693
+    },
+    {
+     "w": "ഏകദേശം",
+     "t": 2.733
+    },
+    {
+     "w": "ഒരു",
+     "t": 3.173
+    },
+    {
+     "w": "സെക്കൻഡ്",
+     "t": 3.393
+    },
+    {
+     "w": "മതി.",
+     "t": 3.96
+    }
+   ]
+  },
+  {
+   "text": "പക്ഷേ, നെപ്ട്യൂണിലെത്താൻ, നാല് മണിക്കൂർ വേണം.",
+   "sentence": 0,
+   "start": 4.6,
+   "end": 7.41,
+   "words": [
+    {
+     "w": "പക്ഷേ,",
+     "t": 4.6
+    },
+    {
+     "w": "നെപ്ട്യൂണിലെത്താൻ,",
+     "t": 4.943
+    },
+    {
+     "w": "നാല്",
+     "t": 6.348
+    },
+    {
+     "w": "മണിക്കൂർ",
+     "t": 6.598
+    },
+    {
+     "w": "വേണം.",
+     "t": 7.16
+    }
+   ]
+  },
+  {
+   "text": "പ്രകാശം, ഒരു സെക്കൻഡിൽ, ഏകദേശം മൂന്ന് ലക്ഷം കിലോമീറ്റർ പോകും.",
+   "sentence": 1,
+   "start": 8.16,
+   "end": 12.01,
+   "words": [
+    {
+     "w": "പ്രകാശം,",
+     "t": 8.16
+    },
+    {
+     "w": "ഒരു",
+     "t": 8.639
+    },
+    {
+     "w": "സെക്കൻഡിൽ,",
+     "t": 9.061
+    },
+    {
+     "w": "ഏകദേശം",
+     "t": 9.73
+    },
+    {
+     "w": "മൂന്ന്",
+     "t": 10.285
+    },
+    {
+     "w": "ലക്ഷം",
+     "t": 10.669
+    },
+    {
+     "w": "കിലോമീറ്റർ",
+     "t": 11.02
+    },
+    {
+     "w": "പോകും.",
+     "t": 11.721
+    }
+   ]
+  },
+  {
+   "text": "ഭൂമിയെ, ഏഴര തവണ ചുറ്റുന്ന ദൂരം.",
+   "sentence": 1,
+   "start": 12.56,
+   "end": 14.87,
+   "words": [
+    {
+     "w": "ഭൂമിയെ,",
+     "t": 12.56
+    },
+    {
+     "w": "ഏഴര",
+     "t": 13.015
+    },
+    {
+     "w": "തവണ",
+     "t": 13.512
+    },
+    {
+     "w": "ചുറ്റുന്ന",
+     "t": 13.848
+    },
+    {
+     "w": "ദൂരം.",
+     "t": 14.567
+    }
+   ]
+  },
+  {
+   "text": "ഇനി, ഓരോ ഗ്രഹവും ഭൂമിയോട് ഏറ്റവും അടുത്തുവരുമ്പോൾ, പ്രകാശവേഗത്തിൽ ഒരു യാത്ര.",
+   "sentence": 2,
+   "start": 15.91,
+   "end": 20.75,
+   "words": [
+    {
+     "w": "ഇനി,",
+     "t": 15.91
+    },
+    {
+     "w": "ഓരോ",
+     "t": 16.123
+    },
+    {
+     "w": "ഗ്രഹവും",
+     "t": 16.535
+    },
+    {
+     "w": "ഭൂമിയോട്",
+     "t": 16.992
+    },
+    {
+     "w": "ഏറ്റവും",
+     "t": 17.48
+    },
+    {
+     "w": "അടുത്തുവരുമ്പോൾ,",
+     "t": 17.937
+    },
+    {
+     "w": "പ്രകാശവേഗത്തിൽ",
+     "t": 18.941
+    },
+    {
+     "w": "ഒരു",
+     "t": 20.203
+    },
+    {
+     "w": "യാത്ര.",
+     "t": 20.415
+    }
+   ]
+  },
+  {
+   "text": "ശുക്രൻ, രണ്ട് മിനിറ്റ്.",
+   "sentence": 2,
+   "start": 21.41,
+   "end": 22.86,
+   "words": [
+    {
+     "w": "ശുക്രൻ,",
+     "t": 21.41
+    },
+    {
+     "w": "രണ്ട്",
+     "t": 21.839
+    },
+    {
+     "w": "മിനിറ്റ്.",
+     "t": 22.367
+    }
+   ]
+  },
+  {
+   "text": "ചൊവ്വ, മൂന്ന് മിനിറ്റ്.",
+   "sentence": 2,
+   "start": 23.3,
+   "end": 24.71,
+   "words": [
+    {
+     "w": "ചൊവ്വ,",
+     "t": 23.3
+    },
+    {
+     "w": "മൂന്ന്",
+     "t": 23.626
+    },
+    {
+     "w": "മിനിറ്റ്.",
+     "t": 24.234
+    }
+   ]
+  },
+  {
+   "text": "ബുധൻ, നാല് മിനിറ്റ്.",
+   "sentence": 2,
+   "start": 25.13,
+   "end": 26.52,
+   "words": [
+    {
+     "w": "ബുധൻ,",
+     "t": 25.13
+    },
+    {
+     "w": "നാല്",
+     "t": 25.469
+    },
+    {
+     "w": "മിനിറ്റ്.",
+     "t": 25.973
+    }
+   ]
+  },
+  {
+   "text": "സൂര്യൻ, എട്ട് മിനിറ്റ്.",
+   "sentence": 2,
+   "start": 26.88,
+   "end": 28.3,
+   "words": [
+    {
+     "w": "സൂര്യൻ,",
+     "t": 26.88
+    },
+    {
+     "w": "എട്ട്",
+     "t": 27.248
+    },
+    {
+     "w": "മിനിറ്റ്.",
+     "t": 27.877
+    }
+   ]
+  },
+  {
+   "text": "വ്യാഴം, മുപ്പത്തിമൂന്ന് മിനിറ്റ്.",
+   "sentence": 2,
+   "start": 28.71,
+   "end": 30.51,
+   "words": [
+    {
+     "w": "വ്യാഴം,",
+     "t": 28.71
+    },
+    {
+     "w": "മുപ്പത്തിമൂന്ന്",
+     "t": 29.03
+    },
+    {
+     "w": "മിനിറ്റ്.",
+     "t": 30.084
+    }
+   ]
+  },
+  {
+   "text": "ശനി, ഒരു മണിക്കൂറിലധികം.",
+   "sentence": 2,
+   "start": 30.96,
+   "end": 32.67,
+   "words": [
+    {
+     "w": "ശനി,",
+     "t": 30.96
+    },
+    {
+     "w": "ഒരു",
+     "t": 31.2
+    },
+    {
+     "w": "മണിക്കൂറിലധികം.",
+     "t": 31.64
+    }
+   ]
+  },
+  {
+   "text": "യുറാനസ്, രണ്ടര മണിക്കൂറിനടുത്ത്.",
+   "sentence": 2,
+   "start": 33.17,
+   "end": 35.2,
+   "words": [
+    {
+     "w": "യുറാനസ്,",
+     "t": 33.17
+    },
+    {
+     "w": "രണ്ടര",
+     "t": 33.616
+    },
+    {
+     "w": "മണിക്കൂറിനടുത്ത്.",
+     "t": 34.19
+    }
+   ]
+  },
+  {
+   "text": "നെപ്ട്യൂൺ, നാല് മണിക്കൂർ.",
+   "sentence": 2,
+   "start": 35.6,
+   "end": 37.13,
+   "words": [
+    {
+     "w": "നെപ്ട്യൂൺ,",
+     "t": 35.6
+    },
+    {
+     "w": "നാല്",
+     "t": 36.368
+    },
+    {
+     "w": "മണിക്കൂർ.",
+     "t": 36.603
+    }
+   ]
+  },
+  {
+   "text": "പക്ഷേ... പ്രകാശവേഗത്തിലെത്താൻ, എന്ത് വേണം?",
+   "sentence": 3,
+   "start": 38.49,
+   "end": 41.23,
+   "words": [
+    {
+     "w": "പക്ഷേ...",
+     "t": 38.49
+    },
+    {
+     "w": "പ്രകാശവേഗത്തിലെത്താൻ,",
+     "t": 38.838
+    },
+    {
+     "w": "എന്ത്",
+     "t": 40.629
+    },
+    {
+     "w": "വേണം?",
+     "t": 40.976
+    }
+   ]
+  },
+  {
+   "text": "വേഗം കൂടും തോറും, ഓരോ ചെറിയ വേഗത്തിനും, കൂടുതൽ കൂടുതൽ ഊർജ്ജം വേണം.",
+   "sentence": 4,
+   "start": 42.07,
+   "end": 46.95,
+   "words": [
+    {
+     "w": "വേഗം",
+     "t": 42.07
+    },
+    {
+     "w": "കൂടും",
+     "t": 42.413
+    },
+    {
+     "w": "തോറും,",
+     "t": 42.801
+    },
+    {
+     "w": "ഓരോ",
+     "t": 43.188
+    },
+    {
+     "w": "ചെറിയ",
+     "t": 43.487
+    },
+    {
+     "w": "വേഗത്തിനും,",
+     "t": 43.957
+    },
+    {
+     "w": "കൂടുതൽ",
+     "t": 44.815
+    },
+    {
+     "w": "കൂടുതൽ",
+     "t": 45.412
+    },
+    {
+     "w": "ഊർജ്ജം",
+     "t": 46.01
+    },
+    {
+     "w": "വേണം.",
+     "t": 46.607
+    }
+   ]
+  },
+  {
+   "text": "പ്രകാശവേഗത്തിൽ, അത് അനന്തമാകും.",
+   "sentence": 4,
+   "start": 47.52,
+   "end": 49.97,
+   "words": [
+    {
+     "w": "പ്രകാശവേഗത്തിൽ,",
+     "t": 47.52
+    },
+    {
+     "w": "അത്",
+     "t": 48.805
+    },
+    {
+     "w": "അനന്തമാകും.",
+     "t": 49.086
+    }
+   ]
+  },
+  {
+   "text": "അതുകൊണ്ട്, ഭാരമുള്ള ഒന്നിനും, പ്രകാശവേഗത്തിലെത്താൻ കഴിയില്ല.",
+   "sentence": 4,
+   "start": 50.24,
+   "end": 54.27,
+   "words": [
+    {
+     "w": "അതുകൊണ്ട്,",
+     "t": 50.24
+    },
+    {
+     "w": "ഭാരമുള്ള",
+     "t": 50.906
+    },
+    {
+     "w": "ഒന്നിനും,",
+     "t": 51.536
+    },
+    {
+     "w": "പ്രകാശവേഗത്തിലെത്താൻ",
+     "t": 52.099
+    },
+    {
+     "w": "കഴിയില്ല.",
+     "t": 53.64
+    }
+   ]
+  },
+  {
+   "text": "ലോകത്തിലെ ഏറ്റവും വലിയ യന്ത്രം, ഇരുപത്തേഴ് കിലോമീറ്റർ നീളമുള്ള, ലാർജ് ഹാഡ്രോൺ കൊളൈഡർ.",
+   "sentence": 5,
+   "start": 54.82,
+   "end": 61.03,
+   "words": [
+    {
+     "w": "ലോകത്തിലെ",
+     "t": 54.82
+    },
+    {
+     "w": "ഏറ്റവും",
+     "t": 55.554
+    },
+    {
+     "w": "വലിയ",
+     "t": 56.133
+    },
+    {
+     "w": "യന്ത്രം,",
+     "t": 56.517
+    },
+    {
+     "w": "ഇരുപത്തേഴ്",
+     "t": 57.096
+    },
+    {
+     "w": "കിലോമീറ്റർ",
+     "t": 57.945
+    },
+    {
+     "w": "നീളമുള്ള,",
+     "t": 58.794
+    },
+    {
+     "w": "ലാർജ്",
+     "t": 59.488
+    },
+    {
+     "w": "ഹാഡ്രോൺ",
+     "t": 59.912
+    },
+    {
+     "w": "കൊളൈഡർ.",
+     "t": 60.491
+    }
+   ]
+  },
+  {
+   "text": "അതിൽ, പ്രോട്ടോണുകൾ, പ്രകാശവേഗത്തിന്റെ, നൂറ് ശതമാനത്തിന് തൊട്ടടുത്ത് വരെ എത്തും.",
+   "sentence": 5,
+   "start": 61.6,
+   "end": 67.1,
+   "words": [
+    {
+     "w": "അതിൽ,",
+     "t": 61.6
+    },
+    {
+     "w": "പ്രോട്ടോണുകൾ,",
+     "t": 61.97
+    },
+    {
+     "w": "പ്രകാശവേഗത്തിന്റെ,",
+     "t": 62.936
+    },
+    {
+     "w": "നൂറ്",
+     "t": 64.311
+    },
+    {
+     "w": "ശതമാനത്തിന്",
+     "t": 64.61
+    },
+    {
+     "w": "തൊട്ടടുത്ത്",
+     "t": 65.537
+    },
+    {
+     "w": "വരെ",
+     "t": 66.393
+    },
+    {
+     "w": "എത്തും.",
+     "t": 66.653
+    }
+   ]
+  },
+  {
+   "text": "പക്ഷേ, ഒരിക്കലും നൂറിൽ എത്തില്ല.",
+   "sentence": 5,
+   "start": 67.33,
+   "end": 69.18,
+   "words": [
+    {
+     "w": "പക്ഷേ,",
+     "t": 67.33
+    },
+    {
+     "w": "ഒരിക്കലും",
+     "t": 67.675
+    },
+    {
+     "w": "നൂറിൽ",
+     "t": 68.271
+    },
+    {
+     "w": "എത്തില്ല.",
+     "t": 68.616
+    }
+   ]
+  },
+  {
+   "text": "നമ്മുടെ ഏറ്റവും വേഗമേറിയ പേടകം, പാർക്കർ സോളാർ പ്രോബ്.",
+   "sentence": 6,
+   "start": 69.66,
+   "end": 73.49,
+   "words": [
+    {
+     "w": "നമ്മുടെ",
+     "t": 69.66
+    },
+    {
+     "w": "ഏറ്റവും",
+     "t": 70.241
+    },
+    {
+     "w": "വേഗമേറിയ",
+     "t": 70.822
+    },
+    {
+     "w": "പേടകം,",
+     "t": 71.517
+    },
+    {
+     "w": "പാർക്കർ",
+     "t": 71.943
+    },
+    {
+     "w": "സോളാർ",
+     "t": 72.599
+    },
+    {
+     "w": "പ്രോബ്.",
+     "t": 73.024
+    }
+   ]
+  },
+  {
+   "text": "മണിക്കൂറിൽ, ആറ് ലക്ഷത്തി തൊണ്ണൂറ്റിരണ്ടായിരം കിലോമീറ്റർ.",
+   "sentence": 6,
+   "start": 73.83,
+   "end": 77.46,
+   "words": [
+    {
+     "w": "മണിക്കൂറിൽ,",
+     "t": 73.83
+    },
+    {
+     "w": "ആറ്",
+     "t": 74.569
+    },
+    {
+     "w": "ലക്ഷത്തി",
+     "t": 74.804
+    },
+    {
+     "w": "തൊണ്ണൂറ്റിരണ്ടായിരം",
+     "t": 75.408
+    },
+    {
+     "w": "കിലോമീറ്റർ.",
+     "t": 76.721
+    }
+   ]
+  },
+  {
+   "text": "എന്നിട്ടും, പ്രകാശവേഗത്തിന്റെ, ആയിരത്തിൽ ഒന്ന് പോലുമില്ല.",
+   "sentence": 6,
+   "start": 77.86,
+   "end": 81.25,
+   "words": [
+    {
+     "w": "എന്നിട്ടും,",
+     "t": 77.86
+    },
+    {
+     "w": "പ്രകാശവേഗത്തിന്റെ,",
+     "t": 78.49
+    },
+    {
+     "w": "ആയിരത്തിൽ",
+     "t": 79.651
+    },
+    {
+     "w": "ഒന്ന്",
+     "t": 80.308
+    },
+    {
+     "w": "പോലുമില്ല.",
+     "t": 80.653
+    }
+   ]
+  },
+  {
+   "text": "ഇനി, ഏറ്റവും വലിയ അത്ഭുതം.",
+   "sentence": 7,
+   "start": 81.97,
+   "end": 83.77,
+   "words": [
+    {
+     "w": "ഇനി,",
+     "t": 81.97
+    },
+    {
+     "w": "ഏറ്റവും",
+     "t": 82.209
+    },
+    {
+     "w": "വലിയ",
+     "t": 82.914
+    },
+    {
+     "w": "അത്ഭുതം.",
+     "t": 83.255
+    }
+   ]
+  },
+  {
+   "text": "ആ പ്രോട്ടോണുകളുടെ വേഗത്തിൽ, നെപ്ട്യൂണിലേക്ക് പോയാൽ, പുറത്ത്, നാല് മണിക്കൂർ കഴിയും.",
+   "sentence": 7,
+   "start": 84.2,
+   "end": 89.08,
+   "words": [
+    {
+     "w": "ആ",
+     "t": 84.2
+    },
+    {
+     "w": "പ്രോട്ടോണുകളുടെ",
+     "t": 84.294
+    },
+    {
+     "w": "വേഗത്തിൽ,",
+     "t": 85.272
+    },
+    {
+     "w": "നെപ്ട്യൂണിലേക്ക്",
+     "t": 85.838
+    },
+    {
+     "w": "പോയാൽ,",
+     "t": 86.848
+    },
+    {
+     "w": "പുറത്ത്,",
+     "t": 87.409
+    },
+    {
+     "w": "നാല്",
+     "t": 87.882
+    },
+    {
+     "w": "മണിക്കൂർ",
+     "t": 88.135
+    },
+    {
+     "w": "കഴിയും.",
+     "t": 88.701
+    }
+   ]
+  },
+  {
+   "text": "പക്ഷേ, നിങ്ങൾക്ക്, വെറും രണ്ട് സെക്കൻഡ്.",
+   "sentence": 7,
+   "start": 89.31,
+   "end": 91.54,
+   "words": [
+    {
+     "w": "പക്ഷേ,",
+     "t": 89.31
+    },
+    {
+     "w": "നിങ്ങൾക്ക്,",
+     "t": 89.64
+    },
+    {
+     "w": "വെറും",
+     "t": 90.398
+    },
+    {
+     "w": "രണ്ട്",
+     "t": 90.67
+    },
+    {
+     "w": "സെക്കൻഡ്.",
+     "t": 91.0
+    }
+   ]
+  },
+  {
+   "text": "മനുഷ്യൻ ഉണ്ടാക്കിയതിൽ, ഏറ്റവും ദൂരെയുള്ളത്, വോയേജർ ഒന്ന്.",
+   "sentence": 8,
+   "start": 92.23,
+   "end": 95.53,
+   "words": [
+    {
+     "w": "മനുഷ്യൻ",
+     "t": 92.23
+    },
+    {
+     "w": "ഉണ്ടാക്കിയതിൽ,",
+     "t": 92.726
+    },
+    {
+     "w": "ഏറ്റവും",
+     "t": 93.685
+    },
+    {
+     "w": "ദൂരെയുള്ളത്,",
+     "t": 94.124
+    },
+    {
+     "w": "വോയേജർ",
+     "t": 94.799
+    },
+    {
+     "w": "ഒന്ന്.",
+     "t": 95.208
+    }
+   ]
+  },
+  {
+   "text": "നാൽപ്പത്തിയൊൻപത് വർഷത്തെ യാത്രയ്ക്ക് ശേഷം, കഴിഞ്ഞ മാസം, അത് ഒരു പ്രകാശദിനം അകലെയെത്തി.",
+   "sentence": 8,
+   "start": 96.11,
+   "end": 101.24,
+   "words": [
+    {
+     "w": "നാൽപ്പത്തിയൊൻപത്",
+     "t": 96.11
+    },
+    {
+     "w": "വർഷത്തെ",
+     "t": 97.236
+    },
+    {
+     "w": "യാത്രയ്ക്ക്",
+     "t": 97.766
+    },
+    {
+     "w": "ശേഷം,",
+     "t": 98.487
+    },
+    {
+     "w": "കഴിഞ്ഞ",
+     "t": 98.738
+    },
+    {
+     "w": "മാസം,",
+     "t": 99.175
+    },
+    {
+     "w": "അത്",
+     "t": 99.426
+    },
+    {
+     "w": "ഒരു",
+     "t": 99.645
+    },
+    {
+     "w": "പ്രകാശദിനം",
+     "t": 99.863
+    },
+    {
+     "w": "അകലെയെത്തി.",
+     "t": 100.552
+    }
+   ]
+  },
+  {
+   "text": "പ്രകാശം, ഒരു ദിവസം കൊണ്ട് പോകുന്ന ദൂരം.",
+   "sentence": 8,
+   "start": 101.74,
+   "end": 103.9,
+   "words": [
+    {
+     "w": "പ്രകാശം,",
+     "t": 101.74
+    },
+    {
+     "w": "ഒരു",
+     "t": 102.216
+    },
+    {
+     "w": "ദിവസം",
+     "t": 102.438
+    },
+    {
+     "w": "കൊണ്ട്",
+     "t": 102.787
+    },
+    {
+     "w": "പോകുന്ന",
+     "t": 103.169
+    },
+    {
+     "w": "ദൂരം.",
+     "t": 103.645
+    }
+   ]
+  },
+  {
+   "text": "ചന്ദ്രൻ, ഒരു സെക്കൻഡ്.",
+   "sentence": 9,
+   "start": 104.59,
+   "end": 105.73,
+   "words": [
+    {
+     "w": "ചന്ദ്രൻ,",
+     "t": 104.59
+    },
+    {
+     "w": "ഒരു",
+     "t": 105.051
+    },
+    {
+     "w": "സെക്കൻഡ്.",
+     "t": 105.241
+    }
+   ]
+  },
+  {
+   "text": "നെപ്ട്യൂൺ, നാല് മണിക്കൂർ.",
+   "sentence": 9,
+   "start": 106.11,
+   "end": 107.44,
+   "words": [
+    {
+     "w": "നെപ്ട്യൂൺ,",
+     "t": 106.11
+    },
+    {
+     "w": "നാല്",
+     "t": 106.672
+    },
+    {
+     "w": "മണിക്കൂർ.",
+     "t": 106.909
+    }
+   ]
+  },
+  {
+   "text": "നമുക്ക്, അത് ഇപ്പോഴും, ഒരു \"വാട്ട് ഇഫ്\" മാത്രം.",
+   "sentence": 9,
+   "start": 107.92,
+   "end": 110.18,
+   "words": [
+    {
+     "w": "നമുക്ക്,",
+     "t": 107.92
+    },
+    {
+     "w": "അത്",
+     "t": 108.366
+    },
+    {
+     "w": "ഇപ്പോഴും,",
+     "t": 108.573
+    },
+    {
+     "w": "ഒരു",
+     "t": 109.05
+    },
+    {
+     "w": "\"വാട്ട്",
+     "t": 109.258
+    },
+    {
+     "w": "ഇഫ്\"",
+     "t": 109.615
+    },
+    {
+     "w": "മാത്രം.",
+     "t": 109.823
+    }
+   ]
+  }
+ ],
+ "beat": {
+  "bpm": 88.0,
+  "t0": 0.27,
+  "err_ms": 101
+ }
+}</script>
+<style>
+  @font-face { font-family: 'Anek'; src: url(fonts/anek-malayalam-malayalam-800-normal.woff2) format('woff2'); font-weight: 800; unicode-range: U+0D00-0D7F, U+200C-200D, U+25CC; }
+  @font-face { font-family: 'Anek'; src: url(fonts/anek-malayalam-latin-800-normal.woff2) format('woff2'); font-weight: 800; unicode-range: U+0000-00FF, U+20B9, U+2013-2014, U+2018-201D, U+2026, U+2248, U+00B7, U+00BD, U+00D7, U+221E, U+2192, U+2260; }
+  html, body { margin: 0; background: #02030A; }
+  #stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #02030A; }
+  #gl, #ui { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+  svg text { font-family: Anek, Inter, sans-serif; font-weight: 800; }
+  .guide { position: absolute; background: rgba(255,0,80,.25); pointer-events: none; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="gl" width="1080" height="1920"></canvas>
+  <svg id="ui" width="1080" height="1920" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <filter id="sh" x="-20%" y="-30%" width="140%" height="170%"><feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="#000" flood-opacity=".45"/></filter>
+      <radialGradient id="vig" cx=".5" cy=".5" r=".75"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".55"/></radialGradient>
+      <linearGradient id="beamG" x1="0" x2="1"><stop offset="0" stop-color="#7FE3FF" stop-opacity="0"/><stop offset="1" stop-color="#FFFFFF"/></linearGradient>
+    </defs>
+    <rect width="1080" height="1920" fill="url(#vig)"/>
+    <g id="L"></g>
+    <rect id="flash" width="1080" height="1920" fill="#fff" opacity="0"/>
+  </svg>
+</div>
+<script type="importmap">{"imports":{"three":"./vendor/three186/build/three.module.js","three/addons/":"./vendor/three186/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+(async function () {
+const CFG = JSON.parse(document.getElementById('config').textContent), TIM = JSON.parse(document.getElementById('timings').textContent), C = CFG.palette;
+const NS = 'http://www.w3.org/2000/svg', SFX = [], $ = id => document.getElementById(id), DUR = TIM.duration, q = new URLSearchParams(location.search);
+const sfx = (type, t, gain = 1, extra = {}) => SFX.push(Object.assign({ type, t: +Math.max(0, t).toFixed(3), gain }, extra));
+await document.fonts.load('800 60px Anek', 'പ്രകാശവേഗം ചന്ദ്രൻ നെപ്ട്യൂൺ 1.28 s ∞ → ≠'); await document.fonts.ready;
+function el(tag, attrs = {}, parent) { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; }
+function text(parent, x, y, str, size, fill, extra = {}) { const t = el('text', Object.assign({ x, y, 'font-size': size, fill, 'text-anchor': 'middle', 'dominant-baseline': 'central' }, extra), parent); t.textContent = str; return t; }
+const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), lerp = (a, b, u) => a + (b - a) * u, sm = u => { u = clamp(u); return u * u * (3 - 2 * u); };
+const eio = u => { u = clamp(u); return u < .5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2; };
+const eout = u => 1 - Math.pow(1 - clamp(u), 3);
+const fade = (t, a, b, k = .3) => sm((t - a) / k) * (1 - sm((t - b + k) / k));
+const pop = (t, a, k = .35) => { const u = clamp((t - a) / k); const c = 1.6; return u <= 0 ? 0 : 1 + (c + 1) * Math.pow(u - 1, 3) + c * Math.pow(u - 1, 2); };
+const P = i => TIM.phrases[i];
+const ws = (pi, re) => { const w = P(pi).words.find(w => re.test(w.w)); return w ? w.t : P(pi).start; };
+const S = i => P(i).start, E = i => P(i).end;
+// scene boundaries (phrase index -> scene)
+const T = { hook: 0, neptune: S(1) - .1, light: S(2) - .15, tour: S(4) - .15, venus: S(5) - .12, mars: S(6) - .12, mercury: S(7) - .12, sun: S(8) - .12,
+  jupiter: S(9) - .12, saturn: S(10) - .12, uranus: S(11) - .12, nep2: S(12) - .12, beat: S(13) - .15, energy: S(14) - .15, inf: S(15), nomass: S(16),
+  lhc: S(17) - .15, lhc2: S(18), lhc3: S(19), parker: S(20) - .15, pk2: S(21), pk3: S(22), twist: S(23) - .15, tw2: S(24), tw3: S(25),
+  voy: S(26) - .15, voy2: S(27), voy3: S(28), cb: S(29) - .15, cb2: S(30) - .1, cb3: S(31) - .1 };
+const launch = ws(0, /ചന്ദ്രനി/) - .05; // the pulse leaves Earth on "to the Moon" and arrives 1.28 s later
+
+// ================================================================= 3D
+const R = new THREE.WebGLRenderer({ canvas: $('gl'), antialias: true, preserveDrawingBuffer: true });
+R.setSize(1080, 1920, false); R.setPixelRatio(1); R.toneMapping = THREE.ACESFilmicToneMapping; R.toneMappingExposure = 1.05; R.outputColorSpace = THREE.SRGBColorSpace;
+const scene = new THREE.Scene();
+const cam = new THREE.PerspectiveCamera(32, 1080 / 1920, .01, 5000);
+const comp = new EffectComposer(R); comp.addPass(new RenderPass(scene, cam));
+const bloom = new UnrealBloomPass(new THREE.Vector2(540, 960), .9, .55, .82); comp.addPass(bloom); comp.addPass(new OutputPass());
+const TL = new THREE.TextureLoader();
+const tex = (n, srgb = true) => new Promise(res => TL.load('assets/whatif01/tex/2k_' + n, t => { if (srgb) t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; res(t); }));
+const [tEarth, tClouds, tMoon, tVenus, tMars, tMercury, tSun, tJup, tSat, tRing, tUra, tNep, tSky] = await Promise.all(
+  ['earth_daymap.jpg', 'earth_clouds.jpg', 'moon.jpg', 'venus_atmosphere.jpg', 'mars.jpg', 'mercury.jpg', 'sun.jpg', 'jupiter.jpg', 'saturn.jpg', 'saturn_ring_alpha.png', 'uranus.jpg', 'neptune.jpg', 'stars_milky_way.jpg'].map(n => tex(n)));
+// sky
+const sky = new THREE.Mesh(new THREE.SphereGeometry(2000, 64, 32), new THREE.MeshBasicMaterial({ map: tSky, side: THREE.BackSide, color: new THREE.Color(.55, .55, .6), depthWrite: false }));
+scene.add(sky);
+// light: the Sun is off to the left of every planet shot
+const sunL = new THREE.DirectionalLight('#FFF4E6', 3.2); sunL.position.set(-6, 2.2, 3.5); scene.add(sunL); scene.add(new THREE.AmbientLight('#7088B0', .035));
+const SEG = 96;
+function body(map, r, opts = {}) { const m = new THREE.Mesh(new THREE.SphereGeometry(r, SEG, SEG / 2), new THREE.MeshStandardMaterial(Object.assign({ map, roughness: 1, metalness: 0 }, opts))); const g = new THREE.Group(); g.add(m); g.userData.mesh = m; scene.add(g); g.visible = false; return g; }
+function atmo(g, r, col, pow = 3.2, k = 1) { // fresnel rim glow, lit side brighter
+  const mat = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.BackSide,
+    uniforms: { c: { value: new THREE.Color(col) }, L: { value: new THREE.Vector3(-6, 2.2, 3.5).normalize() }, k: { value: k } },
+    vertexShader: 'varying vec3 vN; varying vec3 vW; void main(){ vN = normalize(mat3(modelMatrix) * normal); vec4 w = modelMatrix * vec4(position,1.); vW = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }',
+    fragmentShader: `uniform vec3 c; uniform vec3 L; uniform float k; varying vec3 vN; varying vec3 vW; void main(){ vec3 V = normalize(cameraPosition - vW); float f = pow(clamp(1. - abs(dot(V, vN)), 0., 1.), ${pow.toFixed(1)}); float lit = .25 + .75 * clamp(dot(-vN, -L) * .5 + .6, 0., 1.); gl_FragColor = vec4(c * f * lit * k * 1.6, f * lit); }` });
+  const m = new THREE.Mesh(new THREE.SphereGeometry(r * 1.06, 64, 32), mat); g.add(m); return m; }
+const earth = body(tEarth, 1, { roughness: .85 });
+const clouds = new THREE.Mesh(new THREE.SphereGeometry(1.008, SEG, SEG / 2), new THREE.MeshStandardMaterial({ map: tClouds, alphaMap: tClouds, transparent: true, depthWrite: false, roughness: 1 })); earth.add(clouds);
+atmo(earth, 1, '#5BA8FF', 3.0, 1.1); earth.rotation.z = .41;
+const moon = body(tMoon, .27);
+const venus = body(tVenus, .95); atmo(venus, .95, '#FFD9A0', 3.4, .8);
+const mars = body(tMars, .53); atmo(mars, .53, '#FF9A6A', 4, .45);
+const mercury = body(tMercury, .38);
+const jupiter = body(tJup, 1); jupiter.rotation.z = .05;
+const saturn = body(tSat, .84); saturn.rotation.z = .47;
+{ const rg = new THREE.RingGeometry(1.1, 2.0, 160, 1); const pos = rg.attributes.position, uv = rg.attributes.uv; for (let i = 0; i < pos.count; i++) { const r = Math.hypot(pos.getX(i), pos.getY(i)); uv.setXY(i, (r - 1.1) / .9, .5); }
+  const ring = new THREE.Mesh(rg, new THREE.MeshStandardMaterial({ map: tRing, alphaMap: tRing, transparent: true, side: THREE.DoubleSide, roughness: 1, depthWrite: false })); ring.rotation.x = -Math.PI / 2; saturn.add(ring); }
+const uranus = body(tUra, .7); atmo(uranus, .7, '#9FF2F0', 3.4, .6); uranus.rotation.z = 1.71;
+const neptune = body(tNep, .7); atmo(neptune, .7, '#5D8BFF', 3.2, .8);
+// the Sun: self-lit + corona sprite
+const sun = new THREE.Group(); scene.add(sun); sun.visible = false;
+const sunM = new THREE.Mesh(new THREE.SphereGeometry(1.2, 96, 48), new THREE.MeshBasicMaterial({ map: tSun, color: new THREE.Color(1.7, 1.35, 1.0) })); sun.add(sunM);
+function glowTex(stops) { const c = document.createElement('canvas'); c.width = c.height = 256; const x = c.getContext('2d'); const g = x.createRadialGradient(128, 128, 0, 128, 128, 128); stops.forEach(([o, col]) => g.addColorStop(o, col)); x.fillStyle = g; x.fillRect(0, 0, 256, 256); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; }
+const corona = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex([[0, 'rgba(255,220,150,1)'], [.35, 'rgba(255,170,60,.55)'], [1, 'rgba(255,120,20,0)']]), blending: THREE.AdditiveBlending, depthWrite: false, transparent: true }));
+corona.scale.set(6.4, 6.4, 1); sun.add(corona);
+// the light pulse: a white-hot head + a cyan streak behind it
+const pulse = new THREE.Group(); scene.add(pulse); pulse.visible = false;
+const head = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex([[0, 'rgba(255,255,255,1)'], [.2, 'rgba(200,245,255,.9)'], [1, 'rgba(120,220,255,0)']]), blending: THREE.AdditiveBlending, depthWrite: false, transparent: true, color: new THREE.Color(2, 2, 2) }));
+head.scale.set(.5, .5, 1); pulse.add(head);
+const trailMat = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, uniforms: { o: { value: 1 } },
+  vertexShader: 'varying float vY; void main(){ vY = uv.y; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.); }',
+  fragmentShader: 'uniform float o; varying float vY; void main(){ float a = pow(vY, 2.2) * o; gl_FragColor = vec4(vec3(.55,.9,1.) * 2.2 * a, a); }' });
+const trail = new THREE.Mesh(new THREE.CylinderGeometry(.035, .006, 1, 12, 1, true), trailMat); pulse.add(trail);
+const _a = new THREE.Vector3(), _b = new THREE.Vector3(), _up = new THREE.Vector3(0, 1, 0);
+function setPulse(from, to, u, len = 3, size = .5) { // u: 0..1 along from->to; trail of world length len behind the head
+  pulse.visible = u > 0 && u < 1.02; if (!pulse.visible) return;
+  _a.copy(from).lerp(to, clamp(u)); head.position.copy(_a); head.scale.set(size, size, 1);
+  const dir = _b.copy(to).sub(from).normalize(); const L = Math.min(len, from.distanceTo(_a));
+  trail.scale.set(1, Math.max(L, .001), 1); trail.position.copy(_a).addScaledVector(dir, -L / 2); trail.quaternion.setFromUnitVectors(_up, dir); }
+// ring trail for the "7.5 times round the Earth" shot
+const orbitPts = []; const orbitLine = new THREE.Mesh(new THREE.BufferGeometry(), new THREE.MeshBasicMaterial({ color: new THREE.Color(.5, 1.0, 1.25), transparent: true, opacity: .75, blending: THREE.AdditiveBlending, depthWrite: false })); scene.add(orbitLine);
+function setOrbit(laps) { // a slightly tilted, slowly rising helix around the Earth; draws `laps` turns
+  orbitLine.visible = laps > 0; if (!orbitLine.visible) { pulse.visible = false; return; }
+  const n = Math.max(2, Math.ceil(laps * 120)), pts = []; for (let i = 0; i <= n; i++) { const a = i / n * laps * Math.PI * 2, h = (i / n * laps) / 7.5; pts.push(new THREE.Vector3(Math.cos(a) * 1.32, (h - .5) * .5 + Math.sin(a) * .18, Math.sin(a) * 1.32)); }
+  orbitLine.geometry.dispose(); orbitLine.geometry = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), n, .007, 6, false);
+  pulse.visible = true; head.position.copy(pts[pts.length - 1]); head.scale.set(.32, .32, 1); trail.scale.set(1, .001, 1); }
+// LHC: a glowing ring of magnets with a proton bunch racing round
+const lhc = new THREE.Group(); scene.add(lhc); lhc.visible = false;
+{ const pipe = new THREE.Mesh(new THREE.TorusGeometry(2, .07, 24, 240), new THREE.MeshPhysicalMaterial({ color: '#C9D4E6', metalness: 1, roughness: .28 })); pipe.rotation.x = Math.PI / 2; lhc.add(pipe);
+  const magM = new THREE.MeshPhysicalMaterial({ color: '#2C63D6', metalness: .4, roughness: .35, clearcoat: 1 });
+  for (let k = 0; k < 72; k++) { const a = k / 72 * Math.PI * 2, m = new THREE.Mesh(new THREE.CylinderGeometry(.13, .13, .14, 24), magM); m.position.set(Math.cos(a) * 2, 0, Math.sin(a) * 2); m.rotation.set(0, -a, Math.PI / 2); lhc.add(m); }
+  const glow = new THREE.Mesh(new THREE.TorusGeometry(2, .022, 8, 240), new THREE.MeshBasicMaterial({ color: new THREE.Color(.6, 1.6, 2.4) })); glow.rotation.x = Math.PI / 2; lhc.add(glow); lhc.userData.glow = glow; }
+const proton = new THREE.Sprite(new THREE.SpriteMaterial({ map: head.material.map, blending: THREE.AdditiveBlending, depthWrite: false, transparent: true, color: new THREE.Color(2.5, 2.2, 1.4) })); proton.scale.set(.3, .3, 1); lhc.add(proton);
+const ptrail = []; for (let k = 0; k < 24; k++) { const s = new THREE.Sprite(proton.material.clone()); s.material.opacity = 1 - k / 24; s.scale.set(.2 * (1 - k / 30), .2 * (1 - k / 30), 1); lhc.add(s); ptrail.push(s); }
+// Parker Solar Probe: a white heat shield, a hexagonal bus, two small panels, antenna
+const probe = new THREE.Group(); scene.add(probe); probe.visible = false;
+{ const shield = new THREE.Mesh(new THREE.CylinderGeometry(.62, .62, .06, 64), new THREE.MeshPhysicalMaterial({ color: '#F4F2EC', roughness: .6, clearcoat: .3 })); shield.position.y = .5; probe.add(shield);
+  const bus = new THREE.Mesh(new THREE.CylinderGeometry(.32, .32, .55, 6), new THREE.MeshPhysicalMaterial({ color: '#C9A24A', metalness: 1, roughness: .3 })); bus.position.y = .12; probe.add(bus);
+  const pm = new THREE.MeshPhysicalMaterial({ color: '#1C2B57', metalness: .6, roughness: .25, clearcoat: 1 });
+  [-1, 1].forEach(s => { const p = new THREE.Mesh(new THREE.BoxGeometry(.5, .02, .22), pm); p.position.set(s * .58, .1, 0); probe.add(p); });
+  const ant = new THREE.Mesh(new THREE.CylinderGeometry(.015, .015, .5, 8), new THREE.MeshStandardMaterial({ color: '#888' })); ant.position.y = -.35; probe.add(ant); }
+// Voyager 1: dish, bus, magnetometer boom, RTG boom
+const voyager = new THREE.Group(); scene.add(voyager); voyager.visible = false;
+{ const dishG = new THREE.LatheGeometry([0, .2, .4, .6, .75].map((r, i) => new THREE.Vector2(r, r * r * .25)), 64); const dish = new THREE.Mesh(dishG, new THREE.MeshPhysicalMaterial({ color: '#EDEDE6', side: THREE.DoubleSide, roughness: .45 })); dish.rotation.x = Math.PI; dish.position.y = .2; voyager.add(dish);
+  const bus = new THREE.Mesh(new THREE.CylinderGeometry(.28, .28, .2, 10), new THREE.MeshPhysicalMaterial({ color: '#8A7440', metalness: 1, roughness: .35 })); bus.position.y = -.02; voyager.add(bus);
+  const bm = new THREE.MeshStandardMaterial({ color: '#B8B8B0', roughness: .5, metalness: .5 });
+  const boom = new THREE.Mesh(new THREE.CylinderGeometry(.008, .008, 2.4, 6), bm); boom.rotation.z = Math.PI / 2; boom.position.set(1.3, -.05, 0); voyager.add(boom);
+  const rtg = new THREE.Mesh(new THREE.CylinderGeometry(.05, .05, .5, 12), new THREE.MeshStandardMaterial({ color: '#555', metalness: .7, roughness: .4 })); rtg.rotation.z = Math.PI / 2.3; rtg.position.set(-.7, -.15, .1); voyager.add(rtg); }
+const distantSun = new THREE.Sprite(new THREE.SpriteMaterial({ map: corona.material.map, blending: THREE.AdditiveBlending, depthWrite: false, transparent: true, color: new THREE.Color(2, 1.8, 1.4) })); distantSun.scale.set(.35, .35, 1); scene.add(distantSun); distantSun.visible = false;
+
+const ALL = [earth, moon, venus, mars, mercury, jupiter, saturn, uranus, neptune, sun, lhc, probe, voyager, distantSun];
+const show = (...objs) => { ALL.forEach(o => o.visible = objs.includes(o)); };
+const V = (x, y, z) => new THREE.Vector3(x, y, z);
+function look(p, tg, fov = 32) { cam.position.copy(p); cam.lookAt(tg); if (cam.fov !== fov) { cam.fov = fov; cam.updateProjectionMatrix(); } }
+// a planet hero shot: the body low in frame, a slow orbit + push-in over [a, b]; the pulse streaks in from behind the camera
+function hero(obj, r, t, a, b, spin = .12) { const u = clamp((t - a) / (b - a)); obj.position.set(0, 0, 0); obj.userData.mesh.rotation.y = t * spin;
+  const ang = lerp(.55, .2, eio(u)), d = lerp(r * 5.6, r * 4.3, eio(u)); look(V(Math.sin(ang) * d, r * .55, Math.cos(ang) * d), V(0, r * .9, 0)); }
+
+// ================================================================= UI
+const L = $('L');
+const grp = () => el('g', { opacity: 0 }, L);
+const op = (g, v) => g.setAttribute('opacity', clamp(v).toFixed(3)), place = (g, x, y, k = 1) => g.setAttribute('transform', `translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${k.toFixed(3)})`);
+function pill(g, x, y, str, size, bg, fg, extra = {}) { const t = text(g, x, y + 2, str, size, fg, extra); const w = t.getBBox().width + size * 1.3, h = size * 1.75; const r = el('rect', { x: x - w / 2, y: y - h / 2, width: w, height: h, rx: h / 2, fill: bg, filter: 'url(#sh)' }, g); g.insertBefore(r, t); return t; }
+function titleBar(g, x, y, small, big, o = {}) { if (small) text(g, x, y, small, o.smallSize || 44, '#FFFFFF', { 'letter-spacing': 2 }); const t = text(g, x, y + (o.gap || 100), big, o.bigSize || 92, C.ink); const bb = t.getBBox(); const r = el('rect', { x: bb.x - 26, y: bb.y + 6, width: bb.width + 52, height: bb.height - 6, rx: 14, fill: o.bar || C.lime }, g); g.insertBefore(r, t); return t; }
+const series = grp(); pill(series, 250, 262, 'WHAT IF? · EP 1', 28, C.lime, C.ink, { 'letter-spacing': 2 });
+const calc = grp(); pill(calc, 780, 262, 'OUR CALCULATION', 22, 'rgba(255,255,255,.14)', '#DDE6F5', { 'letter-spacing': 2 });
+// hook
+const hook = grp(); titleBar(hook, 500, 330, 'പ്രകാശവേഗത്തിൽ പോയാൽ?', 'ചന്ദ്രൻ ≈ 1 സെക്കൻഡ്', { bigSize: 84, gap: 98 });
+const timer = grp(); const timerT = text(timer, 0, 0, '0.00 s', 92, '#FFFFFF', { 'letter-spacing': 2 }); const timerS = text(timer, 0, 70, 'EARTH → MOON', 28, C.cyan, { 'letter-spacing': 3 });
+const nepCard = grp(); titleBar(nepCard, 500, 330, 'നെപ്ട്യൂണിലേക്ക്?', '4 മണിക്കൂർ', { bigSize: 96, gap: 98, bar: C.gold });
+const nepClock = grp(); const nepClockT = text(nepClock, 500, 1390, '0:00:00', 110, '#FFFFFF', { 'letter-spacing': 3 }); text(nepClock, 500, 1470, 'EARTH → NEPTUNE · AT LIGHT SPEED', 26, C.cyan, { 'letter-spacing': 2.5 });
+// light
+const lightC = grp(); titleBar(lightC, 500, 330, 'പ്രകാശം · ONE SECOND', '≈ 3 ലക്ഷം km', { bigSize: 92, gap: 98 });
+const cnt = grp(); const cntT = text(cnt, 500, 610, '× 0', 140, '#FFFFFF'); text(cnt, 500, 705, 'ROUND THE EARTH · 299,792 km/s', 28, C.cyan, { 'letter-spacing': 2.5 });
+// tour
+const tourC = grp(); titleBar(tourC, 500, 330, 'AT CLOSEST APPROACH', 'ഭൂമിയിൽ നിന്ന്', { bigSize: 86, gap: 98, smallSize: 36 });
+const PL = [['venus', 'ശുക്രൻ', 'VENUS', '2 min', '2.1 min · 38 million km'], ['mars', 'ചൊവ്വ', 'MARS', '3 min', '3.0 min · 55 million km'], ['mercury', 'ബുധൻ', 'MERCURY', '4 min', '4.3 min · 77 million km'],
+  ['sun', 'സൂര്യൻ', 'THE SUN', '8 min', '8.3 min · 150 million km'], ['jupiter', 'വ്യാഴം', 'JUPITER', '33 min', '32.7 min · 588 million km'], ['saturn', 'ശനി', 'SATURN', '1 h 6 min', '66 min · 1.2 billion km'],
+  ['uranus', 'യുറാനസ്', 'URANUS', '2 h 23 min', '2.4 h · 2.6 billion km'], ['nep2', 'നെപ്ട്യൂൺ', 'NEPTUNE', '3 h 59 min', '4.0 h · 4.3 billion km']];
+const PC = PL.map(([k, ml, en, big, small]) => { const g = grp(); text(g, 500, 330, ml + ' · ' + en, 46, '#FFFFFF', { 'letter-spacing': 1.5 }); const b = titleBar(g, 500, 330, '', big, { bigSize: 120, gap: 110, bar: C.gold }); text(g, 500, 575, small, 30, C.cyan, { 'letter-spacing': 1.5 }); return g; });
+// beat
+const beatC = grp(); text(beatC, 500, 880, '?', 300, '#FFFFFF'); text(beatC, 500, 1140, 'പ്രകാശവേഗത്തിലെത്താൻ?', 64, '#FFFFFF'); text(beatC, 500, 1220, 'WHAT WOULD IT TAKE?', 32, C.cyan, { 'letter-spacing': 3 });
+// energy graph
+const eng = grp(); el('rect', { x: 90, y: 300, width: 820, height: 940, rx: 36, fill: 'rgba(10,16,40,.86)', stroke: 'rgba(127,227,255,.25)', 'stroke-width': 2, filter: 'url(#sh)' }, eng);
+text(eng, 500, 370, 'ഊർജ്ജം · ENERGY NEEDED', 40, '#FFFFFF', { 'letter-spacing': 1 });
+const GX0 = 170, GX1 = 800, GY0 = 1130, GY1 = 470;
+el('line', { x1: GX0, y1: GY0, x2: GX1 + 40, y2: GY0, stroke: '#8FA3C8', 'stroke-width': 4 }, eng); el('line', { x1: GX0, y1: GY0, x2: GX0, y2: GY1 - 20, stroke: '#8FA3C8', 'stroke-width': 4 }, eng);
+el('line', { x1: GX1, y1: GY0, x2: GX1, y2: GY1 - 30, stroke: C.red, 'stroke-width': 4, 'stroke-dasharray': '14 12' }, eng);
+text(eng, GX1, GY0 + 46, 'c', 46, C.red); text(eng, 480, GY0 + 46, 'SPEED →', 30, '#8FA3C8', { 'letter-spacing': 2 });
+const curve = el('path', { d: '', fill: 'none', stroke: C.cyan, 'stroke-width': 9, 'stroke-linecap': 'round' }, eng);
+const curveDot = el('circle', { r: 16, fill: '#FFFFFF' }, eng);
+const infG = el('g', { opacity: 0 }, eng); text(infG, GX1 - 110, GY1 + 40, '∞', 150, C.red);
+const lightLbl = el('g', { opacity: 0 }, eng); text(lightLbl, GX1 - 6, GY1 - 64, 'LIGHT SPEED', 28, C.red, { 'letter-spacing': 2, 'text-anchor': 'end' });
+const nomass = grp(); pill(nomass, 500, 1330, 'ഭാരമുള്ള ഒന്നിനും · NOTHING WITH MASS', 34, C.red, '#FFFFFF');
+// LHC
+const lhcC = grp(); titleBar(lhcC, 500, 330, 'LARGE HADRON COLLIDER · 27 km', 'ലോകത്തിലെ വലിയ യന്ത്രം', { bigSize: 70, gap: 92, smallSize: 32 });
+const lhcN = grp(); const lhcNT = text(lhcN, 500, 1330, '0%', 108, '#FFFFFF', { 'letter-spacing': 1 }); text(lhcN, 500, 1418, 'OF LIGHT SPEED · PROTONS', 28, C.cyan, { 'letter-spacing': 2.5 });
+const never = grp(); pill(never, 500, 1200, '≠ 100%', 64, C.red, '#FFFFFF');
+// Parker
+const pkC = grp(); titleBar(pkC, 500, 330, 'PARKER SOLAR PROBE · 2024', 'ഏറ്റവും വേഗമേറിയ പേടകം', { bigSize: 70, gap: 92, smallSize: 32 });
+const pkS = grp(); const pkST = text(pkS, 500, 1270, '0 km/h', 96, '#FFFFFF'); text(pkS, 500, 1350, 'FASTEST HUMAN-MADE OBJECT', 26, C.cyan, { 'letter-spacing': 2.5 });
+const pkB = grp(); text(pkB, 130, 1210, 'LIGHT', 30, C.cyan, { 'text-anchor': 'start', 'letter-spacing': 2 }); el('rect', { x: 260, y: 1192, width: 640, height: 36, rx: 18, fill: C.cyan }, pkB);
+text(pkB, 130, 1290, 'PARKER', 30, C.gold, { 'text-anchor': 'start', 'letter-spacing': 2 }); el('rect', { x: 260, y: 1272, width: 640, height: 36, rx: 18, fill: 'rgba(255,255,255,.1)' }, pkB);
+const pkBar = el('rect', { x: 260, y: 1272, width: 6, height: 36, rx: 3, fill: C.gold }, pkB); text(pkB, 500, 1375, '0.064% · ആയിരത്തിൽ ഒന്ന് പോലുമില്ല', 36, '#FFFFFF');
+// twist clocks
+const twC = grp(); titleBar(twC, 500, 330, 'AT 99.9999991% OF LIGHT SPEED', 'ഏറ്റവും വലിയ അത്ഭുതം', { bigSize: 72, gap: 92, smallSize: 30 });
+const clk = (x, lbl, col) => { const g = grp(); el('rect', { x: x - 190, y: 1160, width: 380, height: 250, rx: 32, fill: 'rgba(10,16,40,.9)', stroke: col, 'stroke-width': 3, filter: 'url(#sh)' }, g); text(g, x, 1215, lbl, 30, col, { 'letter-spacing': 2.5 }); const v = text(g, x, 1320, '', 76, '#FFFFFF'); return [g, v]; };
+const [clkO, clkOT] = clk(290, 'OUTSIDE · പുറത്ത്', C.gold), [clkY, clkYT] = clk(710, 'YOU · നിങ്ങൾക്ക്', C.cyan);
+// Voyager
+const voC = grp(); titleBar(voC, 500, 330, 'VOYAGER 1 · LAUNCHED 1977', 'ഏറ്റവും ദൂരെ', { bigSize: 92, gap: 98, smallSize: 32 });
+const voN = grp(); text(voN, 500, 1300, '1 LIGHT-DAY', 104, '#FFFFFF', { 'letter-spacing': 2 }); text(voN, 500, 1390, '49 YEARS · REACHED 18 NOV 2026', 30, C.gold, { 'letter-spacing': 2 }); text(voN, 500, 1440, '≈ 25.9 billion km · NASA', 26, C.cyan, { 'letter-spacing': 2 });
+const voL = grp(); pill(voL, 500, 1180, 'LIGHT: 1 DAY · VOYAGER: 49 YEARS', 34, C.cyan, C.ink);
+// callback
+const cb1 = grp(); titleBar(cb1, 500, 330, 'ചന്ദ്രൻ', '1 സെക്കൻഡ്', { bigSize: 110, gap: 108 });
+const cb2 = grp(); titleBar(cb2, 500, 330, 'നെപ്ട്യൂൺ', '4 മണിക്കൂർ', { bigSize: 110, gap: 108, bar: C.gold });
+const cb3 = grp(); titleBar(cb3, 500, 820, 'നമുക്ക്, ഇപ്പോഴും', 'WHAT IF?', { bigSize: 150, gap: 140 });
+
+// ================================================================= sound
+sfx('shimmer', .15, .6); sfx('riser', launch - .8, .5); sfx('zip', launch, .9); sfx('ping', launch + 1.28, .8); sfx('hit', T.neptune + .05, .8);
+sfx('whoosh', T.light - .1, .7); for (let k = 0; k < 8; k++) sfx('zip', S(3) + k * .32, .35); sfx('chime', E(3) - .2, .5);
+sfx('whoosh', T.tour - .1, .7); [T.venus, T.mars, T.mercury, T.sun, T.jupiter, T.saturn, T.uranus, T.nep2].forEach((t, i) => { sfx('whoosh', t - .08, .6); sfx('zip', t + .35, .5); sfx('pop', t + .55, .5); });
+sfx('dip', T.beat - .05, .9); sfx('heartbeat', T.beat + .3, .5); sfx('riser', T.energy + .2, .5); sfx('boom', T.inf + .1, .8); sfx('thud', T.nomass + .2, .7);
+sfx('whoosh', T.lhc - .1, .7); sfx('hum', T.lhc + .2, .4, { dur: 3 }); sfx('sting', T.lhc3 + .2, .8);
+sfx('whoosh', T.parker - .1, .7); sfx('fire', T.parker + .3, .3, { dur: 1.5 }); sfx('tick', T.pk2 + .2, .5); sfx('thud', T.pk3 + .3, .7);
+sfx('dip', T.twist - .05, .7); sfx('shimmer', T.twist + .2, .6); for (let k = 0; k < 10; k++) sfx('tick', T.tw2 + .4 + k * .3, .3); sfx('hit', T.tw3 + .4, .9);
+sfx('whoosh', T.voy - .1, .6); sfx('wave', T.voy + .4, .4); sfx('chime', T.voy2 + .8, .6); sfx('zip', T.voy3 + .2, .5);
+sfx('whoosh', T.cb - .1, .7); sfx('ping', T.cb + .6, .6); sfx('hit', T.cb2 + .3, .7); sfx('shimmer', T.cb3 + .2, .7); sfx('chime', DUR - 1.2, .5);
+
+// ================================================================= render
+const fmtHMS = s => { const h = Math.floor(s / 3600), m = Math.floor(s / 60) % 60, x = Math.floor(s) % 60; return `${h}:${String(m).padStart(2, '0')}:${String(x).padStart(2, '0')}`; };
+const PB = [venus, mars, mercury, sun, jupiter, saturn, uranus, neptune], PR = [.95, .53, .38, 1.2, 1, .84, .7, .7], PT = ['venus', 'mars', 'mercury', 'sun', 'jupiter', 'saturn', 'uranus', 'nep2'];
+const EM_FROM = V(0, -1.65, .4), EM_TO = V(.4, 1.15, -.85);
+function emLayout(t) { show(earth, moon); earth.scale.setScalar(1.6); earth.position.set(0, -3.4, 0); earth.userData.mesh.rotation.y = 2.6 + t * .05; clouds.rotation.y = t * .02;
+  moon.scale.setScalar(1.4); moon.position.set(.4, 1.5, -1); moon.userData.mesh.rotation.y = 3.5; }
+const nextOf = k => [T.venus, T.mars, T.mercury, T.sun, T.jupiter, T.saturn, T.uranus, T.nep2, T.beat][k + 1];
+function render(t) {
+  [series, calc, hook, timer, nepCard, nepClock, lightC, cnt, tourC, beatC, eng, nomass, lhcC, lhcN, never, pkC, pkS, pkB, twC, clkO, clkY, voC, voN, voL, cb1, cb2, cb3, ...PC].forEach(g => op(g, 0));
+  op(series, t < T.cb3 ? 1 : 0); bloom.strength = .9; sky.material.color.setScalar(.55); orbitLine.visible = false; pulse.visible = false; trailMat.uniforms.o.value = 1;
+  let fl = 0; earth.scale.setScalar(1); moon.scale.setScalar(1);
+  if (t < T.neptune) { // HOOK: Earth -> Moon in 1.28 s, real time
+    emLayout(t); const u = (t - launch) / 1.28; setPulse(EM_FROM, EM_TO, u, 3.2, .5);
+    const k = clamp(t / T.neptune); look(V(lerp(3.2, 2.2, k), lerp(.2, .9, k), lerp(14.2, 12.8, eio(k))), V(0, lerp(.2, .5, k), 0));
+    op(hook, fade(t, -1, T.neptune, .25)); place(hook, 0, 0); op(timer, fade(t, launch - .3, T.neptune, .2)); place(timer, 770, 1000);
+    timerT.textContent = (clamp(t - launch, 0, 1.28)).toFixed(2) + ' s';  if (t > launch + 1.28 && t < launch + 1.5) fl = .25 * (1 - (t - launch - 1.28) / .22);
+  } else if (t < T.light) { // ...but Neptune: 4 hours
+    show(neptune); hero(neptune, .7, t, T.neptune, T.light, .08);
+    op(nepCard, fade(t, T.neptune, T.light) * pop(t, T.neptune)); op(nepClock, fade(t, T.neptune + .2, T.light)); nepClockT.textContent = fmtHMS(14343 * eout((t - T.neptune - .2) / 2.2));
+    fl = .5 * (1 - clamp((t - T.neptune) / .2));
+  } else if (t < T.tour) { // LIGHT: 7.5 times round the Earth in one second
+    show(earth); earth.position.set(0, 0, 0); earth.userData.mesh.rotation.y = 2.2 + t * .05; clouds.rotation.y = t * .02;
+    const u = clamp((t - (S(3) - .3)) / (E(3) - S(3) + .2)); setOrbit(7.5 * eio(u)); const a = lerp(.2, .9, (t - T.light) / (T.tour - T.light));
+    look(V(Math.sin(a) * 5.2, 1.7, Math.cos(a) * 5.2), V(0, .05, 0)); op(lightC, fade(t, T.light, T.tour) * pop(t, T.light)); op(cnt, fade(t, S(3) - .4, T.tour)); cntT.textContent = '× ' + (Math.round(7.5 * eio(u) * 10) / 10).toFixed(1);
+  } else if (t < T.venus) { // TOUR intro: the beam leaves Earth into deep space
+    show(earth); earth.position.set(0, 0, 0); earth.userData.mesh.rotation.y = 2.2 + t * .05; const u = clamp((t - T.tour) / (T.venus - T.tour));
+    look(V(lerp(-1.8, -3.4, eio(u)), lerp(1.2, 2, u), lerp(3.6, 7, eio(u))), V(lerp(0, 2.5, eio(u)), 0, 0));
+    setPulse(V(.8, 0, .3), V(30, 1, -8), (t - T.tour - .6) / 2.4, 6, .5); op(tourC, fade(t, T.tour, T.venus) * pop(t, T.tour));
+  } else if (t < T.beat) { // TOUR: one planet per phrase
+    let k = 0; while (k < 7 && t >= [T.mars, T.mercury, T.sun, T.jupiter, T.saturn, T.uranus, T.nep2][k]) k++;
+    const a = [T.venus, T.mars, T.mercury, T.sun, T.jupiter, T.saturn, T.uranus, T.nep2][k], b = nextOf(k), obj = PB[k], r = PR[k]; show(obj);
+    if (obj === sun) { sun.position.set(0, 0, 0); sunM.rotation.y = t * .03; const u = clamp((t - a) / (b - a)); look(V(lerp(1.4, .6, u), 1.3, lerp(7.4, 6.2, eio(u))), V(0, 1.1, 0)); bloom.strength = 1.1; }
+    else hero(obj, r, t, a, b);
+    // the pulse streaks in from behind the camera past the planet's lit limb
+    const from = cam.position.clone().add(V(-.4, .3, 0)), to = V(-r * 1.6, r * 1.15, -r * 3); setPulse(from, to, (t - a - .15) / .7, r * 6, r * .55);
+    op(PC[k], fade(t, a + .02, b + .05, .22) * pop(t, a + .02, .3)); op(calc, fade(t, T.venus, T.beat)); fl = .35 * (1 - clamp((t - a) / .16));
+  } else if (t < T.energy) { // BEAT: freeze, dark, the question
+    show(earth); earth.position.set(0, 0, 0); look(V(-2.4, 2.2, 14), V(0, 0, 0)); sky.material.color.setScalar(.3); bloom.strength = .6;
+    op(beatC, fade(t, T.beat + .15, T.energy, .35));
+  } else if (t < T.lhc) { // ENERGY: the curve runs to infinity at c
+    show(); look(V(0, 0, 3), V(0, 0, -10)); sky.rotation.y = t * .01; sky.material.color.setScalar(.4);
+    op(eng, fade(t, T.energy, T.lhc) * pop(t, T.energy)); const u = eio((t - T.energy - .3) / (T.inf - T.energy + .2)); const pts = []; const umax = lerp(0, .985, u);
+    for (let i = 0; i <= 80; i++) { const b = i / 80 * umax, g = 1 / Math.sqrt(1 - b * b) - 1; pts.push([GX0 + b * (GX1 - GX0), GY0 - Math.min(g / 5.2, 1.08) * (GY0 - GY1)]); }
+    curve.setAttribute('d', 'M' + pts.map(p => p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join(' L')); const lp = pts[pts.length - 1]; curveDot.setAttribute('cx', lp[0]); curveDot.setAttribute('cy', lp[1]);
+    infG.setAttribute('opacity', pop(t, T.inf + .1).toFixed(3)); lightLbl.setAttribute('opacity', fade(t, T.energy + .5, T.lhc).toFixed(3)); op(nomass, fade(t, T.nomass + .1, T.lhc) * pop(t, T.nomass + .1));
+  } else if (t < T.parker) { // LHC
+    show(lhc); lhc.position.set(0, 0, 0); const u = clamp((t - T.lhc) / (T.parker - T.lhc)); const a = lerp(-.3, .5, u);
+    look(V(Math.sin(a) * 13.5, lerp(9.4, 8.2, u), Math.cos(a) * 13.5), V(0, .9, 0)); const w = t * 9; proton.position.set(Math.cos(w) * 2, 0, Math.sin(w) * 2);
+    ptrail.forEach((s, k) => { const ww = w - (k + 1) * .045; s.position.set(Math.cos(ww) * 2, 0, Math.sin(ww) * 2); });
+    op(lhcC, fade(t, T.lhc, T.parker) * pop(t, T.lhc)); op(lhcN, fade(t, T.lhc2 - .1, T.parker)); const pv = eout((t - T.lhc2) / 2.4);
+    lhcNT.textContent = pv < 1 ? (99.9999991 * pv).toFixed(pv > .97 ? 7 : 1) + '%' : '99.9999991%'; op(never, fade(t, T.lhc3 + .1, T.parker) * pop(t, T.lhc3 + .1));
+  } else if (t < T.twist) { // PARKER SOLAR PROBE by the Sun
+    show(sun, probe); sun.position.set(-3.2, 1.6, -6); sunM.rotation.y = t * .03; bloom.strength = 1.05; const u = clamp((t - T.parker) / (T.twist - T.parker));
+    probe.scale.setScalar(.7); probe.position.set(lerp(1.0, -.3, u), lerp(.1, .5, u), 0); probe.rotation.set(.25, t * .25, .9); look(V(.6, .2, 7.2), V(-.1, .2, -1.2));
+    op(pkC, fade(t, T.parker, T.twist) * pop(t, T.parker)); op(pkS, fade(t, T.pk2 - .1, T.pk3)); pkST.textContent = Math.round(692000 * eout((t - T.pk2) / 1.6)).toLocaleString('en-US') + ' km/h';
+    op(pkB, fade(t, T.pk3, T.twist)); pkBar.setAttribute('width', Math.max(6, 640 * .00064 * eout((t - T.pk3 - .3) / 1)).toFixed(1));
+  } else if (t < T.voy) { // TWIST: 4 hours outside, 2 seconds for you
+    show(neptune); hero(neptune, .7, t, T.twist, T.voy, .1); setPulse(V(-3, 1.4, 5), V(-.5, .65, 0), (t - T.tw2 - .1) / 1.2, 2.5, .4);
+    op(twC, fade(t, T.twist, T.voy) * pop(t, T.twist)); op(clkO, fade(t, T.tw2 - .1, T.voy)); op(clkY, fade(t, T.tw3 - .3, T.voy) * pop(t, T.tw3 - .3));
+    clkOT.textContent = fmtHMS(14400 * eout((t - T.tw2) / (T.tw3 - T.tw2 + .6))); clkYT.textContent = '0:00:0' + Math.min(2, Math.floor(clamp((t - T.tw3) / 1.4) * 2.999));
+  } else if (t < T.cb) { // VOYAGER 1, one light-day out
+    show(voyager, distantSun); const u = clamp((t - T.voy) / (T.cb - T.voy)); voyager.position.set(0, 0, 0); voyager.rotation.set(.35, lerp(-.6, .4, u), -.1);
+    distantSun.position.set(-40, 14, -120); look(V(lerp(6.4, 5.2, eio(u)), lerp(2.2, 1.6, u), lerp(9.4, 8.2, eio(u))), V(.5, -.3, 0)); sky.material.color.setScalar(.45);
+    op(voC, fade(t, T.voy, T.cb) * pop(t, T.voy)); op(voN, fade(t, T.voy2 + .2, T.cb) * pop(t, T.voy2 + .2)); op(voL, fade(t, T.voy3, T.cb) * pop(t, T.voy3));
+  } else if (t < T.cb2) { // CALLBACK: Earth -> Moon again
+    emLayout(t); setPulse(EM_FROM, EM_TO, (t - T.cb - .2) / 1.28, 3.2, .5); const k = clamp((t - T.cb) / (T.cb2 - T.cb)); look(V(lerp(-2.6, -1.6, k), .2, lerp(14.2, 13.2, k)), V(0, .2, 0)); op(cb1, fade(t, T.cb, T.cb2) * pop(t, T.cb));
+  } else { // ... Neptune, 4 hours ... still a "what if"
+    show(neptune); hero(neptune, .7, t, T.cb2, DUR, .08); op(cb2, fade(t, T.cb2, T.cb3 + .1) * pop(t, T.cb2)); op(cb3, fade(t, T.cb3, DUR + 1) * pop(t, T.cb3));
+    sky.material.color.setScalar(lerp(.55, .4, clamp((t - T.cb3) / 2)));
+  }
+  $('flash').setAttribute('opacity', clamp(fl).toFixed(3));
+  comp.render();
+}
+render(0);
+window.seek = t => { render(Math.max(0, Math.min(DUR, t))); };
+window.DURATION = DUR; window.SFX = SFX.sort((a, b) => a.t - b.t); window.CONFIG = CFG; window.READY = true;
+if (q.has('guides')) { const s = $('stage'); [['0', '0', '1080px', '230px'], ['0', '1520px', '1080px', '400px'], ['940px', '0', '140px', '1920px']].forEach(([l, tp, w, h]) => { const d = document.createElement('div'); d.className = 'guide'; Object.assign(d.style, { left: l, top: tp, width: w, height: h }); s.appendChild(d); }); }
+if (q.has('t')) window.seek(parseFloat(q.get('t')));
+})();
+</script>
+</body>
+</html>

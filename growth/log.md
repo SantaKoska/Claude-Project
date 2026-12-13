@@ -223,3 +223,10 @@ Numbers from the owner's Instagram and YouTube insights. Add a row after every p
 - No Kerala Yatra episode is in the top three. The series still builds the channel's Kerala identity, but splits drive views and subscribers.
 - Rule from now on: splits stay on cheap daily Kerala food and the money every Keralite spends: a tea-shop or hotel item, a fare, a ticket. The hook is the price everyone knows plus one tiny surprising cost. Off-mould topics (plum cake, fans, gold, petrol) are fine now and then but are not the core.
 - Queue in this mould: parippu vada (built, photos pending); hotel meals/oonu; puttu-kadala; appam-egg curry; beef fry plate; chicken biryani; shawarma; Indian Coffee House coffee; banana chips (per kg); private bus fare (done: EP12); auto minimum fare (EP14, scripted). Each needs sourced input prices first.
+
+## 13 Dec 2026: new series "What If?" EP1, light speed (owner: fills the 1 PM slot after Kerala Yatra)
+- Owner asked for "what if" videos in the old Yatra slot. EP1: light-speed travel times to each planet (closest approach, our calculation) + what it takes to reach light speed (infinite energy; LHC 99.9999991%; Parker 0.064%) + a time-dilation twist (4 h outside = ~2 s for you at the LHC protons' speed) + Voyager 1's light-day (18 Nov 2026) payoff.
+- Hook scores were low for this topic (best 58.0, "At light speed, you'd reach the Moon in 1 second... but Neptune would still take 4 hours."); longer hooks with the payoff late scored higher than short ones.
+- Voice: three Gemini takes (≤ 45 s each) stayed clean (-60 to -77 dB); a 75 s take again drifted to -45 dB. Keep every Gemini take under ~45 s. One take said "45" for "നാൽപ്പത്തൊൻപത്" (49) per STT; spelling it "നാൽപ്പത്തിയൊൻപത്" fixed it. STT-check every number.
+- Planet textures: Solar System Scope 2k set (CC BY 4.0). Many GitHub copies are Git-LFS pointers (131 bytes); Godot projects (files with .import siblings) hold the real JPGs on raw.githubusercontent (e.g. mwilmsm/Planets img/, achir1015/eyemouse-snake assets/planets/).
+- build.sh re-runs sync.py: after hand-fixing timings, run render.js + audio.py + the mux by hand.
