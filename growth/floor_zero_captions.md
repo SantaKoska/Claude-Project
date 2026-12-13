@@ -41,3 +41,17 @@ Instagram caption:
 Every lift in the city crossed out. Except one. Then a small voice behind you: "You're early."
 Floor Zero, part 3 of 10. An original mystery.
 #floorzero #mystery #storytime #animatedstory #creepy
+
+## Part 4: The forty-second time (out/floor_zero_04.mp4, 44 s, voice: Gemini TTS Charon via API)
+YouTube title:
+She Says I Come Here Every Night and Forget | Floor Zero Part 4
+
+YouTube description:
+A girl in a hoodie far too big for her, with a hospital visitor badge from 14 March 1996. Her name is Meera. She says you come every night, and you never remember. This is the forty-second time.
+An original illustrated mystery told in 10 parts.
+#floorzero #mystery #storytime #animation #shorts
+
+Instagram caption:
+"You come every night. And you never remember." Her visitor badge says 14 March 1996.
+Floor Zero, part 4 of 10. An original mystery.
+#floorzero #mystery #storytime #animatedstory #creepy
