@@ -1,0 +1,11 @@
+{"ep": 14, "of": 14, "district": "Kasaragod", "next": "", "nextDir": "north",
+ "start": {"name": "Trikaripur", "short": "BORDER", "lat": 12.17, "lon": 75.165},
+ "nextPoint": {"lat": 12.79, "lon": 74.86},
+ "detail": [75.022, 12.384, 75.044, 12.401], "detailZoom": 15,
+ "stops": [
+  {"n": 1, "name": "Ranipuram", "card": "RANIPURAM HILLS", "line": "Kasaragod's highest hills, shola forest and grassland", "chip": "≈ 750 m · FOREST TREK", "lat": 12.4206, "lon": 75.3540, "legs": [{"mode": "bus"}], "photos": "Ranipuram"},
+  {"n": 2, "name": "Bekal", "card": "BEKAL FORT", "line": "Kerala's largest fort, over 40 acres by the sea", "chip": "1650 · 40 ACRES", "lat": 12.3925, "lon": 75.0331, "legs": [{"mode": "bus"}], "photos": "Bekal Fort"},
+  {"n": 3, "name": "Chandragiri", "card": "CHANDRAGIRI FORT", "line": "A 17th-century hill fort over the river and the sea", "chip": "RIVER MEETS THE SEA", "lat": 12.4715, "lon": 75.0185, "legs": [{"mode": "bus"}], "photos": "Chandragiri Fort"},
+  {"n": 4, "name": "Ananthapura", "card": "ANANTHAPURA LAKE TEMPLE", "line": "Kerala's only temple in the middle of a lake", "chip": "A CROCODILE IN THE LAKE", "lat": 12.5880, "lon": 74.9985, "legs": [{"mode": "bus"}], "photos": "Ananthapura Lake Temple"},
+  {"n": 5, "name": "Thalappady", "card": "THALAPPADY", "line": "Kerala's northernmost village, on the Karnataka border", "chip": "THE NORTHERN END OF KERALA", "lat": 12.7560, "lon": 74.8700, "legs": [{"mode": "bus"}], "photos": "Thalappady"}
+ ]}
