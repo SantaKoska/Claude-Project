@@ -73,3 +73,29 @@ Other hooks scored: "At light speed, you reach the Moon in 1 second. Reaching li
 - The time-dilation twist uses the LHC protons' real speed, not exactly c (at exactly c, nothing with mass can travel, so we don't claim "zero time").
 - Parker's 692,000 km/h is relative to the Sun, at its closest pass.
 - "Biggest machine in the world" = the LHC, commonly described so by CERN.
+
+## v2 script (owner, 14 Dec 2026: "rebuild it, very enthusiastic; the voice feels artificial")
+
+Same facts and sources as above; the change is the telling. One excited host takes "you" on the trip: second person, questions to the viewer, short punchy lines, "!" on reveals, "..." before each surprise so the voice drops and then bursts. Target ~85-95 s (v1 was 110 s).
+Style prompt (Gemini TTS): "You are a young, excited Malayali science YouTuber telling a friend the most amazing thing you learned today. Speak Malayalam with real energy and a big smile in your voice: rise with wonder on the questions, punch the numbers, drop to a near whisper of suspense at "...", then burst out on the reveal. Natural, conversational Kerala delivery with lively pitch movement, never flat or robotic. Do not add or skip any words."
+Voice samples (hook + twist) in out/voice_samples/whatif_v2_{Charon,Fenrir,Puck,Sadachbia}.mp3 for the owner to choose.
+
+```
+ഒന്ന് സങ്കൽപ്പിച്ച് നോക്കൂ... നിങ്ങൾ പ്രകാശത്തിന്റെ വേഗത്തിൽ പായുകയാണ്! ചന്ദ്രനിലെത്താൻ? വെറും ഒരു സെക്കൻഡ്! ഒന്ന് കണ്ണടച്ച് തുറക്കുന്ന സമയം! പക്ഷേ, നെപ്ട്യൂണിലെത്താനോ... നാല് മണിക്കൂർ!
+
+പ്രകാശം ഒരു സെക്കൻഡിൽ എത്ര ദൂരം ഓടുമെന്നറിയാമോ? മൂന്ന് ലക്ഷം കിലോമീറ്റർ! അതായത്, ഒരൊറ്റ സെക്കൻഡിൽ, ഭൂമിയെ ഏഴര തവണ ചുറ്റിവരും!
+
+അപ്പോ, നമുക്കൊന്ന് പോയി നോക്കിയാലോ? ഓരോ ഗ്രഹവും ഭൂമിയോട് ഏറ്റവും അടുത്തുവരുന്ന ദിവസമാണ് യാത്ര. ശുക്രൻ, രണ്ട് മിനിറ്റ്! ചൊവ്വ, മൂന്ന്! ബുധൻ, നാല്! സൂര്യൻ, വെറും എട്ട് മിനിറ്റ്! വ്യാഴം, മുപ്പത്തിമൂന്ന് മിനിറ്റ്. ശനി, ഒരു മണിക്കൂർ കഴിഞ്ഞു. യുറാനസ്, രണ്ടര മണിക്കൂറിനടുത്ത്. ഒടുവിൽ... നെപ്ട്യൂൺ! നാല് മണിക്കൂർ!
+
+പക്ഷേ... ഒരു ചെറിയ പ്രശ്നമുണ്ട്. ഈ വേഗം, നമുക്ക് എങ്ങനെ കിട്ടും?
+
+വേഗം കൂട്ടാൻ ഊർജ്ജം വേണം. പക്ഷേ, വേഗം കൂടും തോറും, ഓരോ ഇത്തിരി വേഗത്തിനും വേണ്ട ഊർജ്ജം കുതിച്ചുയരും. പ്രകാശവേഗത്തിലെത്തുമ്പോൾ... അത് അനന്തം! അതുകൊണ്ട്, ഭാരമുള്ള ഒന്നിനും, ഒരിക്കലും, പ്രകാശവേഗത്തിലെത്താൻ പറ്റില്ല!
+
+വിശ്വാസമായില്ലേ? ഇരുപത്തേഴ് കിലോമീറ്റർ നീളമുള്ള ഒരു വമ്പൻ യന്ത്രമുണ്ട്. ലാർജ് ഹാഡ്രോൺ കൊളൈഡർ. അതിലെ പ്രോട്ടോണുകൾ, പ്രകാശവേഗത്തിന്റെ നൂറ് ശതമാനത്തിന് തൊട്ടടുത്ത് വരെ എത്തും. പക്ഷേ നൂറ്? ഒരിക്കലുമില്ല! നമ്മുടെ ഏറ്റവും വേഗമേറിയ പേടകം, പാർക്കർ സോളാർ പ്രോബ്. മണിക്കൂറിൽ, ആറ് ലക്ഷത്തി തൊണ്ണൂറ്റിരണ്ടായിരം കിലോമീറ്റർ! ഭയങ്കര വേഗം, അല്ലേ? എന്നിട്ടും, പ്രകാശവേഗത്തിന്റെ ആയിരത്തിൽ ഒന്ന് പോലുമില്ല!
+
+ഇനിയാണ് ശരിക്കും ഞെട്ടിക്കുന്ന കാര്യം! ആ പ്രോട്ടോണുകളുടെ വേഗത്തിൽ നിങ്ങൾ നെപ്ട്യൂണിലേക്ക് പോയാൽ, ഭൂമിയിൽ നാല് മണിക്കൂർ കടന്നുപോകും. പക്ഷേ നിങ്ങൾക്കോ? വെറും രണ്ട് സെക്കൻഡ്! സമയം തന്നെ പതുക്കെയാകും!
+
+ഇനി, യാഥാർത്ഥ്യം. മനുഷ്യൻ അയച്ചതിൽ ഏറ്റവും ദൂരെയുള്ളത്, വോയേജർ ഒന്ന്. നാൽപ്പത്തിയൊൻപത് വർഷം പറന്നിട്ടാണ്, കഴിഞ്ഞ മാസം, അത് ഒരു പ്രകാശദിനം അകലെയെത്തിയത്. പ്രകാശം, ഒരൊറ്റ ദിവസം കൊണ്ട് ഓടിയെത്തുന്ന ദൂരം!
+
+ചന്ദ്രൻ, ഒരു സെക്കൻഡ്. നെപ്ട്യൂൺ, നാല് മണിക്കൂർ. നമുക്ക്... അതിപ്പോഴും ഒരു സ്വപ്നം മാത്രം. ഒരു "വാട്ട് ഇഫ്"!
+```

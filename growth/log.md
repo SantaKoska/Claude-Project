@@ -230,3 +230,6 @@ Numbers from the owner's Instagram and YouTube insights. Add a row after every p
 - Voice: three Gemini takes (≤ 45 s each) stayed clean (-60 to -77 dB); a 75 s take again drifted to -45 dB. Keep every Gemini take under ~45 s. One take said "45" for "നാൽപ്പത്തൊൻപത്" (49) per STT; spelling it "നാൽപ്പത്തിയൊൻപത്" fixed it. STT-check every number.
 - Planet textures: Solar System Scope 2k set (CC BY 4.0). Many GitHub copies are Git-LFS pointers (131 bytes); Godot projects (files with .import siblings) hold the real JPGs on raw.githubusercontent (e.g. mwilmsm/Planets img/, achir1015/eyemouse-snake assets/planets/).
 - build.sh re-runs sync.py: after hand-fixing timings, run render.js + audio.py + the mux by hand.
+
+## 14 Dec 2026: What If EP1 feedback (owner)
+- Owner: the script and voice felt "very artificial"; people come for the person speaking, the excitement and voice modulation, not only the facts. Rebuild with an excited host who talks to "you" (questions, short punchy lines, "!" on reveals, "..." before surprises), and choose a livelier voice. v2 script and four Gemini voice samples (Charon, Fenrir, Puck, Sadachbia) with an "excited friend" style prompt are in growth/whatif_01_lightspeed_script.md and out/voice_samples/. gemini-2.5-pro-preview-tts is not on our quota (429).
