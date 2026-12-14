@@ -240,3 +240,9 @@ Numbers from the owner's Instagram and YouTube insights. Add a row after every p
 - No masala photo: a close crop of the hero vada (onion, chilli, curry leaf visible) stood in. Render 76.5 s, -10.7 LUFS, glitch check 34 flagged / 0 real, voice correlation 0.91/0.92/0.91.
 - 14 Dec 2026 (owner, voice rule): style prompts make Gemini sound artificial ("calm, slow" with the explainer style; "very artificial" with the excited-YouTuber style). Use plain Charon with NO style prompt: `python3 tools/gemini_tts.py out.wav text.txt --voice Charon --style ""`. Split EP13 re-voiced that way: 62 s instead of 76 s, STT word for word; sync mis-assigned the 4 callback phrases (fixed by hand from energy dips). Render 64.3 s, -10.5 LUFS, glitch 31 flagged / 0 real, voice correlation 0.90/0.93/0.95.
 - 14 Dec 2026, What If EP1 v2: same page, new host-style script with the same phrase count per scene (so all scene code kept working), plain Charon. Plain Charon read it slower (126 s vs 110 s). One 33 s take still hissed (-38 dB) — check every take's floor even when short. sync.py mis-assigned the LHC and ending phrases; tools/align_dp.py (write timings.json from the page first) fixed them. Render -10.4 LUFS, voice correlation 0.90/0.90/0.92.
+
+## 14 Dec 2026: Then vs Now EP1 (lottery in gold)
+- 70.6 s render ran past the 2 h background limit at frame 1705/2119; `RESUME=1 node tools/render.js` picks up from saved frames. Long renders: start with RESUME-friendly runs and a 2 h timeout, expect ~4.3 s/frame on 3D gold pages.
+- audio.py has no 'paper' sfx; check every sfx('…') name against audio.py's list before rendering, not after.
+- gold68/gold26 hold an empty counter ~2-3 s before the bars drop on the line; next time start the bars already in frame (or camera on the empty tower base) so no beat looks blank.
+- Result: glitch check 21 flagged / 0 real, -10.2 LUFS, voice corr 0.95/0.93/0.93.

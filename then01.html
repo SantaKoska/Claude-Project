@@ -957,7 +957,7 @@ const scenes = {
   then(si) {
     const T0 = sStart(si); const o = overlay(si); backdrop(o, true); sfx('whoosh', T0 - .05, .7);
     const y = yearRoll(o, 470, 420, 2026, 1967, T0, Math.max(.6, pS(si, 1) - T0 - .2), '#4A2F0E');
-    const tk = ticket(o, 470, 960, true, -3); tl.set(tk.o, { opacity: 0, y: 260 }, 0); tl.to(tk.o, { opacity: 1, y: 0, duration: .6, ease: 'power3.out' }, pS(si, 1) - .1); sfx('paper', pS(si, 1), .6);
+    const tk = ticket(o, 470, 960, true, -3); tl.set(tk.o, { opacity: 0, y: 260 }, 0); tl.to(tk.o, { opacity: 1, y: 0, duration: .6, ease: 'power3.out' }, pS(si, 1) - .1); sfx('shutter', pS(si, 1), .6);
     tl.fromTo(tk.g, { scale: 1 }, { scale: 1.06, duration: sEnd(si) - pS(si, 1), ease: 'none', immediateRender: false }, pS(si, 1));
     const p1 = pill(o, 470, 1300, 'കേരള സർക്കാർ · ആദ്യ ലോട്ടറി', 46, '#F3E6C6', '#4A2F0E', 34); pop(p1, wm(si, 'സർക്കാർ'));
     // the price, then the prize, pulse
