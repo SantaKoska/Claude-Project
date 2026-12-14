@@ -1428,3 +1428,78 @@ Map: EOX Sentinel-2, NASA, © OpenStreetMap. Photos: Wikimedia Commons (credits 
 
 #Kasaragod #BekalFort #KeralaYatra #KeralaTourism #Malayalam
 ```
+
+## 62. What If? EP1: at light speed, how long to each planet, and what would it take? (new 1 PM series, Gemini TTS voice Charon)
+
+Hook (hookscore 58.0): "At light speed, you'd reach the Moon in 1 second... but Neptune would still take 4 hours." No on-screen captions. Voice: Google Gemini TTS (Charon), so tick YouTube's "altered or synthetic content" box.
+
+**YouTube title**
+```
+Light speed to every planet: how long? | What If EP1 #Shorts
+```
+
+**YouTube description**
+```
+At light speed, the Moon is about 1 second away. Neptune? 4 hours.
+From Earth, at each planet's closest approach: Venus 2 min, Mars 3 min, Mercury 4 min, the Sun 8 min, Jupiter 33 min, Saturn 1 h 6 min, Uranus 2 h 23 min, Neptune 4 h (our calculation, c = 299,792 km/s).
+So what would it take to reach light speed? Infinite energy: nothing with mass can get there. The LHC pushes protons to 99.9999991% of light speed, never 100%. Parker Solar Probe, the fastest human-made object (692,000 km/h, 24 Dec 2024), is not even 1/1000 of it. And at the LHC protons' speed, a 4-hour trip to Neptune would feel like about 2 seconds to you.
+Voyager 1 took 49 years to reach one light-day from Earth (18 Nov 2026, NASA).
+പ്രകാശവേഗത്തിൽ പോയാൽ, ഓരോ ഗ്രഹത്തിലേക്കും എത്ര സമയം?
+
+speed of light travel time, light speed to Mars, how long to Neptune at light speed, can we travel at the speed of light, time dilation, Voyager 1 light day, Malayalam science
+
+Planet textures: Solar System Scope (solarsystemscope.com), CC BY 4.0, based on NASA imagery. Sources: NASA, CERN, Guinness World Records.
+Narration: AI voice (Google Gemini TTS).
+
+#Shorts #SpeedOfLight #Space #WhatIf #MalayalamScience
+```
+
+**Instagram caption**
+```
+At light speed, you'd reach the Moon in 1 second... but Neptune would still take 4 hours. 🚀
+പ്രകാശവേഗത്തിൽ പോയാൽ, ഓരോ ഗ്രഹത്തിലേക്കും എത്ര സമയം? അവിടെയെത്താൻ എന്ത് വേണം?
+
+Venus 2 min · Mars 3 · Mercury 4 · Sun 8 · Jupiter 33 · Saturn 1 h 6 · Uranus 2 h 23 · Neptune 4 h (closest approach, our calculation). Reaching light speed needs infinite energy; the LHC gets protons to 99.9999991%, never 100.
+
+What If? EP 1
+Speed of light travel time, light speed to Mars, time dilation, Malayalam science.
+Textures: Solar System Scope (CC BY 4.0). Voice: AI (Gemini TTS).
+
+#SpeedOfLight #Space #WhatIf #MalayalamScience #Malayalam
+```
+
+## 63. Split EP 13 "ഒരു രൂപയുടെ കണക്ക്": one parippu vada (₹12), the parippu in it costs about ₹2 (post 7:30 PM)
+
+Growth checklist: hooks scored "Your ₹12 parippu vada costs ₹300 a kilo; the parippu ₹95" 63.7 (kept as the twist), "a kilo of parippu ₹95, a kilo of vada ₹300" 47.0; chosen hook in the porotta formula (price + one tiny surprising part). Photos sent by the owner from Wikimedia Commons (our downloads were rate-limited). Voice: Google Gemini TTS (Charon), so tick YouTube's "altered or synthetic content" box.
+
+**YouTube title**
+```
+Parippu vada ₹12: the parippu costs only ₹2 #Shorts
+```
+
+**YouTube description**
+```
+Your ₹12 parippu vada: the parippu in it costs only about ₹2. So where does the other ₹10 go?
+One 40 g vada ≈ 20 g chana dal at ₹95/kg ≈ ₹2 · onion, chilli, ginger, curry leaves ₹1 · oil ₹1 · gas ₹0.50. Costs ≈ ₹4.50, the shop keeps ≈ ₹7.50, before rent, power and wages. The twist: dal is ₹95 a kilo, but parippu vada works out to ₹300 a kilo. To keep ₹1,000 a day: about 134 vadas.
+ഒരു പരിപ്പുവട, പന്ത്രണ്ട് രൂപ. പരിപ്പിന് രണ്ട് രൂപ മാത്രം. ബാക്കി എവിടെ?
+
+Our own example calculation from online sources (Sabarimala 2026-27 official food price list: parippu vada 40 g ₹12; Consumer Affairs dal prices); real shops will differ.
+Photos (Wikimedia Commons): Kannanshanmugam (CC BY-SA 3.0), Kay 2015 (CC BY-SA 4.0), Vis M (CC BY-SA 4.0), Lisafern (CC0).
+Narration: AI voice (Google Gemini TTS).
+
+#Shorts #parippuvada #keralafood #chayakada #malayalam
+```
+
+**Instagram caption**
+```
+Your ₹12 parippu vada: the parippu in it costs only about ₹2. 🤯
+ഒരു പരിപ്പുവട, പന്ത്രണ്ട് രൂപ. പരിപ്പിന് രണ്ട് രൂപ മാത്രം. ബാക്കി എവിടെ?
+
+Dal ₹2 · masala ₹1 · oil ₹1 · gas ₹0.50 → the shop keeps ≈ ₹7.50 before rent, power and wages. Dal is ₹95 a kilo; parippu vada, ₹300 a kilo. (Example calculation, approx.)
+
+ഒരു രൂപയുടെ കണക്ക് · EP 13
+parippu vada price, Kerala tea shop snacks, chaya kada business, Kerala food cost.
+Photos: Wikimedia Commons (credits on YouTube). Voice: AI (Gemini TTS).
+
+#parippuvada #keralafood #chayakada #malayalam #onerupeesplit
+```

@@ -214,3 +214,27 @@ Numbers from the owner's Instagram and YouTube insights. Add a row after every p
 - The finale's whole-Kerala view needs h ~34 with the camera offset south (KC[0]+.0010, KC[1]-.0025) so Kasaragod clears the top pills and Thiruvananthapuram stays above the bottom safe zone.
 - Commons has no verified Thalappady (Kerala side) photo; "Talapady" results are in Karnataka, and "Chandragiri Fort" results include the Andhra Pradesh fort. Check every candidate's place; a map-only title card is better than a wrong photo (placeCard now supports zero photos).
 - "Unable to capture screenshot" / screenshot timeouts mid-render = the disk is full. Delete old build/*/frames of delivered videos, drop truncated JPEGs (no FFD9 end marker), then RESUME=1.
+
+## 13 Dec 2026 (owner): YouTube Shorts top three, lifetime
+- 1. Split EP11 porotta (₹15, maida ≈ ₹3): 200k views, 200+ subscribers.
+- 2. Split EP3 Kerala lottery (₹50): 88k views.
+- 3. Split EP1 tea (₹15): 55k views, 200+ subscribers.
+- All three are splits, and all three are things bought every day in Kerala from a seller we can picture. Two of the three are tea-shop food under ₹20. The porotta's hook had one tiny surprising part ("the maida costs only ₹3") and scored 84.4, our best split hook. It also kept growing after day 1 (65k at 24 h, 200k now).
+- No Kerala Yatra episode is in the top three. The series still builds the channel's Kerala identity, but splits drive views and subscribers.
+- Rule from now on: splits stay on cheap daily Kerala food and the money every Keralite spends: a tea-shop or hotel item, a fare, a ticket. The hook is the price everyone knows plus one tiny surprising cost. Off-mould topics (plum cake, fans, gold, petrol) are fine now and then but are not the core.
+- Queue in this mould: parippu vada (built, photos pending); hotel meals/oonu; puttu-kadala; appam-egg curry; beef fry plate; chicken biryani; shawarma; Indian Coffee House coffee; banana chips (per kg); private bus fare (done: EP12); auto minimum fare (EP14, scripted). Each needs sourced input prices first.
+
+## 13 Dec 2026: new series "What If?" EP1, light speed (owner: fills the 1 PM slot after Kerala Yatra)
+- Owner asked for "what if" videos in the old Yatra slot. EP1: light-speed travel times to each planet (closest approach, our calculation) + what it takes to reach light speed (infinite energy; LHC 99.9999991%; Parker 0.064%) + a time-dilation twist (4 h outside = ~2 s for you at the LHC protons' speed) + Voyager 1's light-day (18 Nov 2026) payoff.
+- Hook scores were low for this topic (best 58.0, "At light speed, you'd reach the Moon in 1 second... but Neptune would still take 4 hours."); longer hooks with the payoff late scored higher than short ones.
+- Voice: three Gemini takes (≤ 45 s each) stayed clean (-60 to -77 dB); a 75 s take again drifted to -45 dB. Keep every Gemini take under ~45 s. One take said "45" for "നാൽപ്പത്തൊൻപത്" (49) per STT; spelling it "നാൽപ്പത്തിയൊൻപത്" fixed it. STT-check every number.
+- Planet textures: Solar System Scope 2k set (CC BY 4.0). Many GitHub copies are Git-LFS pointers (131 bytes); Godot projects (files with .import siblings) hold the real JPGs on raw.githubusercontent (e.g. mwilmsm/Planets img/, achir1015/eyemouse-snake assets/planets/).
+- build.sh re-runs sync.py: after hand-fixing timings, run render.js + audio.py + the mux by hand.
+
+## 14 Dec 2026: What If EP1 feedback (owner)
+- Owner: the script and voice felt "very artificial"; people come for the person speaking, the excitement and voice modulation, not only the facts. Rebuild with an excited host who talks to "you" (questions, short punchy lines, "!" on reveals, "..." before surprises), and choose a livelier voice. v2 script and four Gemini voice samples (Charon, Fenrir, Puck, Sadachbia) with an "excited friend" style prompt are in growth/whatif_01_lightspeed_script.md and out/voice_samples/. gemini-2.5-pro-preview-tts is not on our quota (429).
+
+## 14 Dec 2026: Split EP13 parippu vada
+- Wikimedia refused every download for two days (429 on upload.wikimedia.org); the owner downloaded the photos in their browser and sent them; one Commons API call (extmetadata) still worked for the credits. When Commons blocks us, send the owner the file-page links straight away.
+- Bug found and fixed: photoFrame's inner group is in the frame's own (translated, rotated) coordinates, so a zoom on `.inner` needs svgOrigin '0 0', not the frame's page position; the wrong origin slid each photo out of its white frame during the push-in.
+- No masala photo: a close crop of the hero vada (onion, chilli, curry leaf visible) stood in. Render 76.5 s, -10.7 LUFS, glitch check 34 flagged / 0 real, voice correlation 0.91/0.92/0.91.
