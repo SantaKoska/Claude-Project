@@ -105,3 +105,4 @@ Every day = **one Kerala Yatra + one more reel, either a news explainer or a spl
 ## Instagram identity (owner, 14 Dec 2026)
 - Instagram only (YouTube stays info.inmalayalam): display name "Info by Amu", a fictional Malayali host name; profile picture changed by the owner. Username suggestion: info.in.india (Instagram usernames can't contain hyphens).
 - Instagram captions from now on: no "we/our team" framing that clashes with the name; keep the AI-voice credit line ("Voice: AI (Gemini TTS)"). Viewers know the narration is an AI voice.
+- 14 Dec 2026 (owner): the What If? series is dropped (EP1 won't be posted; the first test got low views). The 1 PM slot needs a new series; options proposed: "അന്നും ഇന്നും" (then vs now prices), "പ്രവാസി കണക്ക്" (Gulf salary split), "ഒരാളുടെ ഒരു ദിവസം" (a worker's day in money).
