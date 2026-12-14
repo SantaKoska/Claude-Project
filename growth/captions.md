@@ -1503,3 +1503,38 @@ Photos: Wikimedia Commons (credits on YouTube). Voice: AI (Gemini TTS).
 
 #parippuvada #keralafood #chayakada #malayalam #onerupeesplit
 ```
+
+## 64. അന്നും ഇന്നും EP1 (new 1 PM series, then vs now): the 1967 ₹1 Kerala lottery vs today's ₹1 crore, in gold (plain Charon)
+
+Growth checklist: hook "If you win ₹1 crore today, you still lose to your grandfather's ₹1 ticket." 82.3 STRONG (best of 8; ties the lottery split's 82.3). Instagram name is now "Info by Amu" (Instagram only). Voice: Google Gemini TTS (Charon), so tick YouTube's "altered or synthetic content" box.
+
+**YouTube title**
+```
+Kerala lottery 1967 vs today: ₹1 ticket beats ₹1 crore #Shorts
+```
+
+**YouTube description**
+```
+Win ₹1 crore today and you still lose to your grandfather's ₹1 lottery ticket.
+1967: Kerala's first state lottery ticket cost ₹1, first prize ₹50,000 (first draw 26 Jan 1968). In 1968, 10 g of gold cost about ₹162, so ₹50,000 bought about 3 kg of gold. Today a ₹50 ticket wins ₹1 crore; at about ₹12,800 a gram (24K, Kerala, Dec 2026), that is only about 780 g. The 1968 prize was worth about 4 times today's crore. To buy 3 kg of gold today you'd need about ₹4 crore: only the bumpers (Thiruvonam Bumper 2026: ₹30 crore) beat it.
+അന്നത്തെ ഒരു രൂപ ലോട്ടറി ടിക്കറ്റ്, ഇന്നത്തെ ഒരു കോടിയേക്കാൾ വലുത്!
+
+Our own calculation from published figures (Directorate of Kerala State Lotteries; gold: 1968 yearly average and Kerala rate, 14 Dec 2026; headline prizes before tax and agent commission). Tickets shown are our own illustration.
+Narration: AI voice (Google Gemini TTS).
+
+#Shorts #keralalottery #gold #annuminnum #malayalam
+```
+
+**Instagram caption**
+```
+Win ₹1 crore today... and you still lose to your grandfather's ₹1 ticket. 🎟️
+അന്നത്തെ ഒരു രൂപ ലോട്ടറി ടിക്കറ്റ്, ഇന്നത്തെ ഒരു കോടിയേക്കാൾ വലുത്!
+
+1967: ₹1 ticket, ₹50,000 prize ≈ 3 kg of gold. 2026: ₹1 crore ≈ 780 g. That's 4× more gold for the ₹1 ticket. (Our calculation; prizes before tax.)
+
+അന്നും ഇന്നും · EP 1
+Kerala lottery history, 1967 vs 2026, gold price then and now.
+Voice: AI (Gemini TTS).
+
+#keralalottery #gold #annuminnum #malayalam #kerala
+```
