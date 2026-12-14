@@ -1467,3 +1467,39 @@ Textures: Solar System Scope (CC BY 4.0). Voice: AI (Gemini TTS).
 
 #SpeedOfLight #Space #WhatIf #MalayalamScience #Malayalam
 ```
+
+## 63. Split EP 13 "ഒരു രൂപയുടെ കണക്ക്": one parippu vada (₹12), the parippu in it costs about ₹2 (post 7:30 PM)
+
+Growth checklist: hooks scored "Your ₹12 parippu vada costs ₹300 a kilo; the parippu ₹95" 63.7 (kept as the twist), "a kilo of parippu ₹95, a kilo of vada ₹300" 47.0; chosen hook in the porotta formula (price + one tiny surprising part). Photos sent by the owner from Wikimedia Commons (our downloads were rate-limited). Voice: Google Gemini TTS (Charon), so tick YouTube's "altered or synthetic content" box.
+
+**YouTube title**
+```
+Parippu vada ₹12: the parippu costs only ₹2 #Shorts
+```
+
+**YouTube description**
+```
+Your ₹12 parippu vada: the parippu in it costs only about ₹2. So where does the other ₹10 go?
+One 40 g vada ≈ 20 g chana dal at ₹95/kg ≈ ₹2 · onion, chilli, ginger, curry leaves ₹1 · oil ₹1 · gas ₹0.50. Costs ≈ ₹4.50, the shop keeps ≈ ₹7.50, before rent, power and wages. The twist: dal is ₹95 a kilo, but parippu vada works out to ₹300 a kilo. To keep ₹1,000 a day: about 134 vadas.
+ഒരു പരിപ്പുവട, പന്ത്രണ്ട് രൂപ. പരിപ്പിന് രണ്ട് രൂപ മാത്രം. ബാക്കി എവിടെ?
+
+Our own example calculation from online sources (Sabarimala 2026-27 official food price list: parippu vada 40 g ₹12; Consumer Affairs dal prices); real shops will differ.
+Photos (Wikimedia Commons): Kannanshanmugam (CC BY-SA 3.0), Kay 2015 (CC BY-SA 4.0), Vis M (CC BY-SA 4.0), Lisafern (CC0).
+Narration: AI voice (Google Gemini TTS).
+
+#Shorts #parippuvada #keralafood #chayakada #malayalam
+```
+
+**Instagram caption**
+```
+Your ₹12 parippu vada: the parippu in it costs only about ₹2. 🤯
+ഒരു പരിപ്പുവട, പന്ത്രണ്ട് രൂപ. പരിപ്പിന് രണ്ട് രൂപ മാത്രം. ബാക്കി എവിടെ?
+
+Dal ₹2 · masala ₹1 · oil ₹1 · gas ₹0.50 → the shop keeps ≈ ₹7.50 before rent, power and wages. Dal is ₹95 a kilo; parippu vada, ₹300 a kilo. (Example calculation, approx.)
+
+ഒരു രൂപയുടെ കണക്ക് · EP 13
+parippu vada price, Kerala tea shop snacks, chaya kada business, Kerala food cost.
+Photos: Wikimedia Commons (credits on YouTube). Voice: AI (Gemini TTS).
+
+#parippuvada #keralafood #chayakada #malayalam #onerupeesplit
+```
