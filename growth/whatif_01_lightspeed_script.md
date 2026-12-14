@@ -1,7 +1,7 @@
 # What If? EP1: at light speed, how long to each planet? And what would it take to get there?
 
 **Series:** "What If?" (എന്ത് സംഭവിക്കും?), the new 1 PM slot after Kerala Yatra ended (owner, 13 Dec 2026). Story pattern: OUR WAY (hook -> how -> silence beat -> twist -> payoff + callback to the hook). No calls to action, no on-screen narration captions.
-**Voice:** Gemini TTS, Charon (owner: "use charon and use free").
+**Voice:** Gemini TTS, Charon (owner: "use charon and use free").  From 14 Dec 2026: plain Charon, no style prompt (owner).
 **Hook (hookscore 58.0, best of 7):** "At light speed, you'd reach the Moon in 1 second... but Neptune would still take 4 hours."
 Other hooks scored: "At light speed, you reach the Moon in 1 second. Reaching light speed? Impossible." 47.1; "At light speed: the Moon in 1 second. Neptune? 4 hours." 47.0; "At light speed, the Moon is 1 second away. Our fastest probe needs 3 days." 45.8; "Light-speed travel: ... almost no time would pass" 42.9; "If you left Earth at light speed right now..." 40.8; "What if you could travel at the speed of light?..." 36.9.
 
