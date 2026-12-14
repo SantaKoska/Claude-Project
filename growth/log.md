@@ -233,3 +233,8 @@ Numbers from the owner's Instagram and YouTube insights. Add a row after every p
 
 ## 14 Dec 2026: What If EP1 feedback (owner)
 - Owner: the script and voice felt "very artificial"; people come for the person speaking, the excitement and voice modulation, not only the facts. Rebuild with an excited host who talks to "you" (questions, short punchy lines, "!" on reveals, "..." before surprises), and choose a livelier voice. v2 script and four Gemini voice samples (Charon, Fenrir, Puck, Sadachbia) with an "excited friend" style prompt are in growth/whatif_01_lightspeed_script.md and out/voice_samples/. gemini-2.5-pro-preview-tts is not on our quota (429).
+
+## 14 Dec 2026: Split EP13 parippu vada
+- Wikimedia refused every download for two days (429 on upload.wikimedia.org); the owner downloaded the photos in their browser and sent them; one Commons API call (extmetadata) still worked for the credits. When Commons blocks us, send the owner the file-page links straight away.
+- Bug found and fixed: photoFrame's inner group is in the frame's own (translated, rotated) coordinates, so a zoom on `.inner` needs svgOrigin '0 0', not the frame's page position; the wrong origin slid each photo out of its white frame during the push-in.
+- No masala photo: a close crop of the hero vada (onion, chilli, curry leaf visible) stood in. Render 76.5 s, -10.7 LUFS, glitch check 34 flagged / 0 real, voice correlation 0.91/0.92/0.91.
