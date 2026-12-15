@@ -1538,3 +1538,38 @@ Voice: AI (Gemini TTS).
 
 #keralalottery #gold #annuminnum #malayalam #kerala
 ```
+
+## 65. Split EP17: Dangal's ₹2,000 crore, split open (plain Charon)
+
+Growth checklist: hook "₹2,000 crore for Dangal: where did your ticket money actually go?" 83.0 STRONG (best of 4). Off-mould split (a film, not a daily Kerala buy). Voice: Google Gemini TTS (Charon), so tick YouTube's "altered or synthetic content" box.
+
+**YouTube title**
+```
+Dangal ₹2,000 crore split: who really got the money? | Split EP17 #Shorts
+```
+
+**YouTube description**
+```
+₹2,000 crore for Dangal: where did your ticket money actually go?
+India's theatres collected about ₹535 crore: about ₹150 crore went in tax and theatres kept over ₹200 crore. Making and marketing the film cost about ₹75 crore. The twist: more than half of the ₹2,000 crore (about ₹1,227 crore) came from China, where a foreign film gets less than a quarter of the ticket money. Aamir Khan's profit share is reported at over ₹200 crore. The Phogat family, whose story it is, got ₹1 crore by Babita Phogat's account: 0.05%, or 5 paise of every ₹100.
+ദംഗലിന്റെ 2,000 കോടി എവിടെ പോയി? ചൈന, നികുതി, തിയേറ്റർ, ആമിർ ഖാൻ, ഫോഗട്ട് കുടുംബം.
+
+Our own sums from public reports (Sacnilk, Bollywood Hungama, The Numbers; Babita Phogat's 2024 interview). Approximate; we don't claim they are exact. The ticket is our own illustration.
+Narration: AI voice (Google Gemini TTS).
+
+#Shorts #Dangal #boxoffice #OruRupayudeKanakku #malayalam
+```
+
+**Instagram caption**
+```
+₹2,000 crore for Dangal... where did your ticket money actually go? 🎟️
+ദംഗലിന്റെ 2,000 കോടി: ആർക്ക് എത്ര കിട്ടി?
+
+More than half came from China. Aamir Khan: ₹200 crore+ (reported). The Phogat family: ₹1 crore, by Babita Phogat's account. That's 5 paise of every ₹100. (Our sums from public reports; approximate.)
+
+ഒരു രൂപയുടെ കണക്ക് · EP 17
+Dangal box office split, China collection, Aamir Khan share, Phogat family.
+Voice: AI (Gemini TTS).
+
+#Dangal #boxoffice #OruRupayudeKanakku #malayalam #AamirKhan
+```

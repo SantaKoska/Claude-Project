@@ -225,7 +225,7 @@ years.forEach((y, k) => { const at = T6 + .5 + k * .13; tl.call(() => setYear(y)
 tl.fromTo('#s6card', { y: 80, opacity: 0 }, { y: 0, opacity: 1, duration: .6, ease: 'power3.out' }, T6 + .3);
 tl.fromTo('#s6sun', { y: 120 }, { y: 0, duration: SEG, ease: 'sine.out' }, T6);
 tl.set({}, {}, N * SEG);
-window.seek = t => tl.seek(t, false);
+window.seek = t => { tl.seek(t, false); };
 document.fonts.ready.then(() => { setYear(1967); tl.seek(0); requestAnimationFrame(() => requestAnimationFrame(() => { window.READY = true; })); });
 </script>
 </body></html>
