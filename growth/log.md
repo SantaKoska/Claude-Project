@@ -246,3 +246,10 @@ Numbers from the owner's Instagram and YouTube insights. Add a row after every p
 - audio.py has no 'paper' sfx; check every sfx('…') name against audio.py's list before rendering, not after.
 - gold68/gold26 hold an empty counter ~2-3 s before the bars drop on the line; next time start the bars already in frame (or camera on the empty tower base) so no beat looks blank.
 - Result: glitch check 21 flagged / 0 real, -10.2 LUFS, voice corr 0.95/0.93/0.93.
+
+## 15 Dec 2026: style sampler + Split EP17 Dangal
+- Owner on Then vs Now EP1: "very odd, no aesthetic" next to the split look. Made a six-style sampler (out/style_tests/then_vs_now_styles.mp4, then_styles.html): archive split, museum, retro poster, scrapbook desk, editorial data, sunset flip. Waiting for the owner's pick before EP2.
+- Page bug: `window.seek = t => tl.seek(t)` returns the GSAP timeline, and Playwright hangs trying to serialize it (render and shots stall at frame 0, no error). Always write `window.seek = t => { tl.seek(t); }`.
+- Split EP17 Dangal (₹2,000 cr): bands drawn to scale (China 1,227 dwarfs India), a quarter line inside the China band, and the family's ₹1 cr as a hairline under a magnifier. Hook 83.0. Off-mould (a film); compare its 24 h numbers with the food splits.
+- Commons API still returns 429 (15 Dec); EP17 shipped without the real photo. The page loads assets/split17/phogat.jpg automatically if one is added later (build/mk_split17.py).
+- Results: EP17 glitch 39 flagged / 0 real, -10.5 LUFS, voice corr 0.89/0.90/0.90, 74.3 s. Sampler glitch 16 flagged / 1 real (re-shot).
