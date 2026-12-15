@@ -1608,3 +1608,39 @@ Voice: AI (Gemini TTS).
 
 #maruti800 #gold #annuminnum #malayalam #kerala
 ```
+
+## 67. Split EP18: one chicken shawarma roll (₹100)
+
+Growth checklist: hook "Your ₹100 shawarma: the chicken in it costs only about ₹30." 84.4 STRONG (ties porotta). Back on mould after Dangal: a cheap daily Kerala buy, 59 s. Set the custom cover to the hook frame (title "ഒരു ഷവർമ ₹100" + the roll). Voice: Google Gemini TTS (Charon), so tick YouTube's "altered or synthetic content" box.
+
+**YouTube title**
+```
+Shawarma ₹100 split: the chicken costs only ₹30? #Shorts
+```
+
+**YouTube description**
+```
+Your ₹100 shawarma: the chicken in it costs only about ₹30. So where do the other ₹70 go?
+120 g boneless chicken at ₹220/kg + masala ≈ ₹30. Kuboos and salad ₹10. Mayo ₹6. Gas and paper ₹6. The maker's wage ≈ ₹8 a roll. Costs ≈ ₹60; the shop keeps about ₹40, before rent and power. To keep ₹2,000 a day: about 50 shawarmas.
+Twist: Kerala banned raw-egg mayonnaise in 2023. Now only veg or pasteurised-egg mayo.
+ഒരു രൂപയുടെ കണക്ക് · EP 18
+
+Example, approximate: our own calculation from online prices (Kerala chicken rates, Swiggy, job ads). Not business advice. Illustrations are our own.
+Narration: AI voice (Google Gemini TTS).
+
+#Shorts #shawarma #kerala #OruRupayudeKanakku #malayalam
+```
+
+**Instagram caption**
+```
+Your ₹100 shawarma: the chicken costs only about ₹30. 🌯
+ഒരു ഷവർമ ₹100... ചിക്കന് ₹30, കടയ്ക്ക് ₹40!
+
+Chicken ₹30 · kuboos + salad ₹10 · mayo ₹6 · gas + paper ₹6 · maker ₹8. The shop keeps ≈ ₹40 before rent; ₹2,000 a day = about 50 rolls. And that ₹6 mayo: Kerala banned the raw-egg kind in 2023. (Our calculation; approximate.)
+
+ഒരു രൂപയുടെ കണക്ക് · EP 18
+Shawarma cost breakdown, shawarma shop profit in Kerala.
+Voice: AI (Gemini TTS).
+
+#shawarma #kerala #OruRupayudeKanakku #malayalam #keralafood
+```
