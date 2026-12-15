@@ -14,7 +14,7 @@
 @font-face { font-family: 'Oswald'; src: url(fonts/oswald-latin-500-normal.woff2) format('woff2'); font-weight: 500; }
 html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #000; }
 * { box-sizing: border-box; }
-.sc { position: absolute; inset: 0; overflow: hidden; opacity: 0; }
+.sc { position: absolute; inset: 0; overflow: hidden; opacity: 0; display: none; }
 .abs { position: absolute; }
 .ml { font-family: 'Baloo', sans-serif; font-weight: 800; }
 .tag { position: absolute; left: 60px; top: 250px; z-index: 50; font: 500 30px 'Oswald'; letter-spacing: 4px; padding: 10px 22px; border-radius: 40px; }
@@ -84,7 +84,7 @@ html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; backgro
   <div class="abs" id="s3eq" style="left:300px;top:1200px;font:700 120px 'Oswald';color:#F2B632">=</div>
   <div class="abs ml" id="s3b" style="left:430px;top:1180px;font-size:120px;color:#FFF3D6">3 kg</div>
   <div class="abs ml" id="s3c" style="left:0;right:0;top:1380px;text-align:center;font-size:66px;color:#1B1B1B">സ്വർണ്ണം!</div>
-  <div class="abs" id="s3stamp" style="left:690px;top:830px;width:280px;height:280px;border-radius:50%;border:8px solid #1B1B1B;color:#1B1B1B;display:flex;align-items:center;justify-content:center;text-align:center;font:700 44px/1.05 'Oswald';transform:rotate(-14deg)">KERALA<br>LOTTERY<br>№ 1</div>
+  <div class="abs" id="s3stamp" style="left:640px;top:830px;width:280px;height:280px;border-radius:50%;border:8px solid #1B1B1B;color:#1B1B1B;display:flex;align-items:center;justify-content:center;text-align:center;font:700 44px/1.05 'Oswald';transform:rotate(-14deg)">KERALA<br>LOTTERY<br>№ 1</div>
   <div class="tag" style="background:#1B1B1B;color:#F2B632">3 · RETRO POSTER</div>
 </div>
 
@@ -92,10 +92,10 @@ html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; backgro
 <div class="sc" id="s4">
   <div class="abs" style="inset:0;background:#7A4E2D;background-image:url(&quot;data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='1080' height='1920'><filter id='w'><feTurbulence type='fractalNoise' baseFrequency='.004 .09' numOctaves='4' seed='3'/><feColorMatrix values='0 0 0 0 .55  0 0 0 0 .34  0 0 0 0 .19  0 0 0 1.1 -.2'/></filter><rect width='1080' height='1920' filter='url(%23w)'/></svg>&quot;);"></div>
   <div class="abs" style="inset:0;background:radial-gradient(ellipse at 50% 40%,rgba(255,220,170,.25),rgba(0,0,0,.45))"></div>
-  <div class="abs" id="s4paper" style="left:520px;top:420px;width:480px;height:600px;background:#ECE6D8;transform:rotate(5deg);box-shadow:0 20px 40px rgba(0,0,0,.4);padding:36px;color:#222">
+  <div class="abs" id="s4paper" style="left:500px;top:330px;width:440px;height:600px;background:#ECE6D8;transform:rotate(5deg);box-shadow:0 20px 40px rgba(0,0,0,.4);padding:36px;color:#222">
     <div class="grain" style="opacity:.25"></div>
     <div style="font:600 30px 'Corm';letter-spacing:4px;border-bottom:3px solid #222;padding-bottom:8px">THE DAILY · 1967</div>
-    <div style="font:600 64px/1.02 'Corm';margin-top:18px">Kerala's first State Lottery</div>
+    <div style="font:600 58px/1.02 'Corm';margin-top:18px">Kerala's first State Lottery</div>
     <div style="margin-top:20px;height:14px;background:#bbb;width:90%"></div><div style="margin-top:12px;height:14px;background:#bbb;width:80%"></div><div style="margin-top:12px;height:14px;background:#bbb;width:86%"></div><div style="margin-top:12px;height:14px;background:#bbb;width:60%"></div>
   </div>
   <div class="abs" id="s4pol" style="left:70px;top:560px;width:560px;height:620px;background:#FBFAF6;padding:30px 30px 110px;transform:rotate(-6deg);box-shadow:0 26px 50px rgba(0,0,0,.45)">
@@ -109,9 +109,9 @@ html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; backgro
   <svg class="abs" style="left:0;top:0" width="1080" height="1920">
     <path id="s4arrow" d="M330 1260 C 380 1400, 520 1430, 600 1380" fill="none" stroke="#E23B2E" stroke-width="10" stroke-linecap="round"/>
     <path id="s4head" d="M570 1350 L 605 1378 L 565 1405" fill="none" stroke="#E23B2E" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
-    <ellipse id="s4circ" cx="790" cy="1390" rx="200" ry="95" fill="none" stroke="#E23B2E" stroke-width="9" transform="rotate(-6 790 1390)"/>
+    <ellipse id="s4circ" cx="760" cy="1390" rx="200" ry="95" fill="none" stroke="#E23B2E" stroke-width="9" transform="rotate(-6 760 1390)"/>
   </svg>
-  <div class="abs" id="s4txt" style="left:620px;top:1320px;font:700 120px 'Caveat';color:#FFF6E6;transform:rotate(-6deg)">3 kg gold!</div>
+  <div class="abs" id="s4txt" style="left:590px;top:1320px;font:700 120px 'Caveat';color:#FFF6E6;transform:rotate(-6deg)">3 kg gold!</div>
   <div class="abs ml" id="s4ml" style="left:560px;top:1500px;font-size:46px;color:#FFE8C4;transform:rotate(-4deg)">₹1 ടിക്കറ്റിന്!</div>
   <div class="tag" style="background:#FBFAF6;color:#5A3A20">4 · SCRAPBOOK DESK</div>
 </div>
@@ -146,11 +146,11 @@ html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; backgro
 <div class="sc" id="s6" style="background:linear-gradient(170deg,#2B1B3D 0%,#6B2E5B 40%,#E0715A 75%,#F6B26B 100%)">
   <div class="abs" id="s6sun" style="left:290px;top:1180px;width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,#FFE2A8,#F6A55B 60%,rgba(246,165,91,0) 72%)"></div>
   <div class="abs" style="left:0;right:0;top:420px;text-align:center;font:500 40px 'Oswald';letter-spacing:16px;color:rgba(255,240,225,.8)">YEAR</div>
-  <div class="abs" id="s6flap" style="left:110px;top:500px;width:860px;height:340px;display:flex;gap:22px"></div>
-  <div class="abs" id="s6card" style="left:110px;top:960px;width:860px;height:300px;border-radius:36px;background:rgba(255,255,255,.14);border:1.5px solid rgba(255,255,255,.35);backdrop-filter:blur(18px);box-shadow:0 30px 60px rgba(30,10,40,.35);color:#FFF6EE;padding:40px 50px">
+  <div class="abs" id="s6flap" style="left:110px;top:500px;width:820px;height:340px;display:flex;gap:22px"></div>
+  <div class="abs" id="s6card" style="left:110px;top:960px;width:820px;height:300px;border-radius:36px;background:rgba(255,255,255,.14);border:1.5px solid rgba(255,255,255,.35);backdrop-filter:blur(18px);box-shadow:0 30px 60px rgba(30,10,40,.35);color:#FFF6EE;padding:40px 50px">
     <div class="ml" style="font-size:52px">ഒന്നാം സമ്മാനം</div>
     <div style="display:flex;justify-content:space-between;align-items:baseline;margin-top:18px">
-      <div style="font:700 96px 'Oswald'" id="s6p1">₹50,000</div><div style="font:500 70px 'Oswald';opacity:.7">→</div><div class="ml" style="font-size:96px" id="s6p2">₹1 കോടി</div>
+      <div style="font:700 84px 'Oswald'" id="s6p1">₹50,000</div><div style="font:500 60px 'Oswald';opacity:.7">→</div><div class="ml" style="font-size:84px;white-space:nowrap" id="s6p2">₹1 കോടി</div>
     </div>
   </div>
   <div class="tag" style="background:rgba(255,255,255,.18);color:#FFF6EE;border:1px solid rgba(255,255,255,.4)">6 · SUNSET FLIP</div>
@@ -166,9 +166,9 @@ let sd = 7; const rnd = () => (sd = (sd * 16807) % 2147483647) / 2147483647;
 // scene visibility: hard cut with a 0.25 s overlap fade
 for (let i = 0; i < N; i++) {
   const el = '#s' + (i + 1), t = i * SEG;
-  tl.set(el, { opacity: 0 }, 0);
-  tl.to(el, { opacity: 1, duration: i ? .25 : .01 }, t);
-  if (i < N - 1) tl.to(el, { opacity: 0, duration: .01 }, t + SEG + .25);
+  tl.set(el, { display: 'none', opacity: 0 }, 0);
+  tl.set(el, { display: 'block' }, t); tl.to(el, { opacity: 1, duration: i ? .25 : .01 }, t);
+  if (i < N - 1) tl.set(el, { display: 'none', opacity: 0 }, t + SEG + .26);
   tl.fromTo(el + ' .tag', { x: -30, opacity: 0 }, { x: 0, opacity: 1, duration: .4, ease: 'power2.out' }, t + .1);
 }
 // 1 archive split
@@ -226,6 +226,6 @@ tl.fromTo('#s6card', { y: 80, opacity: 0 }, { y: 0, opacity: 1, duration: .6, ea
 tl.fromTo('#s6sun', { y: 120 }, { y: 0, duration: SEG, ease: 'sine.out' }, T6);
 tl.set({}, {}, N * SEG);
 window.seek = t => tl.seek(t, false);
-document.fonts.ready.then(() => { setYear(1967); tl.seek(0); window.READY = true; });
+document.fonts.ready.then(() => { setYear(1967); tl.seek(0); requestAnimationFrame(() => requestAnimationFrame(() => { window.READY = true; })); });
 </script>
 </body></html>
