@@ -1573,3 +1573,38 @@ Voice: AI (Gemini TTS).
 
 #Dangal #boxoffice #OruRupayudeKanakku #malayalam #AamirKhan
 ```
+
+## 66. അന്നും ഇന്നും EP2: Maruti 800 (1983) vs today, in gold (new look, plain Charon)
+
+Growth checklist: hook "Your father's ₹47,500 Maruti 800 would cost you ₹33 lakh today, in gold." 78.0 STRONG. First episode in the owner's chosen look (poster + archive split + editorial data). Voice: Google Gemini TTS (Charon), so tick YouTube's "altered or synthetic content" box.
+
+**YouTube title**
+```
+Maruti 800 in 1983 vs today: ₹47,500 = ₹33 lakh in gold #Shorts
+```
+
+**YouTube description**
+```
+Your father's ₹47,500 Maruti 800 would cost you ₹33 lakh today, in gold.
+Dec 1983: the first Maruti 800 cost ₹47,500. Gold then averaged about ₹1,858 per 10 g, so the car cost about 256 g: a quarter kilo of gold. Today an Alto K10 costs about ₹3.70 lakh, only about 29 g of gold. Sell that old quarter kilo today and you get about ₹33 lakh: about 9 Altos. In rupees the car got about 8 times dearer; gold, about 70 times.
+അന്നും ഇന്നും: കാർ ചെറുതായില്ല, സ്വർണ്ണം വലുതായി.
+
+Our own calculation from published figures (RBI gold average 1983-84; Kerala 24K rate, 14 Dec 2026; ex-showroom prices). Approximate. Cars are our own illustrations.
+Narration: AI voice (Google Gemini TTS).
+
+#Shorts #maruti800 #gold #annuminnum #malayalam
+```
+
+**Instagram caption**
+```
+Your father's ₹47,500 Maruti 800... ₹33 lakh today, in gold. 🚗
+അച്ഛന്റെ മാരുതി 800, ഇന്നത്തെ സ്വർണ്ണത്തിൽ ₹33 ലക്ഷം!
+
+1983: ₹47,500 ≈ 256 g of gold. 2026: Alto K10 ₹3.70 lakh ≈ 29 g. The car got 8× dearer; gold got 70×. (Our calculation; approximate.)
+
+അന്നും ഇന്നും · EP 2
+Maruti 800 1983 price, gold price then and now.
+Voice: AI (Gemini TTS).
+
+#maruti800 #gold #annuminnum #malayalam #kerala
+```
