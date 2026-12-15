@@ -253,3 +253,4 @@ Numbers from the owner's Instagram and YouTube insights. Add a row after every p
 - Split EP17 Dangal (₹2,000 cr): bands drawn to scale (China 1,227 dwarfs India), a quarter line inside the China band, and the family's ₹1 cr as a hairline under a magnifier. Hook 83.0. Off-mould (a film); compare its 24 h numbers with the food splits.
 - Commons API still returns 429 (15 Dec); EP17 shipped without the real photo. The page loads assets/split17/phogat.jpg automatically if one is added later (build/mk_split17.py).
 - Results: EP17 glitch 39 flagged / 0 real, -10.5 LUFS, voice corr 0.89/0.90/0.90, 74.3 s. Sampler glitch 16 flagged / 1 real (re-shot).
+- 15 Dec (owner): from the sampler, picked Archive split, Retro poster and Editorial data for Then vs Now. Combined look written up in growth/then_series_look.md (poster hook, split comparison, editorial numbers, split callback).
