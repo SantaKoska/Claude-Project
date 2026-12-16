@@ -1644,3 +1644,41 @@ Voice: AI (Gemini TTS).
 
 #shawarma #kerala #OruRupayudeKanakku #malayalam #keralafood
 ```
+
+## 68. Split EP19: Empuraan ₹268 crore (first face + VS episode, 7-day reach test)
+
+Growth checklist: hook "Empuraan made ₹268 crore, but Mohanlal took zero rupees upfront. So where did all that money go?" 51.6 OK (face + surprise + question in the first breath). Post 7:30 PM; set the custom cover to the first frame (₹268 കോടി + Mohanlal). Voice: Google Gemini TTS (Charon), so tick YouTube's "altered or synthetic content" box.
+
+**YouTube title**
+```
+Empuraan ₹268 crore: Mohanlal's upfront salary was ₹0? #Shorts
+```
+
+**YouTube description**
+```
+Empuraan made about ₹268 crore, Malayalam cinema's biggest collection. But Mohanlal's upfront salary? Zero. So where did the money go?
+India: about ₹126 crore in theatres, ₹86 crore of it from Kerala. About ₹19 crore went in tax; theatres and distributors shared the rest.
+Twist: outside India it made about ₹142 crore, more than in India. The UAE alone: about ₹54 crore.
+Mohanlal and Prithviraj took no upfront fee; the money went into the film, and they take a share of the profit instead. The budget is reported at ₹150-180 crore, so their pay sits in the profit above it.
+ഒരു രൂപയുടെ കണക്ക് · EP 19
+
+Approximate: our own sums from reported box-office figures (Koimoi, Pinkvilla) and the actors' interviews. Theatre collections only; the actual profit isn't published.
+Photos: Mohanlal by Hareesh N. Nampoothiri, Wikimedia Commons; Prithviraj Sukumaran on the set of Classmates (2006), Wikimedia Commons.
+Narration: AI voice (Google Gemini TTS).
+
+#Shorts #Empuraan #Mohanlal #Prithviraj #malayalam
+```
+
+**Instagram caption**
+```
+Empuraan made ₹268 crore. Mohanlal's upfront salary? ₹0. 🎬
+എമ്പുരാൻ ₹268 കോടി... ലാലേട്ടന്റെ മുൻകൂർ ശമ്പളം പൂജ്യം!
+
+India ₹126 cr (Kerala ₹86 cr, tax ≈ ₹19 cr) vs outside India ₹142 cr. The UAE alone: ≈ ₹54 cr. Mohanlal and Prithviraj took no upfront fee, only a share of the profit. (Our sums from reported figures; approximate.)
+
+ഒരു രൂപയുടെ കണക്ക് · EP 19
+Empuraan box office breakdown, Mohanlal salary.
+Photos: Wikimedia Commons. Voice: AI (Gemini TTS).
+
+#Empuraan #Mohanlal #Prithviraj #malayalam #mollywood
+```
