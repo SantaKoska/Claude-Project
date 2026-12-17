@@ -1,4 +1,4 @@
-# Split EP20: one chicken biryani on a delivery app (₹258 paid, ₹137 to the hotel)
+# DO NOT POST (duplicate of EP9 split_09_foodapp) · Split EP20: one chicken biryani on a delivery app (₹258 paid, ₹137 to the hotel)
 
 Series: ഒരു രൂപയുടെ കണക്ക് (split). 7-day test format: big number from frame 0, a topic people argue about.
 Voice: Gemini TTS, Charon, plain (two takes `build/split20/a.txt`, `b.txt`, joined with 0.5 s silence -> `audio/split20_gemini.wav`, 56.2 s). Page: `split20.html` (built by `build/mk_split20.py` from `build/split20_ep.js`).
