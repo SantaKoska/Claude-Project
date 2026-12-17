@@ -1717,3 +1717,38 @@ Voice: AI (Gemini TTS).
 
 #biryani #fooddelivery #malayalam #kerala #keralafood
 ```
+
+## 70. Story reel: D.B. Cooper, the real story behind Loki's flashback (17 Dec 2026)
+
+Growth checklist: hook "He paid $18 for a plane ticket and got off halfway, in the sky, with $200,000" 59.5 OK; Loki named in the second breath. Post 7:30 PM; custom cover = the first frame ($18 boarding pass). Voice: Google Gemini TTS (Charon), so tick YouTube's "altered or synthetic content" box.
+
+**YouTube title**
+```
+D.B. Cooper: the man who jumped out of a plane with $200,000 | Loki was real?
+```
+
+**YouTube description**
+```
+He paid $18.52 for a plane ticket and got off halfway, in the sky, with $200,000. Marvel's Loki says it was Loki. Who was the real D.B. Cooper? 55 years later, nobody knows.
+24 Nov 1971, Northwest Orient Flight 305, Portland to Seattle. A passenger calling himself Dan Cooper handed the flight attendant a note: he had a bomb in his briefcase. He asked for $200,000 and four parachutes, got them in Seattle, and at night jumped from the 727's rear stairs. He was never found.
+In 1980 an 8-year-old found $5,800 of the ransom in the sand by the Columbia River; the serial numbers matched.
+Twist: even the name "D.B." was a press mistake. He only ever said Dan Cooper. The FBI stopped investigating in 2016.
+
+Sources: FBI (NORJAK case, 2016 update), History.com, Biography.com, HistoryLink, NPR. Loki S1E1 "Glorious Purpose" (2021).
+Narration: AI voice (Google Gemini TTS).
+
+#Shorts #DBCooper #Loki #Marvel #malayalam
+```
+
+**Instagram caption**
+```
+He paid $18 for a plane ticket... and got off halfway, in the sky, with $200,000. ✈️
+18 ഡോളറിന്റെ ടിക്കറ്റ്... ഇറങ്ങിയത് ആകാശത്ത്, 2 ലക്ഷം ഡോളറുമായി!
+
+Marvel's Loki says it was Loki. The real D.B. Cooper was never found. In 1980 a kid found $5,800 of the cash by a river. And the name "D.B."? A reporter's mistake.
+
+D.B. Cooper real story, Loki D.B. Cooper explained.
+Sources: FBI, History.com. Voice: AI (Gemini TTS).
+
+#DBCooper #Loki #Marvel #malayalam #truecrime
+```
