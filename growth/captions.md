@@ -1682,3 +1682,38 @@ Photos: Wikimedia Commons. Voice: AI (Gemini TTS).
 
 #Empuraan #Mohanlal #Prithviraj #malayalam #mollywood
 ```
+
+## 69. Split EP20: one chicken biryani on a delivery app (₹258 paid, ₹137 to the hotel)
+
+**YouTube title**
+```
+Biryani on the app: you pay ₹258, the hotel gets ₹137 | ഒരു രൂപയുടെ കണക്ക് EP20
+```
+
+**YouTube description**
+```
+You pay about ₹258 for a chicken biryani on a delivery app. The hotel gets only about ₹137.
+Your bill: app price ₹200 + 5% GST ₹10 + platform fee ≈ ₹18 + delivery fee ≈ ₹30.
+The hotel's side of the ₹200: app commission ≈ ₹50, GST on that commission ₹9, payment charge ₹4. Left: ₹137, before food cost, staff and rent.
+Twist: the same biryani at the counter is about ₹180 (₹189 with GST). Most restaurants list about 10% higher on apps, so you pay the commission yourself. Eating at home costs about ₹70 more.
+ഒരു രൂപയുടെ കണക്ക് · EP 20
+
+Example, approximate: our own sums from published commission ranges (15-35%), platform fees, GST rules and brokerage reports (Jefferies, JM Financial). Fees vary by city, distance and restaurant.
+Narration: AI voice (Google Gemini TTS).
+
+#Shorts #biryani #fooddelivery #malayalam #kerala
+```
+
+**Instagram caption**
+```
+App biryani: you pay ₹258. The hotel gets ₹137. 🍛
+ആപ്പിൽ ബിരിയാണി ₹258... ഹോട്ടലിന് കിട്ടുന്നത് ₹137 മാത്രം!
+
+Commission ≈ ₹50, GST on it ₹9, payment ₹4. Twist: at the counter the same biryani is ≈ ₹189, because most hotels list ~10% higher on apps. Eating at home ≈ ₹70 more. (Our sums from online info; approximate.)
+
+ഒരു രൂപയുടെ കണക്ക് · EP 20
+Food delivery app commission, biryani price breakdown.
+Voice: AI (Gemini TTS).
+
+#biryani #fooddelivery #malayalam #kerala #keralafood
+```
