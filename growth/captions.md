@@ -1752,3 +1752,42 @@ Sources: FBI, History.com. Voice: AI (Gemini TTS).
 
 #DBCooper #Loki #Marvel #malayalam #truecrime
 ```
+
+## 71. Split EP20: the glutathione tablet from the ads (content split)
+
+Growth checklist: hook "Your body already makes glutathione for free. So why pay ₹50 a tablet?" 78.6 STRONG. Post 7:30 PM; custom cover = the first frame (body ₹0 vs bottle). Voice: Google Gemini TTS (Charon), so tick YouTube's "altered or synthetic content" box.
+
+**YouTube title**
+```
+Glutathione tablets: what's inside the ₹50 pill from the ads? | ഒരു രൂപയുടെ കണക്ക് EP20
+```
+
+**YouTube description**
+```
+Your body already makes glutathione, for free. So what is inside the ₹50 tablet from the Instagram and YouTube ads?
+A typical label: glutathione 500 mg, alpha-lipoic acid 100 mg, grape seed extract 100 mg and some vitamin C.
+Does it work? In a 6-month trial, 1,000 mg a day raised the body's glutathione about 30%, and it went back to normal a month after stopping.
+Skin? Very few studies: a small change in sun-exposed skin in some, no real difference in others, and the gut absorbs it poorly.
+Twist: India's ad watchdog ASCI checked 61 supplement ads, and 60 broke its code.
+Injections and drips: the Philippines FDA warns of harm to the liver, kidneys and nerves.
+ഒരു രൂപയുടെ കണക്ക് · EP 20
+
+Example label and price; brands vary. Sources: Richie et al. 2015 (Eur J Nutr), Dilokthornsakul 2019 review, Sonthalia 2018, a 2021 RCT, ASCI "A Pill for Thought" (Oct 2026), Philippines FDA advisory 2019. Not medical advice.
+Narration: AI voice (Google Gemini TTS).
+
+#Shorts #glutathione #skincare #malayalam #kerala
+```
+
+**Instagram caption**
+```
+Your body makes glutathione for free. The tablet from the ads: ≈ ₹50 each. 💊
+ശരീരം സൗജന്യമായി ഉണ്ടാക്കുന്നത്... ഗുളികയ്ക്ക് ഒന്നിന് ₹50!
+
+Inside: glutathione 500 mg + ALA + grape seed + vitamin C. Levels rise ~30% while you take it, back to normal a month after you stop. Skin results: not proven. And 60 of 61 supplement ads checked by ASCI broke the rules.
+
+ഒരു രൂപയുടെ കണക്ക് · EP 20
+Glutathione tablets explained, does glutathione work.
+Example label and price. Voice: AI (Gemini TTS).
+
+#glutathione #skincare #malayalam #kerala #supplements
+```
