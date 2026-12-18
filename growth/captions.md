@@ -1791,3 +1791,40 @@ Example label and price. Voice: AI (Gemini TTS).
 
 #glutathione #skincare #malayalam #kerala #supplements
 ```
+
+## 72. Split EP21: where a ₹300 multiplex popcorn goes
+
+Growth checklist: hook "A multiplex popcorn costs about ₹300. The corn, oil and tub inside it? Just ₹61." 57.2; twist ₹78 vs ₹55 per ₹100 (58.5). Post 7:30 PM; custom cover = the first frame (tub, ≈ ₹300). Voice: Google Gemini TTS (Charon), so tick YouTube's "altered or synthetic content" box. Related video: porotta.
+
+**YouTube title**
+```
+Multiplex popcorn ₹300: only ₹61 is corn, oil and tub | ഒരു രൂപയുടെ കണക്ക് EP21
+```
+
+**YouTube description**
+```
+A multiplex popcorn costs about ₹300. The corn, oil and tub inside it? About ₹61.
+5% GST: ₹14. Ingredients: PVR INOX spends about 21.5% of its food sales on the food itself, so ≈ ₹61. The other ≈ ₹225 stays with the theatre, before staff, rent and power.
+Twist: from every ₹100 of a ticket, about ₹45 goes to the film's distributors. From every ₹100 of popcorn, about ₹78 stays with the theatre.
+An average viewer spends ₹147 on food, about half the ₹280 ticket.
+ഒരു രൂപയുടെ കണക്ക് · EP 21
+
+Example price, our own calculation from public figures (approx.). Sources: PVR INOX FY26 and Q2 FY27 results, GST Council popcorn rate, brokerage notes on film hire.
+Narration: AI voice (Google Gemini TTS).
+
+#Shorts #popcorn #multiplex #malayalam #kerala
+```
+
+**Instagram caption**
+```
+₹300 popcorn. The corn, oil and tub inside? About ₹61. 🍿
+മുന്നൂറ് രൂപയുടെ പോപ്കോൺ... ചേരുവകൾക്ക് ₹61!
+
+GST ₹14, ingredients ₹61, the theatre keeps ≈ ₹225 before staff, rent and power. And per ₹100: a ticket gives ~₹45 to distributors, popcorn leaves ~₹78 with the theatre.
+
+ഒരു രൂപയുടെ കണക്ക് · EP 21
+Multiplex popcorn price explained, PVR INOX food margin.
+Example price, our calculation (approx.). Voice: AI (Gemini TTS).
+
+#popcorn #multiplex #malayalam #kerala #moviefacts
+```
