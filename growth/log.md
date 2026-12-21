@@ -282,3 +282,10 @@ Numbers from the owner's Instagram and YouTube insights. Add a row after every p
 - 18 Dec 2026: EP20 glutathione final: glitch 57 flagged / 0 real, −10.4 LUFS, voice corr 0.87/0.92/0.89, 72.3 s.
 - 18 Dec 2026: Split EP21 = multiplex popcorn (₹300 example → GST 14, ingredients 61, theatre 225; twist ₹78 vs ₹55 per ₹100). Three short Charon takes (120/122/146 Hz). Take 1 had a −53 dB floor; afftdn (nr 24) + agate brought it to −75 dB with clean STT, cheaper than a re-take on a 10-a-day quota (the retake came back 178 Hz, too high). sync.py shifted the last four phrases by one island ("നൂറ്റി നാൽപ്പത്തിയേഴ് രൂപ" sat in its own island after a pause); fixed by STT-checking each island. No drawn food: an empty striped tub carried the food scenes.
 - 18 Dec 2026: EP21 popcorn final: glitch 32 flagged / 0 real, −10.5 LUFS, voice corr 0.91/0.90/0.91, 56.45 s.
+
+## 21 Dec 2026 (owner screenshot): reach check after the 7-day test
+- Grid: popcorn EP21 229, glutathione EP20 573, D.B. Cooper 482, Empuraan EP19 2.2k, shawarma EP18 10k (was 256 on 16 Dec), ₹25 poster 1.2k.
+- Shawarma went from 256 to 10k in about 5 days: Shorts can take off late. Judge a Short at 7 days, not on day 1-2.
+- Every recent grid thumbnail is a mid-video card (popcorn bar chart, glutathione bar chart, Cooper plane), not the hook frame: the custom cover is not being set, or not sticking. The covers with an object/photo (shawarma spit, parippu vada photos) beat the bar-chart ones.
+- Winners are cheap daily Kerala buys with an argument (porotta, tea, shawarma, lottery). Popcorn (₹300 multiplex), glutathione (health, not money) and Cooper (a US story) were off that mould and are the lowest.
+- Plan: (1) only ≤ ~₹100 daily Kerala buys for splits; (2) a custom cover = real photo + one big number, checked in the grid after upload; (3) the owner's own phone photo of the item in every episode; (4) no off-format posts on this channel; (5) 45-55 s; (6) ask for 'chose to view' and 'average % viewed' for shawarma, popcorn and glutathione.
