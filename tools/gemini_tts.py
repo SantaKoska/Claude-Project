@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Gemini text-to-speech -> 24 kHz mono WAV. The API key is added by the environment's network secret (never stored here).
-Usage: python3 tools/gemini_tts.py out.wav text.txt [--voice Charon] [--model gemini-2.5-flash-preview-tts] [--style "..."]"""
+Usage: python3 tools/gemini_tts.py out.wav text.txt [--voice Charon] [--model gemini-2.5-flash-preview-tts] [--style "..."]  (--style "" sends the text alone, no style prompt: the owner's choice from 14 Dec 2026)"""
 import argparse, base64, json, time, urllib.request, urllib.error, wave
 STYLE = ('Read this Malayalam text as a calm, clear male explainer, warm and confident, at a natural pace. '
          'Pause briefly at commas, a full beat at every full stop, and longer at "...". Say every number exactly as written. Do not add or skip any words.')
@@ -8,7 +8,7 @@ ap = argparse.ArgumentParser(); ap.add_argument('out'); ap.add_argument('text')
 ap.add_argument('--voice', default='Charon'); ap.add_argument('--model', default='gemini-2.5-flash-preview-tts'); ap.add_argument('--style', default=STYLE)
 a = ap.parse_args()
 txt = open(a.text).read().strip()
-body = {'contents': [{'parts': [{'text': a.style + '\n\n' + txt}]}],
+body = {'contents': [{'parts': [{'text': (a.style + '\n\n' + txt) if a.style else txt}]}],
         'generationConfig': {'responseModalities': ['AUDIO'], 'speechConfig': {'voiceConfig': {'prebuiltVoiceConfig': {'voiceName': a.voice}}}}}
 url = f'https://generativelanguage.googleapis.com/v1beta/models/{a.model}:generateContent'
 for k in range(6):

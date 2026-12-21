@@ -101,3 +101,8 @@ Every day = **one Kerala Yatra + one more reel, either a news explainer or a spl
 - **info.inmalayalam (voice, Malayalam):** 2 Shorts a day: **1:00 PM** Kerala Yatra, **7:30 PM** split episode (or a trending news explainer when the news is big).
 - **STICK MAN (no voice, any language):** 2 Shorts a day: **8:30 AM IST** (US/UK evening) and **9:30 PM IST** (Europe evening / US morning). English titles, numbers in frame 1, seamless loops. Channel art: out/stickman_channel_banner.png (2560x1440, text inside the 1546x423 safe area) and out/stickman_channel_profile.png (800x800); source brand/stickman_channel_art.html.
 - Cross-link: each Stick Man description ends with the series name; the info channel can link the Stick Man channel in its "Related video" only when a topic overlaps (e.g. a money split + a money Stick Man), never as a call to action.
+
+## Instagram identity (owner, 14 Dec 2026)
+- Instagram only (YouTube stays info.inmalayalam): display name "Info by Amu", a fictional Malayali host name; profile picture changed by the owner. Username suggestion: info.in.india (Instagram usernames can't contain hyphens).
+- Instagram captions from now on: no "we/our team" framing that clashes with the name; keep the AI-voice credit line ("Voice: AI (Gemini TTS)"). Viewers know the narration is an AI voice.
+- 14 Dec 2026 (owner): the What If? series is dropped (EP1 won't be posted; the first test got low views). The 1 PM slot needs a new series; options proposed: "അന്നും ഇന്നും" (then vs now prices), "പ്രവാസി കണക്ക്" (Gulf salary split), "ഒരാളുടെ ഒരു ദിവസം" (a worker's day in money).

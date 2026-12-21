@@ -1503,3 +1503,365 @@ Photos: Wikimedia Commons (credits on YouTube). Voice: AI (Gemini TTS).
 
 #parippuvada #keralafood #chayakada #malayalam #onerupeesplit
 ```
+
+## 64. അന്നും ഇന്നും EP1 (new 1 PM series, then vs now): the 1967 ₹1 Kerala lottery vs today's ₹1 crore, in gold (plain Charon)
+
+Growth checklist: hook "If you win ₹1 crore today, you still lose to your grandfather's ₹1 ticket." 82.3 STRONG (best of 8; ties the lottery split's 82.3). Instagram name is now "Info by Amu" (Instagram only). Voice: Google Gemini TTS (Charon), so tick YouTube's "altered or synthetic content" box.
+
+**YouTube title**
+```
+Kerala lottery 1967 vs today: ₹1 ticket beats ₹1 crore #Shorts
+```
+
+**YouTube description**
+```
+Win ₹1 crore today and you still lose to your grandfather's ₹1 lottery ticket.
+1967: Kerala's first state lottery ticket cost ₹1, first prize ₹50,000 (first draw 26 Jan 1968). In 1968, 10 g of gold cost about ₹162, so ₹50,000 bought about 3 kg of gold. Today a ₹50 ticket wins ₹1 crore; at about ₹12,800 a gram (24K, Kerala, Dec 2026), that is only about 780 g. The 1968 prize was worth about 4 times today's crore. To buy 3 kg of gold today you'd need about ₹4 crore: only the bumpers (Thiruvonam Bumper 2026: ₹30 crore) beat it.
+അന്നത്തെ ഒരു രൂപ ലോട്ടറി ടിക്കറ്റ്, ഇന്നത്തെ ഒരു കോടിയേക്കാൾ വലുത്!
+
+Our own calculation from published figures (Directorate of Kerala State Lotteries; gold: 1968 yearly average and Kerala rate, 14 Dec 2026; headline prizes before tax and agent commission). Tickets shown are our own illustration.
+Narration: AI voice (Google Gemini TTS).
+
+#Shorts #keralalottery #gold #annuminnum #malayalam
+```
+
+**Instagram caption**
+```
+Win ₹1 crore today... and you still lose to your grandfather's ₹1 ticket. 🎟️
+അന്നത്തെ ഒരു രൂപ ലോട്ടറി ടിക്കറ്റ്, ഇന്നത്തെ ഒരു കോടിയേക്കാൾ വലുത്!
+
+1967: ₹1 ticket, ₹50,000 prize ≈ 3 kg of gold. 2026: ₹1 crore ≈ 780 g. That's 4× more gold for the ₹1 ticket. (Our calculation; prizes before tax.)
+
+അന്നും ഇന്നും · EP 1
+Kerala lottery history, 1967 vs 2026, gold price then and now.
+Voice: AI (Gemini TTS).
+
+#keralalottery #gold #annuminnum #malayalam #kerala
+```
+
+## 65. Split EP17: Dangal's ₹2,000 crore, split open (plain Charon)
+
+Growth checklist: hook "₹2,000 crore for Dangal: where did your ticket money actually go?" 83.0 STRONG (best of 4). Off-mould split (a film, not a daily Kerala buy). Voice: Google Gemini TTS (Charon), so tick YouTube's "altered or synthetic content" box.
+
+**YouTube title**
+```
+Dangal ₹2,000 crore split: who really got the money? | Split EP17 #Shorts
+```
+
+**YouTube description**
+```
+₹2,000 crore for Dangal: where did your ticket money actually go?
+India's theatres collected about ₹535 crore: about ₹150 crore went in tax and theatres kept over ₹200 crore. Making and marketing the film cost about ₹75 crore. The twist: more than half of the ₹2,000 crore (about ₹1,227 crore) came from China, where a foreign film gets less than a quarter of the ticket money. Aamir Khan's profit share is reported at over ₹200 crore. The Phogat family, whose story it is, got ₹1 crore by Babita Phogat's account: 0.05%, or 5 paise of every ₹100.
+ദംഗലിന്റെ 2,000 കോടി എവിടെ പോയി? ചൈന, നികുതി, തിയേറ്റർ, ആമിർ ഖാൻ, ഫോഗട്ട് കുടുംബം.
+
+Our own sums from public reports (Sacnilk, Bollywood Hungama, The Numbers; Babita Phogat's 2024 interview). Approximate; we don't claim they are exact. The ticket is our own illustration.
+Narration: AI voice (Google Gemini TTS).
+
+#Shorts #Dangal #boxoffice #OruRupayudeKanakku #malayalam
+```
+
+**Instagram caption**
+```
+₹2,000 crore for Dangal... where did your ticket money actually go? 🎟️
+ദംഗലിന്റെ 2,000 കോടി: ആർക്ക് എത്ര കിട്ടി?
+
+More than half came from China. Aamir Khan: ₹200 crore+ (reported). The Phogat family: ₹1 crore, by Babita Phogat's account. That's 5 paise of every ₹100. (Our sums from public reports; approximate.)
+
+ഒരു രൂപയുടെ കണക്ക് · EP 17
+Dangal box office split, China collection, Aamir Khan share, Phogat family.
+Voice: AI (Gemini TTS).
+
+#Dangal #boxoffice #OruRupayudeKanakku #malayalam #AamirKhan
+```
+
+## 66. അന്നും ഇന്നും EP2: Maruti 800 (1983) vs today, in gold (new look, plain Charon)
+
+Growth checklist: hook "Your father's ₹47,500 Maruti 800 would cost you ₹33 lakh today, in gold." 78.0 STRONG. First episode in the owner's chosen look (poster + archive split + editorial data). Voice: Google Gemini TTS (Charon), so tick YouTube's "altered or synthetic content" box.
+
+**YouTube title**
+```
+Maruti 800 in 1983 vs today: ₹47,500 = ₹33 lakh in gold #Shorts
+```
+
+**YouTube description**
+```
+Your father's ₹47,500 Maruti 800 would cost you ₹33 lakh today, in gold.
+Dec 1983: the first Maruti 800 cost ₹47,500. Gold then averaged about ₹1,858 per 10 g, so the car cost about 256 g: a quarter kilo of gold. Today an Alto K10 costs about ₹3.70 lakh, only about 29 g of gold. Sell that old quarter kilo today and you get about ₹33 lakh: about 9 Altos. In rupees the car got about 8 times dearer; gold, about 70 times.
+അന്നും ഇന്നും: കാർ ചെറുതായില്ല, സ്വർണ്ണം വലുതായി.
+
+Our own calculation from published figures (RBI gold average 1983-84; Kerala 24K rate, 14 Dec 2026; ex-showroom prices). Approximate. Cars are our own illustrations.
+Narration: AI voice (Google Gemini TTS).
+
+#Shorts #maruti800 #gold #annuminnum #malayalam
+```
+
+**Instagram caption**
+```
+Your father's ₹47,500 Maruti 800... ₹33 lakh today, in gold. 🚗
+അച്ഛന്റെ മാരുതി 800, ഇന്നത്തെ സ്വർണ്ണത്തിൽ ₹33 ലക്ഷം!
+
+1983: ₹47,500 ≈ 256 g of gold. 2026: Alto K10 ₹3.70 lakh ≈ 29 g. The car got 8× dearer; gold got 70×. (Our calculation; approximate.)
+
+അന്നും ഇന്നും · EP 2
+Maruti 800 1983 price, gold price then and now.
+Voice: AI (Gemini TTS).
+
+#maruti800 #gold #annuminnum #malayalam #kerala
+```
+
+## 67. Split EP18: one chicken shawarma roll (₹100)
+
+Growth checklist: hook "Your ₹100 shawarma: the chicken in it costs only about ₹30." 84.4 STRONG (ties porotta). Back on mould after Dangal: a cheap daily Kerala buy, 59 s. Set the custom cover to the hook frame (title "ഒരു ഷവർമ ₹100" + the roll). Voice: Google Gemini TTS (Charon), so tick YouTube's "altered or synthetic content" box.
+
+**YouTube title**
+```
+Shawarma ₹100 split: the chicken costs only ₹30? #Shorts
+```
+
+**YouTube description**
+```
+Your ₹100 shawarma: the chicken in it costs only about ₹30. So where do the other ₹70 go?
+120 g boneless chicken at ₹220/kg + masala ≈ ₹30. Kuboos and salad ₹10. Mayo ₹6. Gas and paper ₹6. The maker's wage ≈ ₹8 a roll. Costs ≈ ₹60; the shop keeps about ₹40, before rent and power. To keep ₹2,000 a day: about 50 shawarmas.
+Twist: Kerala banned raw-egg mayonnaise in 2023. Now only veg or pasteurised-egg mayo.
+ഒരു രൂപയുടെ കണക്ക് · EP 18
+
+Example, approximate: our own calculation from online prices (Kerala chicken rates, Swiggy, job ads). Not business advice. Illustrations are our own.
+Narration: AI voice (Google Gemini TTS).
+
+#Shorts #shawarma #kerala #OruRupayudeKanakku #malayalam
+```
+
+**Instagram caption**
+```
+Your ₹100 shawarma: the chicken costs only about ₹30. 🌯
+ഒരു ഷവർമ ₹100... ചിക്കന് ₹30, കടയ്ക്ക് ₹40!
+
+Chicken ₹30 · kuboos + salad ₹10 · mayo ₹6 · gas + paper ₹6 · maker ₹8. The shop keeps ≈ ₹40 before rent; ₹2,000 a day = about 50 rolls. And that ₹6 mayo: Kerala banned the raw-egg kind in 2023. (Our calculation; approximate.)
+
+ഒരു രൂപയുടെ കണക്ക് · EP 18
+Shawarma cost breakdown, shawarma shop profit in Kerala.
+Voice: AI (Gemini TTS).
+
+#shawarma #kerala #OruRupayudeKanakku #malayalam #keralafood
+```
+
+## 68. Split EP19: Empuraan ₹268 crore (first face + VS episode, 7-day reach test)
+
+Growth checklist: hook "Empuraan made ₹268 crore, but Mohanlal took zero rupees upfront. So where did all that money go?" 51.6 OK (face + surprise + question in the first breath). Post 7:30 PM; set the custom cover to the first frame (₹268 കോടി + Mohanlal). Voice: Google Gemini TTS (Charon), so tick YouTube's "altered or synthetic content" box.
+
+**YouTube title**
+```
+Empuraan ₹268 crore: Mohanlal's upfront salary was ₹0? #Shorts
+```
+
+**YouTube description**
+```
+Empuraan made about ₹268 crore, Malayalam cinema's biggest collection. But Mohanlal's upfront salary? Zero. So where did the money go?
+India: about ₹126 crore in theatres, ₹86 crore of it from Kerala. About ₹19 crore went in tax; theatres and distributors shared the rest.
+Twist: outside India it made about ₹142 crore, more than in India. The UAE alone: about ₹54 crore.
+Mohanlal and Prithviraj took no upfront fee; the money went into the film, and they take a share of the profit instead. The budget is reported at ₹150-180 crore, so their pay sits in the profit above it.
+ഒരു രൂപയുടെ കണക്ക് · EP 19
+
+Approximate: our own sums from reported box-office figures (Koimoi, Pinkvilla) and the actors' interviews. Theatre collections only; the actual profit isn't published.
+Photos: Mohanlal by Hareesh N. Nampoothiri, Wikimedia Commons; Prithviraj Sukumaran on the set of Classmates (2006), Wikimedia Commons.
+Narration: AI voice (Google Gemini TTS).
+
+#Shorts #Empuraan #Mohanlal #Prithviraj #malayalam
+```
+
+**Instagram caption**
+```
+Empuraan made ₹268 crore. Mohanlal's upfront salary? ₹0. 🎬
+എമ്പുരാൻ ₹268 കോടി... ലാലേട്ടന്റെ മുൻകൂർ ശമ്പളം പൂജ്യം!
+
+India ₹126 cr (Kerala ₹86 cr, tax ≈ ₹19 cr) vs outside India ₹142 cr. The UAE alone: ≈ ₹54 cr. Mohanlal and Prithviraj took no upfront fee, only a share of the profit. (Our sums from reported figures; approximate.)
+
+ഒരു രൂപയുടെ കണക്ക് · EP 19
+Empuraan box office breakdown, Mohanlal salary.
+Photos: Wikimedia Commons. Voice: AI (Gemini TTS).
+
+#Empuraan #Mohanlal #Prithviraj #malayalam #mollywood
+```
+
+## 69. (DO NOT POST: duplicate of EP9, §51) Split EP20: one chicken biryani on a delivery app (₹258 paid, ₹137 to the hotel)
+
+**YouTube title**
+```
+Biryani on the app: you pay ₹258, the hotel gets ₹137 | ഒരു രൂപയുടെ കണക്ക് EP20
+```
+
+**YouTube description**
+```
+You pay about ₹258 for a chicken biryani on a delivery app. The hotel gets only about ₹137.
+Your bill: app price ₹200 + 5% GST ₹10 + platform fee ≈ ₹18 + delivery fee ≈ ₹30.
+The hotel's side of the ₹200: app commission ≈ ₹50, GST on that commission ₹9, payment charge ₹4. Left: ₹137, before food cost, staff and rent.
+Twist: the same biryani at the counter is about ₹180 (₹189 with GST). Most restaurants list about 10% higher on apps, so you pay the commission yourself. Eating at home costs about ₹70 more.
+ഒരു രൂപയുടെ കണക്ക് · EP 20
+
+Example, approximate: our own sums from published commission ranges (15-35%), platform fees, GST rules and brokerage reports (Jefferies, JM Financial). Fees vary by city, distance and restaurant.
+Narration: AI voice (Google Gemini TTS).
+
+#Shorts #biryani #fooddelivery #malayalam #kerala
+```
+
+**Instagram caption**
+```
+App biryani: you pay ₹258. The hotel gets ₹137. 🍛
+ആപ്പിൽ ബിരിയാണി ₹258... ഹോട്ടലിന് കിട്ടുന്നത് ₹137 മാത്രം!
+
+Commission ≈ ₹50, GST on it ₹9, payment ₹4. Twist: at the counter the same biryani is ≈ ₹189, because most hotels list ~10% higher on apps. Eating at home ≈ ₹70 more. (Our sums from online info; approximate.)
+
+ഒരു രൂപയുടെ കണക്ക് · EP 20
+Food delivery app commission, biryani price breakdown.
+Voice: AI (Gemini TTS).
+
+#biryani #fooddelivery #malayalam #kerala #keralafood
+```
+
+## 70. Story reel: D.B. Cooper, the real story behind Loki's flashback (17 Dec 2026)
+
+Growth checklist: hook "He paid $18 for a plane ticket and got off halfway, in the sky, with $200,000" 59.5 OK; Loki named in the second breath. Post 7:30 PM; custom cover = the first frame ($18 boarding pass). Voice: Google Gemini TTS (Charon), so tick YouTube's "altered or synthetic content" box.
+
+**YouTube title**
+```
+D.B. Cooper: the man who jumped out of a plane with $200,000 | Loki was real?
+```
+
+**YouTube description**
+```
+He paid $18.52 for a plane ticket and got off halfway, in the sky, with $200,000. Marvel's Loki says it was Loki. Who was the real D.B. Cooper? 55 years later, nobody knows.
+24 Nov 1971, Northwest Orient Flight 305, Portland to Seattle. A passenger calling himself Dan Cooper handed the flight attendant a note: he had a bomb in his briefcase. He asked for $200,000 and four parachutes, got them in Seattle, and at night jumped from the 727's rear stairs. He was never found.
+In 1980 an 8-year-old found $5,800 of the ransom in the sand by the Columbia River; the serial numbers matched.
+Twist: even the name "D.B." was a press mistake. He only ever said Dan Cooper. The FBI stopped investigating in 2016.
+
+Sources: FBI (NORJAK case, 2016 update), History.com, Biography.com, HistoryLink, NPR. Loki S1E1 "Glorious Purpose" (2021).
+Narration: AI voice (Google Gemini TTS).
+
+#Shorts #DBCooper #Loki #Marvel #malayalam
+```
+
+**Instagram caption**
+```
+He paid $18 for a plane ticket... and got off halfway, in the sky, with $200,000. ✈️
+18 ഡോളറിന്റെ ടിക്കറ്റ്... ഇറങ്ങിയത് ആകാശത്ത്, 2 ലക്ഷം ഡോളറുമായി!
+
+Marvel's Loki says it was Loki. The real D.B. Cooper was never found. In 1980 a kid found $5,800 of the cash by a river. And the name "D.B."? A reporter's mistake.
+
+D.B. Cooper real story, Loki D.B. Cooper explained.
+Sources: FBI, History.com. Voice: AI (Gemini TTS).
+
+#DBCooper #Loki #Marvel #malayalam #truecrime
+```
+
+## 71. Split EP20: the glutathione tablet from the ads (content split)
+
+Growth checklist: hook "Your body already makes glutathione for free. So why pay ₹50 a tablet?" 78.6 STRONG. Post 7:30 PM; custom cover = the first frame (body ₹0 vs bottle). Voice: Google Gemini TTS (Charon), so tick YouTube's "altered or synthetic content" box.
+
+**YouTube title**
+```
+Glutathione tablets: what's inside the ₹50 pill from the ads? | ഒരു രൂപയുടെ കണക്ക് EP20
+```
+
+**YouTube description**
+```
+Your body already makes glutathione, for free. So what is inside the ₹50 tablet from the Instagram and YouTube ads?
+A typical label: glutathione 500 mg, alpha-lipoic acid 100 mg, grape seed extract 100 mg and some vitamin C.
+Does it work? In a 6-month trial, 1,000 mg a day raised the body's glutathione about 30%, and it went back to normal a month after stopping.
+Skin? Very few studies: a small change in sun-exposed skin in some, no real difference in others, and the gut absorbs it poorly.
+Twist: India's ad watchdog ASCI checked 61 supplement ads, and 60 broke its code.
+Injections and drips: the Philippines FDA warns of harm to the liver, kidneys and nerves.
+ഒരു രൂപയുടെ കണക്ക് · EP 20
+
+Example label and price; brands vary. Sources: Richie et al. 2015 (Eur J Nutr), Dilokthornsakul 2019 review, Sonthalia 2018, a 2021 RCT, ASCI "A Pill for Thought" (Oct 2026), Philippines FDA advisory 2019. Not medical advice.
+Narration: AI voice (Google Gemini TTS).
+
+#Shorts #glutathione #skincare #malayalam #kerala
+```
+
+**Instagram caption**
+```
+Your body makes glutathione for free. The tablet from the ads: ≈ ₹50 each. 💊
+ശരീരം സൗജന്യമായി ഉണ്ടാക്കുന്നത്... ഗുളികയ്ക്ക് ഒന്നിന് ₹50!
+
+Inside: glutathione 500 mg + ALA + grape seed + vitamin C. Levels rise ~30% while you take it, back to normal a month after you stop. Skin results: not proven. And 60 of 61 supplement ads checked by ASCI broke the rules.
+
+ഒരു രൂപയുടെ കണക്ക് · EP 20
+Glutathione tablets explained, does glutathione work.
+Example label and price. Voice: AI (Gemini TTS).
+
+#glutathione #skincare #malayalam #kerala #supplements
+```
+
+## 72. Split EP21: where a ₹300 multiplex popcorn goes
+
+Growth checklist: hook "A multiplex popcorn costs about ₹300. The corn, oil and tub inside it? Just ₹61." 57.2; twist ₹78 vs ₹55 per ₹100 (58.5). Post 7:30 PM; custom cover = the first frame (tub, ≈ ₹300). Voice: Google Gemini TTS (Charon), so tick YouTube's "altered or synthetic content" box. Related video: porotta.
+
+**YouTube title**
+```
+Multiplex popcorn ₹300: only ₹61 is corn, oil and tub | ഒരു രൂപയുടെ കണക്ക് EP21
+```
+
+**YouTube description**
+```
+A multiplex popcorn costs about ₹300. The corn, oil and tub inside it? About ₹61.
+5% GST: ₹14. Ingredients: PVR INOX spends about 21.5% of its food sales on the food itself, so ≈ ₹61. The other ≈ ₹225 stays with the theatre, before staff, rent and power.
+Twist: from every ₹100 of a ticket, about ₹45 goes to the film's distributors. From every ₹100 of popcorn, about ₹78 stays with the theatre.
+An average viewer spends ₹147 on food, about half the ₹280 ticket.
+ഒരു രൂപയുടെ കണക്ക് · EP 21
+
+Example price, our own calculation from public figures (approx.). Sources: PVR INOX FY26 and Q2 FY27 results, GST Council popcorn rate, brokerage notes on film hire.
+Narration: AI voice (Google Gemini TTS).
+
+#Shorts #popcorn #multiplex #malayalam #kerala
+```
+
+**Instagram caption**
+```
+₹300 popcorn. The corn, oil and tub inside? About ₹61. 🍿
+മുന്നൂറ് രൂപയുടെ പോപ്കോൺ... ചേരുവകൾക്ക് ₹61!
+
+GST ₹14, ingredients ₹61, the theatre keeps ≈ ₹225 before staff, rent and power. And per ₹100: a ticket gives ~₹45 to distributors, popcorn leaves ~₹78 with the theatre.
+
+ഒരു രൂപയുടെ കണക്ക് · EP 21
+Multiplex popcorn price explained, PVR INOX food margin.
+Example price, our calculation (approx.). Voice: AI (Gemini TTS).
+
+#popcorn #multiplex #malayalam #kerala #moviefacts
+```
+
+## 73. Split EP22: where a ₹100 Kerala hotel meals (ഊണ്) goes
+
+Growth checklist: hook "A Kerala hotel meals costs ₹100. The unlimited rice on your plate? Just ₹12 to the hotel." 58.0. Post 7:30 PM; custom cover = the first frame (menu board ഊണ് ₹100). Voice: Google Gemini TTS (Charon), so tick YouTube's "altered or synthetic content" box. Related video: porotta.
+
+**YouTube title**
+```
+Kerala hotel meals ₹100: the unlimited rice costs the hotel just ₹12 | ഒരു രൂപയുടെ കണക്ക് EP22
+```
+
+**YouTube description**
+```
+A Kerala hotel meals (ഊണ്) costs about ₹100, with as much rice as you want. That rice costs the hotel about ₹12.
+All the curries together (sambar, parippu, thoran, moru, pickle, pappadam): about ₹22, more than the rice. Gas: ₹9. Cook and helpers' wages: about ₹13 a meal.
+Twist: in May 2026 a commercial gas cylinder crossed ₹3,000, and hotels across Kerala shut for a day.
+Costs ≈ ₹56. The hotel keeps ≈ ₹44, before rent, power and water.
+ഒരു രൂപയുടെ കണക്ക് · EP 22
+
+Example price, our own calculation from public prices (approx.). Sources: Kerala Kaumudi and Onmanorama (meals prices, LPG and the 6 May hotel strike, rice prices), Kerala job listings for cook and helper wages.
+Narration: AI voice (Google Gemini TTS).
+
+#Shorts #keralameals #kerala #malayalam #hotelfood
+```
+
+**Instagram caption**
+```
+₹100 hotel ഊണ്. The unlimited rice? Just ₹12 to the hotel. 🍛
+നൂറ് രൂപയുടെ ഊണ്... ചോറിന് പന്ത്രണ്ട്!
+
+Curries ₹22 (more than the rice), gas ₹9, wages ₹13. The hotel keeps ≈ ₹44 before rent, power and water. And in May, a commercial cylinder crossed ₹3,000 and Kerala's hotels shut for a day.
+
+ഒരു രൂപയുടെ കണക്ക് · EP 22
+Kerala meals price explained, hotel food cost.
+Example price, our calculation (approx.). Voice: AI (Gemini TTS).
+
+#keralameals #kerala #malayalam #keralafood #hotelfood
+```
