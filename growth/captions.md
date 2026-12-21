@@ -1828,3 +1828,40 @@ Example price, our calculation (approx.). Voice: AI (Gemini TTS).
 
 #popcorn #multiplex #malayalam #kerala #moviefacts
 ```
+
+## 73. Split EP22: where a ₹100 Kerala hotel meals (ഊണ്) goes
+
+Growth checklist: hook "A Kerala hotel meals costs ₹100. The unlimited rice on your plate? Just ₹12 to the hotel." 58.0. Post 7:30 PM; custom cover = the first frame (menu board ഊണ് ₹100). Voice: Google Gemini TTS (Charon), so tick YouTube's "altered or synthetic content" box. Related video: porotta.
+
+**YouTube title**
+```
+Kerala hotel meals ₹100: the unlimited rice costs the hotel just ₹12 | ഒരു രൂപയുടെ കണക്ക് EP22
+```
+
+**YouTube description**
+```
+A Kerala hotel meals (ഊണ്) costs about ₹100, with as much rice as you want. That rice costs the hotel about ₹12.
+All the curries together (sambar, parippu, thoran, moru, pickle, pappadam): about ₹22, more than the rice. Gas: ₹9. Cook and helpers' wages: about ₹13 a meal.
+Twist: in May 2026 a commercial gas cylinder crossed ₹3,000, and hotels across Kerala shut for a day.
+Costs ≈ ₹56. The hotel keeps ≈ ₹44, before rent, power and water.
+ഒരു രൂപയുടെ കണക്ക് · EP 22
+
+Example price, our own calculation from public prices (approx.). Sources: Kerala Kaumudi and Onmanorama (meals prices, LPG and the 6 May hotel strike, rice prices), Kerala job listings for cook and helper wages.
+Narration: AI voice (Google Gemini TTS).
+
+#Shorts #keralameals #kerala #malayalam #hotelfood
+```
+
+**Instagram caption**
+```
+₹100 hotel ഊണ്. The unlimited rice? Just ₹12 to the hotel. 🍛
+നൂറ് രൂപയുടെ ഊണ്... ചോറിന് പന്ത്രണ്ട്!
+
+Curries ₹22 (more than the rice), gas ₹9, wages ₹13. The hotel keeps ≈ ₹44 before rent, power and water. And in May, a commercial cylinder crossed ₹3,000 and Kerala's hotels shut for a day.
+
+ഒരു രൂപയുടെ കണക്ക് · EP 22
+Kerala meals price explained, hotel food cost.
+Example price, our calculation (approx.). Voice: AI (Gemini TTS).
+
+#keralameals #kerala #malayalam #keralafood #hotelfood
+```
