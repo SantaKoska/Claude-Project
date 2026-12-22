@@ -1865,3 +1865,40 @@ Example price, our calculation (approx.). Voice: AI (Gemini TTS).
 
 #keralameals #kerala #malayalam #keralafood #hotelfood
 ```
+
+## 74. Split EP23: the ₹25 egg puff, and why only half an egg
+
+Growth checklist: hook "An egg puff costs ₹25. The egg inside? Just ₹4, because it's only half an egg." 59.5. Post 7:30 PM; custom cover = the first frame (price card മുട്ട പഫ്സ് ₹25). Voice: Google Gemini TTS (Charon), so tick YouTube's "altered or synthetic content" box. Related video: porotta.
+
+**YouTube title**
+```
+Egg puffs ₹25: why only half an egg? The egg costs just ₹4 | ഒരു രൂപയുടെ കണക്ക് EP23
+```
+
+**YouTube description**
+```
+A bakery egg puff costs about ₹25. The egg inside costs about ₹4, because it's only half an egg.
+The pastry costs more than the egg: maida and vanaspati about ₹6. Onion masala ₹2, oven and gas ₹1, the baker's wage about ₹2 a puff.
+Costs ≈ ₹15. The bakery keeps ≈ ₹10, before rent and power.
+Twist: put in a whole egg and the cost goes up ₹4, so the bakery's ₹10 drops to ₹6.
+ഒരു രൂപയുടെ കണക്ക് · EP 23
+
+Example price, our own calculation from public prices (approx.). Sources: Onmanorama and Kerala Kaumudi (egg prices, why half an egg), a Kerala bakery's delivery-app price, wholesale maida and vanaspati listings.
+Narration: AI voice (Google Gemini TTS).
+
+#Shorts #eggpuffs #kerala #malayalam #bakery
+```
+
+**Instagram caption**
+```
+₹25 egg puff. The egg inside? Just ₹4, it's only half an egg. 🥚
+ഇരുപത്തിയഞ്ച് രൂപയുടെ പഫ്സ്... മുട്ടയ്ക്ക് നാല്!
+
+The pastry costs more than the egg (₹6). Masala ₹2, oven ₹1, wage ₹2. The bakery keeps ≈ ₹10 before rent and power. A whole egg? Their ₹10 becomes ₹6.
+
+ഒരു രൂപയുടെ കണക്ക് · EP 23
+Egg puff price explained, why half an egg in egg puffs.
+Example price, our calculation (approx.). Voice: AI (Gemini TTS).
+
+#eggpuffs #kerala #malayalam #keralafood #bakery
+```
