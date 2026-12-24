@@ -113,7 +113,8 @@
     "Or forge my own?"
    ]
   }
- ]
+ ],
+ "captions": true
 }
 </script>
 <script id="timings" type="application/json">
@@ -1014,6 +1015,7 @@ const IRON = ['#5B6068', '#B9BEC6', '#6D727A'];
 function key(x, y, s, rot, o = {}) {
   g.save(); g.translate(x, y); g.rotate(rot); g.scale(s, s);
   const col = o.hand ? ['#4A4038', '#8C7B66', '#3F362F'] : IRON, glint = o.glint || 0;
+  if (o.glow !== false) { glow(0, 0, 190, o.hand ? 'rgba(255,160,70,.45)' : 'rgba(150,190,255,.42)'); glow(-70, 0, 90, o.hand ? 'rgba(255,190,110,.4)' : 'rgba(200,220,255,.4)'); }
   const bow = () => { if (o.hand) { g.moveTo(-70, -2); for (let k = 0; k <= 12; k++) { const a = Math.PI + k / 12 * Math.PI * 2, r = 34 + (k % 3 - 1) * 3; g.lineTo(-70 + Math.cos(a) * r * 1.1, Math.sin(a) * r); } g.closePath(); } else g.ellipse(-70, 0, 36, 32, 0, 0, 7); };
   shape(() => { bow(); }, lin(-100, -30, -40, 30, col), 4);
   shape(() => g.ellipse(-70, 0, 17, 14, 0, 0, 7), o.bg || '#1A1A1E', 3);
@@ -1086,13 +1088,13 @@ function shot1(t, lt, D) {
   shape(() => { g.arc(540, 170, 52, Math.PI, 0); g.lineTo(592, 240); g.lineTo(488, 240); g.closePath(); }, '#141418', 4);
   g.save(); g.translate(540, 172); g.rotate(Math.sin(t * 1.6) * .12); shape(() => { g.moveTo(-30, 60); g.quadraticCurveTo(-26, 0, 0, -6); g.quadraticCurveTo(26, 0, 30, 60); g.closePath(); }, lin(-30, 0, 30, 0, ['#9C7A3A', '#D9B866', '#8A6A30']), 3); g.restore();
   shape(() => g.arc(540, 330, 46, 0, 7), '#F3EEDD', 4); ink(() => { g.moveTo(540, 330); g.lineTo(540, 298); g.moveTo(540, 330); g.lineTo(562, 338); }, 4);
-  cobbles(560, 520, 20);
+  cobbles(560, 900, 20);
   // the Keeper's table + chest of keys
-  shape(rectP(640, 640, 260, 20), '#6B4A30', 3.5); shape(rectP(656, 660, 228, 120), lin(0, 660, 0, 780, ['#5A3D27', '#3E2A1B']), 3.5);
-  shape(rr(700, 596, 150, 50, 8), '#4A3020', 3.5); for (let k = 0; k < 7; k++) key(714 + k * 20, 600, .16, -1.4 + k * .05);
-  fig(960, 820, 1.05, { long: true, coat: '#2E2F3A', gloves: true, hat: 'keeper', belt: true, keyring: true, look: [-.8, 0], armL: [-74, -150] });
+  shape(rectP(560, 640, 220, 20), '#6B4A30', 3.5); shape(rectP(576, 660, 188, 120), lin(0, 660, 0, 780, ['#5A3D27', '#3E2A1B']), 3.5);
+  shape(rr(600, 596, 140, 50, 8), '#4A3020', 3.5); for (let k = 0; k < 7; k++) key(612 + k * 19, 600, .15, -1.4 + k * .05, { glow: false });
+  fig(850, 820, 1.05, { long: true, coat: '#2E2F3A', gloves: true, hat: 'keeper', belt: true, keyring: true, look: [-.8, 0], armL: [-74, -150] });
   // the line of sixteen-year-olds
-  [[110, '#5F7FA0', 'short'], [230, '#8C5A46', 'messy'], [350, '#6E8A5A', 'short'], [470, '#9A7AA0', 'messy'], [590, '#B08A4A', 'short']].forEach(([x, c, h], i) => fig(x + Math.sin(t * .8 + i) * 2, 830 - i * 4, .92, { coat: c, hair: h, look: [.8, 0], mood: i === 4 ? -.3 : 0 }));
+  [[150, '#5F7FA0', 'short'], [250, '#8C5A46', 'messy'], [350, '#6E8A5A', 'short'], [450, '#9A7AA0', 'messy'], [540, '#B08A4A', 'short']].forEach(([x, c, h], i) => fig(x + Math.sin(t * .8 + i) * 2, 830 - i * 4, .92, { coat: c, hair: h, look: [.8, 0], mood: i === 4 ? -.3 : 0 }));
   motes(t, 30, [0, 0, 1080, 860], 300);
 }
 // ---------------------------------------------------------------- shot 2: a key drops into a palm
@@ -1149,7 +1151,8 @@ function bridgeDoor(t, lit = 0) {
   // the door: a smooth slab with a carved border, no keyhole
   shape(rr(370, 160, 340, 540, 16), lin(370, 0, 710, 0, ['#6E747C', '#9AA0A8', '#666C74']), 6);
   ink(() => { g.rect(400, 190, 280, 480); }, 3, 'rgba(30,34,40,.6)');
-  for (let k = 0; k < 14; k++) { const yy = 210 + k * 32; ink(() => { g.moveTo(388, yy); g.lineTo(398, yy + 10); g.lineTo(388, yy + 20); g.moveTo(692, yy); g.lineTo(682, yy + 10); g.lineTo(692, yy + 20); }, 2, 'rgba(30,34,40,.5)'); }
+  for (let k = 0; k < 14; k++) { const yy = 210 + k * 32; ink(() => { g.moveTo(388, yy); g.lineTo(398, yy + 10); g.lineTo(388, yy + 20); g.moveTo(692, yy); g.lineTo(682, yy + 10); g.lineTo(692, yy + 20); }, 3, `rgba(150,200,255,${.55 + .35 * Math.sin(t * 2 + k * .5)})`); }
+  glow(388, 430, 160, 'rgba(130,180,255,.18)'); glow(692, 430, 160, 'rgba(130,180,255,.18)');
   for (let i = 0; i < 40; i++) { g.fillStyle = `rgba(${70 + rn(i) * 40},${110 + rn(i + 1) * 40},70,.6)`; g.beginPath(); g.arc(370 + rn(i + 200) * 340, 600 + rn(i + 210) * 110, 6 + rn(i + 220) * 14, 0, 7); g.fill(); }
   if (lit > 0) { g.save(); g.globalCompositeOperation = 'lighter'; g.strokeStyle = `rgba(255,236,180,${lit})`; g.lineWidth = 6; g.beginPath(); const p = lit; g.moveTo(370, 700); g.lineTo(370, lerp(700, 160, Math.min(1, p * 2))); if (p > .5) g.lineTo(lerp(370, 710, (p - .5) * 2), 160); g.stroke(); glow(540, 430, 420 * lit, `rgba(255,236,180,${.25 * lit})`); g.restore(); }
   // drips
@@ -1173,13 +1176,13 @@ function shot8(t, lt, D) {
   shape(rectP(240, 120, 600, 600), '#4A3A2E', 5); shape(poly([[200, 120], [540, -80], [880, 120]]), '#2E2620', 5);
   shape(rectP(400, 300, 280, 420), '#F2B36A', 5); glow(540, 520, 420, 'rgba(255,170,90,.35)');
   shape(rr(420, 80, 240, 60, 8), '#2E2620', 3); g.fillStyle = '#E8C9A0'; g.font = '700 34px Caveat'; g.textAlign = 'center'; g.fillText('DAVI · SMITH', 540, 122);
-  cobbles(720, 400, 40);
+  cobbles(720, 900, 40);
   fig(540, 718, 1.25, { sil: '#120E0C', long: false, beard: true, bundle: true, armL: [-22, -160], armR: [22, -150], noShadow: true });
   glow(540, 718 - 150 * 1.25, 90, `rgba(255,240,190,${.35 + .15 * Math.sin(t * 3)})`);
 }
 // ---------------------------------------------------------------- shot 9: the Keeper's guards at the door
 function shot9(t, lt, D) {
-  sky('#B9CBDC', '#E9DEC8'); houses(640, 9, 120, undefined, '#5E6472', .9); cobbles(640, 500, 60);
+  sky('#B9CBDC', '#E9DEC8'); houses(640, 9, 120, undefined, '#5E6472', .9); cobbles(640, 900, 60);
   const raise = sm((t - sS(8) - .2) / .8);
   fig(250, 900, 1.3, { coat: '#5A6474', helmet: true, spear: true, armR: [52, -130], look: [.6, 0], brow: -1 });
   fig(830, 900, 1.3, { coat: '#5A6474', helmet: true, spear: true, armR: [52, -130], look: [-.6, 0], brow: -1 });
@@ -1188,7 +1191,7 @@ function shot9(t, lt, D) {
 }
 // ---------------------------------------------------------------- shot 10: melted in the square; they take him
 function shot10(t, lt, D) {
-  sky('#C9D3DD', '#EBDDC4'); houses(560, 9, 10, undefined, '#5E6472', .8); cobbles(560, 520, 20);
+  sky('#C9D3DD', '#EBDDC4'); houses(560, 9, 10, undefined, '#5E6472', .8); cobbles(560, 900, 20);
   for (let i = 0; i < 12; i++) fig(-80 + i * 110 + rn(i) * 20, 600 + rn(i + 9) * 20, .6, { sil: '#6A6158', noShadow: true });
   // brazier + crucible
   shape(poly([[450, 760], [630, 760], [600, 860], [480, 860]]), '#2E2A28', 4); glow(540, 740, 200, 'rgba(255,140,60,.45)');
@@ -1244,14 +1247,27 @@ function shot12(t, lt, D) {
   g.save(); g.globalCompositeOperation = 'lighter'; g.fillStyle = 'rgba(170,190,230,.08)'; g.beginPath(); g.moveTo(300, -300); g.lineTo(900, -300); g.lineTo(760, 1100); g.lineTo(380, 1100); g.fill(); g.restore();
 }
 const SHOTS = [shot1, shot2, shot3, shot4, shot5, shot6, shot7, shot8, shot9, shot10, shot11, shot12];
-const CAM = [[1, 1.12, 540, 430, 560, 470], [1, 1.25, 540, 430, 560, 560], [1.05, 1, 540, 430, 540, 430], [1.05, 1, 540, 430, 540, 430], [1.05, 1, 540, 430, 540, 430], [1, 1.3, 540, 430, 540, 430],
+const CAM = [[1, 1.1, 560, 430, 580, 470], [1, 1.25, 540, 430, 560, 560], [1.05, 1, 540, 430, 540, 430], [1.05, 1, 540, 430, 540, 430], [1.05, 1, 540, 430, 540, 430], [1, 1.3, 540, 430, 540, 430],
   [1, 1.15, 540, 430, 560, 440], [1, 1.12, 540, 430, 540, 470], [1, 1.1, 540, 430, 540, 380], [1, 1.06, 540, 430, 520, 460], [1, 1.12, 540, 430, 560, 520], [1, 1.35, 540, 430, 600, 440]];
+const BASEZ = 1.25;   // full-bleed: the 1080x860 scene fills the 1080x1920 screen
+// name tags (scene coords): shot, x, y, text, from (s after shot start), until
+const TAGS = [[0, 850, 380, 'THE KEEPER', .9, 99], [7, 540, 250, 'MY FATHER', .6, 99], [10, 560, 360, 'ARIN', .5, 99]];
+let CURZ = 1;
+function tag(x, y, txt, a) {
+  g.save(); g.translate(x, y); g.scale(1 / CURZ, 1 / CURZ); g.globalAlpha *= a;
+  g.font = '800 52px Baloo'; g.textAlign = 'center'; g.lineJoin = 'round';
+  g.strokeStyle = '#15131C'; g.lineWidth = 12; g.strokeText(txt, 0, -40); g.fillStyle = '#D9C8FF'; g.fillText(txt, 0, -40);
+  ink(() => { g.moveTo(0, -24); g.lineTo(0, 10); g.moveTo(-12, -2); g.lineTo(0, 12); g.lineTo(12, -2); }, 5, '#D9C8FF');
+  g.restore();
+}
 function drawShot(k, t, alpha) {
-  const t0 = shotStart(k), D = shotEnd(k) - t0, lt = t - t0, c = CAM[k], u = k === SHOTS.length - 1 ? sm(Math.min(lt, FREEZE() - t0) / Math.max(.1, FREEZE() - t0)) : sm(lt / D);
+  const t0 = shotStart(k), D = shotEnd(k) - t0, lt = t - t0, c = CAM[k];
+  const u = k === SHOTS.length - 1 ? sm(Math.min(lt, FREEZE() - t0) / Math.max(.1, FREEZE() - t0)) : sm(lt / D);
   let z = lerp(c[0], c[1], u), fx = lerp(c[2], c[4], u), fy = lerp(c[3], c[5], u);
-  g.save(); g.globalAlpha = alpha; g.beginPath(); g.rect(0, PY, PW, PHh); g.clip();
-  g.translate(540, PY + 430); g.scale(z, z); g.translate(-fx, -fy);
+  CURZ = z * BASEZ;
+  g.save(); g.globalAlpha = alpha; g.translate(540, 960); g.scale(CURZ, CURZ); g.translate(-fx, -fy);
   SHOTS[k](Math.min(t, FREEZE()), Math.min(lt, FREEZE() - t0), D);
+  TAGS.forEach(([s, x, y, txt, a0]) => { if (s === k) { const a = sm((lt - a0) / .35); if (a > 0) tag(x, y - Math.sin(t * 3) * 4, txt, a); } });
   g.restore();
 }
 // ---------------------------------------------------------------- sound
@@ -1269,43 +1285,86 @@ sfx('creak', shotStart(11) + .1, .5); sfx('riser', sS(13) - 1.2, .4); sfx('sting
 sfx('pop', sS(14), .3); sfx('whoosh', sS(15) - .05, .4); sfx('whoosh', sS(16) - .05, .4);
 // ================================================================ frame
 const TAILCARD = 0; const QS = () => sS(14), FREEZE = () => sS(14) + .2;
+// ---------------------------------------------------------------- glow + grade (misty, magical night look)
+const bloomC = document.createElement('canvas'); bloomC.width = 270; bloomC.height = 480; const bq = bloomC.getContext('2d');
+function grade() {
+  g.save(); g.globalCompositeOperation = 'multiply'; g.fillStyle = 'rgba(78,88,140,.62)'; g.fillRect(0, 0, 1080, 1920); g.restore();
+  g.save(); g.globalCompositeOperation = 'screen'; g.fillStyle = lin(0, 1100, 0, 1920, ['rgba(60,70,120,0)', 'rgba(70,80,130,.35)']); g.fillRect(0, 1100, 1080, 820); g.restore();
+  bq.globalCompositeOperation = 'source-over'; bq.clearRect(0, 0, 270, 480); bq.filter = 'blur(7px)'; bq.drawImage(cv, 0, 0, 270, 480); bq.filter = 'none';
+  bq.globalCompositeOperation = 'multiply'; bq.drawImage(bloomC, 0, 0); bq.drawImage(bloomC, 0, 0); bq.drawImage(bloomC, 0, 0); bq.globalCompositeOperation = 'source-over';   // keep only the bright parts
+  g.save(); g.globalCompositeOperation = 'screen'; g.globalAlpha = .9; g.drawImage(bloomC, 0, 0, 1080, 1920); g.restore();
+  g.save(); g.globalCompositeOperation = 'overlay'; g.globalAlpha = .18; g.drawImage(grain, 0, 0, 1080, 1920); g.restore();
+  const vg = g.createRadialGradient(540, 900, 380, 540, 960, 1150); vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(5,5,14,.62)'); g.fillStyle = vg; g.fillRect(0, 0, 1080, 1920);
+}
+function specks(t) { g.save(); g.globalCompositeOperation = 'lighter';
+  for (let i = 0; i < 34; i++) { const x = (rn(i + 7000) * 1180 + Math.sin(t * .3 + i) * 40) % 1180 - 50, y = ((rn(i + 7100) * 2000 - t * (10 + rn(i) * 25)) % 2000 + 2000) % 2000 - 40, r = 3 + rn(i + 7200) * 9, a = .25 + .35 * noise1(t * .7 + i, 9);
+    glow(x, y, r * 4, `rgba(150,180,255,${a * .5})`); g.fillStyle = `rgba(220,232,255,${a})`; g.beginPath(); g.arc(x, y, r * .45, 0, 7); g.fill(); }
+  g.restore(); }
+// speed lines + flash on action beats
+function speed(t) {
+  const W = [[shotStart(1), .75], [shotStart(2), .3], [shotStart(3), .3], [shotStart(4), .3], [shotStart(6) + 2.5, .6]];
+  W.forEach(([a, d]) => { const u = (t - a) / d; if (u < 0 || u > 1) return; const k = Math.sin(u * Math.PI);
+    g.save(); g.strokeStyle = `rgba(235,240,255,${.55 * k})`; g.lineCap = 'round';
+    for (let i = 0; i < 26; i++) { const ang = rn(i + 7300) * 6.283, r0 = 520 + rn(i + 7400) * 300, len = 200 + rn(i + 7500) * 400; g.lineWidth = 2 + rn(i) * 5;
+      g.beginPath(); g.moveTo(540 + Math.cos(ang) * r0, 960 + Math.sin(ang) * r0 * 1.6); g.lineTo(540 + Math.cos(ang) * (r0 + len), 960 + Math.sin(ang) * (r0 + len) * 1.6); g.stroke(); }
+    g.restore(); });
+  [2, 3, 4].forEach(k => { const u = (t - shotStart(k)) / .14; if (u >= 0 && u < 1) { g.fillStyle = `rgba(255,255,255,${.5 * (1 - u)})`; g.fillRect(0, 0, 1080, 1920); } });
+}
+// ---------------------------------------------------------------- big on-screen words (THE KEY only: CFG.captions)
+const CAPS = (() => { const out = []; g.save(); g.font = '800 96px Baloo';
+  PH.forEach((p, pi) => { if (p.sentence >= 14) return; const ws = p.words && p.words.length ? p.words : p.text.split(' ').map((w, i, a) => ({ w, t: p.start + (p.end - p.start) * i / a.length }));
+    let cur = [];
+    const flush = () => { if (cur.length) out.push({ words: cur, start: cur[0].t }); cur = []; };
+    ws.forEach(w => { const test = [...cur, w].map(x => x.w).join(' ').toUpperCase(); if (cur.length && (cur.length >= 3 || g.measureText(test).width > 800)) flush(); cur.push(w); });
+    flush(); out[out.length - 1].pend = p.end; });
+  g.restore(); out.forEach((c, i) => c.end = Math.min(out[i + 1] ? out[i + 1].start : c.start + 2, (c.pend || 1e9) + .45)); return out; })();
+function captions(t) {
+  if (CFG.captions === false || t >= QS() - .1) return;
+  const c = CAPS.find(c => t >= c.start - .04 && t < c.end); if (!c) return;
+  const pop = eo((t - c.start + .04) / .16);
+  g.save(); g.font = '800 96px Baloo'; g.textBaseline = 'alphabetic'; g.lineJoin = 'round';
+  const parts = c.words.map(w => w.w.toUpperCase().replace(/[",]/g, '')), sp = 26, widths = parts.map(s => g.measureText(s).width), total = widths.reduce((a, b) => a + b, 0) + sp * (parts.length - 1);
+  let x = 540 - total / 2; const y = 1330;
+  g.translate(540, y); g.scale(.88 + .12 * pop, .88 + .12 * pop); g.translate(-540, -y);
+  parts.forEach((s, i) => { const active = t >= c.words[i].t - .04;
+    g.strokeStyle = '#17141F'; g.lineWidth = 20; g.strokeText(s, x, y + 6); g.strokeText(s, x, y);
+    g.fillStyle = active ? '#FFFFFF' : 'rgba(205,205,220,.9)'; g.fillText(s, x, y); x += widths[i] + sp; });
+  g.restore();
+}
 function hookCard(t) {
   const a = 1 - sm((t - 2.6) / .35); if (a <= 0) return;
   const pop = eo(t / .35);
-  g.save(); g.globalAlpha = a; g.translate(540, PY + 150); g.scale(.9 + .1 * pop, .9 + .1 * pop);
-  g.fillStyle = 'rgba(14,14,18,.86)'; rr(-430, -90, 860, 180, 22)(); g.beginPath(); rr(-430, -90, 860, 180, 22)(); g.fill();
-  g.textAlign = 'center'; g.fillStyle = '#FFFFFF'; g.font = '900 56px Inter'; g.fillText('ONE DOOR IN THIS CITY', 0, -14);
-  g.fillStyle = '#F2B65A'; g.fillText('HAS NEVER OPENED.', 0, 56); g.restore();
+  g.save(); g.globalAlpha = a; g.translate(540, 560); g.scale(.9 + .1 * pop, .9 + .1 * pop); g.textAlign = 'center'; g.lineJoin = 'round';
+  g.font = '800 84px Baloo'; g.strokeStyle = '#17141F'; g.lineWidth = 18;
+  g.strokeText('ONE DOOR IN THIS CITY', 0, -20); g.fillStyle = '#FFFFFF'; g.fillText('ONE DOOR IN THIS CITY', 0, -20);
+  g.strokeText('HAS NEVER OPENED.', 0, 70); g.fillStyle = '#FFC861'; g.fillText('HAS NEVER OPENED.', 0, 70); g.restore();
 }
 function choiceCards(t) {
   const t0 = QS() - .1; if (t < t0) return;
   const d = sm((t - t0) / .5);
-  g.save(); g.fillStyle = `rgba(8,8,10,${.55 * d})`; g.fillRect(0, PY, PW, PHh);
-  g.textAlign = 'center'; g.globalAlpha = d; g.font = '900 54px Inter'; g.fillStyle = '#FFFFFF'; g.fillText('WHAT SHOULD I DO?', 540, PY + 230); g.restore();
+  g.save(); g.fillStyle = `rgba(6,6,14,${.6 * d})`; g.fillRect(0, 0, 1080, 1920);
+  g.textAlign = 'center'; g.globalAlpha = d; g.font = '800 92px Baloo'; g.lineJoin = 'round'; g.strokeStyle = '#17141F'; g.lineWidth = 18; g.strokeText('WHAT SHOULD I DO?', 540, 700); g.fillStyle = '#FFFFFF'; g.fillText('WHAT SHOULD I DO?', 540, 700); g.restore();
   [['A', "TAKE THE CITY'S KEY", '#E8664F', sS(15)], ['B', 'FORGE YOUR OWN', '#4FA37A', sS(16)]].forEach(([L, txt, col, at], i) => {
     const u = eo((t - at + .05) / .4); if (u <= 0) return;
-    const x = 90 + (1 - u) * (i ? 900 : -900), y = PY + 320 + i * 170, w = 850, h = 130;
-    g.save(); g.shadowColor = col; g.shadowBlur = 24; g.fillStyle = '#121214'; rr(x, y, w, h, 22)(); g.beginPath(); rr(x, y, w, h, 22)(); g.fill(); g.shadowBlur = 0;
-    g.strokeStyle = col; g.lineWidth = 5; g.beginPath(); rr(x, y, w, h, 22)(); g.stroke();
-    g.fillStyle = col; g.beginPath(); rr(x + 18, y + 18, 94, 94, 16)(); g.fill();
-    g.fillStyle = '#fff'; g.font = '900 64px Inter'; g.textAlign = 'center'; g.fillText(L, x + 65, y + 88);
-    g.font = '900 52px Inter'; g.textAlign = 'left'; g.fillText(txt, x + 140, y + 84); g.restore();
+    const x = 90 + (1 - u) * (i ? 900 : -900), y = 790 + i * 180, w = 850, h = 140;
+    g.save(); g.shadowColor = col; g.shadowBlur = 30; g.fillStyle = '#121214'; g.beginPath(); rr(x, y, w, h, 24)(); g.fill(); g.shadowBlur = 0;
+    g.strokeStyle = col; g.lineWidth = 6; g.beginPath(); rr(x, y, w, h, 24)(); g.stroke();
+    g.fillStyle = col; g.beginPath(); rr(x + 20, y + 20, 100, 100, 18)(); g.fill();
+    g.fillStyle = '#fff'; g.font = '800 72px Baloo'; g.textAlign = 'center'; g.fillText(L, x + 70, y + 96);
+    g.font = '800 60px Baloo'; g.textAlign = 'left'; g.fillText(txt, x + 148, y + 92); g.restore();
   });
 }
 function render(t) {
-  g.fillStyle = '#0B0B0F'; g.fillRect(0, 0, 1080, 1920);
-  g.save(); g.textAlign = 'center'; g.font = '900 140px Inter'; g.fillStyle = '#FFFFFF'; g.shadowColor = 'rgba(0,0,0,.6)'; g.shadowBlur = 12; g.fillText('THE KEY', 540, 372);
-  g.font = '800 40px Inter'; g.fillStyle = '#F2B65A'; g.fillText('EPISODE 1 · THE DOOR WITH NO KEYHOLE', 540, 428); g.restore();
+  g.fillStyle = '#0B0B12'; g.fillRect(0, 0, 1080, 1920);
   let k = SHOTS.length - 1; for (let i = 0; i < SHOTS.length; i++) if (t < shotEnd(i)) { k = i; break; }
   const X = .3, into = t - shotStart(k);
-  if (k > 0 && into < X) { drawShot(k - 1, t, 1); drawShot(k, t, sm(into / X)); } else drawShot(k, t, 1);
-  g.save(); g.beginPath(); g.rect(0, PY, PW, PHh); g.clip();
-  g.globalCompositeOperation = 'overlay'; g.globalAlpha = .22; g.drawImage(grain, 0, PY, PW, PHh); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over';
-  const vg = g.createRadialGradient(540, PY + 430, 300, 540, PY + 430, 760); vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(0,0,0,.45)'); g.fillStyle = vg; g.fillRect(0, PY, PW, PHh);
-  g.restore();
-  hookCard(t); choiceCards(t);
-  g.save(); g.textAlign = 'center'; g.font = '900 46px Inter'; g.fillStyle = '#FFFFFF'; if (g.letterSpacing !== undefined) g.letterSpacing = '8px'; g.fillText('YOU CHOOSE THE PATH', 545, PY + PHh + 96);
-  g.font = '700 26px Inter'; g.fillStyle = 'rgba(255,255,255,.5)'; if (g.letterSpacing !== undefined) g.letterSpacing = '4px'; g.fillText('EPISODE 1', 542, PY + PHh + 140); g.restore();
+  if (k > 0 && into < X && ![2, 3, 4].includes(k)) { drawShot(k - 1, t, 1); drawShot(k, t, sm(into / X)); } else drawShot(k, t, 1);
+  grade(); specks(t); speed(t);
+  // series tag, top-left inside the safe area
+  g.save(); g.font = '800 40px Baloo'; g.textAlign = 'left'; g.lineJoin = 'round'; g.strokeStyle = '#17141F'; g.lineWidth = 10;
+  g.strokeText('THE KEY', 64, 300); g.fillStyle = '#FFFFFF'; g.fillText('THE KEY', 64, 300);
+  g.font = '800 30px Baloo'; g.lineWidth = 8; g.strokeText('EPISODE 1', 66, 340); g.fillStyle = '#FFC861'; g.fillText('EPISODE 1', 66, 340); g.restore();
+  hookCard(t); captions(t); choiceCards(t);
 }
 const tl = gsap.timeline({ paused: true }); tl.to({}, { duration: DUR });
 window.seek = tt => { tt = Math.max(0, Math.min(DUR, tt)); tl.seek(tt, false); render(tt); };
