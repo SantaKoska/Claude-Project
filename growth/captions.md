@@ -1902,3 +1902,40 @@ Example price, our calculation (approx.). Voice: AI (Gemini TTS).
 
 #eggpuffs #kerala #malayalam #keralafood #bakery
 ```
+
+## 75. Split EP24 (Christmas): where ₹1,000 of a Bevco bottle goes
+
+Growth checklist: hook "You pay ₹1,000 for a bottle at Bevco. ₹726 of it never reaches the company. It's tax." 58.0. Post 7:30 PM on 24 Dec; custom cover = the first frame (bottle, ₹1,000). Voice: Google Gemini TTS (Charon), so tick YouTube's "altered or synthetic content" box. Related video: porotta. Alcohol topic: no promotion, statutory warning on screen; YouTube may limit ads, which is expected.
+
+**YouTube title**
+```
+Bevco ₹1,000 bottle: ₹726 is tax, the company gets ₹212 | ഒരു രൂപയുടെ കണക്ക് EP24
+```
+
+**YouTube description**
+```
+A ₹1,000 bottle from Bevco at Christmas. About ₹726 of it is tax.
+The company that made it gets about ₹212. Bevco's warehouse and shop margins: about ₹62. Sales tax at 251%: about ₹686. Social security cess: ₹40.
+Twist: last Christmas Kerala bought ₹332 crore at Bevco in just 4 days. At the same share, about ₹240 crore of that was tax.
+Bevco is government-owned too, so about ₹788 of every ₹1,000 goes to the state.
+ഒരു രൂപയുടെ കണക്ക് · EP 24
+
+Example bottle, our own calculation from public figures (approx.). Sources: Bevco price-list notice (sales tax slabs), Kerala Budget 2023 (cess), Onmanorama and IANS (margins, Christmas 2025 sales). Liquor consumption is injurious to health. Not an endorsement.
+Narration: AI voice (Google Gemini TTS).
+
+#Shorts #bevco #kerala #malayalam #christmas
+```
+
+**Instagram caption**
+```
+₹1,000 bottle from Bevco. ₹726 of it is tax. 🎄
+ആയിരം രൂപയുടെ കുപ്പി... കമ്പനിക്ക് ഇരുനൂറ്റി പന്ത്രണ്ട്!
+
+Company ≈ ₹212, Bevco ≈ ₹62, sales tax (251%) ≈ ₹686, cess ₹40. Last Christmas: ₹332 crore at Bevco in 4 days, about ₹240 crore of it tax.
+
+ഒരു രൂപയുടെ കണക്ക് · EP 24
+Kerala liquor tax explained, Bevco price breakdown.
+Example bottle, our calculation (approx.). Liquor is injurious to health. Voice: AI (Gemini TTS).
+
+#bevco #kerala #malayalam #christmas #keralatax
+```
