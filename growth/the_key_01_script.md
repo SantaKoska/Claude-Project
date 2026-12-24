@@ -4,7 +4,7 @@ Series plan: `growth/the_key_series_plan.md`. Original fiction. Page to build: `
 
 ## Voice (Gemini TTS, voice Charon). Paste this whole block:
 ```
-Read this like a young man quietly telling the story of his own family, late at night. Calm, low, slow pace, quiet anger underneath, never dramatic. Leave a clear pause after every full stop, and a longer pause before "My father's did." and before the last line.
+Read this like a young man quietly telling the story of his own family, late at night. Calm, low, slow pace, quiet anger underneath, never dramatic. Leave a clear pause after every full stop, and a longer pause before "My father's did.", before "With my name on it.", and before the question at the end. Ask the final question softly, like you really don't know the answer.
 
 In Halden, on the morning you turn sixteen, they give you a key.
 It opens one door in the city. Only one.
@@ -20,10 +20,13 @@ That was four years ago.
 Tomorrow, I turn sixteen.
 And tonight, under the floor of his old forge, I found a key mould.
 With my name on it.
+So, what should I do?
+Take the city's key?
+Or forge my own?
 ```
 
 On-screen title: THE KEY / EPISODE 1 · THE DOOR WITH NO KEYHOLE
-End cards (last 4 s, no voice): **A · TAKE THE CITY'S KEY** / **B · FORGE YOUR OWN**
+End: the narrator asks the question; the cards pop in as each option is spoken: **A · TAKE THE CITY'S KEY** / **B · FORGE YOUR OWN** (owner, 24 Dec 2026: ask the question in the audio).
 
 ## Shots (each starts on its line; the video follows the voice)
 | Shot | Starts on | Picture |
