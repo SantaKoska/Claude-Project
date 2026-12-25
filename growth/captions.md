@@ -1939,3 +1939,40 @@ Example bottle, our calculation (approx.). Liquor is injurious to health. Voice:
 
 #bevco #kerala #malayalam #christmas #keralatax
 ```
+
+## 76. Split EP25 (Christmas 2): the ₹4,000 Bengaluru-Kochi Christmas bus ticket
+
+Growth checklist: hook "Your ₹4,000 Christmas bus ticket: it costs the bus just ₹950 to carry you." 75.1 STRONG. Post 7:30 PM; custom cover = the first frame (ticket ₹4,000 + bus). Voice: Google Gemini TTS (Charon): tick "altered or synthetic content". Related video: EP12 private bus.
+
+**YouTube title**
+```
+Christmas bus ticket ₹4,000: it costs the bus just ₹950 | Bengaluru Kochi | ഒരു രൂപയുടെ കണക്ക് EP25
+```
+
+**YouTube description**
+```
+Bengaluru to Kochi by sleeper bus at Christmas: ₹4,000. The cost to carry you: about ₹950.
+One trip: diesel ≈ ₹19,000, tolls ≈ ₹3,000, two drivers and a cleaner ≈ ₹3,000, permit and tax ≈ ₹3,000. Split over 30 berths, about ₹950 a seat.
+Twist: on a normal day the same seat is ₹1,400. After the booking app's cut, the owner keeps about ₹310 a seat. At Christmas: about ₹2,650.
+One Christmas night ≈ ₹80,000, about nine normal trips. The bus loan and maintenance come out of this.
+ഒരു രൂപയുടെ കണക്ക് · EP 25
+
+Example bus, our own calculation from public figures (approx.); toll, crew, permit and app cut are estimates. Fares: Kerala Kaumudi, 11 Dec 2026. Mileage: Kerala Kaumudi. Not financial advice.
+Narration: AI voice (Google Gemini TTS).
+
+#Shorts #christmas #bengaluru #kerala #malayalam
+```
+
+**Instagram caption**
+```
+₹4,000 Christmas bus ticket to Kochi. Cost to carry you: about ₹950. 🎄🚌
+നാലായിരം രൂപയുടെ ടിക്കറ്റ്... ബസിന് ചെലവ് തൊള്ളായിരത്തി അൻപത്!
+
+Normal day ₹1,400, owner keeps ≈ ₹310 a seat. Christmas ≈ ₹2,650. One Christmas night ≈ nine normal trips.
+
+ഒരു രൂപയുടെ കണക്ക് · EP 25
+Bengaluru Kochi bus fare, Christmas ticket price explained.
+Example bus, our calculation (approx.). Voice: AI (Gemini TTS).
+
+#christmas #bengaluru #kerala #malayalam #busfare
+```
