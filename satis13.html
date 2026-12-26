@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Satisfying 13: the pendulum wave</title>
+<meta name="viewport" content="width=1080, initial-scale=1">
+<!-- Satisfying #13 "the pendulum wave" (direction sheet: growth/satis_13_pendulum_direction.md).
+     18 real pendulums; pendulum i swings 18+i times every 30 s (lengths from L = g T^2 / 4 pi^2, 69 cm down to 18 cm), so they drift into
+     travelling snakes, split into 4, 3 and 2 groups, and all line up again exactly every 30 s. The video is one full 30 s cycle,
+     starting 3.5 s after an alignment, so the last frame flows straight into the first (loop). Small-angle analytic motion, no damping.
+     Each bob plays its own pentatonic note at its left turn, so the alignment lands as one chord.
+     Build: node tools/render.js satis13.html 30 4 && python3 tools/audio.py satis13 -->
+<script id="config" type="application/json">
+{
+ "title": "Satisfying 13: the pendulum wave",
+ "silent": true,
+ "music": { "style": "rise", "pulse": false, "bpm": 90, "chords": ["C", "Am", "F", "G"], "level": 0.22, "fadeOut": 1.2,
+   "curve": [[0, 0.2], [8, 0.3], [16, 0.4], [22, 0.6], [26.5, 1.0], [27.5, 0.4], [30, 0.25]], "climax": 26.5 }
+}
+</script>
+<style>
+  html, body { margin: 0; background: #05060B; }
+  #stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+  #c { position: absolute; left: 0; top: 0; }
+</style>
+</head>
+<body>
+<div id="stage"><canvas id="c" width="1080" height="1920"></canvas></div>
+<script src="vendor/gsap.min.js"></script>
+<script>
+(async function () {
+const CFG = JSON.parse(document.getElementById('config').textContent), SFX = [];
+const sfx = (type, t, gain = 1, extra = {}) => SFX.push(Object.assign({ type, t: +Math.max(0, t).toFixed(3), gain }, extra));
+await document.fonts.load('900 80px Inter', 'SWINGS 0123456789,'); await document.fonts.load('700 40px Inter', 'EVERY PENDULUMS');
+const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), lerp = (a, b, u) => a + (b - a) * u, sm = u => { u = clamp(u); return u * u * (3 - 2 * u); };
+const DUR = 30, CYC = 30, OFF = 3.5, TPEAK = CYC - OFF, NP = 18, N0 = 18, A = .34, G = 9.81, FLOOR = -.86;
+const P = []; for (let i = 0; i < NP; i++) { const n = N0 + i, T = CYC / n, L = G * T * T / (4 * Math.PI * Math.PI); P.push({ n, T, L, x: lerp(-.56, .56, i / (NP - 1)), hue: lerp(190, 335, i / (NP - 1)) }); }
+const ph = (b, t) => 2 * Math.PI * b.n * (t + OFF) / CYC;            // phase; physical time = t + OFF
+const theta = (b, t) => A * Math.cos(ph(b, t));
+// ---------------- sound: each bob rings its note at its turn (phase = 2 pi k): the alignment at TPEAK is all 18 at once
+const PENT = [0, 2, 4, 7, 9];
+P.forEach((b, i) => { const midiN = 55 + PENT[i % 5] + 12 * Math.floor(i / 5), pan = +(b.x * 1.1).toFixed(2);
+  for (let k = Math.ceil(b.n * OFF / CYC); ; k++) { const t = k * CYC / b.n - OFF; if (t > DUR - .05) break; if (t < 0) continue;
+    const peak = Math.abs(t - TPEAK) < .01; sfx('note', t, peak ? .6 : .34, { size: midiN, pan }); } });
+sfx('riser', TPEAK - 2.6, .55); sfx('boom', TPEAK, .7); sfx('shimmer', TPEAK + .03, .8); sfx('chime', TPEAK + 1.1, .55);
+// ---------------- camera keys: t, yaw deg, pitch deg, distance, target x, target y. F (focal) grows with distance (dolly-zoom at the peak)
+const K = [[0, 35, 20, 2.4, 0, -.42], [5.5, 58, 28, 2.3, 0, -.42], [10, 12, 62, 2.2, 0, -.40], [13.2, 24, 6, 1.0, .25, -.52], [16.2, -8, 9, 1.05, -.15, -.5],
+  [20, -42, 26, 2.3, 0, -.42], [23.6, 66, 14, 2.6, 0, -.42], [TPEAK, 90, 5, 7.5, 0, -.36], [TPEAK + 1.1, 90, 5, 7.5, 0, -.36], [DUR, 35, 20, 2.4, 0, -.42]];
+const ZOOM = { 2.4: 1 };
+function cam(t) { let k = 0; while (k < K.length - 2 && t > K[k + 1][0]) k++;
+  const a = K[k], b = K[k + 1], u = clamp((t - a[0]) / (b[0] - a[0])), h = b[0] - a[0];
+  const tan = (j, c) => { if (j <= 0 || j >= K.length - 1) return 0; if (j === 7 || j === 8) return 0; return (K[j + 1][c] - K[j - 1][c]) / (K[j + 1][0] - K[j - 1][0]); };
+  const out = []; for (let c = 1; c < 6; c++) { const p0 = a[c], p1 = b[c], m0 = tan(k, c) * h, m1 = tan(k + 1, c) * h, u2 = u * u, u3 = u2 * u;
+    out.push((2 * u3 - 3 * u2 + 1) * p0 + (u3 - 2 * u2 + u) * m0 + (-2 * u3 + 3 * u2) * p1 + (u3 - u2) * m1); }
+  return out; }
+let V = null;
+function setCam(t) { const [yw, pt, D, tx, ty] = cam(t), y = yw * Math.PI / 180, p = pt * Math.PI / 180;
+  const C = [tx, ty, 0], pos = [C[0] + D * Math.sin(y) * Math.cos(p), C[1] + D * Math.sin(p), C[2] + D * Math.cos(y) * Math.cos(p)];
+  const f = norm(sub(C, pos)), r = norm(cross(f, [0, 1, 0])), u = cross(r, f);
+  V = { pos, f, r, u, F: 1750 * Math.max(1, D / 2.6), cy: 900 }; }
+const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]], dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], norm = a => { const l = Math.hypot(...a); return [a[0] / l, a[1] / l, a[2] / l]; };
+function proj(Pt) { const d = sub(Pt, V.pos), z = dot(d, V.f); return [540 + V.F * dot(d, V.r) / z, V.cy - V.F * dot(d, V.u) / z, z]; }
+const cv = document.getElementById('c'), x = cv.getContext('2d');
+function swingsAt(t) { let s = 0; P.forEach(b => s += Math.floor(b.n * (t + OFF) / CYC)); return s; }
+function render(t) {
+  setCam(t);
+  x.setTransform(1, 0, 0, 1, 0, 0);
+  const bg = x.createLinearGradient(0, 0, 0, 1920); bg.addColorStop(0, '#0A0C16'); bg.addColorStop(.6, '#07080F'); bg.addColorStop(1, '#030308'); x.fillStyle = bg; x.fillRect(0, 0, 1080, 1920);
+  const pk = Math.exp(-Math.abs(t - TPEAK) * 2.2);
+  const spot = x.createRadialGradient(540, 820, 40, 540, 900, 900); spot.addColorStop(0, `rgba(120,140,255,${.10 + .10 * pk})`); spot.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = spot; x.fillRect(0, 0, 1080, 1920);
+  // floor: a faint grid on the floor plane for depth
+  x.lineWidth = 1.2;
+  for (let i = -6; i <= 6; i++) { const a = proj([i * .15, FLOOR, -.9]), b = proj([i * .15, FLOOR, .9]); if (a[2] > .05 && b[2] > .05) { x.strokeStyle = 'rgba(140,150,220,.07)'; x.beginPath(); x.moveTo(a[0], a[1]); x.lineTo(b[0], b[1]); x.stroke(); } }
+  for (let j = -6; j <= 6; j++) { const a = proj([-.9, FLOOR, j * .15]), b = proj([.9, FLOOR, j * .15]); if (a[2] > .05 && b[2] > .05) { x.strokeStyle = 'rgba(140,150,220,.07)'; x.beginPath(); x.moveTo(a[0], a[1]); x.lineTo(b[0], b[1]); x.stroke(); } }
+  const bobs = P.map(b => { const th = theta(b, t), w = [b.x, -b.L * Math.cos(th), b.L * Math.sin(th)]; return { b, th, w, s: proj(w), piv: proj([b.x, 0, 0]), sh: proj([w[0], FLOOR, w[2]]) }; });
+  // soft shadows on the floor
+  bobs.forEach(o => { if (o.sh[2] < .05) return; const r = .05 * V.F / o.sh[2]; const g = x.createRadialGradient(o.sh[0], o.sh[1], 0, o.sh[0], o.sh[1], r * 1.6);
+    g.addColorStop(0, `hsla(${o.b.hue},80%,55%,.22)`); g.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = g; x.beginPath(); x.ellipse(o.sh[0], o.sh[1], r * 1.6, r * .7 * (1 + Math.abs(V.u[1]) * 0), 0, 0, 7); x.fill(); });
+  // the bar: brushed brass, hung on two wires
+  const e0 = proj([-.64, 0, 0]), e1 = proj([.64, 0, 0]), w0 = proj([-.64, .7, 0]), w1 = proj([.64, .7, 0]);
+  x.strokeStyle = 'rgba(200,205,230,.35)'; x.lineWidth = 1.6; [[e0, w0], [e1, w1]].forEach(([a, b]) => { if (a[2] < .1 || b[2] < .1) return; const gw = x.createLinearGradient(a[0], a[1], b[0], b[1]); gw.addColorStop(0, 'rgba(200,205,230,.4)'); gw.addColorStop(1, 'rgba(200,205,230,0)'); x.strokeStyle = gw; x.beginPath(); x.moveTo(a[0], a[1]); x.lineTo(b[0], b[1]); x.stroke(); });
+  const bw = Math.max(5, .022 * V.F / ((e0[2] + e1[2]) / 2)); const bgr = x.createLinearGradient(e0[0], e0[1] - bw, e0[0], e0[1] + bw);
+  bgr.addColorStop(0, '#F6DFA0'); bgr.addColorStop(.45, '#B88A3C'); bgr.addColorStop(1, '#5E431A'); x.strokeStyle = bgr; x.lineCap = 'round'; x.lineWidth = bw; x.beginPath(); x.moveTo(e0[0], e0[1]); x.lineTo(e1[0], e1[1]); x.stroke();
+  // strings + bobs, far to near
+  bobs.sort((a, b) => b.s[2] - a.s[2]).forEach(o => { const { s, piv, b } = o, r = .036 * V.F / s[2];
+    x.strokeStyle = 'rgba(225,230,250,.55)'; x.lineWidth = Math.max(1, 2.2 * 2.4 / s[2] * .6); x.beginPath(); x.moveTo(piv[0], piv[1]); x.lineTo(s[0], s[1]); x.stroke();
+    x.globalCompositeOperation = 'lighter'; const gl = x.createRadialGradient(s[0], s[1], 0, s[0], s[1], r * 3.2); gl.addColorStop(0, `hsla(${b.hue},95%,60%,${.28 + .3 * pk})`); gl.addColorStop(1, 'rgba(0,0,0,0)');
+    x.fillStyle = gl; x.beginPath(); x.arc(s[0], s[1], r * 3.2, 0, 7); x.fill(); x.globalCompositeOperation = 'source-over';
+    const g = x.createRadialGradient(s[0] - r * .38, s[1] - r * .42, r * .08, s[0], s[1], r); g.addColorStop(0, `hsl(${b.hue},100%,88%)`); g.addColorStop(.35, `hsl(${b.hue},85%,58%)`); g.addColorStop(.85, `hsl(${b.hue},80%,26%)`); g.addColorStop(1, `hsl(${b.hue},70%,14%)`);
+    x.fillStyle = g; x.beginPath(); x.arc(s[0], s[1], r, 0, 7); x.fill();
+    x.strokeStyle = `hsla(${b.hue},100%,80%,.45)`; x.lineWidth = Math.max(1, r * .08); x.beginPath(); x.arc(s[0], s[1], r * .92, .2, 1.6); x.stroke();
+    x.fillStyle = 'rgba(255,255,255,.9)'; x.beginPath(); x.ellipse(s[0] - r * .36, s[1] - r * .44, r * .2, r * .13, -.6, 0, 7); x.fill(); });
+  if (t >= TPEAK && t < TPEAK + .35) { x.fillStyle = `rgba(255,255,255,${.22 * (1 - (t - TPEAK) / .35)})`; x.fillRect(0, 0, 1080, 1920); }
+  // counter (no explanation until the end)
+  x.textAlign = 'center'; x.textBaseline = 'middle';
+  x.font = '600 26px Inter'; x.fillStyle = 'rgba(255,255,255,.5)'; x.fillText('SWINGS', 540, 1388);
+  x.font = '900 70px Inter'; x.fillStyle = '#FFFFFF'; x.fillText(swingsAt(t).toLocaleString('en-US'), 540, 1446);
+  if (t >= TPEAK + .5) { const a = sm((t - TPEAK - .6) / .5) * (1 - sm((t - DUR + .45) / .4)); x.globalAlpha = a; x.shadowColor = 'rgba(0,0,0,.9)'; x.shadowBlur = 24;
+    x.fillStyle = '#FFFFFF'; x.font = '900 60px Inter'; x.fillText('18 PENDULUMS.', 500, 300); x.fillText('18 DIFFERENT LENGTHS.', 500, 372);
+    x.fillStyle = '#9FB4FF'; x.font = '800 38px Inter'; x.fillText('EVERY 30 SECONDS, THEY MEET AGAIN.', 500, 440); x.shadowBlur = 0; x.globalAlpha = 1; }
+}
+const tl = gsap.timeline({ paused: true }); tl.to({}, { duration: DUR }, 0);
+window.seek = tt => { tt = Math.max(0, Math.min(DUR, tt)); tl.seek(tt, false); render(tt); };
+render(0); window.DURATION = DUR; window.SFX = SFX.sort((a, b) => a.t - b.t); window.CONFIG = CFG; window.READY = true; window.TPEAK = TPEAK;
+const q = new URLSearchParams(location.search); if (q.has('t')) window.seek(parseFloat(q.get('t')));
+})();
+</script>
+</body>
+</html>
