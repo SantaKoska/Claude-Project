@@ -2013,3 +2013,40 @@ Example bottle, our calculation (approx.). Voice: AI (Gemini TTS).
 
 #water #kerala #malayalam #bottledwater #keralanews
 ```
+
+## 78. Split EP27: where ₹50 of a puttu-kadala goes (first real-3D split)
+
+Growth checklist: hook "Your ₹50 puttu and kadala: the rice in it costs only ₹6." 84.4 STRONG. Post 7:30 PM; custom cover = the first frame (3D puttu + ₹50). Voice: Google Gemini TTS (Charon): tick "altered or synthetic content". Related video: EP11 porotta.
+
+**YouTube title**
+```
+₹50 puttu kadala: the rice in it costs only ₹6 | ഒരു രൂപയുടെ കണക്ക് EP27
+```
+
+**YouTube description**
+```
+A ₹50 plate of puttu and kadala curry at a hotel. The rice in it? About ₹6.
+Rice flour ≈ ₹6, kadala ≈ ₹5, coconut oil + onion + masala ≈ ₹6, gas ≈ ₹2, coconut ≈ ₹7. About ₹26 in all.
+Twist: the costliest thing on the plate isn't the rice, it's the coconut. ₹28 a kilo two years ago, about double now.
+The hotel keeps about ₹24, and the cook's wage, rent and power come out of that.
+ഒരു രൂപയുടെ കണക്ക് · EP 27
+
+Example plate, our own calculation from public prices (approx.). Sources: Business Standard and Onmanorama (coconut prices), Commodity Online (Kerala coconut, Dec 2026), Business Today (coconut oil), mandi data (chickpea).
+Narration: AI voice (Google Gemini TTS).
+
+#Shorts #puttu #kerala #malayalam #keralafood
+```
+
+**Instagram caption**
+```
+₹50 puttu kadala. The rice in it: about ₹6. 🥥
+അൻപത് രൂപയുടെ പുട്ടും കടലയും... അരിക്ക് ആറ്, തേങ്ങയ്ക്ക് ഏഴ്!
+
+Kadala ≈ ₹5, oil + masala ≈ ₹6, gas ≈ ₹2, coconut ≈ ₹7. Coconut was ₹28/kg two years ago; now about double.
+
+ഒരു രൂപയുടെ കണക്ക് · EP 27
+Kerala breakfast price breakdown, puttu kadala cost.
+Example plate, our calculation (approx.). Voice: AI (Gemini TTS).
+
+#puttu #kerala #malayalam #keralafood #coconut
+```
