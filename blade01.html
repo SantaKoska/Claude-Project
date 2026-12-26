@@ -1,0 +1,1293 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>TEN TON BLADE 01: the red scarf</title>
+<meta name="viewport" content="width=1080, initial-scale=1">
+<!-- TEN TON BLADE, Part 1 (owner's story; series plan growth/blade_series_plan.md, script growth/blade_01_script.md).
+     Real 3D (three r186): CC0 Quaternius mannequins with motion capture, dressed in code (lib/blade3d.js). Each shot starts on its sentence.
+     Build: python3 tools/sync.py blade01.html && node tools/render.js blade01.html 30 4 && python3 tools/audio.py blade01 -->
+<script id="config" type="application/json">
+{
+ "title": "TEN TON BLADE 01: the red scarf",
+ "voice": "audio/blade_01.mp3",
+ "timing": {
+  "phraseGap": 10,
+  "sentenceGap": 10,
+  "head": 0.3,
+  "tail": 3.2
+ },
+ "music": {
+  "style": "dark",
+  "key": "D",
+  "level": 0.3,
+  "bpm": 64,
+  "fadeOut": 2.0
+ },
+ "sentences": [
+  {
+   "phrases": [
+    "You are crossing this snowstorm with a ten-ton blade on your back."
+   ]
+  },
+  {
+   "phrases": [
+    "Not long ago, you were happy."
+   ]
+  },
+  {
+   "phrases": [
+    "A small farm, far from everyone.",
+    "Just you, your mother, and your father."
+   ]
+  },
+  {
+   "phrases": [
+    "Your father had this sword.",
+    "He trained with it every single day."
+   ]
+  },
+  {
+   "phrases": [
+    "Then one morning, your mother went down to the river for water.",
+    "And she never came back."
+   ]
+  },
+  {
+   "phrases": [
+    "Your father took the sword and went after her."
+   ]
+  },
+  {
+   "phrases": [
+    "He told you not to follow."
+   ]
+  },
+  {
+   "phrases": [
+    "One day passed."
+   ]
+  },
+  {
+   "phrases": [
+    "You went anyway."
+   ]
+  },
+  {
+   "phrases": [
+    "Miles of walking.",
+    "Everything he ever taught you about reading tracks."
+   ]
+  },
+  {
+   "phrases": [
+    "And you found his trail."
+   ]
+  },
+  {
+   "phrases": [
+    "But at the end of it, you didn't find him."
+   ]
+  },
+  {
+   "phrases": [
+    "You found his blade.",
+    "Half buried in the soil, handle up."
+   ]
+  },
+  {
+   "phrases": [
+    "Blood on the handle.",
+    "Blood all over the ground."
+   ]
+  },
+  {
+   "phrases": [
+    "You pulled with everything you had.",
+    "And at last, it came free."
+   ]
+  },
+  {
+   "phrases": [
+    "The tracks ended there."
+   ]
+  },
+  {
+   "phrases": [
+    "All that was left was a red scarf, with a strange symbol on it."
+   ]
+  },
+  {
+   "phrases": [
+    "You used it to tie the blade to your back."
+   ]
+  },
+  {
+   "phrases": [
+    "Then you saw the letters carved into the steel."
+   ]
+  },
+  {
+   "phrases": [
+    "M. Y."
+   ]
+  },
+  {
+   "phrases": [
+    "Your father told you about him once.",
+    "His old master."
+   ]
+  },
+  {
+   "phrases": [
+    "Master Yogi."
+   ]
+  }
+ ]
+}
+</script>
+<script id="timings" type="application/json">
+{
+ "duration": 73.42,
+ "audio": "build/blade01/voice_cut.wav",
+ "phrases": [
+  {
+   "text": "You are crossing this snowstorm with a ten-ton blade on your back.",
+   "sentence": 0,
+   "start": 0.34,
+   "end": 4.11,
+   "words": [
+    {
+     "w": "You",
+     "t": 0.34
+    },
+    {
+     "w": "are",
+     "t": 0.553
+    },
+    {
+     "w": "crossing",
+     "t": 0.767
+    },
+    {
+     "w": "this",
+     "t": 1.336
+    },
+    {
+     "w": "snowstorm",
+     "t": 1.62
+    },
+    {
+     "w": "with",
+     "t": 2.261
+    },
+    {
+     "w": "a",
+     "t": 2.545
+    },
+    {
+     "w": "ten-ton",
+     "t": 2.616
+    },
+    {
+     "w": "blade",
+     "t": 3.043
+    },
+    {
+     "w": "on",
+     "t": 3.399
+    },
+    {
+     "w": "your",
+     "t": 3.541
+    },
+    {
+     "w": "back.",
+     "t": 3.825
+    }
+   ]
+  },
+  {
+   "text": "Not long ago, you were happy.",
+   "sentence": 1,
+   "start": 4.83,
+   "end": 6.69,
+   "words": [
+    {
+     "w": "Not",
+     "t": 4.83
+    },
+    {
+     "w": "long",
+     "t": 5.045
+    },
+    {
+     "w": "ago,",
+     "t": 5.333
+    },
+    {
+     "w": "you",
+     "t": 5.548
+    },
+    {
+     "w": "were",
+     "t": 5.764
+    },
+    {
+     "w": "happy.",
+     "t": 6.331
+    }
+   ]
+  },
+  {
+   "text": "A small farm, far from everyone.",
+   "sentence": 2,
+   "start": 7.28,
+   "end": 9.37,
+   "words": [
+    {
+     "w": "A",
+     "t": 7.28
+    },
+    {
+     "w": "small",
+     "t": 7.356
+    },
+    {
+     "w": "farm,",
+     "t": 7.738
+    },
+    {
+     "w": "far",
+     "t": 8.044
+    },
+    {
+     "w": "from",
+     "t": 8.453
+    },
+    {
+     "w": "everyone.",
+     "t": 8.759
+    }
+   ]
+  },
+  {
+   "text": "Just you, your mother, and your father.",
+   "sentence": 2,
+   "start": 9.86,
+   "end": 12.38,
+   "words": [
+    {
+     "w": "Just",
+     "t": 9.86
+    },
+    {
+     "w": "you,",
+     "t": 10.088
+    },
+    {
+     "w": "your",
+     "t": 10.259
+    },
+    {
+     "w": "mother,",
+     "t": 10.487
+    },
+    {
+     "w": "and",
+     "t": 11.219
+    },
+    {
+     "w": "your",
+     "t": 11.81
+    },
+    {
+     "w": "father.",
+     "t": 12.038
+    }
+   ]
+  },
+  {
+   "text": "Your father had this sword.",
+   "sentence": 3,
+   "start": 13.38,
+   "end": 14.75,
+   "words": [
+    {
+     "w": "Your",
+     "t": 13.38
+    },
+    {
+     "w": "father",
+     "t": 13.629
+    },
+    {
+     "w": "had",
+     "t": 14.003
+    },
+    {
+     "w": "this",
+     "t": 14.19
+    },
+    {
+     "w": "sword.",
+     "t": 14.439
+    }
+   ]
+  },
+  {
+   "text": "He trained with it every single day.",
+   "sentence": 3,
+   "start": 15.33,
+   "end": 17.19,
+   "words": [
+    {
+     "w": "He",
+     "t": 15.33
+    },
+    {
+     "w": "trained",
+     "t": 15.458
+    },
+    {
+     "w": "with",
+     "t": 15.907
+    },
+    {
+     "w": "it",
+     "t": 16.164
+    },
+    {
+     "w": "every",
+     "t": 16.292
+    },
+    {
+     "w": "single",
+     "t": 16.613
+    },
+    {
+     "w": "day.",
+     "t": 16.998
+    }
+   ]
+  },
+  {
+   "text": "Then one morning, your mother went down to the river for water.",
+   "sentence": 4,
+   "start": 17.92,
+   "end": 20.98,
+   "words": [
+    {
+     "w": "Then",
+     "t": 17.92
+    },
+    {
+     "w": "one",
+     "t": 18.13
+    },
+    {
+     "w": "morning,",
+     "t": 18.288
+    },
+    {
+     "w": "your",
+     "t": 19.086
+    },
+    {
+     "w": "mother",
+     "t": 19.297
+    },
+    {
+     "w": "went",
+     "t": 19.612
+    },
+    {
+     "w": "down",
+     "t": 19.823
+    },
+    {
+     "w": "to",
+     "t": 20.033
+    },
+    {
+     "w": "the",
+     "t": 20.138
+    },
+    {
+     "w": "river",
+     "t": 20.296
+    },
+    {
+     "w": "for",
+     "t": 20.559
+    },
+    {
+     "w": "water.",
+     "t": 20.717
+    }
+   ]
+  },
+  {
+   "text": "And she never came back.",
+   "sentence": 4,
+   "start": 21.69,
+   "end": 22.56,
+   "words": [
+    {
+     "w": "And",
+     "t": 21.69
+    },
+    {
+     "w": "she",
+     "t": 21.827
+    },
+    {
+     "w": "never",
+     "t": 21.965
+    },
+    {
+     "w": "came",
+     "t": 22.194
+    },
+    {
+     "w": "back.",
+     "t": 22.377
+    }
+   ]
+  },
+  {
+   "text": "Your father took the sword and went after her.",
+   "sentence": 5,
+   "start": 23.45,
+   "end": 25.32,
+   "words": [
+    {
+     "w": "Your",
+     "t": 23.45
+    },
+    {
+     "w": "father",
+     "t": 23.652
+    },
+    {
+     "w": "took",
+     "t": 23.955
+    },
+    {
+     "w": "the",
+     "t": 24.158
+    },
+    {
+     "w": "sword",
+     "t": 24.309
+    },
+    {
+     "w": "and",
+     "t": 24.562
+    },
+    {
+     "w": "went",
+     "t": 24.713
+    },
+    {
+     "w": "after",
+     "t": 24.916
+    },
+    {
+     "w": "her.",
+     "t": 25.168
+    }
+   ]
+  },
+  {
+   "text": "He told you not to follow.",
+   "sentence": 6,
+   "start": 25.89,
+   "end": 26.89,
+   "words": [
+    {
+     "w": "He",
+     "t": 25.89
+    },
+    {
+     "w": "told",
+     "t": 25.99
+    },
+    {
+     "w": "you",
+     "t": 26.19
+    },
+    {
+     "w": "not",
+     "t": 26.34
+    },
+    {
+     "w": "to",
+     "t": 26.49
+    },
+    {
+     "w": "follow.",
+     "t": 26.59
+    }
+   ]
+  },
+  {
+   "text": "One day passed.",
+   "sentence": 7,
+   "start": 27.65,
+   "end": 28.49,
+   "words": [
+    {
+     "w": "One",
+     "t": 27.65
+    },
+    {
+     "w": "day",
+     "t": 27.86
+    },
+    {
+     "w": "passed.",
+     "t": 28.07
+    }
+   ]
+  },
+  {
+   "text": "You went anyway.",
+   "sentence": 8,
+   "start": 29.12,
+   "end": 29.83,
+   "words": [
+    {
+     "w": "You",
+     "t": 29.12
+    },
+    {
+     "w": "went",
+     "t": 29.284
+    },
+    {
+     "w": "anyway.",
+     "t": 29.502
+    }
+   ]
+  },
+  {
+   "text": "Miles of walking.",
+   "sentence": 9,
+   "start": 30.56,
+   "end": 31.65,
+   "words": [
+    {
+     "w": "Miles",
+     "t": 30.56
+    },
+    {
+     "w": "of",
+     "t": 30.949
+    },
+    {
+     "w": "walking.",
+     "t": 31.105
+    }
+   ]
+  },
+  {
+   "text": "Everything he ever taught you about reading tracks.",
+   "sentence": 9,
+   "start": 32.2,
+   "end": 34.34,
+   "words": [
+    {
+     "w": "Everything",
+     "t": 32.2
+    },
+    {
+     "w": "he",
+     "t": 32.698
+    },
+    {
+     "w": "ever",
+     "t": 32.797
+    },
+    {
+     "w": "taught",
+     "t": 32.996
+    },
+    {
+     "w": "you",
+     "t": 33.295
+    },
+    {
+     "w": "about",
+     "t": 33.444
+    },
+    {
+     "w": "reading",
+     "t": 33.693
+    },
+    {
+     "w": "tracks.",
+     "t": 34.041
+    }
+   ]
+  },
+  {
+   "text": "And you found his trail.",
+   "sentence": 10,
+   "start": 35.01,
+   "end": 35.92,
+   "words": [
+    {
+     "w": "And",
+     "t": 35.01
+    },
+    {
+     "w": "you",
+     "t": 35.154
+    },
+    {
+     "w": "found",
+     "t": 35.297
+    },
+    {
+     "w": "his",
+     "t": 35.537
+    },
+    {
+     "w": "trail.",
+     "t": 35.68
+    }
+   ]
+  },
+  {
+   "text": "But at the end of it, you didn't find him.",
+   "sentence": 11,
+   "start": 36.82,
+   "end": 38.85,
+   "words": [
+    {
+     "w": "But",
+     "t": 36.82
+    },
+    {
+     "w": "at",
+     "t": 36.961
+    },
+    {
+     "w": "the",
+     "t": 37.055
+    },
+    {
+     "w": "end",
+     "t": 37.196
+    },
+    {
+     "w": "of",
+     "t": 37.337
+    },
+    {
+     "w": "it,",
+     "t": 37.431
+    },
+    {
+     "w": "you",
+     "t": 37.525
+    },
+    {
+     "w": "didn't",
+     "t": 38.286
+    },
+    {
+     "w": "find",
+     "t": 38.521
+    },
+    {
+     "w": "him.",
+     "t": 38.709
+    }
+   ]
+  },
+  {
+   "text": "You found his blade.",
+   "sentence": 12,
+   "start": 39.57,
+   "end": 40.48,
+   "words": [
+    {
+     "w": "You",
+     "t": 39.57
+    },
+    {
+     "w": "found",
+     "t": 39.741
+    },
+    {
+     "w": "his",
+     "t": 40.025
+    },
+    {
+     "w": "blade.",
+     "t": 40.196
+    }
+   ]
+  },
+  {
+   "text": "Half buried in the soil, handle up.",
+   "sentence": 12,
+   "start": 41.17,
+   "end": 43.44,
+   "words": [
+    {
+     "w": "Half",
+     "t": 41.17
+    },
+    {
+     "w": "buried",
+     "t": 41.484
+    },
+    {
+     "w": "in",
+     "t": 41.955
+    },
+    {
+     "w": "the",
+     "t": 42.112
+    },
+    {
+     "w": "soil,",
+     "t": 42.348
+    },
+    {
+     "w": "handle",
+     "t": 42.662
+    },
+    {
+     "w": "up.",
+     "t": 43.283
+    }
+   ]
+  },
+  {
+   "text": "Blood on the handle.",
+   "sentence": 13,
+   "start": 44.13,
+   "end": 45.15,
+   "words": [
+    {
+     "w": "Blood",
+     "t": 44.13
+    },
+    {
+     "w": "on",
+     "t": 44.449
+    },
+    {
+     "w": "the",
+     "t": 44.576
+    },
+    {
+     "w": "handle.",
+     "t": 44.767
+    }
+   ]
+  },
+  {
+   "text": "Blood all over the ground.",
+   "sentence": 13,
+   "start": 45.74,
+   "end": 47.11,
+   "words": [
+    {
+     "w": "Blood",
+     "t": 45.74
+    },
+    {
+     "w": "all",
+     "t": 46.066
+    },
+    {
+     "w": "over",
+     "t": 46.262
+    },
+    {
+     "w": "the",
+     "t": 46.523
+    },
+    {
+     "w": "ground.",
+     "t": 46.719
+    }
+   ]
+  },
+  {
+   "text": "You pulled with everything you had.",
+   "sentence": 14,
+   "start": 47.9,
+   "end": 49.51,
+   "words": [
+    {
+     "w": "You",
+     "t": 47.9
+    },
+    {
+     "w": "pulled",
+     "t": 48.067
+    },
+    {
+     "w": "with",
+     "t": 48.4
+    },
+    {
+     "w": "everything",
+     "t": 48.622
+    },
+    {
+     "w": "you",
+     "t": 49.177
+    },
+    {
+     "w": "had.",
+     "t": 49.343
+    }
+   ]
+  },
+  {
+   "text": "And at last, it came free.",
+   "sentence": 14,
+   "start": 50.13,
+   "end": 51.89,
+   "words": [
+    {
+     "w": "And",
+     "t": 50.13
+    },
+    {
+     "w": "at",
+     "t": 50.345
+    },
+    {
+     "w": "last,",
+     "t": 50.488
+    },
+    {
+     "w": "it",
+     "t": 50.774
+    },
+    {
+     "w": "came",
+     "t": 51.317
+    },
+    {
+     "w": "free.",
+     "t": 51.604
+    }
+   ]
+  },
+  {
+   "text": "The tracks ended there.",
+   "sentence": 15,
+   "start": 52.68,
+   "end": 53.71,
+   "words": [
+    {
+     "w": "The",
+     "t": 52.68
+    },
+    {
+     "w": "tracks",
+     "t": 52.843
+    },
+    {
+     "w": "ended",
+     "t": 53.168
+    },
+    {
+     "w": "there.",
+     "t": 53.439
+    }
+   ]
+  },
+  {
+   "text": "All that was left was a red scarf, with a strange symbol on it.",
+   "sentence": 16,
+   "start": 54.4,
+   "end": 58.13,
+   "words": [
+    {
+     "w": "All",
+     "t": 54.4
+    },
+    {
+     "w": "that",
+     "t": 54.584
+    },
+    {
+     "w": "was",
+     "t": 54.829
+    },
+    {
+     "w": "left",
+     "t": 55.012
+    },
+    {
+     "w": "was",
+     "t": 55.527
+    },
+    {
+     "w": "a",
+     "t": 55.711
+    },
+    {
+     "w": "red",
+     "t": 55.772
+    },
+    {
+     "w": "scarf,",
+     "t": 55.956
+    },
+    {
+     "w": "with",
+     "t": 56.262
+    },
+    {
+     "w": "a",
+     "t": 57.027
+    },
+    {
+     "w": "strange",
+     "t": 57.089
+    },
+    {
+     "w": "symbol",
+     "t": 57.517
+    },
+    {
+     "w": "on",
+     "t": 57.885
+    },
+    {
+     "w": "it.",
+     "t": 58.007
+    }
+   ]
+  },
+  {
+   "text": "You used it to tie the blade to your back.",
+   "sentence": 17,
+   "start": 58.83,
+   "end": 60.59,
+   "words": [
+    {
+     "w": "You",
+     "t": 58.83
+    },
+    {
+     "w": "used",
+     "t": 58.995
+    },
+    {
+     "w": "it",
+     "t": 59.215
+    },
+    {
+     "w": "to",
+     "t": 59.325
+    },
+    {
+     "w": "tie",
+     "t": 59.435
+    },
+    {
+     "w": "the",
+     "t": 59.6
+    },
+    {
+     "w": "blade",
+     "t": 59.765
+    },
+    {
+     "w": "to",
+     "t": 60.04
+    },
+    {
+     "w": "your",
+     "t": 60.15
+    },
+    {
+     "w": "back.",
+     "t": 60.37
+    }
+   ]
+  },
+  {
+   "text": "Then you saw the letters carved into the steel.",
+   "sentence": 18,
+   "start": 61.36,
+   "end": 63.3,
+   "words": [
+    {
+     "w": "Then",
+     "t": 61.36
+    },
+    {
+     "w": "you",
+     "t": 61.564
+    },
+    {
+     "w": "saw",
+     "t": 61.717
+    },
+    {
+     "w": "the",
+     "t": 61.871
+    },
+    {
+     "w": "letters",
+     "t": 62.024
+    },
+    {
+     "w": "carved",
+     "t": 62.381
+    },
+    {
+     "w": "into",
+     "t": 62.687
+    },
+    {
+     "w": "the",
+     "t": 62.892
+    },
+    {
+     "w": "steel.",
+     "t": 63.045
+    }
+   ]
+  },
+  {
+   "text": "M. Y.",
+   "sentence": 19,
+   "start": 64.1,
+   "end": 64.43,
+   "words": [
+    {
+     "w": "M.",
+     "t": 64.1
+    },
+    {
+     "w": "Y.",
+     "t": 64.265
+    }
+   ]
+  },
+  {
+   "text": "Your father told you about him once.",
+   "sentence": 20,
+   "start": 64.81,
+   "end": 67.37,
+   "words": [
+    {
+     "w": "Your",
+     "t": 64.81
+    },
+    {
+     "w": "father",
+     "t": 65.062
+    },
+    {
+     "w": "told",
+     "t": 66.171
+    },
+    {
+     "w": "you",
+     "t": 66.423
+    },
+    {
+     "w": "about",
+     "t": 66.613
+    },
+    {
+     "w": "him",
+     "t": 66.928
+    },
+    {
+     "w": "once.",
+     "t": 67.118
+    }
+   ]
+  },
+  {
+   "text": "His old master.",
+   "sentence": 20,
+   "start": 68.07,
+   "end": 68.78,
+   "words": [
+    {
+     "w": "His",
+     "t": 68.07
+    },
+    {
+     "w": "old",
+     "t": 68.247
+    },
+    {
+     "w": "master.",
+     "t": 68.425
+    }
+   ]
+  },
+  {
+   "text": "Master Yogi.",
+   "sentence": 21,
+   "start": 69.53,
+   "end": 70.22,
+   "words": [
+    {
+     "w": "Master",
+     "t": 69.53
+    },
+    {
+     "w": "Yogi.",
+     "t": 69.944
+    }
+   ]
+  }
+ ],
+ "beat": {
+  "bpm": 67.5,
+  "t0": 0.2,
+  "err_ms": 152
+ }
+}
+</script>
+<style>
+  html, body { margin: 0; background: #000; }
+  #stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+  canvas { position: absolute; left: 0; top: 0; }
+</style>
+<script type="importmap">{"imports":{"three":"./vendor/three186/build/three.module.js","three/addons/":"./vendor/three186/examples/jsm/"}}</script>
+</head>
+<body>
+<div id="stage"><canvas id="gl" width="1080" height="1920"></canvas><canvas id="ui" width="1080" height="1920"></canvas></div>
+<script type="module">
+import { BladeWorld, cl, sm, eo, lerp, n2 } from './lib/blade3d.js';
+const CFG = JSON.parse(document.getElementById('config').textContent), TIM = JSON.parse(document.getElementById('timings').textContent), SFX = [];
+const sfx = (type, t, gain = 1, extra = {}) => SFX.push(Object.assign({ type, t: +Math.max(0, t).toFixed(3), gain }, extra));
+await document.fonts.load('900 120px Inter', 'TEN TON BLADE'); await document.fonts.load('700 40px Inter', 'PART 1 THE RED SCARF');
+const PH = TIM.phrases || [], NS = CFG.sentences.length;
+const sS = i => PH.find(p => p.sentence === i).start, sE = i => { const a = PH.filter(p => p.sentence === i); return a[a.length - 1].end; };
+const pS = (i, k) => PH.filter(p => p.sentence === i)[k].start;
+const DUR = Math.max(TIM.duration || 0, sE(NS - 1) + 3.2);
+const W = await BladeWorld.create(document.getElementById('gl'));
+const ui = document.getElementById('ui').getContext('2d');
+const v3 = (a, b, u) => [lerp(a[0], b[0], u), lerp(a[1], b[1], u), lerp(a[2], b[2], u)];
+const shake = (t, a) => [n2(t * 7, 1) * a, n2(t * 7, 5) * a, n2(t * 7, 9) * a];
+const add = (a, b) => [a[0] + b[0], a[1] + b[1], a[2] + b[2]];
+function only(S, list) { ['hero', 'father', 'mother', 'kid', 'fatherWalk', 'fatherNo', 'kidB'].forEach(k => { if (S[k]) S[k].root.visible = list.includes(S[k]); }); }
+
+// ---------------------------------------------------------------- shots (scene, start time, draw(lt, t, D) -> {cam, post})
+const st = W.scenes.storm, fm = W.scenes.farm, rv = W.scenes.river, fo = W.scenes.forest, clr = W.scenes.clearing, mc = W.scenes.macro;
+const SH = [
+  // 0 storm: the hero walks into the wind toward a low camera, the blade huge on his back
+  [0, 'storm', (lt, t) => { only(st, [st.hero]); const z = -2 + lt * .9; const y = st.hAt(0, z); st.hero.place(0, y, z, 0); st.hero.pose('Walk_Carry_Loop', t * .85); st.hero.cloth(t, 1.4);
+    W.snow(st, t, [-7, -3, 4], { x: 0, y: y + 3, z }); return { cam: { pos: add([1.6 - lt * .08, y + .55, z + 3.6 - lt * .1], shake(t, .03)), look: [0, y + 1.25, z], fov: 34 }, post: { tint: [.95, 1, 1.06] } }; }],
+  // 1 the valley farm at golden hour, wide crane
+  [sS(1), 'farm', (lt, t, D) => { famPose(t); const u = sm(lt / D); const g = fm.hAt(0, 0); return { cam: { pos: v3([16, fm.hAt(16, 26) + 7, 26], [9, fm.hAt(9, 16) + 3.5, 16], u), look: [-2, g + 1.5, -1], fov: 38 }, post: { tint: [1.06, 1, .92], vig: .4 } }; }],
+  // 2 the family, closer
+  [sS(2), 'farm', (lt, t, D) => { famPose(t); const u = sm(lt / D), a = .5 - u * .4, cx = -1 + Math.sin(a) * 6.5, cz = 2 + Math.cos(a) * 6.5; return { cam: { pos: [cx, fm.hAt(cx, cz) + 1.6, cz], look: [-1.2, fm.hAt(-1, 1) + .9, 1], fov: 36 }, post: { tint: [1.06, 1, .92] } }; }],
+  // 3 father's training: the sword combo, kid watching, low orbit
+  [sS(3), 'farm', (lt, t, D) => { only(fm, [fm.father, fm.kid]); fm.father.place(-2, fm.hAt(-2, 4), 4, .9); fm.father.pose(lt < D / 2 ? 'Sword_Regular_A' : 'Sword_Regular_B', (lt % (D / 2)) * .9); fm.kid.place(-5, fm.hAt(-5, 6), 6, 2.3); fm.kid.pose('Idle_FoldArms_Loop', t);
+    const a = .2 + lt * .1, cx = -2 + Math.sin(a) * 7.2, cz = 4 + Math.cos(a) * 7.2; return { cam: { pos: [cx, fm.hAt(cx, cz) + .7, cz], look: [-2.4, fm.hAt(-2, 4) + 1.1, 4.4], fov: 40 }, post: { tint: [1.06, 1, .92] } }; }],
+  // 4 the river at dawn: mother kneels with the bucket ... then the bank is empty, the bucket on its side
+  [sS(4), 'river', (lt, t, D) => { const t2 = pS(4, 1), gone = t >= t2; rv.mother.root.visible = !gone; rv.mother.place(-3.4, rv.hAt(-3.4, 0), 0, Math.PI / 2); rv.mother.pose('Fixing_Kneeling', lt * .7);
+    rv.bucket.position.set(-3.0, rv.hAt(-3, .5) + .16, .55); rv.bucket.rotation.set(gone ? Math.PI / 2 : 0, 0, gone ? .3 : 0); if (gone) rv.bucket.position.y = rv.hAt(-3, .5) + .18;
+    rv.nrm.offset.set(0, -t * .25); const u = sm(lt / D);
+    return { cam: gone ? { pos: [-6.5 + (t - t2) * .1, rv.hAt(-6.5, 3) + 1.0, 4.2], look: [-3, rv.hAt(-3, 0) + .3, 0], fov: 32 } : { pos: v3([-9, 2.2, 6], [-7, 1.4, 3.6], u), look: [-3.2, .2, 0], fov: 32 }, post: { tint: gone ? [.85, .9, 1.05] : [1.05, .98, .95] } }; }],
+  // 5 father takes the sword and walks into the trees (from behind)
+  [sS(5), 'farm', (lt, t, D) => { only(fm, [fm.fatherWalk]); const z = -2 - lt * 1.2, x = -11; fm.fatherWalk.place(x, fm.hAt(x, z), z, Math.PI); fm.fatherWalk.pose('Walk_Loop', t);
+    return { cam: { pos: [x + 1.2, fm.hAt(x + 1.2, 2.5) + 1.6, 2.5 - lt * .4], look: [x, fm.hAt(x, z) + 1.2, z - 2], fov: 36 }, post: { tint: [1.0, .96, .9] } }; }],
+  // 6 he turns back: "no" (over the kid's shoulder at the door)
+  [sS(6), 'farm', (lt, t) => { only(fm, [fm.fatherNo, fm.kid]); fm.fatherNo.place(-11, fm.hAt(-11, -5), -5, .55); fm.fatherNo.pose('Idle_No_Loop', lt + .2); fm.kid.place(-7, fm.hAt(-7, 1.5), 1.5, -2.5); fm.kid.pose('Idle_FoldArms_Loop', t);
+    const k = fm.kid.root.position; return { cam: { pos: [k.x - 1.1 - lt * .05, k.y + 1.05, k.z + 1.6], look: [-11, fm.hAt(-11, -5) + 1.5, -5], fov: 30 }, post: { tint: [1.0, .96, .9] } }; }],
+  // 7 one day passed: time-lapse over the empty farm (day -> night -> grey dawn)
+  [sS(7), 'farm', (lt, t, D) => { only(fm, []); const u = lt / D, night = Math.sin(Math.PI * cl(u * 1.1)); fm.sunL.intensity = 3.2 * (1 - night * .95);
+    return { cam: { pos: [12, fm.hAt(12, 16) + 3, 16], look: [-3, fm.hAt(-3, -5) + 2, -5], fov: 36 }, post: { tint: [lerp(1.06, .35, night), lerp(1, .42, night), lerp(.92, .75, night)], vig: .5 } }; }],
+  // 8 you went anyway: the hooded kid walks past the camera onto the trail
+  [sS(8), 'forest', (lt, t) => { only(fo, [fo.kid]); const z = 10 - lt * 1.1, x = fo.trail(z); fo.kid.place(x, fo.hAt(x, z), z, Math.PI); fo.kid.pose('Walk_Loop', t); W.snow(fo, t, [-1, -1.5, 0], { x, y: fo.hAt(x, z) + 3, z });
+    return { cam: { pos: [x + .7, fo.hAt(x, 12) + .5, 12.3], look: [x, fo.hAt(x, z) + .9, z - 1], fov: 34 }, post: {} }; }],
+  // 9 miles of walking ... reading tracks: drone follow, then crouched tracking
+  [sS(9), 'forest', (lt, t, D) => { only(fo, [fo.kid]); const crouch = t >= pS(9, 1); const z = 6 - lt * (crouch ? .55 : 1.1), x = fo.trail(z); fo.kid.place(x, fo.hAt(x, z), z, Math.PI - .2);
+    fo.kid.pose(crouch ? 'Crouch_Fwd_Loop' : 'Walk_Loop', t); W.snow(fo, t, [-1, -1.5, 0], { x, y: fo.hAt(x, z) + 3, z });
+    return { cam: crouch ? { pos: [x - 1.6, fo.hAt(x, z) + .6, z - 1.8], look: [x, fo.hAt(x, z) + .5, z], fov: 34 } : { pos: [x + 5, fo.hAt(x, z) + 7 - lt * .3, z + 6], look: [x, fo.hAt(x, z) + .8, z - 1], fov: 36 }, post: {} }; }],
+  // 10 and you found his trail: macro on the prints running away into the trees
+  [sS(10), 'forest', (lt, t, D) => { only(fo, []); const z = -2 - lt * .9, x = fo.trail(z); W.snow(fo, t, [-1, -1.5, 0], { x, y: fo.hAt(x, z) + 2, z });
+    return { cam: { pos: [x + .4, fo.hAt(x, z) + .7, z + .4], look: [fo.trail(z - 3), fo.hAt(fo.trail(z - 3), z - 3), z - 3], fov: 40 }, post: {} }; }],
+  // 11 the end of the trail: push through the trees into the empty clearing
+  [sS(11), 'clearing', (lt, t, D) => { only(clr, []); const u = sm(lt / D); W.snow(clr, t, [-1, -1.4, .3], { x: 0, y: 3, z: 4 });
+    return { cam: { pos: v3([.8, 1.5, 13], [.5, 1.6, 7.5], u), look: [0, 1.1, 0], fov: 38 }, post: { tint: [.92, .96, 1.02] } }; }],
+  // 12 his blade, half buried, handle up: low hero angle under the light shaft
+  [sS(12), 'clearing', (lt, t, D) => { only(clr, []); clr.blade.position.y = clr.hAt(0, 0) + .72; const u = sm(lt / D), a = .6 - u * .5; W.snow(clr, t, [-1, -1.4, .3], { x: 0, y: 3, z: 2 });
+    return { cam: { pos: [Math.sin(a) * 2.6, clr.hAt(0, 0) + .25 + u * .2, Math.cos(a) * 2.6], look: [0, clr.hAt(0, 0) + .9, 0], fov: 36 }, post: { tint: [.95, .97, 1.02], bloom: .5 } }; }],
+  // 13 blood on the handle ... blood all over the ground: close on the grip, tilt down to the soil
+  [sS(13), 'clearing', (lt, t, D) => { only(clr, []); const u = sm(lt / D), y0 = clr.hAt(0, 0); W.snow(clr, t, [-1, -1.4, .3], { x: 0, y: 2, z: 1 });
+    return { cam: { pos: [.55, y0 + lerp(1.25, .7, u), .75], look: [0, y0 + lerp(1.2, 0, u), lerp(0, .2, u)], fov: 30 }, post: { tint: [.95, .95, 1] } }; }],
+  // 14 you pulled with everything you had ... it came free
+  [sS(14), 'clearing', (lt, t, D) => { const t2 = pS(14, 1), free = t >= t2, y0 = clr.hAt(0, 0); only(clr, [clr.kid]); clr.kid.place(0, y0, .62, Math.PI); clr.kid.pose(free ? 'Push_Loop' : 'Push_Loop', t * (free ? .5 : 1.4));
+    const lift = free ? eo((t - t2) / 1.4) : Math.max(0, Math.sin(t * 22)) * .01; clr.blade.position.y = y0 + .72 + lift * .7; W.snow(clr, t, [-1, -1.4, .3], { x: 0, y: 2, z: 1 });
+    return { cam: { pos: add([1.6, y0 + .9, 1.6], shake(t, free ? .0 : .025)), look: [0, y0 + .85 + lift * .4, .2], fov: 32 }, post: { flash: free ? .5 * Math.exp(-(t - t2) * 4) : 0, bloom: free ? .6 : .4 } }; }],
+  // 15 the tracks ended there: top-down drone, prints swirl around the hole and stop
+  [sS(15), 'clearing', (lt, t, D) => { only(clr, []); clr.blade.visible = false; const u = sm(lt / D); W.snow(clr, t, [-1, -1.4, .3], { x: 0, y: 3, z: 1 });
+    return { cam: { pos: [.3, 6 + u * 3, 4.5 - u * 1.5], look: [0, 0, 0], fov: 40, roll: u * .15 }, post: {} }; }],
+  // 16 a red scarf with a strange symbol: push in on the branch
+  [sS(16), 'clearing', (lt, t, D) => { only(clr, []); clr.blade.visible = false; clr.scarf.visible = true; const u = sm(lt / D); W.snow(clr, t, [-1, -1.4, .3], { x: 2, y: 2, z: -1 });
+    clr.scarf.userData.t = t; return { cam: { pos: v3([3.6, 1.6, .6], [2.35, 1.1, -.85], u), look: v3([2.3, 1.3, -1.4], [2.2, 1.04, -1.4], u), fov: 30 }, post: { bloom: .45 } }; }],
+  // 17 tie the blade to your back: the kid stands, scarf knotted, the blade crossing his back
+  [sS(17), 'clearing', (lt, t, D) => { clr.blade.visible = false; clr.scarf.visible = false; only(clr, [clr.kidB]); const y0 = clr.hAt(0, 0); clr.kidB.place(0, y0, 0, .3); clr.kidB.pose('Yes', lt * .8); clr.kidB.cloth(t, .8);
+    const a = 2.6 + lt * .1; return { cam: { pos: [Math.sin(a) * 2.6, y0 + 1.1, Math.cos(a) * 2.6], look: [0, y0 + .9, 0], fov: 34 }, post: {} }; }],
+  // 18 the letters carved into the steel: light sweeps along the dark blade
+  [sS(18), 'macro', (lt, t, D) => { const u = sm(lt / D); mc.lightBar.position.set(lerp(1.5, .2, u), .2, .35); mc.lightBar.intensity = .15;
+    return { cam: { pos: [lerp(1.15, .32, u), .1, lerp(.8, .5, u)], look: [lerp(.95, .19, u), 0, 0], fov: 30 }, post: { vig: .6, bloom: .2 } }; }],
+  // 19 M. Y.: hold, a glint crosses the letters
+  [sS(19), 'macro', (lt, t, D) => { mc.lightBar.position.set(.45 - lt * .5, .15, .3); mc.lightBar.intensity = .15; return { cam: { pos: [.2, .04, .78 - lt * .06], look: [.2, 0, 0], fov: 26 }, post: { vig: .65, bloom: .25 } }; }],
+  // 20-21 back to the storm: you look up; a light burns on the highest peak; push to it
+  [sS(20), 'storm', (lt, t, D) => { only(st, [st.hero]); const y = st.hAt(0, 6); st.hero.place(0, y, 6, Math.PI); st.hero.pose('Walk_Carry_Loop', 0.3); st.hero.cloth(t, 1.5); W.snow(st, t, [-7, -3, 4], { x: 0, y: y + 3, z: 6 });
+    const u = sm(lt / D); return { cam: { pos: [.8, y + 1.5, 8.4 - u * .5], look: [lerp(.2, 2, u), y + lerp(1.2, 3.5, u), lerp(6, -20, u)], fov: 40 }, post: { tint: [.95, 1, 1.06] } }; }],
+  [sS(21), 'storm', (lt, t, D) => { only(st, [st.hero]); const y = st.hAt(0, 6); st.hero.place(0, y, 6, Math.PI); st.hero.pose('Walk_Carry_Loop', .3); st.hero.cloth(t, 1.5); W.snow(st, t, [-7, -3, 4], { x: 0, y: y + 3, z: 6 });
+    const u = sm(lt / 3); return { cam: { pos: [.8, y + 1.5, 7.9 - u * .6], look: [lerp(2, 4.5, u), y + lerp(3.5, 6, u), -20], fov: lerp(40, 26, u) }, post: { tint: [.95, 1, 1.06], fade: sm((t - DUR + 1.2) / 1.2) } }; }],
+];
+function famPose(t) { only(fm, [fm.father, fm.mother, fm.kid]);
+  fm.mother.place(-2.6, fm.hAt(-2.6, .2), .2, .6); fm.mother.pose('Farm_Watering', t);
+  fm.kid.place(-.6, fm.hAt(-.6, 1.6), 1.6, -.3); fm.kid.pose('Farm_Harvest', t + 1);
+  fm.father.place(.6, fm.hAt(.6, -.6), -.6, -.9); fm.father.pose('Sword_Block', t * .3 % 1.2); }
+const shotStart = k => SH[k][0], shotEnd = k => k < SH.length - 1 ? SH[k + 1][0] : DUR;
+// ---------------------------------------------------------------- sound
+sfx('wind', 0, 1); for (let tt = 4; tt < sS(1); tt += 4) sfx('wind', tt, .9); for (let tt = sS(20); tt < DUR; tt += 4) sfx('wind', tt, .9);
+for (let tt = sS(8); tt < sS(12); tt += 4.5) sfx('wind', tt, .35);
+sfx('whoosh', sS(1) - .2, .4); sfx('metal', sS(3) + .4, .5); sfx('metal', sS(3) + 1.6, .4); sfx('drip', pS(4, 1), .6); sfx('heartbeat', sS(11), .5); sfx('heartbeat', sS(11) + .9, .5);
+sfx('metal', sS(12) + .1, .45); sfx('sting', sS(13), .35); sfx('scratch', sS(14) + .2, .6); sfx('boom', pS(14, 1), .45); sfx('metal', pS(14, 1) + .05, .7);
+sfx('shimmer', sS(18), .4); sfx('metal', sS(19), .55); sfx('riser', sS(21) - 2, .5); sfx('boom', sS(21) + .1, .5);
+// ---------------------------------------------------------------- titles
+function titles(t) {
+  ui.clearRect(0, 0, 1080, 1920); ui.textAlign = 'center'; ui.textBaseline = 'middle';
+  const card = (a, y1, y2) => { if (a <= 0) return; ui.save(); ui.globalAlpha = a; ui.shadowColor = 'rgba(0,0,0,.7)'; ui.shadowBlur = 30;
+    ui.fillStyle = '#ffffff'; ui.font = '900 118px Inter'; ui.fillText('TEN TON BLADE', 540, y1); ui.fillStyle = '#e04a3a'; ui.font = '700 40px Inter'; ui.fillText(y2, 540, y1 + 92); ui.restore(); };
+  card(1 - sm((t - 2.7) / .4), 470, 'PART 1 · THE RED SCARF');
+  card(sm((t - sS(21) - .5) / .6), 470, 'PART 2 · THE MONASTERY IN THE CLOUDS');
+}
+// ---------------------------------------------------------------- render
+function render(t) {
+  let k = SH.length - 1; for (let i = 0; i < SH.length; i++) if (t < shotEnd(i)) { k = i; break; }
+  const [t0, key, fn] = SH[k], D = shotEnd(k) - t0, lt = t - t0;
+  clr.blade.visible = true; clr.scarf.visible = true;
+  const { cam, post } = fn(lt, t, D);
+  if (clr.scarf.visible) { const s = clr.scarf; const p = s.geometry.attributes.position; }
+  W.frame(key, cam, t, Object.assign({ fade: lt < .25 && k > 0 ? (1 - lt / .25) * .0 : 0 }, post));
+  titles(t);
+}
+// scarf on the branch flutters
+const _sc = clr.scarf; const { animateScarf } = await import('./lib/blade3d.js');
+window.seek = tt => { tt = Math.max(0, Math.min(DUR, tt)); if (animateScarf) animateScarf(_sc, tt, .7, 3); render(tt); };
+window.seek(0); window.DURATION = DUR; window.SFX = SFX.sort((a, b) => a.t - b.t); window.CONFIG = CFG; window.READY = true;
+const q = new URLSearchParams(location.search); if (q.has('t')) window.seek(parseFloat(q.get('t')));
+</script>
+</body>
+</html>

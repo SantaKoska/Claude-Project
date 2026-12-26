@@ -419,10 +419,20 @@ def sfx_sig(kind, size=0.0):
         sig = sum(a*np.sin(2*np.pi*f*r*t)*np.exp(-t*d) for r, a, d in ((1, 1, 4), (2.76, .5, 7), (5.4, .3, 11), (8.9, .15, 18)))
         n = rng.standard_normal(len(t)); n = (n - onepole_lp(n, 3000)) * np.exp(-t*22) * .6
         return (sig*.7 + n) * np.minimum(t/.001, 1), 0
+    if kind == "wind":                     # a 6 s gust of mountain wind: band-passed noise with a slow swell and whistle
+        t = tt(6.0); n = rng.standard_normal(len(t)); lo = onepole_lp(n, 900); hi = onepole_lp(n, 2600) - onepole_lp(n, 1200)
+        sw = np.sin(np.pi * t / 6.0) ** 1.5 * (1 + .35 * np.sin(2 * np.pi * .7 * t + 1.3))
+        wh = np.sin(2 * np.pi * np.cumsum(700 + 180 * np.sin(2 * np.pi * .4 * t)) / SR) * .05
+        return (lo * .9 + hi * .5 + wh) * sw, 0
+    if kind == "metal":                    # a great blade ringing: low inharmonic steel partials, long decay
+        t = tt(3.0); f = 196.0
+        sig = sum(a*np.sin(2*np.pi*f*r*t)*np.exp(-t*d) for r, a, d in ((1, 1, 1.1), (2.32, .6, 1.6), (4.25, .4, 2.4), (6.8, .25, 3.5), (9.9, .12, 5)))
+        n = rng.standard_normal(len(t)); n = (n - onepole_lp(n, 2500)) * np.exp(-t*30) * .8
+        return (sig*.6 + n) * np.minimum(t/.002, 1), 0
     raise ValueError(kind)
 
 
-SFX_GAIN = {"domino": .12, "boom": .30, "whoosh": .10, "pop": .13, "tick": .05, "thud": .16, "chime": .10, "shimmer": .07, "fire": .09,
+SFX_GAIN = {"wind": .10, "metal": .14, "domino": .12, "boom": .30, "whoosh": .10, "pop": .13, "tick": .05, "thud": .16, "chime": .10, "shimmer": .07, "fire": .09,
             "ping": .10, "door": .10, "shutter": .13, "hit": .22, "coin": .12, "wave": .08, "siren": .07, "type": .06,
             "hiss": .10, "click": .09, "hum": .06, "creak": .10, "heartbeat": .20, "riser": .10, "sting": .20, "drip": .08,
             "scratch": .14, "boing": .11, "alarm": .06, "zip": .11, "ghost": .09, "gulp": .12, "note": .09, "shatter": .10}
