@@ -491,7 +491,7 @@ def main():
             p = np.linspace(-0.7, 0.7, n)[seg.start - i: seg.stop - i]
             fx[0, seg] += s * np.cos((p + 1) * np.pi / 4) * 1.414; fx[1, seg] += s * np.sin((p + 1) * np.pi / 4) * 1.414
         else:
-            add(fx, sig, e["t"], pan, g)
+            add(fx, sig, e["t"], e.get("pan", pan), g)
 
     fx *= 1 - 0.5 * sm                      # effects also dip under the voice (~-6 dB)
     mix = voice + m + fx
