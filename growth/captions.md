@@ -1902,3 +1902,114 @@ Example price, our calculation (approx.). Voice: AI (Gemini TTS).
 
 #eggpuffs #kerala #malayalam #keralafood #bakery
 ```
+
+## 75. Split EP24 (Christmas): where ₹1,000 of a Bevco bottle goes
+
+Growth checklist: hook "You pay ₹1,000 for a bottle at Bevco. ₹726 of it never reaches the company. It's tax." 58.0. Post 7:30 PM on 24 Dec; custom cover = the first frame (bottle, ₹1,000). Voice: Google Gemini TTS (Charon), so tick YouTube's "altered or synthetic content" box. Related video: porotta. Alcohol topic: no promotion, statutory warning on screen; YouTube may limit ads, which is expected.
+
+**YouTube title**
+```
+Bevco ₹1,000 bottle: ₹726 is tax, the company gets ₹212 | ഒരു രൂപയുടെ കണക്ക് EP24
+```
+
+**YouTube description**
+```
+A ₹1,000 bottle from Bevco at Christmas. About ₹726 of it is tax.
+The company that made it gets about ₹212. Bevco's warehouse and shop margins: about ₹62. Sales tax at 251%: about ₹686. Social security cess: ₹40.
+Twist: last Christmas Kerala bought ₹332 crore at Bevco in just 4 days. At the same share, about ₹240 crore of that was tax.
+Bevco is government-owned too, so about ₹788 of every ₹1,000 goes to the state.
+ഒരു രൂപയുടെ കണക്ക് · EP 24
+
+Example bottle, our own calculation from public figures (approx.). Sources: Bevco price-list notice (sales tax slabs), Kerala Budget 2023 (cess), Onmanorama and IANS (margins, Christmas 2025 sales). Liquor consumption is injurious to health. Not an endorsement.
+Narration: AI voice (Google Gemini TTS).
+
+#Shorts #bevco #kerala #malayalam #christmas
+```
+
+**Instagram caption**
+```
+₹1,000 bottle from Bevco. ₹726 of it is tax. 🎄
+ആയിരം രൂപയുടെ കുപ്പി... കമ്പനിക്ക് ഇരുനൂറ്റി പന്ത്രണ്ട്!
+
+Company ≈ ₹212, Bevco ≈ ₹62, sales tax (251%) ≈ ₹686, cess ₹40. Last Christmas: ₹332 crore at Bevco in 4 days, about ₹240 crore of it tax.
+
+ഒരു രൂപയുടെ കണക്ക് · EP 24
+Kerala liquor tax explained, Bevco price breakdown.
+Example bottle, our calculation (approx.). Liquor is injurious to health. Voice: AI (Gemini TTS).
+
+#bevco #kerala #malayalam #christmas #keralatax
+```
+
+## 76. Split EP25 (Christmas 2): the ₹4,000 Bengaluru-Kochi Christmas bus ticket
+
+Growth checklist: hook "Your ₹4,000 Christmas bus ticket: it costs the bus just ₹950 to carry you." 75.1 STRONG. Post 7:30 PM; custom cover = the first frame (ticket ₹4,000 + bus). Voice: Google Gemini TTS (Charon): tick "altered or synthetic content". Related video: EP12 private bus.
+
+**YouTube title**
+```
+Christmas bus ticket ₹4,000: it costs the bus just ₹950 | Bengaluru Kochi | ഒരു രൂപയുടെ കണക്ക് EP25
+```
+
+**YouTube description**
+```
+Bengaluru to Kochi by sleeper bus at Christmas: ₹4,000. The cost to carry you: about ₹950.
+One trip: diesel ≈ ₹19,000, tolls ≈ ₹3,000, two drivers and a cleaner ≈ ₹3,000, permit and tax ≈ ₹3,000. Split over 30 berths, about ₹950 a seat.
+Twist: on a normal day the same seat is ₹1,400. After the booking app's cut, the owner keeps about ₹310 a seat. At Christmas: about ₹2,650.
+One Christmas night ≈ ₹80,000, about nine normal trips. The bus loan and maintenance come out of this.
+ഒരു രൂപയുടെ കണക്ക് · EP 25
+
+Example bus, our own calculation from public figures (approx.); toll, crew, permit and app cut are estimates. Fares: Kerala Kaumudi, 11 Dec 2026. Mileage: Kerala Kaumudi. Not financial advice.
+Narration: AI voice (Google Gemini TTS).
+
+#Shorts #christmas #bengaluru #kerala #malayalam
+```
+
+**Instagram caption**
+```
+₹4,000 Christmas bus ticket to Kochi. Cost to carry you: about ₹950. 🎄🚌
+നാലായിരം രൂപയുടെ ടിക്കറ്റ്... ബസിന് ചെലവ് തൊള്ളായിരത്തി അൻപത്!
+
+Normal day ₹1,400, owner keeps ≈ ₹310 a seat. Christmas ≈ ₹2,650. One Christmas night ≈ nine normal trips.
+
+ഒരു രൂപയുടെ കണക്ക് · EP 25
+Bengaluru Kochi bus fare, Christmas ticket price explained.
+Example bus, our calculation (approx.). Voice: AI (Gemini TTS).
+
+#christmas #bengaluru #kerala #malayalam #busfare
+```
+
+## 77. Split EP26: where ₹20 of a water bottle goes
+
+Growth checklist: hook "Your ₹20 water bottle: the water inside costs almost nothing." 76.4 STRONG. Post 7:30 PM; custom cover = the owner's phone photo of the bottle with "₹20" (else the first frame). Voice: Google Gemini TTS (Charon): tick "altered or synthetic content". Related video: EP11 porotta.
+
+**YouTube title**
+```
+₹20 water bottle: the water inside costs under 2 paise | ഒരു രൂപയുടെ കണക്ക് EP26
+```
+
+**YouTube description**
+```
+A ₹20 bottle of water. The water in it? Kerala Water Authority charges under 2 paise a litre.
+Out of the factory, with the bottle, cap, purification and GST: about ₹6. That's also the rate at the state's own Hilly Aqua plant. Lorry and distributor: about ₹2. The shop: about ₹12.
+Twist: in 2020 Kerala capped bottled water at ₹13. The High Court stayed it, and the price went back to ₹20.
+The shop gets twice what the factory gets, and pays for the fridge, power and rent from it.
+ഒരു രൂപയുടെ കണക്ക് · EP 26
+
+Example bottle, our own calculation from public figures (approx.). Sources: KIIDC (Hilly Aqua) tender Feb 2026, Kerala Water Authority tariff, Kerala Kaumudi (₹13 cap and stay), dealer guides (margins).
+Narration: AI voice (Google Gemini TTS).
+
+#Shorts #water #kerala #malayalam #bottledwater
+```
+
+**Instagram caption**
+```
+₹20 water bottle. The water inside: under 2 paise. 💧
+ഇരുപത് രൂപയുടെ കുപ്പി... വെള്ളത്തിന് രണ്ട് പൈസ പോലുമില്ല!
+
+Factory ≈ ₹6 (Hilly Aqua's own rate), lorry + distributor ≈ ₹2, shop ≈ ₹12. Kerala capped it at ₹13 in 2020; the High Court stayed it.
+
+ഒരു രൂപയുടെ കണക്ക് · EP 26
+Bottled water price breakdown, Kerala.
+Example bottle, our calculation (approx.). Voice: AI (Gemini TTS).
+
+#water #kerala #malayalam #bottledwater #keralanews
+```
