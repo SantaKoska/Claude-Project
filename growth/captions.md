@@ -1976,3 +1976,40 @@ Example bus, our calculation (approx.). Voice: AI (Gemini TTS).
 
 #christmas #bengaluru #kerala #malayalam #busfare
 ```
+
+## 77. Split EP26: where ₹20 of a water bottle goes
+
+Growth checklist: hook "Your ₹20 water bottle: the water inside costs almost nothing." 76.4 STRONG. Post 7:30 PM; custom cover = the owner's phone photo of the bottle with "₹20" (else the first frame). Voice: Google Gemini TTS (Charon): tick "altered or synthetic content". Related video: EP11 porotta.
+
+**YouTube title**
+```
+₹20 water bottle: the water inside costs under 2 paise | ഒരു രൂപയുടെ കണക്ക് EP26
+```
+
+**YouTube description**
+```
+A ₹20 bottle of water. The water in it? Kerala Water Authority charges under 2 paise a litre.
+Out of the factory, with the bottle, cap, purification and GST: about ₹6. That's also the rate at the state's own Hilly Aqua plant. Lorry and distributor: about ₹2. The shop: about ₹12.
+Twist: in 2020 Kerala capped bottled water at ₹13. The High Court stayed it, and the price went back to ₹20.
+The shop gets twice what the factory gets, and pays for the fridge, power and rent from it.
+ഒരു രൂപയുടെ കണക്ക് · EP 26
+
+Example bottle, our own calculation from public figures (approx.). Sources: KIIDC (Hilly Aqua) tender Feb 2026, Kerala Water Authority tariff, Kerala Kaumudi (₹13 cap and stay), dealer guides (margins).
+Narration: AI voice (Google Gemini TTS).
+
+#Shorts #water #kerala #malayalam #bottledwater
+```
+
+**Instagram caption**
+```
+₹20 water bottle. The water inside: under 2 paise. 💧
+ഇരുപത് രൂപയുടെ കുപ്പി... വെള്ളത്തിന് രണ്ട് പൈസ പോലുമില്ല!
+
+Factory ≈ ₹6 (Hilly Aqua's own rate), lorry + distributor ≈ ₹2, shop ≈ ₹12. Kerala capped it at ₹13 in 2020; the High Court stayed it.
+
+ഒരു രൂപയുടെ കണക്ക് · EP 26
+Bottled water price breakdown, Kerala.
+Example bottle, our calculation (approx.). Voice: AI (Gemini TTS).
+
+#water #kerala #malayalam #bottledwater #keralanews
+```
