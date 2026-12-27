@@ -14,7 +14,7 @@ const FR = path.join(BUILD, 'frames');
 
 (async () => {
   // RESUME=1 keeps frames already on disk (e.g. after a timeout) and renders only the missing ones
-  if (!process.env.RESUME) fs.rmSync(FR, { recursive: true, force: true });
+  if (!process.env.RESUME && !process.env.ONLY) fs.rmSync(FR, { recursive: true, force: true });
   fs.mkdirSync(FR, { recursive: true });
   const browser = await chromium.launch({ args: ['--allow-file-access-from-files', '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--disable-gpu-rasterization', '--disable-zero-copy', '--run-all-compositor-stages-before-draw'] });
   const extra = []; const launchExtra = async o => { const x = await chromium.launch(o); extra.push(x); return x; };
