@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Film by Rocky profile picture</title>
+<style>html,body{margin:0;background:#000}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"./vendor/three186/build/three.module.js","three/addons/":"./vendor/three186/examples/jsm/"}}</script>
+</head><body><canvas id="c" width="1080" height="1080"></canvas>
+<script type="module">
+import * as THREE from 'three';
+import { Stage, Avatar, runeBlade, snowfall, snowAt } from './lib/blockkit.js';
+const st = new Stage(document.getElementById('c'), { w: 1080, h: 1080, sky: ['#120a3a', '#3a2a9a', '#e0577a'], aurora: 1.2, key: 2.6, keyColor: '#ffe7cc', keyPos: [10, 14, 22], hemi: 1.8, skyLight: '#c7c8ff', groundLight: '#6a4a8a', rim: 2.4, rimColor: '#7fe8ff', rimPos: [-14, 10, -12], bloom: .8, vig: .18 });
+const hero = new Avatar({ shirt: '#1d1d26', pants: '#2e3140', hair: '#0e0c0c', scarf: '#e0262e', mood: 'angry', seed: 9 });
+hero.reset(); hero.p.armR.rotation.set(-1.25, 0, .15); hero.p.armL.rotation.set(-.2, 0, -.1); hero.p.head.rotation.set(-.02, -.12, 0); hero.p.torso.rotation.y = -.2; hero.wind(1.3, 1);
+hero.root.rotation.y = .25; st.scene.add(hero.root); hero.root.updateMatrixWorld(true);
+const hp = hero.p.armR.userData.hp || new THREE.Vector3(0, -1.52, 0).applyMatrix4(hero.p.armR.matrixWorld);
+const bl = runeBlade({ len: 7, glow: 2.2 }); bl.scale.setScalar(.62); bl.position.copy(hp).add(new THREE.Vector3(0, .45, .15)); bl.rotation.set(-.12, .3, -.22); st.scene.add(bl);
+const fl = snowfall(500, [30, 20, 20], 5); st.scene.add(fl); snowAt(fl, 3, [-1, -2, .3], [0, -4, -4]);
+st.look([.9, 5.2, 9.2], [.75, 5.0, 0], 34);
+window.seek = () => st.render(2); window.seek(); window.DURATION = 1; window.SFX = []; window.READY = true;
+</script></body></html>
