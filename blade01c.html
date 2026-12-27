@@ -1226,6 +1226,7 @@ hero.propAt('back', 'chest', blade(.27, 1.3), backQ, backOff);
 const kid = new Character(Object.assign({}, HERO, { shirt: '#e8962a', pants: '#3a3f4a', mood: 'calm', scale: 1.45 }));
 const kidB = new Character(Object.assign({}, HERO, { shirt: '#e8962a', pants: '#3a3f4a', mood: 'angry', scale: 1.45, scarf: '#d8262c' }));
 kidB.propAt('back', 'chest', blade(.33, .35), backQ, backOff);
+kid.propAt('held', 'hR', blade(.34, .35), handQ, handOff); kid.showProp('held', false);
 const dad = new Character({ shirt: '#5a7a3a', pants: '#4a3a2c', hair: '#2a1a12', beard: '#2a1a12', belt: '#3a2414', mood: 'calm', seed: 2, hairStyle: 'neat', scale: 2.05 });
 dad.propAt('sword', 'hR', blade(.15, .35), handQ, handOff); dad.propAt('back', 'chest', blade(.24, .35), backQ, backOff);
 const mom = new Character({ shirt: '#3d6fc4', pants: '#2d4f8a', hair: '#6a3a1e', longHair: true, mood: 'calm', seed: 5, hairStyle: 'neat', eye: '#2e6a3a', scale: 1.9 });
@@ -1235,7 +1236,7 @@ const at = (c, x, z, ry, h) => c.place(x, h(x, z), z, ry);
 // the blade in the clearing (handle up), the scarf on the dead branch
 const { CLR, g0 } = W, hS = W.h, hF = F.h;
 const gBlade = blade(.5, .25)(); gBlade.rotation.set(0, .5, Math.PI + .08); scene.add(gBlade);
-const bloodM = mat('#7a0d12', { rough: .3 }); [[.15, -.8], [-.12, -1.2], [.1, -1.7]].forEach(([x, y]) => { const d = new THREE.Mesh(rbox(.42, .14, .42, .05), bloodM); d.position.set(x, y, .05); gBlade.add(d); });
+const bloodM = mat('#7a0d12', { rough: .3 }); [[.12, -.7, .2], [-.1, -1.1, .14], [.08, -1.5, .1]].forEach(([x, y, r]) => { const d = new THREE.Mesh(new THREE.SphereGeometry(r, 12, 8), bloodM); d.scale.set(1, 1.6, .5); d.position.set(x, y, .14); gBlade.add(d); });
 const placeBlade = (lift = 0, tilt = 0) => { gBlade.position.set(CLR[0], g0 + 1.4 + lift, CLR[1]); gBlade.rotation.set(tilt, .5, Math.PI + .08); };
 const bark = mat('#5a4636', { rough: .9, flat: true }); const branch = new THREE.Mesh(rbox(5.5, .5, .5, .1), bark); branch.position.set(CLR[0] + 6.2, g0 + 6.2, CLR[1] - 4.2); branch.rotation.set(0, .5, .25); scene.add(branch);
 const eyeTex = (() => { const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d'); g.fillStyle = '#c81e24'; g.fillRect(0, 0, 256, 256); g.strokeStyle = '#f2c14e'; g.lineWidth = 14; g.lineCap = 'round';
@@ -1299,10 +1300,12 @@ const SH = [
   [sS(13), 'snow', 'gloom', (lt, t, D) => { only(); placeBlade(); const u = eio(lt / D); sun([0, g0, CLR[1]], [.3, .9, .3], 14); snowAt(flakes, t, [-1, -1.4, .3], [0, g0 - 3, CLR[1] + 3]);
     return { pos: [1.3, g0 + lerp(3.2, 2.2, u), CLR[1] + 2.4], look: [0, g0 + lerp(2.8, .1, u), CLR[1] + lerp(0, .9, u)], fov: 32 }; }],
   // 14 you pulled with everything you had ... and at last, it came free
-  [sS(14), 'snow', 'gloom', (lt, t, D) => { const t2 = pS(14, 1), free = t >= t2, lf = t - t2; only(kid); kid.setMood(free ? 'shock' : 'angry'); at(kid, 0, CLR[1] + 1.25, Math.PI, hS);
-    if (!free) kid.pose('Push_Loop', 1.0 + Math.sin(t * 2.4) * .25); else kid.pose('Hit_Knockback', Math.min(lf * .9, .8));
-    const lift = free ? eo(lf / 1.1) * 2.2 : Math.max(0, Math.sin(t * 19)) * .03; placeBlade(lift, free ? eo(lf / 1.4) * .35 : 0); sun([0, g0, CLR[1]], [.3, .9, .3], 14); snowAt(flakes, t, [-1, -1.4, .3], [0, g0 - 3, CLR[1] + 3]);
-    return { pos: add([4.6, g0 + 2.4, CLR[1] - 2.6], shk(t, free ? 0 : .03)), look: [0, g0 + 1.9 + lift * .3, CLR[1] + .6], fov: 36, flash: free ? .4 * Math.exp(-lf * 4) : 0 }; }],
+  [sS(14), 'snow', 'gloom', (lt, t, D) => { const t2 = pS(14, 1), free = t >= t2, lf = t - t2; only(kid); kid.setMood(free ? 'shock' : 'angry');
+    if (!free) { at(kid, 0, CLR[1] + .95, Math.PI, hS); kid.pose('Push_Loop', 1.0 + Math.sin(t * 2.4) * .25); kid.showProp('held', false); placeBlade(Math.max(0, Math.sin(t * 19)) * .03, 0); }
+    else { const back = eo(lf / .9) * 1.1; at(kid, 0, CLR[1] + .95 + back, Math.PI, hS); kid.pose('Sword_Idle', .2 + lf * .6, 'Push_Loop', 1, Math.max(0, 1 - lf / .35)); kid.showProp('held', true); gBlade.visible = false; }
+    sun([0, g0, CLR[1]], [.3, .9, .3], 14); snowAt(flakes, t, [-1, -1.4, .3], [0, g0 - 3, CLR[1] + 3]);
+    return free ? { pos: [7.6 - lf * .3, g0 + 2.9, CLR[1] + 3.2 + lf * .2], look: [0, g0 + 2.6, CLR[1] + 1.8], fov: 40, flash: .45 * Math.exp(-lf * 4) }
+                : { pos: add([5.3, g0 + 2.5, CLR[1] + .7], shk(t, .03)), look: [0, g0 + 2.2, CLR[1] + .4], fov: 36 }; }],
   // 15 the tracks ended there: top-down drone over the trampled circle
   [sS(15), 'snow', 'gloom', (lt, t, D) => { only(); gBlade.visible = false; const u = eio(lt / D); sun([0, g0, CLR[1]], [.3, .9, .3], 24); snowAt(flakes, t, [-1, -1.4, .3], [0, g0 - 3, CLR[1]]);
     return { pos: [1, g0 + 17 + u * 6, CLR[1] + 8 - u * 4], look: [0, g0, CLR[1]], fov: 40, roll: u * .15 }; }],
@@ -1323,11 +1326,11 @@ const SH = [
   // 20 his old master: back in the storm, the hero looks up; the camera rises with his gaze to the peak
   [sS(20), 'snow', 'night', (lt, t, D) => { only(hero); hero.setMood('angry'); const x = 60, z = 8, y = hS(x, z); at(hero, x, z, Math.PI - .15, hS); hero.pose('Idle_Loop', t); hero.wind(t, 1.5); lookUp(hero, sm(lt / 1.2) * .45);
     sun([x, y, z], [.6, .9, -.7], 20); snowAt(flakes, t, [-4, -4, 1.4], [x, y - 3, z - 6]); const u = eio(lt / D);
-    return { pos: [x + 2.0, y + 1.6, z + 6.4 - u * .6], look: v3([x + .3, y + 3.4, z], [lerp(x, W.PEAK.x, .3), lerp(y, W.PEAK.y, .42), lerp(z, W.PEAK.z, .3)], u), fov: 42 }; }],
+    return { pos: [x - 1.3, y + 2.3, z + 9.5 - u * .6], look: v3([x + .3, y + 3.4, z], [lerp(x, W.PEAK.x, .3), lerp(y, W.PEAK.y, .3), lerp(z, W.PEAK.z, .3)], u), fov: 46 }; }],
   // 21 Master Yogi: push to the light on the highest peak; Part 2 card; fade
   [sS(21), 'snow', 'night', (lt, t, D) => { only(hero); const x = 60, z = 8, y = hS(x, z); at(hero, x, z, Math.PI - .15, hS); hero.pose('Idle_Loop', t); hero.wind(t, 1.5); lookUp(hero, .45);
     sun([x, y, z], [.6, .9, -.7], 20); snowAt(flakes, t, [-4, -4, 1.4], [x, y - 3, z - 6]); const u = eio(lt / 3.2);
-    return { pos: [x + 2.0, y + 1.6, z + 5.8 - u * .5], look: v3([lerp(x, W.PEAK.x, .3), lerp(y, W.PEAK.y, .42), lerp(z, W.PEAK.z, .3)], [W.PEAK.x, W.PEAK.y - 6, W.PEAK.z], u), fov: lerp(42, 16, u), fade: sm((t - DUR + 1.2) / 1.2) }; }],
+    return { pos: [x - 1.3, y + 2.3, z + 9.5 - u * .6], look: v3([lerp(x, W.PEAK.x, .3), lerp(y, W.PEAK.y, .3), lerp(z, W.PEAK.z, .3)], [W.PEAK.x, W.PEAK.y + 2, W.PEAK.z], u), fov: lerp(46, 16, u), fade: sm((t - DUR + 1.2) / 1.2) }; }],
 ];
 function lookUp(c, a) { const r = c.cur, hb = r.B('head'), nb = r.B('neck'); if (nb) nb.rotateX(-a * .4); if (hb) hb.rotateX(-a * .6); r.root.updateMatrixWorld(true); }
 function fam(t) { only(dad, mom, kid); dad.showProp('sword', true); dad.showProp('back', false); dad.setMood('calm'); mom.setMood('calm'); kid.setMood('calm');
@@ -1366,7 +1369,7 @@ function draw(t) {
   let k = SH.length - 1; for (let i = 0; i < SH.length; i++) if (t < shotEnd(i)) { k = i; break; }
   const [t0, world, lk, fn] = SH[k], D = shotEnd(k) - t0, lt = t - t0;
   F.group.visible = world === 'farm'; W.group.visible = world === 'snow'; flakes.visible = world === 'snow'; gBlade.visible = world === 'snow'; branch.visible = world === 'snow'; scarfRoot.visible = true;
-  fBucket.visible = world === 'farm'; gBlade.userData.bladeMat.emissiveIntensity = .25;
+  fBucket.visible = world === 'farm'; gBlade.userData.bladeMat.emissiveIntensity = .25; kid.showProp('held', false);
   segs.forEach((s, i) => { s.rotation.x = Math.sin(t * 2.1 + i * .7) * .1; s.rotation.z = Math.sin(t * 1.6 + i) * .14 + (i ? .03 : 0); });
   if (lk) look(LOOK[lk]); U.time.value = t;
   const c = fn(lt, t, D); curCam = c; if (c.skyT) U.time.value = c.skyT;
