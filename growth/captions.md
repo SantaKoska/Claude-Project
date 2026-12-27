@@ -2050,3 +2050,28 @@ Example plate, our calculation (approx.). Voice: AI (Gemini TTS).
 
 #puttu #kerala #malayalam #keralafood #coconut
 ```
+
+
+## 79. Split EP28: ₹40 plate of kappa (27 Dec 2026)
+
+YouTube title:
+```
+₹40 Kappa Plate: Kappa ₹10, Farmer Gets ₹4
+```
+YouTube description:
+```
+A ₹40 hotel plate of kappa (boiled tapioca): the kappa in it costs about ₹10. And at the government support price of ₹12/kg, the farmer gets about ₹4 for it, while growing a kilo costs him ₹40.
+ഹോട്ടലിലെ ₹40 കപ്പ പ്ലേറ്റ്: കപ്പയ്ക്ക് ₹10, കർഷകന് ₹4.
+ഒരു രൂപയുടെ കണക്ക് EP28. Example, approximate: our own calculation from prices published online (mandi rates, news reports). Not advice.
+
+#kappa #tapioca #kerala #malayalam #shorts
+```
+Instagram caption:
+```
+₹40 plate of kappa. The kappa in it? Just ₹10. The farmer? About ₹4.
+ഒരു കിലോ വിളയിക്കാൻ ₹40, താങ്ങുവില ₹12.
+Kerala tapioca price, kappa farmer, hotel food cost, Kerala food, price breakdown.
+Example, approx.: our own calculation from online prices.
+
+#kappa #kerala #malayalam #keralafood #farmers
+```
