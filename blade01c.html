@@ -1174,6 +1174,7 @@ import * as THREE from 'three';
 import { Stage, runeBlade, rbox, mat, rng, cl, sm, lerp } from './lib/blockkit.js';
 import { loadRigs, Character } from './lib/blockrig.js';
 import { buildFarm, buildSnow, snowfall, snowAt, Film } from './lib/bladeworld2.js';
+import { BokehPass } from 'three/addons/postprocessing/BokehPass.js';
 const CFG = JSON.parse(document.getElementById('config').textContent), TIM = JSON.parse(document.getElementById('timings').textContent), SFX = [];
 const sfx = (type, t, gain = 1, extra = {}) => SFX.push(Object.assign({ type, t: +Math.max(0, t).toFixed(3), gain }, extra));
 await document.fonts.load('900 120px Inter', 'TEN TON BLADE'); await document.fonts.load('700 40px Inter', 'PART 1 THE RED SCARF');
@@ -1190,6 +1191,8 @@ const Q = (x, y, z) => new THREE.Quaternion().setFromEuler(new THREE.Euler(x, y,
 await loadRigs();
 const ST = new Stage(document.getElementById('gl'), { fog: ['#3d63b4', 40, 220], bloom: .5, bloomThr: .86, shadowMap: 4096, shadow: 30 });
 const scene = ST.scene, U = ST.sky.material.uniforms;
+// lens depth of field for close-ups: focus on the camera's look target, blur in front and behind
+const bokeh = new BokehPass(scene, ST.camera, { focus: 10, aperture: .001, maxblur: .012 }); bokeh.enabled = false; ST.composer.insertPass(bokeh, 1);
 const film = new Film(ST, document.getElementById('out'), { samples: +(new URLSearchParams(location.search).get('n') || 4), shutter: .5 });
 const [F, W] = await Promise.all([buildFarm(scene), buildSnow(scene)]);
 const flakes = snowfall(3000, [70, 40, 70], 3); scene.add(flakes);
@@ -1257,13 +1260,13 @@ const TN = 30, trail = new THREE.Mesh(new THREE.BufferGeometry(), new THREE.Mesh
   for (let i = 0; i < TN; i++) { const a = i * 2; idx.push(a, a + 1, a + 2, a + 1, a + 3, a + 2); } g.setIndex(idx); }
 trail.frustumCulled = false; scene.add(trail);
 // sweep: pose the character back in time along the clip and stretch a glowing ribbon over the tip path; brightness follows tip speed
-function sweep(c, key, clip, ct, span, gain = 1) {
+function sweep(c, key, poseAt, lt, span, gain = 1) {
   const P = trail.geometry.attributes.position, C = trail.geometry.attributes.color; let prev = null;
-  for (let i = 0; i <= TN; i++) { const ti = Math.max(0, ct - span * i / TN); c.pose(clip, ti); const [b, tp] = ends(c, key), inner = b.clone().lerp(tp, .62);
-    const sp = prev ? prev.distanceTo(tp) / (span / TN) : 0; prev = tp; const f = Math.pow(1 - i / TN, 2.2) * cl01((sp - 10) / 30) * gain;
+  for (let i = 0; i <= TN; i++) { const li = Math.max(0, lt - span * i / TN), rate = poseAt(li); const [b, tp] = ends(c, key), inner = b.clone().lerp(tp, .62);
+    const sp = prev ? prev.distanceTo(tp) / (span / TN) / Math.max(rate, .3) : 0; prev = tp; const f = Math.pow(1 - i / TN, 2.2) * cl01((sp - 10) / 30) * gain;
     P.setXYZ(i * 2, inner.x, inner.y, inner.z); P.setXYZ(i * 2 + 1, tp.x, tp.y, tp.z); C.setXYZ(i * 2, 0, .05 * f, .12 * f); C.setXYZ(i * 2 + 1, .12 * f, .85 * f, 1.5 * f); }
   C.setXYZ(0, C.getX(2), C.getY(2), C.getZ(2)); C.setXYZ(1, C.getX(3), C.getY(3), C.getZ(3));
-  P.needsUpdate = C.needsUpdate = true; trail.visible = true; c.pose(clip, ct); }
+  P.needsUpdate = C.needsUpdate = true; trail.visible = true; poseAt(lt); }
 const cl01 = u => Math.max(0, Math.min(1, u));
 const glowLight = new THREE.PointLight('#6fe4ff', 0, 16, 1.6); scene.add(glowLight);
 // shockwave rings + vertical energy wall, pooled
@@ -1281,36 +1284,98 @@ for (let i = 0; i < 6; i++) {
   const pts = new THREE.Points(g, new THREE.PointsMaterial({ size: .42, map: dotTex, vertexColors: true, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, fog: false, toneMapped: false })); pts.frustumCulled = false; pts.userData.dir = dir; scene.add(pts); BURSTS.push(pts);
 }
 // debris kinds: 'leaf' (farm: green/gold leaves + dust), 'snow' (white powder); every burst also throws cyan sparks
-const LEAF = [[.25, .55, .12], [.8, .62, .15], [.4, .65, .18], [.7, .5, .25]], SNOWC = [[1.1, 1.15, 1.2], [.9, 1, 1.15]];
+const STRAWC = [[.85, .65, .3], [.7, .5, .22], [.95, .78, .4]], LEAF = [[.25, .55, .12], [.8, .62, .15], [.4, .65, .18], [.7, .5, .25]], SNOWC = [[1.1, 1.15, 1.2], [.9, 1, 1.15]];
 function fxReset() { trail.visible = false; glowLight.intensity = 0; glowLight.visible = false; RINGS.forEach(m => m.visible = false); WALLS.forEach(m => { m.visible = false; m.userData.scorch.visible = false; }); BURSTS.forEach(m => m.visible = false); }
-function blast(i, c, age, R, kind) { if (age < 0 || age > 1.6) return 0; const ring = RINGS[i], wall = WALLS[i], pts = BURSTS[i];
-  const u = eo(age / .7); ring.visible = true; ring.position.set(c.x, c.y + .12, c.z); ring.scale.setScalar(.4 + u * R); ring.material.opacity = Math.pow(1 - cl01(age / .75), 1.4);
-  wall.visible = age < .9; const wh = 2.6 * (1 - age / .9) + .2; wall.position.set(c.x, c.y + wh / 2 - .1, c.z); wall.scale.set(.4 + u * R * .92, wh, .4 + u * R * .92); wall.material.opacity = Math.pow(1 - age / .9, 1.3) * .8;
-  const sc = wall.userData.scorch; sc.visible = true; sc.position.set(c.x, c.y + .08, c.z); sc.scale.setScalar(R * .22 * (1 + age * .3)); sc.material.opacity = Math.exp(-age * 1.6) * 1.2;
+function blast(i, c, age, R, kind, noRing = false) { if (age < 0 || age > 1.6) return 0; const ring = RINGS[i], wall = WALLS[i], pts = BURSTS[i];
+  const u = eo(age / .7); ring.visible = !noRing; ring.position.set(c.x, c.y + .12, c.z); ring.scale.setScalar(.4 + u * R); ring.material.opacity = Math.pow(1 - cl01(age / .75), 1.4);
+  wall.visible = !noRing && age < .9; const wh = 2.6 * (1 - age / .9) + .2; wall.position.set(c.x, c.y + wh / 2 - .1, c.z); wall.scale.set(.4 + u * R * .92, wh, .4 + u * R * .92); wall.material.opacity = Math.pow(1 - age / .9, 1.3) * .45;
+  const sc = wall.userData.scorch; sc.visible = !noRing; sc.position.set(c.x, c.y + .08, c.z); sc.scale.setScalar(R * .22 * (1 + age * .3)); sc.material.opacity = Math.exp(-age * 1.6) * .8;
   pts.visible = true; const d = pts.userData.dir, P = pts.geometry.attributes.position, C = pts.geometry.attributes.color, n = P.count, fade = 1 - cl01((age - .5) / 1.1);
   for (let k = 0; k < n; k++) { const spark = k % 4 === 0, drag = spark ? 1.4 : 2.6, tt = (1 - Math.exp(-drag * age)) / drag, gr = spark ? 3 : (kind === 'snow' ? 2 : 4.5);
     const sx = spark ? 1.3 : .55; P.setXYZ(k, c.x + d[k * 4] * tt * sx, Math.max(c.y + .05, c.y + .3 + d[k * 4 + 1] * tt * sx - gr * age * age), c.z + d[k * 4 + 2] * tt * sx);
-    const col = spark ? [.6, 1.8, 2.6] : (kind === 'snow' ? SNOWC : LEAF)[k % (kind === 'snow' ? 2 : 4)], f = fade * (spark ? Math.exp(-age * 3) : (kind === 'snow' ? .9 : .7));
+    const PAL = kind === 'snow' ? SNOWC : kind === 'straw' ? STRAWC : LEAF, col = spark ? [.6, 1.8, 2.6] : PAL[k % PAL.length], f = fade * (spark ? Math.exp(-age * 3) : (kind === 'snow' ? .9 : .7));
     C.setXYZ(k, col[0] * f, col[1] * f, col[2] * f); }
   pts.material.blending = kind === 'snow' || true ? THREE.AdditiveBlending : THREE.NormalBlending; P.needsUpdate = C.needsUpdate = true; return Math.exp(-age * 6); }
 
-// strike moments inside the combo clip: local maxima of blade-tip speed (sampled once, deterministic)
-const COMBO = 'Sword_Regular_Combo', SWING = [];
-{ dad.place(0, 0, 0, 0); let prev = null; for (let i = 0; i <= 360; i++) { const tc = i / 120; dad.pose(COMBO, Math.min(tc, 2.999)); const tp = ends(dad, 'sword')[1]; SWING.push([tc, prev ? prev.distanceTo(tp) * 120 : 0, tp.y]); prev = tp; } }
-const vmax = Math.max(...SWING.map(a => a[1])), STRIKES = [];
-for (let i = 2; i < SWING.length - 2; i++) { const v = SWING[i][1]; if (v > .45 * vmax && v >= SWING[i - 1][1] && v >= SWING[i + 1][1] && v >= SWING[i - 2][1] && v >= SWING[i + 2][1] && (!STRIKES.length || SWING[i][0] - STRIKES[STRIKES.length - 1].t > .28)) STRIKES.push({ t: SWING[i][0], v }); }
-window._strikes = STRIKES.map(a => [a.t.toFixed(3), (a.v / vmax).toFixed(2)]); window._swing = SWING.filter((_, i) => i % 6 === 0).map(a => [a[0].toFixed(2), a[1].toFixed(1), a[2].toFixed(2)]);
+// training timeline (lt = seconds into the shot): hold the guard while the runes charge, slash A, slash B, then the combo
+// (two more slashes and the overhead slam, the slam slowed to 0.4x). Cross-fade 0.1 s between segments.
+const COMBO = 'Sword_Regular_Combo';
+const TSEG = [['Sword_Regular_A', 0, 0, .25], ['Sword_Regular_A', 0, .43, .43], ['Sword_Regular_B', 0, .53, .53], [COMBO, 0, 1.42, 1.42], [COMBO, 1.42, 1.72, .75], [COMBO, 1.72, 2.999, 1.28]];
+{ let t0 = 0; TSEG.forEach(g => { g.push(t0); t0 += g[3]; }); }
+function trainPose(c, lt) { let k = TSEG.length - 1; for (let i = 0; i < TSEG.length; i++) if (lt < TSEG[i][4] + TSEG[i][3]) { k = i; break; }
+  const [cl, a, b, d, t0] = TSEG[k], u = cl01((lt - t0) / d), ct = a + (b - a) * u, rate = d > 0 ? (b - a) / d : 0;
+  if (k > 0 && lt - t0 < .1 && TSEG[k - 1][0] !== cl) { const p = TSEG[k - 1]; c.pose(cl, ct, p[0], p[2], 1 - (lt - t0) / .1); } else c.pose(cl, ct); return rate || 1e-3; }
+const TSAMP = []; { dad.place(0, 0, 0, 0); let prev = null; const end = TSEG[TSEG.length - 1][4] + TSEG[TSEG.length - 1][3];
+  for (let lt = 0; lt < end; lt += 1 / 240) { const rate = trainPose(dad, lt); const tp = ends(dad, 'sword')[1]; TSAMP.push([lt, prev ? prev.distanceTo(tp) * 240 / rate : 0, tp.y]); prev = tp; } }
+const tvmax = Math.max(...TSAMP.map(a => a[1])), TPEAK = [];
+for (let i = 3; i < TSAMP.length - 3; i++) { const v = TSAMP[i][1]; let ok = v > .4 * tvmax; for (let j = -3; j <= 3; j++) if (TSAMP[i + j][1] > v) ok = false; if (ok && (!TPEAK.length || TSAMP[i][0] - TPEAK[TPEAK.length - 1] > .2)) TPEAK.push(TSAMP[i][0]); }
+window._tpeak = TPEAK.map(x => +x.toFixed(3));
+window._ab = ['Sword_Regular_A', 'Sword_Regular_B'].map(cl => { dad.place(0, 0, 0, 0); let prev = null; const out = []; const d = cl === 'Sword_Regular_A' ? .43 : .53; for (let i = 0; i <= 60; i++) { const ct = d * i / 60; dad.pose(cl, ct); const tp = ends(dad, 'sword')[1]; out.push([+ct.toFixed(3), prev ? +(prev.distanceTo(tp) * 60 / d).toFixed(1) : 0]); prev = tp; } return out; });
+const SWING = [];   // legacy
 
-// training time map (shot length ~4.5 s): hold the wind-up while the runes charge, play the slashes at speed, slow the slam to 0.3x, hold the follow-through
-const TR_IMP = [.30, .78, 1.66];
-const trainClip = lt => { const a = .45, s0 = 1.42, s1 = 1.72, slow = .3; if (lt < a) return 0; let c = lt - a; if (c < s0) return c; c -= s0; const sl = (s1 - s0) / slow; if (c < sl) return s0 + c * slow; return Math.min(2.999, s1 + (c - sl)); };
-const TR_LT = TR_IMP.map(ci => { let lo = 0, hi = 6; for (let k = 0; k < 40; k++) { const m = (lo + hi) / 2; if (trainClip(m) < ci) lo = m; else hi = m; } return lo; }), TR_HIT = TR_LT;
-const TR_PT = TR_IMP.map((ci, i) => { at(dad, -9, 8.6, .9, hF); dad.pose(COMBO, ci); const tp = ends(dad, 'sword')[1]; if (i < 2) { const r = dad.root.position; tp.lerp(r, .35); } tp.y = hF(tp.x, tp.z); return tp; });
+// strike times: the four slashes (detected tip-speed peaks before the combo's slow segment) and the slam impact (combo time 1.66)
+const SLOW0 = TSEG[4][4], SLAM = SLOW0 + (1.66 - 1.42) / .3 * .75;
+const CUT_T = [TSEG[1][4] + .27, TSEG[2][4] + .27, TSEG[3][4] + .27, TSEG[3][4] + .74];   // measured tip-speed peaks of slash A, B and the combo's two slashes
+const REACT = SLAM + .8; window.SLAMT = [SLAM, CUT_T];
+const TR_SLAMPT = (() => { at(dad, -9, 8.6, .9, hF); trainPose(dad, SLAM); const tp = ends(dad, 'sword')[1]; tp.y = hF(tp.x, tp.z); return tp; })();
+// ---------------------------------------------------------------- the training dummy, sliced: 5 cut planes (one per strike) -> 6 pieces.
+// Each piece is a clone clipped to its slab; back faces render as the cut face (glowing cyan right after the cut, cooling to straw).
+// Pieces stay stacked (a glowing seam slips open a few cm at each cut), then the slam's shockwave throws them apart.
+ST.renderer.localClippingEnabled = true;
+const DUM = F.dummy; DUM.updateMatrixWorld(true); DUM.visible = false;
+const DBASE = DUM.matrixWorld.clone(), DPOS = new V().setFromMatrixPosition(DBASE), DQ = new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().extractRotation(DBASE));
+const CUTH = [[1.28, .30, .12], [1.02, -.30, .10], [1.54, .24, -.22], [.76, -.30, -.10], [.50, .26, .18]];       // local height, tilt x, tilt z; strike order
+const CPL = CUTH.map(([h, tx, tz]) => new THREE.Plane().setFromNormalAndCoplanarPoint(new V(-tx, 1, -tz).normalize(), new V(0, h, 0)));
+const CORD = [...CUTH.keys()].sort((a, b) => CUTH[a][0] - CUTH[b][0]);
+const STRAW = new THREE.Color('#d9b26a'), HOT = new THREE.Color(1.2, 2.6, 3.2);
+const PIECES = [];
+for (let k = 0; k <= CORD.length; k++) {
+  const lo = k > 0 ? CORD[k - 1] : -1, hi = k < CORD.length ? CORD[k] : -1, local = [], planes = [];
+  if (lo >= 0) local.push(CPL[lo].clone()); if (hi >= 0) local.push(CPL[hi].clone().negate()); local.forEach(() => planes.push(new THREE.Plane()));
+  const cap = new THREE.MeshBasicMaterial({ color: STRAW.clone(), side: THREE.BackSide, clippingPlanes: planes, toneMapped: false });
+  const root = DUM.clone(true); root.visible = true; root.position.set(0, 0, 0); root.rotation.set(0, 0, 0); root.scale.set(1, 1, 1);
+  const meshes = []; root.traverse(o => { if (o.isMesh) meshes.push(o); }); meshes.forEach(o => { { o.material = Array.isArray(o.material) ? o.material.map(m => { const c = m.clone(); c.clippingPlanes = planes; c.side = THREE.FrontSide; return c; }) : Object.assign(o.material.clone(), { clippingPlanes: planes, side: THREE.FrontSide }); o.castShadow = true; const cm = new THREE.Mesh(o.geometry, cap); o.add(cm); } });
+  const hLo = lo >= 0 ? CUTH[lo][0] : 0, hHi = hi >= 0 ? CUTH[hi][0] : 1.86, cLocal = new V(0, (hLo + hHi) / 2, 0), cW = cLocal.clone().applyMatrix4(DBASE);
+  const holder = new THREE.Group(); holder.matrixAutoUpdate = false; holder.matrix.copy(new THREE.Matrix4().makeTranslation(-cW.x, -cW.y, -cW.z).multiply(DBASE)); holder.add(root);
+  const pivot = new THREE.Group(); pivot.position.copy(cW); pivot.add(holder); F.group.add(pivot);
+  const r = rng(70 + k), away = new V(DPOS.x + 9, 0, DPOS.z - 8.6).normalize(), side = new V(-away.z, 0, away.x);
+  PIECES.push({ k, lo, hi, local, planes, cap, root, pivot, c0: cW, half: (hHi - hLo) * 1.05, cuts: [lo, hi].filter(x => x >= 0),
+    v: away.clone().multiplyScalar(k ? 2.2 + r() * 2.6 : .6).add(side.clone().multiplyScalar((r() - .5) * 4.5)).setY(k ? 2.4 + k * .55 + r() * 1.2 : .8),
+    w: new V(r() - .5, r() - .5, r() - .5).normalize(), ws: k ? 5 + r() * 8 : 2 });
+}
+const CNW = CPL.map(pl => pl.normal.clone().transformDirection(DBASE));
+const CDOWN = CNW.map(n => { const d = new V(0, -1, 0); return d.sub(n.clone().multiplyScalar(d.dot(n))).normalize(); });
+const CUTAT = [...CUT_T, SLAM];   // cut j happens at CUTAT[j]
+function dummyAt(lt, inFarm) {
+  for (const P of PIECES) {
+    P.pivot.visible = inFarm; if (!inFarm) continue;
+    const pos = P.c0.clone(), q = new THREE.Quaternion();
+    // stacked phase: every cut below this piece makes it slip down-slope along that plane
+    CUTH.forEach((_, j) => { const a = lt - CUTAT[j]; if (a > 0 && CORD.indexOf(j) < P.k) pos.addScaledVector(CDOWN[j], .2 * eo(a / .4) * (j === 4 ? 0 : 1)); });
+    const a = lt - SLAM; if (a > 0) { const g = 16, fl = hF(pos.x, pos.z) + P.half * .5, y0 = pos.y; const disc = P.v.y * P.v.y + 2 * g * (y0 - fl), tl = (P.v.y + Math.sqrt(Math.max(0, disc))) / g;
+      const ta = Math.min(a, tl), slide = a > tl ? (1 - Math.exp(-(a - tl) * 5)) / 5 * .35 : 0;
+      pos.x += P.v.x * (ta + slide); pos.z += P.v.z * (ta + slide); pos.y = a < tl ? y0 + P.v.y * a - .5 * g * a * a : fl; q.setFromAxisAngle(P.w, P.ws * ta + (a > tl ? .3 * (1 - Math.exp(-(a - tl) * 4)) : 0)); }
+    P.pivot.position.copy(pos); P.pivot.quaternion.copy(q); P.pivot.updateMatrixWorld(true);
+    P.local.forEach((pl, i) => P.planes[i].copy(pl).applyMatrix4(P.root.matrixWorld));
+    let glow = 0; P.cuts.forEach(j => { const a2 = lt - CUTAT[j]; if (a2 > 0) glow = Math.max(glow, Math.exp(-a2 * 1.4)); }); P.cap.color.copy(STRAW).lerp(HOT, glow);
+  }
+}
+dummyAt(-1, false);
+
+// ground speed of a locomotion clip (world units per clip-second at this character's scale): the planted foot's backward
+// speed during stance. Moving the root by exactly this keeps the feet from sliding.
+function strideSpeed(c, clip) { c.place(0, 0, 0, 0); c.pose(clip, 0); const d = c.cur.clips[clip].duration, n = 120, P = [];
+  for (let i = 0; i <= n; i++) { c.pose(clip, d * i / n); P.push(['ftL', 'ftR'].map(k => c.cur.B(k).getWorldPosition(new V()))); }
+  const v = []; for (const f of [0, 1]) { const ys = P.map(p => p[f].y), lo = Math.min(...ys), hi = Math.max(...ys);
+    for (let i = 0; i < n; i++) if (P[i][f].y < lo + (hi - lo) * .12 && P[i + 1][f].y < lo + (hi - lo) * .12) v.push(Math.hypot(P[i + 1][f].x - P[i][f].x, P[i + 1][f].z - P[i][f].z) / (d / n)); }
+  v.sort((a, b) => a - b); return v.length ? v[v.length >> 1] : 0; }
+const WS = { hero: strideSpeed(hero, 'Walk_Loop'), dad: strideSpeed(dad, 'Walk_Loop'), kid: strideSpeed(kid, 'Walk_Loop'), kidC: strideSpeed(kid, 'Crouch_Fwd_Loop') };
+window._ws = WS;
 // ---------------------------------------------------------------- shots: [start, world, look, fn(lt, t, D) -> camera {pos, look, fov, roll, fade, flash}]
 const RZ = F.RZ, path = F.path;
 const SH = [
   // 0 the storm: the hero walks out of the blizzard toward a low tracking camera; blade glowing on his back
-  [0, 'snow', 'night', (lt, t) => { only(hero); hero.setMood('angry'); const x = 60, z = 32 - lt * 2.0, y = hS(x, z); at(hero, x, z, Math.PI, hS); hero.pose('Walk_Loop', t * .75); hero.wind(t, 1.4);
+  [0, 'snow', 'night', (lt, t) => { only(hero); hero.setMood('angry'); const x = 60, z = 32 - lt * 2.0, y = hS(x, z); at(hero, x, z, Math.PI, hS); hero.pose('Walk_Loop', t * 2.0 / WS.hero); hero.wind(t, 1.4);
     sun([x, y, z], [.6, .9, -.7], 26); snowAt(flakes, t, [-4, -4, 1.4], [x, y - 3, z - 8]);
     return { pos: add([x + 3.2 - lt * .15, y + 2.6, z - 10.5 + lt * .35], shk(t, .025)), look: [x, y + 3.2, z], fov: 36 }; }],
   // 1 the valley at golden hour: wide crane down over the yard to the family
@@ -1319,43 +1384,45 @@ const SH = [
   // 2 just you, your mother and your father: slow arc around the family at eye level
   [sS(2), 'farm', 'sunset', (lt, t, D) => { fam(t); const u = eio(lt / D), a = .7 - u * .5; sun([0, 0, 0], [.75, .55, -.6], 30);
     return { pos: [-.8 + Math.sin(a) * 15, hF(0, 2) + 4.6, Math.cos(a) * 15], look: [-.8, hF(0, 0) + 2.6, -.5], fov: 34 }; }],
-  // 3 father trains every day: the runes charge, two slashes leave energy trails, then a slow-motion overhead slam
-  //   sends a shockwave through the yard (leaves, dust, sparks), jolts the dummy and punches the camera; the kid watches
-  [sS(3), 'farm', 'sunset', (lt, t, D) => { only(dad, kid); dad.showProp('sword', true); dad.showProp('back', false); dad.setMood('angry'); kid.setMood(lt > TR_HIT[2] ? 'shock' : 'calm');
-    const ct = trainClip(lt), y = hF(-9, 9); at(dad, -9, 8.6, .9, hF); dad.pose(COMBO, ct); at(kid, -2.5, 15.5, -2.4, hF); kid.pose('Idle_FoldArms_Loop', t);
-    sweep(dad, 'sword', COMBO, ct, .15, .9);
-    const sp = cl01((SWING[Math.min(SWING.length - 1, Math.round(ct * 120))][1] - 10) / 110), charge = sm(lt / .6) * (1 - sm((lt - TR_LT[0] + .1) / .2));
-    let pulse = 0, kick = 0; TR_HIT.forEach((h, i) => { const age = lt - h, big = i === 2; const c = TR_PT[i]; const k = blast(i, c, age, big ? 15 : 5, 'leaf'); pulse += k * (big ? 1 : .45); if (age > 0) kick += Math.exp(-age * (big ? 5 : 9)) * (big ? .22 : .07); });
+  // 3 father trains every day: the runes charge; four slashes, each leaves an energy arc and a glowing cut through the dummy;
+  //   then the slow-motion slam: the shockwave throws the six pieces across the yard. Cut to the kid's face in awe.
+  [sS(3), 'farm', 'sunset', (lt, t, D) => { only(dad, kid); dad.showProp('sword', true); dad.showProp('back', false); dad.setMood('angry'); kid.setMood(lt > SLAM ? 'shock' : 'calm');
+    const y = hF(-9, 9); at(dad, -9, 8.6, .9, hF); at(kid, -2.5, 15.5, -2.4, hF); kid.pose('Idle_FoldArms_Loop', t);
+    const pf = l => trainPose(dad, l); sweep(dad, 'sword', pf, lt, .16, .9); const rate = trainPose(dad, lt);
+    const iS = Math.min(TSAMP.length - 1, Math.round(lt * 240)), sp = cl01((TSAMP[iS][1] - 10) / 110), charge = sm(lt / .25) * (1 - sm((lt - CUT_T[0] + .1) / .15));
+    dummyAt(lt, true);
+    let pulse = 0, kick = 0;
+    CUT_T.forEach((h, i) => { const age = lt - h; const cp = new V(0, CUTH[i][0], 0).applyMatrix4(DBASE); const k = blast(i, cp, age, 2.4, 'straw', true); pulse += k * .4; if (age > 0) kick += Math.exp(-age * 10) * .05; });
+    { const age = lt - SLAM, sp0 = TSAMP[Math.min(TSAMP.length - 1, Math.round(SLAM * 240))]; const gp = ends(dad, 'sword')[1]; const c = TR_SLAMPT; const k = blast(4, c, age, 12, 'leaf'); pulse += k * .8; if (age > 0) kick += Math.exp(-age * 5) * .22; }
     const bm = dad.cur.props.sword.userData.bladeMat; bm.emissiveIntensity = .5 + 1.4 * charge + 1.8 * sp + 2.5 * pulse;
     const mid = ends(dad, 'sword')[1]; glowLight.visible = true; glowLight.position.copy(mid); glowLight.intensity = 10 * charge + 18 * sp + 55 * pulse;
-    const dm = F.dummy, h3 = lt - TR_HIT[2]; dm.rotation.set(0, .9 + Math.PI, 0); TR_HIT.forEach((h, i) => { const age = lt - h; if (age > 0) { dm.rotation.x += Math.sin(age * 20) * Math.exp(-age * 4) * (i === 2 ? .35 : .12); dm.rotation.z += Math.sin(age * 17 + 1) * Math.exp(-age * 4) * (i === 2 ? .2 : .07); } });
     sun([-9, y, 9], [.8, .5, -.5], 20);
-    if (lt > TR_HIT[2] + .95) { // reaction cut: the kid's face, awe, leaves still falling
-      const lr = lt - TR_HIT[2] - .95, hd = kid.headWorld(), ry = kid.root.rotation.y, f = [Math.sin(ry), Math.cos(ry)];
-      return { pos: [hd.x + f[0] * (3.4 - lr * .5) + f[1] * .6, hd.y + .1, hd.z + f[1] * (3.4 - lr * .5) - f[0] * .6], look: [hd.x, hd.y - .15, hd.z], fov: 30 }; }
-    const a = -.62 + lt * .05, push = h3 > 0 ? eo(h3 / .6) * 3 : 0, R = 19 - push;
-    return { pos: add([-9 + Math.sin(a) * R, y + 3.4 - push * .3, 9 + Math.cos(a) * R], shk(t * 2.2, kick)), look: [-7.8, y + 2.0, 10.2], fov: 38 - push, flash: h3 > 0 ? .16 * Math.exp(-h3 * 9) : 0, minH: .9 }; }],
+    const h3 = lt - SLAM;
+    if (lt > REACT) { const lr = lt - REACT, hd = kid.headWorld(), ry = kid.root.rotation.y, f = [Math.sin(ry), Math.cos(ry)];
+      return { pos: [hd.x + f[0] * (3.4 - lr * .5) + f[1] * .6, hd.y + .1, hd.z + f[1] * (3.4 - lr * .5) - f[0] * .6], look: [hd.x, hd.y - .15, hd.z], fov: 30, dof: 1.4 }; }
+    const a = -.55 + lt * .05, push = h3 > 0 ? eo(h3 / .6) * 2.5 : 0, R = 16.5 - push;
+    return { pos: add([-8 + Math.sin(a) * R, y + 3.0 - push * .3, 9.4 + Math.cos(a) * R], shk(t * 2.2, kick)), look: v3([-7.9, y + 2.2, 9.6], [-6.8, y + 1.6, 10.4], h3 > 0 ? eo(h3 / .8) : 0), fov: 36 - push * .6, flash: h3 > 0 ? .16 * Math.exp(-h3 * 9) : 0, minH: .9 }; }],
   // 4 the river at dawn: mother kneels with the bucket ... then the bank is empty, the bucket on its side
   [sS(4), 'farm', 'dawn', (lt, t, D) => { const t2 = pS(4, 1), gone = t >= t2; mom.setMood('calm'); only(...(gone ? [] : [mom])); at(mom, -2, RZ - 7, .7, hF); mom.pose('Fixing_Kneeling', lt * .8);
     fBucket.position.set(gone ? -.4 : -1.2, hF(-1, RZ - 6) + (gone ? .6 : 0), RZ - 5.6); fBucket.rotation.set(gone ? Math.PI / 2 - .1 : 0, 0, gone ? .5 : 0); F.water.position.y = -2.1 + Math.sin(t * 1.1) * .05;
     sun([0, 0, RZ - 6], [-.6, .35, .75], 20); const u = eio(lt / (gone ? D - (t2 - sS(4)) : t2 - sS(4)));
     return gone ? { pos: v3([-9, 2.2, RZ - 14], [-8, 1.6, RZ - 12.5], u), look: [-.8, -.2, RZ - 5.8], fov: 32 } : { pos: v3([-13, 4.6, RZ - 8.5], [-10, 3.6, RZ - 8], u), look: [-2, hF(-2, RZ - 7) + 1.6, RZ - 6.5], fov: 34 }; }],
   // 5 father takes the sword and goes after her: walks up the path into the trees, seen from behind
-  [sS(5), 'farm', 'sunset', (lt, t) => { only(dad); dad.showProp('sword', false); dad.showProp('back', true); dad.setMood('angry'); const x = -24, z = -20 - lt * 2.3; at(dad, x, z, Math.PI, hF); dad.pose('Walk_Loop', t * .85);
+  [sS(5), 'farm', 'sunset', (lt, t) => { only(dad); dad.showProp('sword', false); dad.showProp('back', true); dad.setMood('angry'); const x = -24, z = -20 - lt * 2.3; at(dad, x, z, Math.PI, hF); dad.pose('Walk_Loop', t * 2.3 / WS.dad);
     sun([x, 0, z], [.75, .55, -.6], 26); return { pos: [x + 2.6, hF(x, -11) + 3.6, -11 - lt * 1.2], look: [x, hF(x, z) + 3, z - 4], fov: 36 }; }],
   // 6 he told you not to follow: he turns back and shakes his head; over the kid's shoulder
   [sS(6), 'farm', 'sunset', (lt, t) => { only(dad, kid); dad.showProp('back', true); dad.showProp('sword', false); dad.setMood('sad'); kid.setMood('sad'); at(dad, -24, -27, .55, hF); dad.pose('Idle_No_Loop', lt + .3);
     at(kid, -20, -15, -2.7, hF); kid.pose('Idle_Loop', t); const k = kid.root.position; sun([-22, 0, -21], [.75, .55, -.6], 20);
-    return { pos: [k.x + 3.4 - lt * .05, k.y + 3.3, k.z + 3.6], look: [-24, hF(-24, -27) + 3.0, -27], fov: 30 }; }],
+    return { pos: [k.x + 3.4 - lt * .05, k.y + 3.3, k.z + 3.6], look: [-24, hF(-24, -27) + 3.0, -27], fov: 30, dof: .8 }; }],
   // 7 one day passed: time-lapse over the empty farm, sunset -> night -> grey dawn
   [sS(7), 'farm', null, (lt, t, D) => { only(); const u = lt / D, n = Math.sin(Math.PI * cl(u * 1.05)); u < .5 ? look(LOOK.sunset, LOOK.farmnight, n) : look(LOOK.dawn, LOOK.farmnight, n);
     U.time.value = t * 30; sun([0, 0, -10], [lerp(.8, -.7, u), .45, -.5], 45); return { pos: [30, 14, 34], look: [-8, 4, -12], fov: 38, skyT: t * 30 }; }],
   // 8 you went anyway: the kid walks past the camera onto the snowy trail at dusk
-  [sS(8), 'snow', 'dusk', (lt, t) => { only(kid); kid.setMood('angry'); const z = 30 - lt * 2.0, x = W.trail(z); at(kid, x, z, Math.PI + Math.cos(z * .05) * .25, hS); kid.pose('Walk_Loop', t * .9);
+  [sS(8), 'snow', 'dusk', (lt, t) => { only(kid); kid.setMood('angry'); const z = 30 - lt * 1.65, x = W.trail(z); at(kid, x, z, Math.PI + Math.cos(z * .05) * .25, hS); kid.pose('Walk_Loop', t * 1.65 / WS.kid);
     sun([x, hS(x, z), z], [-.7, .5, .5], 20); snowAt(flakes, t, [-1, -1.6, 0], [x, hS(x, z) - 3, z - 4]); return { pos: [x + 2.2, hS(x, 36) + 2.8, 36], look: [x, hS(x, z) + 2.2, z - 3], fov: 34 }; }],
   // 9 miles of walking ... reading the tracks: high drone follow, then low and close as he crouches
-  [sS(9), 'snow', 'dusk', (lt, t, D) => { only(kid); kid.setMood('angry'); const cr = t >= pS(9, 1), lt2 = t - pS(9, 1); const z = cr ? 16 - (pS(9, 1) - sS(9)) * 1.9 - lt2 * .8 : 16 - lt * 1.9, x = W.trail(z); at(kid, x, z, Math.PI + Math.cos(z * .05) * .25, hS);
-    kid.pose(cr ? 'Crouch_Fwd_Loop' : 'Walk_Loop', cr ? lt2 * .8 : t * .9); sun([x, hS(x, z), z], [-.7, .5, .5], 20); snowAt(flakes, t, [-1, -1.6, 0], [x, hS(x, z) - 3, z]); const y = hS(x, z);
+  [sS(9), 'snow', 'dusk', (lt, t, D) => { only(kid); kid.setMood('angry'); const cr = t >= pS(9, 1), lt2 = t - pS(9, 1); const z = cr ? 16 - (pS(9, 1) - sS(9)) * 1.65 - lt2 * .8 * WS.kidC : 16 - lt * 1.65, x = W.trail(z); at(kid, x, z, Math.PI + Math.cos(z * .05) * .25, hS);
+    kid.pose(cr ? 'Crouch_Fwd_Loop' : 'Walk_Loop', cr ? lt2 * .8 : t * 1.65 / WS.kid); sun([x, hS(x, z), z], [-.7, .5, .5], 20); snowAt(flakes, t, [-1, -1.6, 0], [x, hS(x, z) - 3, z]); const y = hS(x, z);
     return cr ? { pos: [x - 4.5, y + 1.3, z - 5.5], look: [x, y + 1.1, z], fov: 34 } : { pos: [x + 14, y + 17 - lt * .5, z + 13], look: [x, y + 1.2, z - 2], fov: 36 }; }],
   // 10 and you found his trail: a low glide over the footprints running into the trees
   [sS(10), 'snow', 'dusk', (lt, t) => { only(); const z = -6 - lt * 2.4, x = W.trail(z); sun([x, 0, z - 8], [-.7, .5, .5], 24); snowAt(flakes, t, [-1, -1.6, 0], [x, hS(x, z) - 3, z - 6]);
@@ -1365,10 +1432,10 @@ const SH = [
     return { pos: v3([1.5, g0 + 4.6, CLR[1] + 34], [.8, g0 + 3.4, CLR[1] + 16], u), look: [0, g0 + 2.2, CLR[1]], fov: 38 }; }],
   // 12 you found his blade, half buried, handle up: low slow arc, hero angle
   [sS(12), 'snow', 'gloom', (lt, t, D) => { only(); placeBlade(); const u = eio(lt / D), a = .8 - u * .6; sun([0, g0, CLR[1]], [.3, .9, .3], 18); snowAt(flakes, t, [-1, -1.4, .3], [0, g0 - 3, CLR[1] + 4]);
-    return { pos: [Math.sin(a) * 6.5, g0 + .7 + u * .5, CLR[1] + Math.cos(a) * 6.5], look: [0, g0 + 2.2, CLR[1]], fov: 36 }; }],
+    return { pos: [Math.sin(a) * 6.5, g0 + .7 + u * .5, CLR[1] + Math.cos(a) * 6.5], look: [0, g0 + 2.2, CLR[1]], fov: 36, dof: 1 }; }],
   // 13 blood on the handle ... blood all over the ground: close on the grip, tilt down to the snow
   [sS(13), 'snow', 'gloom', (lt, t, D) => { only(); placeBlade(); const u = eio(lt / D); sun([0, g0, CLR[1]], [.3, .9, .3], 14); snowAt(flakes, t, [-1, -1.4, .3], [0, g0 - 3, CLR[1] + 3]);
-    return { pos: [1.3, g0 + lerp(3.2, 2.2, u), CLR[1] + 2.4], look: [0, g0 + lerp(2.8, .1, u), CLR[1] + lerp(0, .9, u)], fov: 32 }; }],
+    return { pos: [1.3, g0 + lerp(3.2, 2.2, u), CLR[1] + 2.4], look: [0, g0 + lerp(2.8, .1, u), CLR[1] + lerp(0, .9, u)], fov: 32, dof: 1.2 }; }],
   // 14 you pulled with everything you had ... and at last, it came free
   [sS(14), 'snow', 'gloom', (lt, t, D) => { const t2 = pS(14, 1), free = t >= t2, lf = t - t2; only(kid); kid.setMood(free ? 'shock' : 'angry');
     if (!free) { at(kid, 0, CLR[1] + .95, Math.PI, hS); kid.pose('Push_Loop', 1.0 + Math.sin(t * 2.4) * .25); kid.showProp('held', false); placeBlade(Math.max(0, Math.sin(t * 19)) * .03, 0); }
@@ -1382,18 +1449,18 @@ const SH = [
     return { pos: [1, g0 + 17 + u * 6, CLR[1] + 8 - u * 4], look: [0, g0, CLR[1]], fov: 40, roll: u * .15 }; }],
   // 16 a red scarf with a strange symbol: push in on the branch
   [sS(16), 'snow', 'gloom', (lt, t, D) => { only(); gBlade.visible = false; const u = eio(lt / D), sp = symbolPos(); sun([sp.x, g0, sp.z], [.3, .9, .6], 14); snowAt(flakes, t, [-1, -1.4, .3], [sp.x, g0 - 3, sp.z + 3]);
-    return { pos: v3([sp.x + 2.5, sp.y + .8, sp.z + 7.5], [sp.x + .5, sp.y + .1, sp.z + 2.6], u), look: [sp.x, sp.y, sp.z], fov: 32 }; }],
+    return { pos: v3([sp.x + 2.5, sp.y + .8, sp.z + 7.5], [sp.x + .5, sp.y + .1, sp.z + 2.6], u), look: [sp.x, sp.y, sp.z], fov: 32, dof: 1.2 }; }],
   // 17 you used it to tie the blade to your back: the kid stands, scarf at his neck, blade across his back
   [sS(17), 'snow', 'gloom', (lt, t, D) => { gBlade.visible = false; scarfRoot.visible = false; only(kidB); kidB.setMood('angry'); at(kidB, 0, CLR[1], .4, hS); kidB.pose('Idle_Loop', t); kidB.wind(t, .8);
-    sun([0, g0, CLR[1]], [.3, .9, .3], 14); snowAt(flakes, t, [-1, -1.4, .3], [0, g0 - 3, CLR[1] + 3]); const a = 2.6 + lt * .12; return { pos: [Math.sin(a) * 6.4, g0 + 2.4, CLR[1] + Math.cos(a) * 6.4], look: [0, g0 + 2.1, CLR[1]], fov: 34 }; }],
+    sun([0, g0, CLR[1]], [.3, .9, .3], 14); snowAt(flakes, t, [-1, -1.4, .3], [0, g0 - 3, CLR[1] + 3]); const a = 2.6 + lt * .12; return { pos: [Math.sin(a) * 6.4, g0 + 2.4, CLR[1] + Math.cos(a) * 6.4], look: [0, g0 + 2.1, CLR[1]], fov: 34, dof: 1 }; }],
   // 18 then you saw the letters carved into the steel: slide down the blade as the runes wake up
   [sS(18), 'snow', 'gloom', (lt, t, D) => { only(); placeBlade(); const u = eio(lt / D); gBlade.userData.bladeMat.emissiveIntensity = lerp(.25, 1.6, u); gBlade.updateMatrixWorld(true);
     const a = new THREE.Vector3(0, lerp(4.5, 1.3, u), 0).applyMatrix4(gBlade.matrixWorld), n = new THREE.Vector3(0, 0, 1).transformDirection(gBlade.matrixWorld); sun([0, g0, CLR[1]], [.3, .9, .3], 12);
-    return { pos: [a.x + n.x * 3.4, a.y + n.y * 3.4 + .3, a.z + n.z * 3.4], look: [a.x, a.y, a.z], fov: 34, roll: -.08, vig: .5 }; }],
+    return { pos: [a.x + n.x * 3.4, a.y + n.y * 3.4 + .3, a.z + n.z * 3.4], look: [a.x, a.y, a.z], fov: 34, roll: -.08, vig: .5, dof: 1.2 }; }],
   // 19 M. Y.: hold on the maker's mark, glowing
   [sS(19), 'snow', 'gloom', (lt, t) => { only(); placeBlade(); gBlade.userData.bladeMat.emissiveIntensity = 1.6 + Math.sin(lt * 4) * .2; gBlade.updateMatrixWorld(true);
     const a = new THREE.Vector3(0, 1.1, 0).applyMatrix4(gBlade.matrixWorld), n = new THREE.Vector3(0, 0, 1).transformDirection(gBlade.matrixWorld), d = 1.25 - lt * .05; sun([0, g0, CLR[1]], [.3, .9, .3], 12);
-    return { pos: [a.x + n.x * d, a.y + n.y * d, a.z + n.z * d], look: [a.x, a.y, a.z], fov: 28, roll: Math.PI / 2 - .1, vig: .55 }; }],
+    return { pos: [a.x + n.x * d, a.y + n.y * d, a.z + n.z * d], look: [a.x, a.y, a.z], fov: 28, roll: Math.PI / 2 - .1, vig: .55, dof: 1.2 }; }],
   // 20 his old master: back in the storm, the hero looks up; the camera rises with his gaze to the peak
   [sS(20), 'snow', 'night', (lt, t, D) => { only(hero); hero.setMood('angry'); const x = 60, z = 8, y = hS(x, z); at(hero, x, z, Math.PI - .15, hS); hero.pose('Idle_Loop', t); hero.wind(t, 1.5); lookUp(hero, sm(lt / 1.2) * .45);
     sun([x, y, z], [.6, .9, -.7], 20); snowAt(flakes, t, [-4, -4, 1.4], [x, y - 3, z - 6]); const u = eio(lt / D);
@@ -1410,7 +1477,7 @@ const shotEnd = k => k < SH.length - 1 ? SH[k + 1][0] : DUR;
 // ---------------------------------------------------------------- sound
 sfx('wind', 0, 1); for (let tt = 4; tt < sS(1); tt += 4) sfx('wind', tt, .9); for (let tt = sS(20); tt < DUR; tt += 4) sfx('wind', tt, .9);
 for (let tt = sS(8); tt < sS(12); tt += 4.5) sfx('wind', tt, .35);
-sfx('whoosh', sS(1) - .2, .4); sfx('hum', sS(3), .5); sfx('shimmer', sS(3) + .1, .35); TR_HIT.forEach((h, i) => { sfx('whoosh', sS(3) + h - (i === 2 ? .45 : .12), i === 2 ? .7 : .5); if (i < 2) { sfx('hit', sS(3) + h, .45); sfx('metal', sS(3) + h + .01, .3); } }); sfx('boom', sS(3) + TR_HIT[2], .9); sfx('thud', sS(3) + TR_HIT[2], .8); sfx('shatter', sS(3) + TR_HIT[2] + .02, .25); sfx('shimmer', sS(3) + TR_HIT[2] + .15, .45); sfx('drip', pS(4, 1), .6); sfx('heartbeat', sS(11), .5); sfx('heartbeat', sS(11) + .9, .5);
+sfx('whoosh', sS(1) - .2, .4); sfx('hum', sS(3), .5); sfx('shimmer', sS(3) + .05, .35); CUT_T.forEach(h => { sfx('whoosh', sS(3) + h - .1, .55); sfx('hit', sS(3) + h, .5); sfx('metal', sS(3) + h + .01, .35); sfx('shimmer', sS(3) + h + .03, .2); }); sfx('whoosh', sS(3) + SLAM - .4, .75); sfx('boom', sS(3) + SLAM, .9); sfx('thud', sS(3) + SLAM, .8); sfx('shatter', sS(3) + SLAM + .02, .3); [.55, .7, .82, .95].forEach((d, i) => sfx('thud', sS(3) + SLAM + d, .25 - i * .03)); sfx('shimmer', sS(3) + SLAM + .15, .45); sfx('drip', pS(4, 1), .6); sfx('heartbeat', sS(11), .5); sfx('heartbeat', sS(11) + .9, .5);
 sfx('metal', sS(12) + .1, .45); sfx('sting', sS(13), .35); sfx('scratch', sS(14) + .2, .6); sfx('boom', pS(14, 1), .9); sfx('thud', pS(14, 1), .6); sfx('metal', pS(14, 1) + .05, .7); sfx('shimmer', pS(14, 1) + .1, .5); sfx('hum', pS(14, 1) + .2, .35);
 sfx('shimmer', sS(18), .4); sfx('metal', sS(19), .55); sfx('riser', sS(21) - 2, .5); sfx('boom', sS(21) + .1, .5);
 // ---------------------------------------------------------------- titles + record cards
@@ -1440,10 +1507,11 @@ function draw(t) {
   let k = SH.length - 1; for (let i = 0; i < SH.length; i++) if (t < shotEnd(i)) { k = i; break; }
   const [t0, world, lk, fn] = SH[k], D = shotEnd(k) - t0, lt = t - t0;
   F.group.visible = world === 'farm'; W.group.visible = world === 'snow'; flakes.visible = world === 'snow'; gBlade.visible = world === 'snow'; branch.visible = world === 'snow'; scarfRoot.visible = true;
-  fBucket.visible = world === 'farm'; gBlade.userData.bladeMat.emissiveIntensity = .25; kid.showProp('held', false); fxReset(); F.dummy.rotation.set(0, .9 + Math.PI, 0);
+  fBucket.visible = world === 'farm'; gBlade.userData.bladeMat.emissiveIntensity = .25; kid.showProp('held', false); fxReset(); dummyAt(-1, world === 'farm');
   segs.forEach((s, i) => { s.rotation.x = Math.sin(t * 2.1 + i * .7) * .1; s.rotation.z = Math.sin(t * 1.6 + i) * .14 + (i ? .03 : 0); });
   if (lk) look(LOOK[lk]); U.time.value = t;
   const c = fn(lt, t, D); curCam = c; if (c.skyT) U.time.value = c.skyT;
+  bokeh.enabled = !!c.dof; if (c.dof) { const d = Math.hypot(c.pos[0] - c.look[0], c.pos[1] - c.look[1], c.pos[2] - c.look[2]); bokeh.uniforms.focus.value = d; bokeh.uniforms.aperture.value = c.dof * .0012 / Math.max(d, 1); bokeh.uniforms.maxblur.value = .014; }
   ST.grade.uniforms.vig.value = c.vig ?? .3; ST.grade.uniforms.fade.value = c.fade || 0;
   const hf = world === 'farm' ? hF : hS, cp = c.pos.slice(); if (!c.free) cp[1] = Math.max(cp[1], hf(cp[0], cp[2]) + (c.minH ?? 1.4)); ST.look(cp, c.look, c.fov, c.roll || 0);
 }
