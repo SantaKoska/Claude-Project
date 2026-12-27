@@ -26,3 +26,11 @@ studded plastic bricks, our own blocky figures with printed faces and moods, bri
 
 ## Next
 Rebuild TEN TON BLADE Part 1 in this brick look with the same voice (audio/blade_01.mp3) and the same shot list.
+
+## Update (27 Dec 2026): owner wants the blocky-avatar movie look, not studded bricks
+Reference: a blocky-avatar sword story reel (82.8K likes): smooth plastic cube characters with painted big-eye faces and chunky spiky hair,
+bright saturated low-poly world (cone pines with snow tiers, faceted mountains, aurora / sunset gradient skies), a glowing rune sword,
+game-style record cards ("SWORD LENGTH 70 km", "DAY 3"), smooth (not stop-motion) motion, low and wide hero cameras.
+Built: `lib/blockkit.js` (Avatar with moods calm/angry/sad/shock/flat, beard, hood, scarf, cloak; runeBlade; hills, pine, blobTree, mountain,
+crystal, skyDome with aurora + stars, snowfall; Stage with bloom + grade) and `block_lab.html`; test frame `growth/block_look_test.png`.
+Keep it generic: our own avatars, never a game platform's name, logo or copied avatar items in titles, captions or hashtags.

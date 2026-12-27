@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Block lab: blocky-character story look test</title>
+<style>html,body{margin:0;background:#000}canvas{display:block}
+.card{position:absolute;left:50%;top:250px;transform:translateX(-50%);width:470px;border-radius:26px;overflow:hidden;border:6px solid #14213d;box-shadow:0 10px 0 rgba(0,0,0,.25);font-family:Inter,sans-serif;text-align:center}
+.card .h{background:#2b59c3;color:#ffd84a;font:900 34px Inter;padding:10px 0;letter-spacing:1px}.card .b{background:#f8f6ee;color:#14213d;font:900 104px Inter;padding:6px 0 14px}
+.tag{position:absolute;left:calc(50% + 130px);top:470px;background:#ffd84a;border:5px solid #14213d;border-radius:18px;font:900 38px Inter;color:#14213d;padding:4px 18px}</style>
+<script type="importmap">{"imports":{"three":"./vendor/three186/build/three.module.js","three/addons/":"./vendor/three186/examples/jsm/"}}</script>
+</head><body><canvas id="c" width="1080" height="1920"></canvas><div id="ov"></div>
+<script type="module">
+import * as THREE from 'three';
+import { Stage, Avatar, runeBlade, hills, pine, blobTree, mountain, crystal, snowfall, snowAt, rbox, mat, rng } from './lib/blockkit.js';
+const q = new URLSearchParams(location.search), which = q.get('s') || 'storm', cv = document.getElementById('c');
+let st, step;
+if (which === 'storm') {
+  st = new Stage(cv, { sky: ['#0d1f5c', '#2d55b0', '#7fa8de'], aurora: 1, fog: ['#3d63b4', 30, 150], key: 2.2, keyColor: '#dbe6ff', keyPos: [14, 22, -30], hemi: 2.1, skyLight: '#b8d2ff', groundLight: '#6f8fc0', rim: 1.1, rimColor: '#9fe8ff', rimPos: [10, 10, -30], bloom: .7 });
+  const S = st.scene, h = (x, z) => Math.sin(x * .05) * 2 + Math.cos(z * .04) * 2.5 + Math.sin((x + z) * .11) * .6 + (Math.abs(x) > 25 ? (Math.abs(x) - 25) * .25 : 0);
+  S.add(hills(260, 120, h, (x, z, y) => y < 0 ? '#9fc8f0' : '#d8ebfb'));
+  [[-60, -150, 40, 90], [10, -180, 55, 120], [80, -150, 40, 85], [-120, -120, 35, 70], [130, -110, 35, 75]].forEach(([x, z, r, hh]) => { const m = mountain(r, hh, '#1d3a85'); m.position.set(x, -2, z); S.add(m); });
+  const r = rng(4); for (let i = 0; i < 46; i++) { const x = (r() - .5) * 120, z = -10 - r() * 90; if (Math.abs(x) < 7 && z > -40) continue; const p = pine(8 + r() * 8, { green: '#1c5a5a' }); p.position.set(x, h(x, z) - .3, z); p.rotation.y = r() * 6; S.add(p); }
+  [[6, -6], [-7, -14], [9, -22]].forEach(([x, z], i) => { const c = crystal({ seed: i + 2 }); c.position.set(x, h(x, z), z); S.add(c); });
+  const hero = new Avatar({ shirt: '#1d1d24', pants: '#3a3d48', hair: '#0e0c0c', scarf: '#d8262c', cloak: '#2a2238', mood: 'angry', seed: 9 });
+  const bl = runeBlade({ len: 7 }); bl.position.set(.7, 2.1, -.72); bl.rotation.set(0, 0, Math.PI - .55); bl.scale.setScalar(.72); hero.p.torso.add(bl);
+  S.add(hero.root);
+  const fl = snowfall(1600, [50, 30, 50], 3); S.add(fl);
+  step = t => { const z = 4 - t * 1.2; hero.trudge(t * .75); hero.wind(t, 1.2); hero.root.position.set(0, h(0, z), z); hero.root.rotation.y = Math.PI;
+    snowAt(fl, t, [-2, -3, .5], [0, 0, z]); st.look([6.5, h(0, z) + 5.2, z - 17], [0, h(0, z) + 3.4, z + 1], 36); };
+  document.getElementById('ov').innerHTML = '<div class="card"><div class="h">BLADE WEIGHT</div><div class="b">10 TONS</div></div><div class="tag">DAY 1</div>';
+} else {
+  st = new Stage(cv, { sky: ['#7a2f9c', '#f0729a', '#ffc27a'], fog: ['#ffc6a8', 70, 260], key: 2.8, keyColor: '#ffd2a0', keyPos: [24, 18, 20], hemi: 1.4, skyLight: '#ffd7e8', groundLight: '#5b8a3a', rim: 1.4, rimColor: '#ff9ad0', rimPos: [-20, 10, -20], bloom: .45 });
+  const S = st.scene, h = (x, z) => Math.sin(x * .06) * 1.2 + Math.cos(z * .05) * 1.4 + (z < -30 ? (-z - 30) * .2 : 0);
+  S.add(hills(260, 110, h, (x, z, y) => y > 1.2 ? '#6fd456' : '#5cc449'));
+  const house = new THREE.Group(); house.add(Object.assign(new THREE.Mesh(rbox(9, 5, 7, .15), mat('#f3e2bf')), { castShadow: true, receiveShadow: true })); house.children[0].position.y = 2.5;
+  const roof = new THREE.Mesh(new THREE.CylinderGeometry(.01, 5.8, 3.4, 4, 1), mat('#c2452f', { flat: true })); roof.rotation.y = Math.PI / 4; roof.scale.set(1.25, 1, .95); roof.position.y = 6.7; roof.castShadow = true; house.add(roof);
+  const door = new THREE.Mesh(rbox(1.6, 2.8, .3), mat('#7a4a2a')); door.position.set(0, 1.4, 3.5); house.add(door);
+  [-2.8, 2.8].forEach(x => { const w = new THREE.Mesh(rbox(1.4, 1.4, .3), mat('#ffe9a8', { emissive: '#ffc35a', ei: .9 })); w.position.set(x, 2.9, 3.5); house.add(w); });
+  house.position.set(-8, h(-8, -10), -10); house.rotation.y = .35; S.add(house);
+  const r = rng(8); for (let i = 0; i < 26; i++) { const x = (r() - .5) * 110, z = -14 - r() * 70; const tr = blobTree(5 + r() * 4, { seed: i, green: r() < .25 ? '#ff8fbf' : '#4fbf4a', green2: r() < .25 ? '#ffa8cf' : '#63d45a' }); tr.position.set(x, h(x, z), z); S.add(tr); }
+  [[-110, -260, 50, 70], [30, -280, 60, 90], [150, -250, 45, 60]].forEach(([x, z, rr, hh]) => { const m = mountain(rr, hh, '#8f5fb5', '#ffd6e6'); m.position.set(x, -2, z); S.add(m); });
+  const dad = new Avatar({ shirt: '#5a7a3a', pants: '#4a3a2c', hair: '#2a1a12', beard: '#2a1a12', belt: '#3a2414', mood: 'calm', seed: 2, hairStyle: 'neat' });
+  const mom = new Avatar({ shirt: '#3d6fc4', pants: '#2d4f8a', hair: '#6a3a1e', longHair: true, mood: 'calm', seed: 5, hairStyle: 'neat', eye: '#2e6a3a' });
+  const kid = new Avatar({ shirt: '#f0a02a', pants: '#3a3f4a', hair: '#1a1410', mood: 'shock', seed: 12, scale: .72 });
+  const sw = runeBlade({ len: 6, glow: 1.1 }); sw.scale.setScalar(.5); sw.position.set(0, -1.9, .2); sw.rotation.x = Math.PI - .25; dad.p.armR.add(sw);
+  dad.root.position.set(3.6, h(3.6, 0), 0); dad.root.rotation.y = -.35; mom.root.position.set(-1.6, h(-1.6, -.5), -.5); mom.root.rotation.y = .3; kid.root.position.set(1, h(1, 3), 3); kid.root.rotation.y = -.1;
+  S.add(dad.root, mom.root, kid.root);
+  step = t => { dad.idle(t); dad.p.armR.rotation.x = -1.2; mom.idle(t + 1); mom.p.armL.rotation.z = -.15; mom.p.head.rotation.y = .3; kid.idle(t + 2); kid.p.armL.rotation.z = -.5; kid.p.armR.rotation.z = .5; kid.p.head.rotation.y = -.25;
+    st.look([7, 6.5, 25], [.4, 3.6, -1], 36); };
+}
+window.seek = t => { step(t); st.render(t); };
+window.seek(0); window.DURATION = 4; window.SFX = []; window.READY = true;
+</script></body></html>
