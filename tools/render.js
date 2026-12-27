@@ -24,7 +24,7 @@ const FR = path.join(BUILD, 'frames');
     const p = await br.newPage({ viewport: { width: +(process.env.W || 1080), height: +(process.env.H || 1920) }, deviceScaleFactor: 1 });
     p.on('pageerror', e => { console.error('[pageerror]', e.message); process.exit(1); });
     await p.goto('file://' + HTML);
-    await p.waitForFunction(() => window.READY === true, null, { timeout: 30000 });
+    await p.waitForFunction(() => window.READY === true, null, { timeout: +(process.env.READY_MS || 30000) });
     return p;
   };
   const first = await open();

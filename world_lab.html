@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>World lab: film-quality TEN TON BLADE worlds</title>
+<style>html,body{margin:0;background:#000}#stage{position:relative;width:1080px;height:1920px}canvas{position:absolute;left:0;top:0}#gl{visibility:hidden}</style>
+<script type="importmap">{"imports":{"three":"./vendor/three186/build/three.module.js","three/addons/":"./vendor/three186/examples/jsm/"}}</script>
+</head><body><div id="stage"><canvas id="gl" width="1080" height="1920"></canvas><canvas id="out" width="1080" height="1920"></canvas></div>
+<script type="module">
+import * as THREE from 'three';
+import { Stage } from './lib/blockkit.js';
+import { loadRigs, Character } from './lib/blockrig.js';
+import { buildFarm, buildSnow, snowfall, snowAt, Film } from './lib/bladeworld2.js';
+const q = new URLSearchParams(location.search), which = q.get('s') || 'farm';
+await loadRigs();
+const st = new Stage(document.getElementById('gl'), { fog: ['#f8d6bc', 90, 380], bloom: .4, bloomThr: .88, shadowMap: 4096, shadow: 40 });
+const U = st.sky.material.uniforms, film = new Film(st, document.getElementById('out'), { samples: +(q.get('n') || 4) });
+let draw;
+if (which === 'farm') {
+  const F = await buildFarm(st.scene);
+  U.top.value.set('#5a3a9c'); U.mid.value.set('#f0829a'); U.bot.value.set('#ffd08a'); U.cloud.value = .55; U.cloudCol.value.set('#ffe2c8'); U.cloudShade.value.set('#c07aa0'); U.sunAmt.value = 1; U.sunDir.value.set(.7, .08, -.7).normalize(); U.sunCol.value.set('#ffd090');
+  st.key.color.set('#ffdcb4'); st.key.intensity = 2.7; st.hemi.color.set('#fff0f0'); st.hemi.groundColor.set('#6a8a4a'); st.hemi.intensity = 1.7; st.rim.color.set('#ff9ad0'); st.rim.intensity = 1.2; st.rim.position.set(-30, 12, -30);
+  st.key.position.set(40, 30, -30); st.key.target.position.set(0, 0, 0); st.key.target.updateMatrixWorld();
+  const dad = new Character({ shirt: '#5a7a3a', pants: '#4a3a2c', hair: '#2a1a12', beard: '#2a1a12', belt: '#3a2414', mood: 'calm', seed: 2, hairStyle: 'neat', scale: 2 });
+  const mom = new Character({ shirt: '#3d6fc4', pants: '#2d4f8a', hair: '#6a3a1e', longHair: true, mood: 'calm', seed: 5, hairStyle: 'neat', eye: '#2e6a3a', scale: 1.95 });
+  const kid = new Character({ shirt: '#f0a02a', pants: '#3a3f4a', hair: '#0e0c0c', mood: 'calm', seed: 9, scale: 1.45 });
+  [dad, mom, kid].forEach(c => st.scene.add(c.root));
+  dad.propAt('sword', 'hR', () => runeBladeP(), new THREE.Quaternion().setFromEuler(new THREE.Euler(Math.PI / 2, 0, 0)), r => r.bind.fiR.clone().sub(r.bind.hR).multiplyScalar(.6));
+  draw = t => { dad.place(2, F.h(2, 4), 4, -.5); dad.pose('Sword_Idle', t); mom.place(-4, F.h(-4, 2), 2, .4); mom.pose('Farm_Watering', t); kid.place(-.8, F.h(-.8, 6), 6, .1); kid.pose('Idle_Loop', t + .4);
+    st.look(q.has('wide') ? [30, F.h(30, 40) + 16, 40] : [7, F.h(7, 22) + 5, 22], q.has('wide') ? [-4, 2, -8] : [-.6, F.h(0, 4) + 3.2, 3], 38); };
+} else {
+  const S = await buildSnow(st.scene);
+  U.top.value.set('#0d1f5c'); U.mid.value.set('#2d55b0'); U.bot.value.set('#7fa8de'); U.aur.value = 1; U.cloud.value = .3; U.cloudCol.value.set('#9fb8e8'); U.cloudShade.value.set('#2a3f80');
+  st.scene.fog.color.set('#3d63b4'); st.scene.fog.near = 40; st.scene.fog.far = 230; st.key.color.set('#dbe6ff'); st.key.intensity = 2.2; st.hemi.color.set('#b8d2ff'); st.hemi.groundColor.set('#6f8fc0'); st.hemi.intensity = 2.0; st.rim.color.set('#9fe8ff');
+  const hero = new Character({ shirt: '#1d1d24', pants: '#3a3d48', hair: '#0e0c0c', scarf: '#d8262c', cloak: '#2a2238', mood: 'angry', seed: 9, scale: 2 }); st.scene.add(hero.root);
+  const fl = snowfall(2500, [60, 36, 60], 3); st.scene.add(fl);
+  st.key.position.set(60 + 20, 40, 20 - 30); st.key.target.position.set(60, 0, 20); st.key.target.updateMatrixWorld();
+  draw = t => { const x = 60, z = 30 - t * 1.4; hero.place(x, S.h(x, z), z, Math.PI); hero.pose('Walk_Loop', t * .85); hero.wind(t, 1.3); snowAt(fl, t, [-3, -3.5, 1], [x, S.h(x, z) - 2, z - 6]);
+    st.look([x + 5, S.h(x, z) + 3.4, z - 15], [x, S.h(x, z) + 3.4, z], 36); };
+}
+import { runeBlade } from './lib/blockkit.js';
+function runeBladeP() { const b = runeBlade({ len: 7, glow: .4, mark: true }); b.scale.setScalar(.14); return b; }
+window.seek = t => film.frame(t, draw);
+window.seek(0); window.DURATION = 4; window.SFX = []; window.READY = true;
+</script></body></html>
