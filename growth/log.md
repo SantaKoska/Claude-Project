@@ -316,3 +316,8 @@ Numbers from the owner's Instagram and YouTube insights. Add a row after every p
 - 3D: crumpled dodecahedrons looked like paper; smooth spheres with flattened "cut" faces + low bump + roughness .42 read as boiled kappa. Raw roots: lathe profile + ringed bark texture, laid flat (rotation z = π/2) so they stay in frame.
 - Sync gave a 1 s island to a 2.4 s sentence in the payoff; re-timed by hand from the energy pauses (ratio-scaled word times).
 - Final: out/split28_kappa.mp4, 46.3 s, glitch 28 flagged / 0 real, -10.7 LUFS, envelope corr 0.91/0.89/0.89. Small: the coin stack sits at the right edge in the callback (same as EP27); the twist roots could fill more of the frame.
+
+### 28 Dec 2026: split EP29 omelette (₹20, farmer loses 10 paise an egg)
+- Topic: daily ₹20 buy, hook 84.4. Twist sourced: NECC Namakkal ₹6.00 (28 Dec) vs cost ~₹6.10 (Nov 2026 NECC official), maize +50%. Second farmer-angle twist in a row (after kappa); vary the next twist.
+- Voice: 6 TTS calls. A retry of take 1 came back with a noisy floor (-46 dB); kept the clean original (138.7 Hz) over the quieter-pitched noisy retry. STT on 2-3 s clips hallucinates; check takes whole or in 4+ s pieces.
+- 3D: omelette = RingGeometry(0.001,1,120,30) displaced into a wavy dome; a whole egg (lathe), onion half and chilli tube rise out on explode. Twist egg tray + maize cobs needs camR ~104-118; plate shots need camTX = plate x (-2.5) or the plate is cut at the left.

@@ -2075,3 +2075,28 @@ Example, approx.: our own calculation from online prices.
 
 #kappa #kerala #malayalam #keralafood #farmers
 ```
+
+
+## 80. Split EP29: ₹20 thattukada omelette (28 Dec 2026)
+
+YouTube title:
+```
+₹20 Omelette: Inside Costs ₹12, Egg Farmer Gets ₹0
+```
+YouTube description:
+```
+A ₹20 thattukada omelette: everything inside costs about ₹12, the shop keeps about ₹8. But the egg farmer in Namakkal gets ₹6.00 for an egg that costs him ₹6.10 to make, because maize feed went up 50%.
+തട്ടുകടയിലെ ₹20 ഓംലെറ്റ്: ഉള്ളിലെല്ലാം ₹12, കർഷകന് ഒന്നുമില്ല.
+ഒരു രൂപയുടെ കണക്ക് EP29. Example, approximate: our own calculation from prices published online (NECC rates, news reports). Not advice.
+
+#omelette #egg #kerala #malayalam #shorts
+```
+Instagram caption:
+```
+₹20 omelette. Everything inside? ₹12. The egg farmer? Nothing.
+നാമക്കലിൽ ഒരു മുട്ടയ്ക്ക് ₹6.00, ചെലവ് ₹6.10.
+Egg price Kerala, Namakkal egg rate, thattukada food cost, price breakdown.
+Example, approx.: our own calculation from online prices.
+
+#omelette #egg #kerala #malayalam #thattukada
+```
