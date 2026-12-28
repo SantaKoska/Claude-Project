@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Rig lab: blocky characters on mocap</title>
+<style>html,body{margin:0;background:#000}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"./vendor/three186/build/three.module.js","three/addons/":"./vendor/three186/examples/jsm/"}}</script>
+</head><body><canvas id="c" width="1080" height="1920"></canvas>
+<script type="module">
+import * as THREE from 'three';
+import { Stage, hills } from './lib/blockkit.js';
+import { loadRigs, Character } from './lib/blockrig.js';
+await loadRigs();
+const st = new Stage(document.getElementById('c'), { sky: ['#3b6fd8', '#9cc4f0', '#dfe9f6'], fog: ['#cfe0f0', 40, 200], bloom: .3 });
+st.scene.add(hills(200, 40, () => 0, () => '#7cc35a'));
+const clips = (new URLSearchParams(location.search).get('c') || 'Walk_Loop,Sword_Regular_A,Walk_Carry_Loop,Push_Loop,Farm_Watering,Crouch_Fwd_Loop').split(',');
+const chars = clips.map((c, i) => { const ch = new Character({ shirt: ['#1d1d24', '#5a7a3a', '#f0a02a', '#3d6fc4', '#c23a3a', '#7a4ab0'][i % 6], hair: '#15110f', scarf: i === 2 ? '#d8262c' : null, cloak: i === 2 ? '#2a2238' : null, mood: 'angry', seed: 9 + i });
+  ch.place((i % 3 - 1) * 1.9, 0, -Math.floor(i / 3) * 3.2, 0); st.scene.add(ch.root); return ch; });
+window.seek = t => { chars.forEach((ch, i) => { ch.pose(clips[i], t); ch.wind(t); }); st.look([0, 2.4, 7.5], [0, 1.0, -1.6], 40); st.render(t); };
+window.seek(0); window.DURATION = 3; window.SFX = []; window.READY = true;
+</script></body></html>

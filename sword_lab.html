@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Sword lab: grip orientation test</title>
+<style>html,body{margin:0;background:#000}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"./vendor/three186/build/three.module.js","three/addons/":"./vendor/three186/examples/jsm/"}}</script>
+</head><body><canvas id="c" width="1080" height="1920"></canvas>
+<script type="module">
+import * as THREE from 'three';
+import { Stage, hills, runeBlade } from './lib/blockkit.js';
+import { loadRigs, Character } from './lib/blockrig.js';
+await loadRigs();
+const st = new Stage(document.getElementById('c'), { sky: ['#3b6fd8', '#9cc4f0', '#dfe9f6'], fog: ['#cfe0f0', 40, 200], bloom: .2 });
+st.scene.add(hills(200, 40, () => 0, () => '#7cc35a'));
+const clip = new URLSearchParams(location.search).get('c') || 'Sword_Regular_A';
+const E = [[Math.PI / 2, 0, 0], [-Math.PI / 2, 0, 0], [0, 0, Math.PI / 2], [0, 0, -Math.PI / 2], [0, 0, 0], [Math.PI, 0, 0]];
+const ei = +(new URLSearchParams(location.search).get('e') || 0); const chars = [E[ei]].map((e, i) => { const ch = new Character({ shirt: '#5a7a3a', hair: '#15110f', mood: 'angry', seed: 3 });
+  ch.propAt('sword', 'hR', () => { const b = runeBlade({ len: 7, glow: .5 }); b.scale.setScalar(.14); return b; }, new THREE.Quaternion().setFromEuler(new THREE.Euler(...e)), r => r.bind.fiR.clone().sub(r.bind.hR).multiplyScalar(.6));
+  ch.place(0, 0, 0, 0); st.scene.add(ch.root); return ch; });
+window.seek = t => { chars.forEach(ch => ch.pose(clip, t)); st.look(new URLSearchParams(location.search).has("side") ? [5, 2.0, .3] : [2.2, 2.0, 4.6], [0, 1.1, 0], 40); st.render(t); };
+window.seek(0); window.DURATION = 3; window.SFX = []; window.READY = true;
+</script></body></html>
