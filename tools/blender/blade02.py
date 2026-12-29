@@ -262,7 +262,7 @@ def s11(lt, D, t):   # night 4: the storm swallows the path
     snow.update(t, p + Vector((0, -4, 3)), cam, wind=(10, 2, 0), fall=3, density=.7, streak=1.3)
 def s12(lt, D, t):   # he lifts his hand in front of his face; it vanishes in the white
     only('slopes'); look('storm', ms=.4, md=max(3.2, 9 - lt * 2.2), fa=.98, fog='#55627a'); cast(hero)
-    x, y, rz = 0, 84, math.radians(185); hero.place(x, y, hS(x, y) - .15, rz); hero.pose('Spell_Simple_Idle_Loop', t); hero.wind(t, 2.2); hero.face(mood='shock', blink=blink(t, 8), look=(.3, -.2))
+    x, y, rz = 0, 84, math.radians(185); hero.place(x, y, hS(x, y) - .15, rz); hero.pose('Spell_Simple_Idle_Loop', t); hero.wind(t, .9); hero.face(mood='shock', blink=blink(t, 8), look=(.3, -.2))
     c = rel(hero, -1.7, -1.1, 3.3); cam_at(cam, c + shake(t, .05, 2), rel(hero, -.35, 1.5, 2.9), 30, fstop=2.0); runes(.15)
     keylight(tuple(rel(hero, -2, 3, 4)), tuple(rel(hero, 0, 0, 3)), 300, (.55, .65, .9), 4)
     snow.update(t, c + Vector((0, 4, 0)), cam, wind=(10, 2, 0), fall=3, density=.7, streak=1.3)
