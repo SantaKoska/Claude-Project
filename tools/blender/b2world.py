@@ -153,7 +153,7 @@ class Snow:
         s = self.size * (.6 + self.sp * .5)[:, None]; tail = dirv * (s * 2.2 + st * np.clip(L, 0, 20) * .018)
         dc = np.linalg.norm(p - cpos, axis=1); near = dc < 1.6   # flakes right at the lens would be huge blobs
         p[near] += np.array([0, 0, -1000])
-        side = np.cross(dirv, (p - cpos)); side /= (np.linalg.norm(side, axis=1, keepdims=True) + 1e-6); side = side * s
+        side = np.cross(dirv, (p - cpos)); side /= (np.linalg.norm(side, axis=1, keepdims=True) + 1e-6); side = side * s * .55
         keep = (np.arange(self.n) < self.n * density)[:, None]
         q = np.zeros((self.n, 4, 3)); q[:, 0] = p - side; q[:, 1] = p + side; q[:, 2] = p + side - tail; q[:, 3] = p - side - tail
         q = np.where(keep[:, None, :].repeat(4, 1), q, cpos + np.array([0, 0, -1000]))
@@ -284,7 +284,7 @@ def monastery(cx, cy, cz):
     doors = []
     for s in (-1, 1):
         piv = bpy.data.objects.new('door_pivot', None); c.objects.link(piv); piv.location = (cx + s * 2.85, cy + .2, cz)
-        dd = add(rbox('door', 2.8, .22, 7.2, .03, lac)); dd.parent = piv; dd.location = (-s * 1.4, 0, 3.6)
+        dd = add(rbox('door', 2.8, .22, 7.2, .03, wood_mat('doorwood', '#4a120c', .55))); dd.parent = piv; dd.location = (-s * 1.4, 0, 3.6)
         for k in range(5):
             for m in range(4):
                 st = add(cyl('stud', .06, .08, gold, 10)); st.rotation_euler = (math.pi / 2, 0, 0); st.parent = piv; st.location = (-s * (.5 + m * .6), -.13, 1.6 + k * 1.1)
@@ -304,7 +304,7 @@ def monastery(cx, cy, cz):
         rr = add(roof('lroof', 1.7, 1.7, .5, .15, tiles, cx + s * 5.2, cy - 3.0, cz + 3.05))
         hang = add(cyl('lantern', .42, .9, paper, 16)); hang.location = (cx + s * 2.2, cy - 1.7, cz + 7.2)
         cap1 = add(cyl('lcap', .3, .12, dark, 12)); cap1.location = (cx + s * 2.2, cy - 1.7, cz + 7.7)
-        for (lx, ly, lz, e) in ((cx + s * 5.2, cy - 3.6, cz + 2.6, 120), (cx + s * 2.2, cy - 2.4, cz + 7.0, 260)):
+        for (lx, ly, lz, e) in ((cx + s * 5.2, cy - 3.6, cz + 2.6, 120), (cx + s * 2.2, cy - 2.4, cz + 7.0, 110)):
             bpy.ops.object.light_add(type='POINT', location=(lx, ly, lz)); L = bpy.context.object; L.data.energy = e; L.data.color = (1, .62, .3); L.data.shadow_soft_size = .4; add(L); lights.append(L)
     # doorway light spilling out (behind the old man)
     bpy.ops.object.light_add(type='AREA', location=(cx, cy + 4, cz + 4)); A = bpy.context.object; A.data.shape = 'RECTANGLE'; A.data.size = 5; A.data.size_y = 7
@@ -359,7 +359,7 @@ def cliff(x0, x1, y, z, mtl):
     sp = cu.splines.new('POLY'); P = []
     for i in range(len(xs) - 1):
         for k in range(12):
-            u = k / 12; xx = xs[i] + (xs[i + 1] - xs[i]) * u; P.append((xx, y - .5, z + 2.05 - math.sin(u * math.pi) * .3))
+            u = k / 12; xx = xs[i] + (xs[i + 1] - xs[i]) * u; P.append((xx, y - .5, z + 2.05 - math.sin(u * math.pi) * .12))
     P.append((xs[-1], y - .5, z + 2.05)); sp.points.add(len(P) - 1)
     for i, p in enumerate(P): sp.points[i].co = (*p, 1)
     ro = bpy.data.objects.new('rope', cu); c.objects.link(ro); cu.materials.append(rope_m)

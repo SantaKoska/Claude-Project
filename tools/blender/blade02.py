@@ -12,6 +12,7 @@ OUT = os.path.join(ROOT, 'build', 'blade02'); os.makedirs(os.path.join(OUT, 'fra
 W, H = int(os.environ.get('RW', 720)), int(os.environ.get('RH', 1280)); SPP = int(os.environ.get('SPP', 16))
 
 sc = new_scene(24); film(sc, W, H, SPP)
+sc.cycles.denoising_quality = 'FAST'
 cam = bpy.data.objects.new('cam', bpy.data.cameras.new('cam')); sc.collection.objects.link(cam); sc.camera = cam; cam.data.sensor_width = 24; cam.data.clip_end = 3000
 
 # ---------------------------------------------------------------- world + fog (compositor mist)
@@ -62,8 +63,9 @@ def build_slopes():
     for i in range(14):   # the White Teeth: jagged peaks behind (+y)
         a = -1.0 + i / 13 * 2.0; d = R.uniform(260, 520); x = math.sin(a) * d; y = 120 + math.cos(a) * d
         p = peak('peak', x, y, R.uniform(140, 260), R.uniform(55, 90), rock_mat('peakrock', '#2e3038', '#4a4a50'), i, 9); move_to([p], c)
+    snowpeak = rock_mat('snowpeak', '#3a3c44', '#5a5a60', False); snowify(snowpeak, .05, .4)
     for i, (x, y, h, r) in enumerate(((-40, 230, 230, 70), (35, 260, 280, 80), (110, 300, 210, 70), (-120, 280, 190, 60))):
-        p = peak('hpeak', x, y, h, r, rock_mat('peakrock', '#2e3038', '#4a4a50'), 90 + i, 9); p.location.z = 60; move_to([p], c)
+        p = peak('hpeak', x, y, h, r, snowpeak, 90 + i, 9); p.location.z = 60; move_to([p], c)
     for i in range(240):
         x, y = R.uniform(-160, 160), R.uniform(-60, 220)
         if abs(x) < 14 and -40 < y < 90: continue
@@ -210,13 +212,13 @@ def s05(lt, D, t):   # behind his shoulder, climbing toward a crest
     c = rel(hero, -2.6, -8.0, 6.6); cam_at(cam, c + shake(t, .03), rel(hero, .2, 9, 2.0), 28, fstop=4); runes(.3)
     snow.update(t, hero.root.location + Vector((0, 0, 4)), cam, wind=(2, 0, 0), fall=1.2, density=.45)
 def s06(lt, D, t):   # REVEAL: crane up over the crest, the White Teeth, the hero tiny on the ridge
-    only('slopes'); look('day', ms=30, md=900, fa=.75); cast(hero)
+    only('slopes'); look('day', ms=30, md=520, fa=.8); cast(hero)
     d = walk(hero, 0, 46, math.radians(180), lt, .42, hS); hero.wind(t, 1); prints(0, 46, math.radians(180), d, hS); p = hero.root.location
-    u = eio(lt / D); cam_at(cam, (p.x - 2 + u * 2, p.y - 15 - u * 6, p.z + 2.2 + u * 6), (p.x + 2, p.y + 220, p.z + 20 + u * 40), 24 + u * 3); runes(.3)
+    u = eio(lt / D); cam_at(cam, (p.x - 2 + u * 2, p.y - 15 - u * 6, p.z + 2.2 + u * 6), (p.x + 2, p.y + 220, p.z + 10 + u * 24), 24 + u * 3); runes(.3)
     snow.update(t, cam.location + Vector((0, 12, 0)), cam, wind=(2.5, 0, 0), fall=1.2, density=.35)
 def s07(lt, D, t):   # macro: frozen hand on the rope
     only('cliff'); look('gloom', ms=3, md=60); cast(hero)
-    hero.place(595, -.75, 0, math.pi); hero.pose('Idle_Rail_Loop', t); hero.wind(t, 1.3); hero.face(mood='sad', blink=blink(t, 3))
+    hero.place(596.5, -.75, 0, math.pi); hero.pose('Idle_Rail_Loop', t); hero.wind(t, 1.3); hero.face(mood='sad', blink=blink(t, 3))
     hero.add_rot('faR', z=nz(t, 4, 9) * .06); hn = rel(hero, .42, .25, 2.05)
     cam_at(cam, hn + Vector((2.4 - lt * .2, -1.3, .45)), hn + Vector((-.2, 0, 0)), 42, fstop=1.8); runes(.2)
     snow.update(t, hn + Vector((0, -3, 1)), cam, wind=(5, 0, 0), fall=2, density=.55, streak=1.4)
@@ -234,15 +236,15 @@ def s08(lt, D, t):   # the ledge: legs shaking, pebbles falling into the cloud a
 def s09(lt, D, t):   # "thought of quitting": the blade crushes him to one knee, counter climbs red
     only('slopes'); look('gloom', ms=4, md=110); cast(hero)
     x, y = 2, 62; hero.place(x, y, hS(x, y) - .1, math.radians(110))
-    u = min(1, lt / .9); hero.pose('Idle_Loop', t, 'Fixing_Kneeling', min(lt + .5, 1.6), ease(u)); hero.add_rot('chest', x=.3 * ease(u)); hero.add_rot('head', x=.25 * ease(u))
-    hero.wind(t, 1); hero.face(mood='sad', blink=blink(t, 5), look=(0, .7))
-    c = rel(hero, -1.9 + lt * .15, 4.6 - lt * .3, .9); cam_at(cam, c + shake(t, .03 + .05 * max(0, 1 - abs(lt - .9) * 3)), rel(hero, 0, .5, 1.5), 28, fstop=2.4); runes(.05)
+    u = min(1, lt / .9); hero.pose('Idle_Loop', t, 'Fixing_Kneeling', min(lt + .5, 1.6), ease(u)); hero.add_rot('chest', x=-.1 * ease(u)); hero.add_rot('head', x=-.5 * ease(u))
+    hero.wind(t, .45); hero.face(mood='sad', blink=blink(t, 5), look=(0, -.3))
+    c = rel(hero, -4.4 + lt * .3, 2.8, 2.0); cam_at(cam, c + shake(t, .03 + .05 * max(0, 1 - abs(lt - .9) * 3)), rel(hero, 0, .4, 1.6), 30, fstop=2.8); runes(.05)
     snow.update(t, hero.root.location + Vector((0, 0, 3)), cam, wind=(3, 0, 0), fall=1.6, density=.6, streak=1.2)
 def s10(lt, D, t):   # one more step: he rises, the runes wake, the blade grows lighter
     only('slopes'); look('gloom', ms=4, md=130, se=1.6); cast(hero)
     x, y = 2, 62; rz = math.radians(110)
     if lt < 2.6:
-        u = ease((lt - .3) / 1.6); hero.place(x, y, hS(x, y) - .1, rz); hero.pose('Fixing_Kneeling', 1.6, 'Idle_Loop', t, u); hero.add_rot('chest', x=.3 * (1 - u)); hero.add_rot('head', x=.25 * (1 - u) - .12 * u)
+        u = ease((lt - .3) / 1.6); hero.place(x, y, hS(x, y) - .1, rz); hero.pose('Fixing_Kneeling', 1.6, 'Idle_Loop', t, u); hero.add_rot('chest', x=-.12 * (1 - u)); hero.add_rot('head', x=-.38 * (1 - u) - .12 * u)
     else:
         a = lt - 2.6; d = a * .45 * WS; p = Vector((x, y, 0)) + fwd(rz) * d; hero.place(p.x, p.y, hS(p.x, p.y) - .12, rz)
         hero.pose('Idle_Loop', t, 'Walk_Loop', a * .45, ease(a / .5)); hero.add_rot('head', x=-.1)
@@ -261,7 +263,7 @@ def s11(lt, D, t):   # night 4: the storm swallows the path
 def s12(lt, D, t):   # he lifts his hand in front of his face; it vanishes in the white
     only('slopes'); look('storm', ms=.4, md=max(3.2, 9 - lt * 2.2), fa=.98, fog='#55627a'); cast(hero)
     x, y, rz = 0, 84, math.radians(185); hero.place(x, y, hS(x, y) - .15, rz); hero.pose('Spell_Simple_Idle_Loop', t); hero.wind(t, 2.2); hero.face(mood='shock', blink=blink(t, 8), look=(.3, -.2))
-    c = rel(hero, -1.3, -1.5, 3.5); cam_at(cam, c + shake(t, .05, 2), rel(hero, -.35, 1.4, 2.9), 30, fstop=2.0); runes(.15)
+    c = rel(hero, -1.7, -1.1, 3.3); cam_at(cam, c + shake(t, .05, 2), rel(hero, -.35, 1.5, 2.9), 30, fstop=2.0); runes(.15)
     keylight(tuple(rel(hero, -2, 3, 4)), tuple(rel(hero, 0, 0, 3)), 300, (.55, .65, .9), 4)
     snow.update(t, c + Vector((0, 4, 0)), cam, wind=(10, 2, 0), fall=3, density=.7, streak=1.3)
 def s13(lt, D, t):   # silence... he looks up: somewhere above, a warm glow (the bell)
@@ -284,8 +286,8 @@ def s14(lt, D, t):   # the bell, rung in the clouds: one ring, then another
     only('gate'); look('gate', ms=3, md=60); cast()
     G['bell'].rotation_euler = (bell_swing(t), 0, 0); bp = G['bell'].location
     hit = max([math.exp(-max(0, t - r) * 6) if t >= r else 0 for r in RING])
-    cam_at(cam, Vector((bp.x - .9 + lt * .15, bp.y - 1.3, bp.z - 5.4)) + shake(t, .02 + .1 * hit, 3), bp + Vector((0, 0, -1.4)), 20)
-    keylight((bp.x - 3, bp.y - 4, bp.z - 3), tuple(bp), 700, (1, .7, .4), 3)
+    cam_at(cam, Vector((bp.x - 5.2 + lt * .25, bp.y - 1.6, bp.z - 3.6)) + shake(t, .02 + .1 * hit, 3), bp + Vector((0, 0, -1.3)), 30)
+    keylight((bp.x - 3.5, bp.y - 3, bp.z - 4.5), tuple(bp + Vector((0, 0, -1.2))), 900, (1, .7, .4), 2.5)
     snow.update(t, bp + Vector((0, -4, -2)), cam, wind=(4, 0, 0), fall=1.8, density=.8, streak=1.2)
 def s15(lt, D, t):   # following the sound: a wall of stone rises out of the clouds
     only('gate'); u = eio(lt / D); look('gate', ms=2 + u * 4, md=18 + u * 80); cast(hero)
@@ -307,7 +309,7 @@ def s16(lt, D, t):   # A monastery. Its gate, wide open. (symmetric wide, slow p
     snow.update(t, (GX, STAIR_Y0 - 10, GZ + 2), cam, wind=(3, 0, 0), fall=1.6, density=.75, streak=1.1)
 def s17(lt, D, t):   # the old man in the doorway, as if he had been waiting (push-in, low angle)
     only('gate'); look('gate', ms=6, md=120); cast(hero, monk); monk_idle(t); hero_bottom(t)
-    u = eio(lt / D); cam_at(cam, (GX - 1.2 + u * .5, GY - 11 + u * 4.5, GZ - .8 + u * .6), (GX, GY, GZ + 2.9), 32 + u * 10, fstop=2.8); runes(.2)
+    u = eio(lt / D); cam_at(cam, (GX - 1.2 + u * .5, GY - 12 + u * 4.0, GZ - .1 + u * .9), (GX, GY, GZ + 2.9), 32 + u * 8, fstop=2.8); runes(.2)
     keylight((GX - 3, GY - 5, GZ + 4.5), (GX, GY, GZ + 3), 160, (1, .72, .45), 2)
     snow.update(t, (GX, GY - 6, GZ + 3), cam, wind=(3, 0, 0), fall=1.6, density=.7, streak=1.1)
 def monk_cu(lt, t, look, lens=70, dist=3.4, side=.6, rise=0., speak=(15, 16, 18), mood='stern'):

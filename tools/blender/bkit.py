@@ -369,6 +369,7 @@ class Character:
     def place(self, x, y, z, rz=0.):
         self.root.location = (x, y, z); self.root.rotation_euler = (0, 0, rz)
     def wind(self, t, k=1.):
+        k = min(k, 1.3)
         for r in self.rigs.values():
             for i, s in enumerate(getattr(r, 'tail', [])):
                 s.rotation_euler = ((1.25 if i == 0 else .12) * k + math.sin(t * 7 + i * .8) * .25 * k, math.sin(t * 5.3 + i) * .2 * k, math.sin(t * 3.1 + i * .5) * .12)
