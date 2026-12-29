@@ -429,13 +429,36 @@ def sfx_sig(kind, size=0.0):
         sig = sum(a*np.sin(2*np.pi*f*r*t)*np.exp(-t*d) for r, a, d in ((1, 1, 1.1), (2.32, .6, 1.6), (4.25, .4, 2.4), (6.8, .25, 3.5), (9.9, .12, 5)))
         n = rng.standard_normal(len(t)); n = (n - onepole_lp(n, 2500)) * np.exp(-t*30) * .8
         return (sig*.6 + n) * np.minimum(t/.002, 1), 0
+    if kind == "bell":                     # a great bronze temple bell: strike + inharmonic hum/prime/tierce partials, 7 s decay, slow beating
+        t = tt(7.0); f = 98.0
+        P = ((.5, .9, .35), (1, 1, .55), (1.19, .55, .7), (1.5, .45, .9), (2.0, .5, 1.1), (2.51, .3, 1.5), (2.98, .22, 1.9), (4.07, .12, 2.6))
+        sig = sum(a * np.sin(2 * np.pi * f * r * t + r) * np.exp(-t * d) * (1 + .25 * np.sin(2 * np.pi * (.6 + r * .3) * t)) for r, a, d in P)
+        n = rng.standard_normal(len(t)); n = onepole_lp(n, 1800) * np.exp(-t * 18) * 1.2
+        return (sig * .55 + n) * np.minimum(t / .004, 1), 0
+    if kind == "crunch":                   # one footstep in deep snow (size = variation seed 0..1)
+        r2 = np.random.default_rng(int(size * 997) + 3); t = tt(.32); n = r2.standard_normal(len(t))
+        g = (r2.random(len(t)) < .05) * r2.standard_normal(len(t)) * 3   # crackle grains
+        x = onepole_lp(n + g, 2200) - onepole_lp(n, 300) * .6
+        env = np.minimum(t / .02, 1) * np.exp(-t * 11) * (1 + .4 * np.sin(2 * np.pi * 9 * t))
+        return x * env * .8, 0
+    if kind == "blizzard":                 # 9 s of roaring storm: low rumble + howl
+        t = tt(9.0); n = rng.standard_normal(len(t)); lo = onepole_lp(n, 380); mid = onepole_lp(n, 1600) - onepole_lp(n, 700)
+        sw = np.minimum(t / 1.5, 1) * np.minimum((9 - t) / 2, 1) * (1 + .4 * np.sin(2 * np.pi * .23 * t) + .25 * np.sin(2 * np.pi * .61 * t + 2))
+        howl = np.sin(2 * np.pi * np.cumsum(420 + 160 * np.sin(2 * np.pi * .17 * t) + 60 * np.sin(2 * np.pi * .9 * t)) / SR) * .06
+        return (lo * 1.4 + mid * .6 + howl) * sw, 0
+    if kind == "groan":                    # the blade pressing down: deep metal groan + sub swell
+        t = tt(2.6); f = 46 + 6 * np.sin(2 * np.pi * .8 * t)
+        sig = np.sin(2 * np.pi * np.cumsum(f) / SR) + .4 * np.sin(2 * np.pi * np.cumsum(f * 2.13) / SR) + .2 * np.sin(2 * np.pi * np.cumsum(f * 3.7) / SR)
+        n = rng.standard_normal(len(t)); scr = (onepole_lp(n, 900) - onepole_lp(n, 400)) * .5
+        return (sig + scr) * np.sin(np.pi * np.minimum(t / 2.6, 1)) ** .7, 0
     raise ValueError(kind)
 
 
 SFX_GAIN = {"wind": .10, "metal": .14, "domino": .12, "boom": .30, "whoosh": .10, "pop": .13, "tick": .05, "thud": .16, "chime": .10, "shimmer": .07, "fire": .09,
             "ping": .10, "door": .10, "shutter": .13, "hit": .22, "coin": .12, "wave": .08, "siren": .07, "type": .06,
             "hiss": .10, "click": .09, "hum": .06, "creak": .10, "heartbeat": .20, "riser": .10, "sting": .20, "drip": .08,
-            "scratch": .14, "boing": .11, "alarm": .06, "zip": .11, "ghost": .09, "gulp": .12, "note": .09, "shatter": .10}
+            "scratch": .14, "boing": .11, "alarm": .06, "zip": .11, "ghost": .09, "gulp": .12, "note": .09, "shatter": .10,
+            "bell": .30, "crunch": .07, "blizzard": .13, "groan": .16}
 
 
 def loudness(path):
@@ -490,7 +513,7 @@ def main():
     for e in meta["sfx"]:
         k = e["type"]
         if k == "dip": continue
-        if k in ("domino", "note", "shatter"): sig, pan = sfx_sig(k, e.get("size", 0.0))
+        if k in ("domino", "note", "shatter", "crunch"): sig, pan = sfx_sig(k, e.get("size", 0.0))
         else:
             if k not in cache: cache[k] = sfx_sig(k)
             sig, pan = cache[k]
