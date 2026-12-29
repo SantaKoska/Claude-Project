@@ -322,3 +322,9 @@ Numbers from the owner's Instagram and YouTube insights. Add a row after every p
 - Voice: 6 TTS calls. A retry of take 1 came back with a noisy floor (-46 dB); kept the clean original (138.7 Hz) over the quieter-pitched noisy retry. STT on 2-3 s clips hallucinates; check takes whole or in 4+ s pieces.
 - 3D: omelette = RingGeometry(0.001,1,120,30) displaced into a wavy dome; a whole egg (lathe), onion half and chilli tube rise out on explode. Twist egg tray + maize cobs needs camR ~104-118; plate shots need camTX = plate x (-2.5) or the plate is cut at the left.
 - Final: out/split29_omelette.mp4, 54.6 s, glitch 10 flagged / 0 real, -10.6 LUFS, envelope corr 0.89/0.88/0.91. Small: the egg tag pops a beat before the egg has risen; the egg tray touches the left edge early in the twist.
+
+## 29 Dec 2026: Ten Ton Blade Part 2 (Blender Cycles pipeline)
+- Moved the story series from browser 3D to Blender Cycles (bpy module): 648x1152 at 8 spp + FAST OIDN, ~10-12 s/frame on 4 CPU cores, 2052 frames ≈ 6.5 h; post upscales to 1080x1920 with grain/vignette and overlays (tools/blender/b2post.py).
+- Glitch scan (frame-to-frame diff outside known cuts) caught a wind-whipped scarf crossing the lens in a shoulder close-up: hide cloth tails in tight over-the-shoulder shots.
+- Grainy frames make huge files at CRF 20 (252 MB, over GitHub's 100 MB limit): encode at ~5.3 Mbps (≈58 MB for 85 s).
+- Gemini Charon TTS: generate in chunks and verify every word with faster_whisper; long single takes produce runaway silences.
