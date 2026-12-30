@@ -333,3 +333,4 @@ Numbers from the owner's Instagram and YouTube insights. Add a row after every p
 - Varied the twist after two farmer episodes: a tax twist (40% "sin" slab = luxury cars, private jets). Hook 84.4. Dropped the "taxed like a cigarette" line: cigarettes' move to 40% is not clearly in force.
 - Voice: 5 TTS calls (take 4 timed out once at 250 s; the retry with a 400 s timeout worked). All takes 110-133 Hz, floors fine, STT clean on the first try.
 - 3D: transparent PET bottle (MeshPhysicalMaterial, opacity .28, depthWrite false, renderOrder 2) over a dark emissive liquid reads well on the tile wall. A label texture with 3 repeats of the text so a full word always faces the camera. Tall objects need camR ~84-96 and camTY ~7.5-8.5.
+- Final: out/split30_cold_drink.mp4, 56.9 s, glitch 23 flagged / 0 real, -10.8 LUFS, envelope corr 0.89/0.89/0.90. Small: the coin pill sits over the bottle's left side through most shots; the stack hides behind the bottle in the twist.
