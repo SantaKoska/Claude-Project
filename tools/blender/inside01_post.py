@@ -75,8 +75,8 @@ def overlay(im, t, A):
     label(im, win(t, .6, 5.4), A.get('whistle'), 'ഈ ചെറിയ ഭാരം', 'VENT WEIGHT', lift=-260)
     a = win(t, 5.7, 8.8)
     if a > 0:
-        L, d = layer(); d.text((W / 2, 430), '2× സമയം', font=ml(120), fill=WHITE, anchor='mm', stroke_width=10, stroke_fill=NAVY)
-        d.text((W / 2, 540), 'ചോറ് വേവാൻ', font=ml(56), fill=GOLD, anchor='mm', stroke_width=8, stroke_fill=NAVY); put(im, L, a, (1 - a) * 20)
+        L, d = layer(); d.text((W / 2, 330), '2× സമയം', font=ml(120), fill=WHITE, anchor='mm', stroke_width=10, stroke_fill=NAVY)
+        d.text((W / 2, 432), 'ചോറ് വേവാൻ', font=ml(56), fill=GOLD, anchor='mm', stroke_width=8, stroke_fill=NAVY); put(im, L, a, (1 - a) * 20)
     # open pot at 100 °C, then sealed: the number climbs to 120
     readout(im, win(t, 9.4, 14.3), '100', '°C', 'തുറന്ന പാത്രം · OPEN POT', WHITE)
     label(im, win(t, 12.5, 14.4), A.get('flame'), 'തീ കൂട്ടിയാലും', '+FIRE = SAME 100°C', side=1, col=STEAM, lift=60)
