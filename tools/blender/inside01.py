@@ -19,7 +19,7 @@ sc.render.use_motion_blur = False; sc.render.motion_blur_shutter = .35
 
 # ------------------------------------------------------------------ timeline (seconds, from the joined voice)
 T = dict(hook=0, b=9.0, cut=14.3, gasket=15.4, press=21.7, b120=25.0, whist=27.0, lift1=29.1, jet=30.4, fall=34.6, y1679=39.25,
-         papin=43.7, bone=48.5, boom=53.0, valve=55.2, engine=58.8, back=62.1, end=71.59)
+         papin=43.7, bone=48.5, boom=53.0, valve=55.2, engine=99.0, back=62.1, end=71.59)
 sm = lambda u: (lambda v: v * v * (3 - 2 * v))(min(1., max(0., u)))
 def ramp(t, a, d=1.): return sm((t - a) / d)
 def win(t, a, b, f=.4): return min(ramp(t, a, f), 1 - ramp(t, b - f, f))
@@ -65,10 +65,12 @@ slate = mat('slate', (.018, .02, .024), 0, .3, noise=.12, nscale=3, stretch=1)
 water = mat('water', (.3, .58, .95), 0, .04, trans=.85, ior=1.06)
 rice = mat('rice', (.93, .92, .86), 0, .45)
 iron = mat('iron', (.09, .075, .065), 1., .42, noise=.3, nscale=14, stretch=1)
-wood = mat('wood', (.06, .032, .016), 0, .38, coat=.4, noise=.25, nscale=3, stretch=14)
+wood = mat('wood', (.06, .032, .016), 0, .62, coat=.0, noise=.25, nscale=3, stretch=14)
 glass = mat('glass', (.95, .97, 1.), 0, .03, trans=1., ior=1.5)
 flame = emis('flame', (.25, .45, 1.), 0.); bok = emis('bokeh', (1., .62, .3), 6.); candle = emis('candle', (1., .55, .2), 40.)
 STEAM = steam_mat('steam'); STEAM2 = steam_mat('steam2')
+if os.environ.get('WISPY'):
+    _cr = [n for n in STEAM2.node_tree.nodes if n.type == 'VALTORGB'][0]; _cr.color_ramp.elements[0].position = .55; _cr.color_ramp.elements[1].position = .95
 
 coll = {k: bpy.data.collections.new(k) for k in ('modern', 'papin')}
 for cl in coll.values(): sc.collection.children.link(cl)
@@ -177,8 +179,9 @@ def area(name, loc, size, power, col, look):
 L = dict(key=area('key', (-14, -16, 26), (14, 10), 9000, (1, .95, .88), (0, 0, 7)), rimL=area('rimL', (-16, 14, 12), (2, 18), 6500, (.75, .85, 1), (0, 0, 7)),
          rimR=area('rimR', (17, 12, 13), (2, 18), 6500, (1, .8, .6), (0, 0, 7)), top=area('top', (0, 0, 36), (30, 30), 1400, (1, 1, 1), (0, 0, 0)),
          flame=area('flame_bounce', (0, 0, 1.2), (3, 3), 0, (.3, .5, 1), (0, 0, 10)),
-         pkey=area('p_key', (PX - 14, -9, 9), (1, 1), 3500, (1, .6, .3), (PX, 0, 8)), prim=area('p_rim', (PX + 18, 14, 16), (2, 14), 5500, (1, .7, .4), (PX, 0, 8)), prim2=area('p_rim2', (PX - 26, 10, 12), (2, 12), 4500, (.8, .85, 1), (PX - 13, 0, 6)),
+         pkey=area('p_key', (PX - 14, -9, 9), (1, 1), 3500, (1, .6, .3), (PX, 0, 8)), prim=area('p_rim', (PX + 18, 14, 16), (2, 14), 5500, (1, .7, .4), (PX, 0, 8)), prim2=area('p_rim2', (PX - 26, 10, 12), (2, 12), 11000, (.8, .85, 1), (PX - 13, 0, 6)),
          pfill=area('p_fill', (PX + 10, -30, 20), (20, 20), 900, (.6, .7, 1), (PX, 0, 6)), pflash=area('p_flash', (PX, -6, 14), (6, 6), 0, (1, .8, .5), (PX, 0, 10)))
+[setattr(L[k], 'visible_glossy', False) for k in ('pfill', 'pflash')]
 w = sc.world = bpy.data.worlds.new('w'); w.use_nodes = True; bg = w.node_tree.nodes['Background']; bg.inputs['Strength'].default_value = .22
 gr = w.node_tree.nodes.new('ShaderNodeTexGradient'); cr = w.node_tree.nodes.new('ShaderNodeValToRGB'); cr.color_ramp.elements[0].color = (.004, .005, .008, 1); cr.color_ramp.elements[1].color = (.32, .36, .45, 1)
 tc = w.node_tree.nodes.new('ShaderNodeTexCoord'); mp = w.node_tree.nodes.new('ShaderNodeMapping'); mp.inputs['Rotation'].default_value = (0, -math.pi / 2, 0)
@@ -207,8 +210,8 @@ def camera(t):
         u = (t - T['whist']) / (T['y1679'] - T['whist']); orbit((0, 0, Z0 + 10.6), lerp(20, 16, sm(u)), lerp(-30, -18, u), lerp(6, 10, u), 85, 2.4)
     elif t < T['back']:     # 1679
         u = (t - T['y1679']) / (T['back'] - T['y1679'])
-        if t < T['engine']: orbit((PX + 1.5, 0, 7.5), lerp(52, 44, sm(u * 1.3)), lerp(-35, 5, u), lerp(14, 18, u), 50, 4.0)
-        else: blend_cam(t, T['engine'], T['engine'], 1.6, (PX + 1.5, 0, 7.5, 44, 5 * 0 - 35 + 40 * ((T['engine'] - T['y1679']) / (T['back'] - T['y1679'])), 17, 50, 4.0), (PX - 5, 0, 7, 62, -8 + 6 * u, 13, 50, 5.6))
+        if t < T['engine']: orbit((PX + 3.5, 0, 8.0), lerp(60, 54, sm(u * 1.3)), lerp(-35, 5, u), lerp(14, 18, u), 50, 4.0)
+        else: blend_cam(t, T['engine'], T['engine'], 1.6, (PX + 3.5, 0, 8.0, 54, -35 + 40 * ((T['engine'] - T['y1679']) / (T['back'] - T['y1679'])), 17, 50, 4.0), (PX - 4, 0, 7.5, 64, -8 + 6 * u, 13, 50, 5.6))
     else:                   # back to the kitchen: hero orbit, the whistle sings
         u = (t - T['back']) / (T['end'] - T['back']); orbit((1, 0, Z0 + 6), lerp(44, 40, sm(u)), lerp(-40, -8, u), lerp(10, 14, u), 55, 3.2)
 
@@ -249,10 +252,10 @@ def state(t):
     # 1679: the early digester bursts (lid jumps, flash, steam), then the lever valve lifts and vents
     boom = win(t, T['boom'], T['boom'] + .7, .12); dlid.location.z = 9.9 + 1.6 * boom; dlid.rotation_euler = (.25 * boom, .1 * boom, 0)
     L['pflash'].data.energy = 30000 * win(t, T['boom'], T['boom'] + .5, .06)
-    vl = win(t, T['valve'] + .8, T['engine'] + 1.6, .4); lever.rotation_euler.y = -.08 * vl; lw.location.z = 11.6 + .9 * vl
+    vl = win(t, T['valve'] + .8, 61.9, .4); lever.rotation_euler.y = -.08 * vl; lw.location.z = 11.6 + .9 * vl
     dst = max(1.6 * boom, .9 * vl)
     dsteam.hide_render = modern or dst < .01
-    if not modern: set_steam(dsteam, STEAM2, (PX + 3.2 + 2 * (boom > .01), 0, 12.4), 1.5 + 4 * boom, 1.5 + 4 * boom, 2 + 4 * dst, 4 * dst, t, 2.5)
+    if not modern: set_steam(dsteam, STEAM2, (PX + 3.2 + 1.2 * (boom > .01), 0, 12.4), 1.2 + 2.2 * boom, 1.2 + 2.2 * boom, 2.5 + 5 * dst, 2.6 * dst, t, 3.0)
     # piston rises: the steam-engine idea
     pu = ramp(t, 59.5, 2.4); piston.location.z = 1.5 + 8.5 * pu; prod.location.z = 6.5 + 8.5 * pu
     for o in (pcyl, piston, prod): o.hide_render = modern or t < T['engine'] - .2

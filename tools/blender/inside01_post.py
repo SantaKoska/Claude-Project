@@ -94,11 +94,14 @@ def overlay(im, t, A):
         d.text((W / 2, 530), 'DENIS PAPIN · LONDON', font=la(44, 'ExtraBold'), fill=WHITE, anchor='mm', stroke_width=6, stroke_fill=NAVY); put(im, L, a, (1 - a) * 24)
     label(im, win(t, 48.5, 52.6), A.get('digester'), 'ആവിപ്പാത്രം', "PAPIN'S STEAM DIGESTER", side=1, col=GOLD, lift=420)
     label(im, win(t, 55.6, 61.6), A.get('valve'), 'സേഫ്റ്റി വാൽവ്', 'THE FIRST ONE', side=1, col=HOT, lift=320)
-    label(im, win(t, 59.6, 62.0), A.get('piston'), 'ആവി എഞ്ചിൻ', 'STEAM PUSHES A PISTON', side=2, col=STEAM, lift=200)
+    a = win(t, 59.4, 62.1)
+    if a > 0:
+        L, d = layer(); d.text((W / 2, 1290), 'ആവി എഞ്ചിൻ', font=ml(96), fill=WHITE, anchor='mm', stroke_width=10, stroke_fill=NAVY)
+        pill(d, W / 2, 1370, "PAPIN'S STEAM ENGINE IDEA · 1690", la(34, 'ExtraBold'), STEAM + (255,), NAVY, anchor='c'); put(im, L, a, (1 - a) * 20)
     # callback end card
     a = sm((t - 66.2) / .5)
     if a > 0:
-        L, d = layer(); d.text((W / 2, 400), '1679 — നിങ്ങളുടെ അടുക്കള', font=ml(64), fill=WHITE, anchor='mm', stroke_width=8, stroke_fill=NAVY)
+        L, d = layer(); d.text((W / 2, 400), '1679 — നിങ്ങളുടെ അടുക്കള', font=ml(52), fill=WHITE, anchor='mm', stroke_width=8, stroke_fill=NAVY)
         pill(d, W / 2, 470, 'അകത്ത് · INSIDE', ml(44), GOLD + (255,), NAVY, anchor='c'); put(im, L, a)
 
 def anchors(f):
