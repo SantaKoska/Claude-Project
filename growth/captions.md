@@ -2125,3 +2125,28 @@ Example, approx.: our own calculation from published rates.
 
 #colddrink #gst #kerala #malayalam #pricebreakdown
 ```
+
+
+## 81b. Split EP30 v2: ₹20 Thums Up (30 Dec 2026) - post this, not 81
+
+YouTube title:
+```
+₹20 Thums Up: Sugar ₹1, Tax ₹6 (40% GST)
+```
+YouTube description:
+```
+A ₹20 Thums Up (250 ml): the label says 26 g of sugar, about 6½ cubes, worth about ₹1. But ₹6 of the price is GST: cold drinks sit in the 40% slab, the same as luxury cars and private jets. Even a ₹10 Campa Cola pays the same 40%.
+₹20 തംസ് അപ്പ്: പഞ്ചസാര ₹1, നികുതി ₹6.
+ഒരു രൂപയുടെ കണക്ക് EP30. Our own calculation from the label and GST rates; shop and distributor shares are estimates.
+
+#thumsup #gst #kerala #malayalam #shorts
+```
+Instagram caption:
+```
+₹20 Thums Up. The sugar inside? ₹1. The tax? ₹6.
+തംസ് അപ്പിനും കാമ്പയ്ക്കും 40% GST, ആഡംബര കാറിന്റെ അതേ നിരക്ക്.
+Thums Up price breakdown, Campa Cola, GST 40 percent, cold drink tax India.
+Our own calculation from the label and GST rates.
+
+#thumsup #campacola #gst #kerala #malayalam
+```
