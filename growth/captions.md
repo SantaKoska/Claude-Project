@@ -2150,3 +2150,29 @@ Our own calculation from the label and GST rates.
 
 #thumsup #campacola #gst #kerala #malayalam
 ```
+
+
+## NEW SERIES: അകത്ത് (Inside), everyday things cut open (Blender Cycles), playlist "അകത്ത് · Inside"
+
+## 82. അകത്ത് EP1: pressure cooker whistle (30 Dec 2026)
+
+YouTube title:
+```
+Why your pressure cooker whistles (120°C inside) #shorts
+```
+YouTube description:
+```
+Without that small weight on the lid, the water in your cooker can't go past 100°C. Seal it with the gasket, let the pressure climb about 1 bar, and water boils at 120°C, so rice cooks in a fraction of the time. The whistle is that weight lifting to let steam out. And the idea goes back to 1679, when Denis Papin showed the Royal Society a "steam digester" that could soften bones. The early ones exploded, so he added a safety valve, and that valve led him to the steam engine.
+ഈ ചെറിയ ഭാരം ഇല്ലെങ്കിൽ കുക്കറിലെ വെള്ളം 100°C കടക്കില്ല. അകത്ത് EP1.
+Sources: Wikipedia (Pressure cooking, Denis Papin, Steam digester), Hawkins cooker manual.
+
+#pressurecooker #science #malayalam #kitchenscience #shorts
+```
+Instagram caption:
+```
+Without this small weight, the water in your cooker can't pass 100°C.
+ഈ ചെറിയ ഭാരം ഇല്ലെങ്കിൽ ചോറ് വേവാൻ ഇരട്ടി സമയം. പിന്നെ 1679-ലെ ഒരു പൊട്ടിത്തെറിയും.
+New series അകത്ത് (Inside): everyday things cut open. Pressure cooker science, gasket, 120°C, the whistle weight, Denis Papin's steam digester.
+
+#pressurecooker #malayalam #science #kitchenscience #അകത്ത്
+```

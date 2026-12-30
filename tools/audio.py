@@ -281,6 +281,15 @@ def sfx_sig(kind, size=0.0):
         t = tt(3.0); sub = np.sin(2 * np.pi * np.cumsum(30 + 60 * np.exp(-t * 4)) / SR) * np.exp(-t * 1.2)
         rum = onepole_lp(rng.standard_normal(len(t)), 300) * np.exp(-t * 1.5) * 2
         return (sub + rum) * np.minimum(t / .01, 1), 0
+    if kind == "cookerwhistle":            # pressure-cooker whistle: steam roar + a shrill wavering tone, ~2.2 s
+        d = 2.3; t = tt(d); n = rng.standard_normal(len(t)); roar = onepole_lp(n - onepole_lp(n, 900), 7000)
+        f = 2150 + 140 * np.sin(2 * np.pi * 6.5 * t) + 220 * np.minimum(t / .5, 1)
+        tone = np.sin(2 * np.pi * np.cumsum(f) / SR) + .35 * np.sin(2 * np.pi * np.cumsum(2 * f) / SR)
+        env = np.minimum(t / .18, 1) * np.minimum((d - t) / .35, 1); rattle = 1 + .25 * np.sign(np.sin(2 * np.pi * 23 * t))
+        return (roar * .9 * rattle + tone * .55 * np.minimum(t / .4, 1)) * env * .9, 0.05
+    if kind == "flame":                    # gas burner bed: soft low roar, 4 s (loop it with several events)
+        t = tt(4.2); n = rng.standard_normal(len(t)); r = onepole_lp(n, 600) - onepole_lp(n, 90)
+        return r * np.minimum(t / .4, 1) * np.minimum((4.2 - t) / .4, 1) * 2.2, 0
     if kind == "hiss":                     # cold-gas jet: a sharp burst of bright noise that tails off
         t = tt(1.1); n = rng.standard_normal(len(t)); n = n - onepole_lp(n, 1800)
         return onepole_lp(n, 9000) * np.minimum(t / .015, 1) * np.exp(-t * 2.6) * 1.6, 0.1
@@ -458,7 +467,7 @@ SFX_GAIN = {"wind": .10, "metal": .14, "domino": .12, "boom": .30, "whoosh": .10
             "ping": .10, "door": .10, "shutter": .13, "hit": .22, "coin": .12, "wave": .08, "siren": .07, "type": .06,
             "hiss": .10, "click": .09, "hum": .06, "creak": .10, "heartbeat": .20, "riser": .10, "sting": .20, "drip": .08,
             "scratch": .14, "boing": .11, "alarm": .06, "zip": .11, "ghost": .09, "gulp": .12, "note": .09, "shatter": .10,
-            "bell": .30, "crunch": .07, "blizzard": .13, "groan": .16}
+            "bell": .30, "crunch": .07, "blizzard": .13, "groan": .16, "cookerwhistle": .16, "flame": .05}
 
 
 def loudness(path):

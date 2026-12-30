@@ -340,3 +340,11 @@ Numbers from the owner's Instagram and YouTube insights. Add a row after every p
 - Owner also said the effort has dropped since the start. Honest causes: template conveyor (same hook formula daily), more estimates than sourced numbers, repeated twists, the real-photo frame 1 rule skipped, Gemini voice. Fix: fewer, better videos; topics already in the news; real photos and ElevenLabs where possible; ask for retention/swipe data.
 - EP30 v2: Thums Up (label 10.4 g/100 ml), Campa ₹10 cola-war beat. 62 s voice, over target (TTS quota used up). Bug caught in stills: wAt('ആറ്') matched a later phrase because the line says 'ആറര'; check every cue word against the exact phrase text.
 - Final v2: out/split30_thums_up.mp4, 64.2 s (over the 55 s target), glitch 21 flagged / 0 real, -10.7 LUFS, envelope corr 0.92/0.91/0.88. Frame 1 still 3D (waiting for the owner's phone photo).
+
+## 30 Dec 2026: new series അകത്ത് (Inside) EP1, pressure cooker (Blender Cycles)
+- Owner: splits alone are not enough; wants a new series with a new look ("HDR lighting, latest animation tech, top notch"). Answer: path-traced Blender Cycles films of everyday objects cut open, one per episode, own playlist.
+- Hook "Without this small weight, water in your cooker can't get past 100 degrees" scored 84.2 (the history hook "347-year-old invention" only 45.4, so history became the twist, not the hook).
+- Pipeline: tools/blender/inside01.py (scene + time-based state, writes 3D label anchors per frame), tools/blender/inside01_post.py (upscale, bloom, grain, Malayalam labels with PIL+raqm; merged Baloo Chettan Malayalam+Latin into assets/fonts_ttf/baloo-chettan-2-800-full.ttf because the Malayalam subset has no "!" or digits).
+- Live cutaway without booleans: lathe parts are re-swept from 360° to 180° each frame (FLOAT boolean on solidified lathes left the wall uncut, EXACT did nothing). Faster too.
+- Cost: 540x960 @ 12 spp + OIDN ~7 s a frame for clear shots, ~11 s with volumetric steam on 4 cores; 1718 frames ≈ 4.5 h.
+- New mixer SFX: "cookerwhistle" (steam roar + wavering 2.2 kHz tone) and "flame" (gas burner bed).
