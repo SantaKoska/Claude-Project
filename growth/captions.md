@@ -2100,3 +2100,28 @@ Example, approx.: our own calculation from online prices.
 
 #omelette #egg #kerala #malayalam #thattukada
 ```
+
+
+## 81. Split EP30: ₹20 cold drink (30 Dec 2026)
+
+YouTube title:
+```
+₹20 Cold Drink: Sugar ₹1, Tax ₹6 (40% GST)
+```
+YouTube description:
+```
+A ₹20 bottle of cold drink: the sugar inside (about 25 g, 6 cubes) costs about ₹1. But ₹6 of the price is GST, because sweetened aerated drinks sit in the 40% slab, the same rate as luxury cars and private jets.
+₹20 കോൾഡ് ഡ്രിങ്ക്: പഞ്ചസാര ₹1, നികുതി ₹6.
+ഒരു രൂപയുടെ കണക്ക് EP30. Example, approximate: our own calculation from published GST rates and trade estimates. Not advice.
+
+#colddrink #gst #kerala #malayalam #shorts
+```
+Instagram caption:
+```
+₹20 cold drink. The sugar inside? ₹1. The tax? ₹6.
+കോൾഡ് ഡ്രിങ്കിന് 40% GST, ആഡംബര കാറിന്റെ അതേ നിരക്ക്.
+Cold drink price breakdown, GST 40 percent, soft drink tax India, Kerala.
+Example, approx.: our own calculation from published rates.
+
+#colddrink #gst #kerala #malayalam #pricebreakdown
+```

@@ -322,3 +322,8 @@ Numbers from the owner's Instagram and YouTube insights. Add a row after every p
 - Voice: 6 TTS calls. A retry of take 1 came back with a noisy floor (-46 dB); kept the clean original (138.7 Hz) over the quieter-pitched noisy retry. STT on 2-3 s clips hallucinates; check takes whole or in 4+ s pieces.
 - 3D: omelette = RingGeometry(0.001,1,120,30) displaced into a wavy dome; a whole egg (lathe), onion half and chilli tube rise out on explode. Twist egg tray + maize cobs needs camR ~104-118; plate shots need camTX = plate x (-2.5) or the plate is cut at the left.
 - Final: out/split29_omelette.mp4, 54.6 s, glitch 10 flagged / 0 real, -10.6 LUFS, envelope corr 0.89/0.88/0.91. Small: the egg tag pops a beat before the egg has risen; the egg tray touches the left edge early in the twist.
+
+### 30 Dec 2026: split EP30 cold drink (₹20: sugar ₹1, GST ₹6)
+- Varied the twist after two farmer episodes: a tax twist (40% "sin" slab = luxury cars, private jets). Hook 84.4. Dropped the "taxed like a cigarette" line: cigarettes' move to 40% is not clearly in force.
+- Voice: 5 TTS calls (take 4 timed out once at 250 s; the retry with a 400 s timeout worked). All takes 110-133 Hz, floors fine, STT clean on the first try.
+- 3D: transparent PET bottle (MeshPhysicalMaterial, opacity .28, depthWrite false, renderOrder 2) over a dark emissive liquid reads well on the tile wall. A label texture with 3 repeats of the text so a full word always faces the camera. Tall objects need camR ~84-96 and camTY ~7.5-8.5.
