@@ -1,6 +1,6 @@
 # THE BOY WITH NO SHADOW: Episode 2, "Don't move"
 
-Original story (31 Dec 2026). English, first person, same voices as Part 1. Script only: no voice recorded, nothing built yet.
+Original story (31 Dec 2026). English, first person, same voices as Part 1. Voices recorded; the film is not built yet.
 Length: 204 words, about 80 s (estimated from the pace of Part 1's recording).
 Upload title: **The Boy With No Shadow | Part 2 (3D Animated Story)** (title check 100/100). Cover words: **DON'T MOVE**.
 
@@ -69,7 +69,14 @@ Giant's foot and moving arms, lamps going out and on across the city from above,
 ## Changed from the earlier plan
 The shadow was going to say "Finally." It now says nothing until the last second, so its first words ever are "Don't move."
 
-## After this
-- Part 3: Milo's shadow moves when he does not. And Dax's dragon starts following Milo.
-- Part 4: someone is putting the lamps out on purpose, street by street.
-- Part 5: Milo stands in the dark, alone, and asks his shadow what it wants.
+## The whole story: five parts
+Told to the owner on 31 Dec 2026. Make Parts 1 to 3, look at the numbers, then finish 4 and 5.
+1. **The lights went out.** The boy with no shadow has the biggest one of all.
+2. **Don't move.** It copies everything he does.
+3. **It moves without him.** And Dax's dragon starts following Milo.
+4. **Who is putting out the lamps?** Someone does it every night, street by street. Milo hunts for them. It is Milo, asleep: now he copies *it*. (Part 2 turned around.)
+5. **The last lamp.** Milo turns it off himself and asks his shadow what it wants. It never wanted the city. It wanted its boy.
+
+## As recorded (31 Dec 2026)
+- Final voice: `audio/shadow_02.mp3`, 80.7 s, 204 words, cut with `EP=2 python3 tools/blender/shvoice.py` (phrases and times in `tools/blender/shadow02_voice.py`).
+- One Gemini take each for Milo, Wick and Dax; every word matches the script. Milo is lowered 7% to sit where he was in Part 1. The shadow's line is Milo's own whisper, lowered.

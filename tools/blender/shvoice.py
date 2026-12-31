@@ -1,4 +1,5 @@
-# The Boy With No Shadow EP1: cut the Gemini takes (Milo, Dax, Wick) into phrases, put them in story order with tight gaps,
+# The Boy With No Shadow: `python3 shvoice.py` = EP1, `EP=2 python3 shvoice.py` = EP2 (phrases in shadow02_voice.py, output build/shadow2).
+# Cut the Gemini takes (Milo, Dax, Wick) into phrases, put them in story order with tight gaps,
 # speed them up a little, and write word times for the captions. -> build/shadow/voice_cut.wav + build/shadow/timing.json
 import os, json, subprocess, wave, re
 import numpy as np
@@ -26,11 +27,14 @@ P = [
 ]
 LEAD = .10
 SLOW = {11: 1.0, 20: 1.0, 28: .97, 31: 1.0, 34: 1.0}   # lines that need room
+WET = {i: .26 for i in (0, 40, 43, 44, 45)}; PITCH = {}
+if os.environ.get('EP', '1') != '1':
+    import importlib, sys; sys.path.insert(0, os.path.dirname(__file__)); m = importlib.import_module('shadow%02d_voice' % int(os.environ['EP'])); SRC, P, SLOW, WET, PITCH = m.SRC, m.P, m.SLOW, m.WET, m.PITCH; B = os.path.join(ROOT, 'build', 'shadow' + os.environ['EP']); V = os.path.join(B, 'v'); TEMPO['S'] = .82; RMS['S'] = .10
 def load(f, af='anull'):
     raw = subprocess.run(['ffmpeg', '-loglevel', 'error', '-i', f, '-af', af, '-ar', str(SR), '-ac', '1', '-f', 'f32le', '-'], capture_output=True, check=True).stdout; return np.frombuffer(raw, np.float32).copy()
 def env(a, w=480): n = len(a) // w; return np.sqrt((a[:n * w].reshape(n, w) ** 2).mean(1))   # 10 ms
-EQ = dict(M='highpass=f=110,equalizer=f=3200:t=q:w=1:g=2,acompressor=threshold=-20dB:ratio=3:attack=6:release=90:makeup=2', D='highpass=f=90,equalizer=f=2800:t=q:w=1:g=2,acompressor=threshold=-20dB:ratio=3:attack=5:release=90:makeup=2', W='highpass=f=60,equalizer=f=160:t=q:w=1:g=2,equalizer=f=3000:t=q:w=1:g=2,acompressor=threshold=-20dB:ratio=3:attack=6:release=90:makeup=2')
-A = {k: load(os.path.join(V, f), EQ[k]) for k, f in SRC.items()}
+EQ = dict(M='highpass=f=110,equalizer=f=3200:t=q:w=1:g=2,acompressor=threshold=-20dB:ratio=3:attack=6:release=90:makeup=2', D='highpass=f=90,equalizer=f=2800:t=q:w=1:g=2,acompressor=threshold=-20dB:ratio=3:attack=5:release=90:makeup=2', S='highpass=f=45,equalizer=f=140:t=q:w=1:g=4,acompressor=threshold=-24dB:ratio=3:attack=6:release=120:makeup=2', W='highpass=f=60,equalizer=f=160:t=q:w=1:g=2,equalizer=f=3000:t=q:w=1:g=2,acompressor=threshold=-20dB:ratio=3:attack=6:release=90:makeup=2')
+A = {k: load(os.path.join(V, f), (f'rubberband=pitch={PITCH[k]}:formant=preserved,' if k == 'M' and k in PITCH else f'rubberband=pitch={PITCH[k]},' if k in PITCH else '') + EQ[k]) for k, f in SRC.items()}
 for k in A: e = env(A[k]); A[k] *= RMS[k] / np.sqrt((e[e > .02] ** 2).mean())
 def cut(who, t0, t1):
     """snap both ends to a quiet point (up to 0.12 s outside the words), then drop inner pauses longer than 0.22 s to 0.16 s"""
@@ -53,18 +57,29 @@ for i, (who, txt, a, b, gap) in enumerate(P):
     s = tempo(cut(who, a, b), SLOW.get(i, TEMPO[who])); parts.append((t, s, who, i)); lines.append(dict(i=i, who=who, text=txt, s=round(t, 3), e=round(t + len(s) / SR, 3))); t += len(s) / SR + gap
 DUR = round(t, 2); N = int(DUR * SR); mix = np.zeros(N + SR * 2)
 for (t0, s, who, i) in parts:
-    wet = .26 if i in (0, 40, 43, 44, 45) else .14 if who == 'D' else .1 if who == 'W' else .03; y = verb(s, 1.3 if wet > .2 else .5, wet); k = int(t0 * SR); mix[k:k + len(y)] += y[:len(mix) - k]
+    wet = WET[i] if i in WET else .14 if who == 'D' else .1 if who == 'W' else .03; y = verb(s, 1.3 if wet > .2 else .5, wet); k = int(t0 * SR); mix[k:k + len(y)] += y[:len(mix) - k]
 mix = mix[:N]; pk = np.abs(mix).max(); mix *= min(1, .97 / pk)
 with wave.open(os.path.join(B, 'voice_cut.wav'), 'wb') as w: w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((mix * 32767).astype(np.int16).tobytes())
 # word times on the finished track
 from faster_whisper import WhisperModel
-a16 = subprocess.run(['ffmpeg', '-loglevel', 'error', '-i', os.path.join(B, 'voice_cut.wav'), '-ar', '16000', '-ac', '1', '-f', 'f32le', '-'], capture_output=True).stdout; a16 = np.frombuffer(a16, np.float32); model = WhisperModel('small.en', device='cpu', compute_type='int8'); norm = lambda x: re.sub(r'[^a-z0-9]', '', x.lower())
-for L in lines:   # align inside each phrase: whisper on the phrase alone, fall back to spreading by letters
-    ws = L['text'].split(); seg = a16[int(max(0, L['s'] - .05) * 16000):int((L['e'] + .05) * 16000)]; seg = np.concatenate([np.zeros(4000, np.float32), seg, np.zeros(4000, np.float32)]); g, _ = model.transcribe(seg, word_timestamps=True, initial_prompt=L['text']); h = [w for x in g for w in x.words]
-    ok = [norm(w.word) for w in h] == [norm(w) for w in ws]; off = L['s'] - .05 - .25
-    if ok: L['words'] = [[w, round(max(L['s'], x.start + off), 3), round(min(L['e'], x.end + off), 3)] for w, x in zip(ws, h)]
-    else:
-        tot = sum(len(w) + 1 for w in ws); c = 0; L['words'] = []
-        for w in ws: L['words'].append([w, round(L['s'] + (L['e'] - L['s']) * c / tot, 3), round(L['s'] + (L['e'] - L['s']) * (c + len(w) + 1) / tot, 3)]); c += len(w) + 1
-    L['ok'] = ok; print(L['i'], L['who'], L['s'], L['e'], 'ok ' if ok else 'EST', round(len(ws) / (L['e'] - L['s']), 1), 'w/s', L['text'], '' if ok else [w.word for w in h])
+a16 = subprocess.run(['ffmpeg', '-loglevel', 'error', '-i', os.path.join(B, 'voice_cut.wav'), '-ar', '16000', '-ac', '1', '-f', 'f32le', '-'], capture_output=True).stdout; a16 = np.frombuffer(a16, np.float32); model = WhisperModel('small.en', device='cpu', compute_type='int8', cpu_threads=4); norm = lambda x: re.sub(r'[^a-z0-9]', '', x.lower())
+# align in windows of up to 10 s (whisper costs the same for 2 s as for 30 s), cut at the gaps between phrases; words are matched to phrases by time, else spread by letters
+groups = [[]]
+for L in lines:
+    if groups[-1] and L['e'] - groups[-1][0]['s'] > 10: groups.append([])
+    groups[-1].append(L)
+def words(g, prompt=None):
+    o = max(0, g[0]['s'] - .3); x, _ = model.transcribe(a16[int(o * 16000):int((g[-1]['e'] + .3) * 16000)], word_timestamps=True, initial_prompt=prompt, condition_on_previous_text=False); return [(w.word, w.start + o, w.end + o) for y in x for w in y.words]
+def match(L, W): h = [w for w in W if L['s'] - .12 < (w[1] + w[2]) / 2 < L['e'] + .12]; return h, [norm(w[0]) for w in h] == [norm(w) for w in L['text'].split()]
+for g in groups:
+    W = words(g); W2 = None
+    if not all(match(L, W)[1] for L in g): W2 = words(g, ' '.join(l['text'] for l in g))
+    for L in g:
+        ws = L['text'].split(); h, ok = match(L, W)
+        if not ok and W2: h, ok = match(L, W2)
+        if ok: L['words'] = [[w, round(max(L['s'], x[1]), 3), round(min(L['e'], x[2]), 3)] for w, x in zip(ws, h)]
+        else:
+            tot = sum(len(w) + 1 for w in ws); c = 0; L['words'] = []
+            for w in ws: L['words'].append([w, round(L['s'] + (L['e'] - L['s']) * c / tot, 3), round(L['s'] + (L['e'] - L['s']) * (c + len(w) + 1) / tot, 3)]); c += len(w) + 1
+        L['ok'] = ok; print(L['i'], L['who'], L['s'], L['e'], 'ok ' if ok else 'EST', round(len(ws) / (L['e'] - L['s']), 1), 'w/s', L['text'], '' if ok else [w[0] for w in h])
 json.dump(dict(dur=DUR, lines=lines), open(os.path.join(B, 'timing.json'), 'w'), indent=1); nw = sum(len(l['text'].split()) for l in lines); print('DUR', DUR, 'words', nw, 'words/s overall', round(nw / DUR, 2), 'peak before', round(float(pk), 2))
