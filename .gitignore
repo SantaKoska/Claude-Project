@@ -9,3 +9,7 @@ out/long02_india_pakistan*.mp4
 out/long02_*.mp4
 out/yatra12_wayanad.mp4
 assets3d/quaternius/dl/
+
+# Python cache
+__pycache__/
+*.pyc
