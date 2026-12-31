@@ -30,7 +30,7 @@ The Boy Who Broke the Night, Part 2. A 3D animated story.
 ```
 YouTube Shorts title:
 ```
-He Can't Put His Foot Down | The Boy Who Broke the Night Part 2
+He Can't Put His Foot Down | The Boy Who Broke the Night 2
 ```
 YouTube Shorts description:
 ```
@@ -48,7 +48,7 @@ The Boy Who Broke the Night, Part 3. A 3D animated story.
 ```
 YouTube Shorts title:
 ```
-Who Turned Off the Last Lamp? | The Boy Who Broke the Night Part 3
+Who Turned Off the Last Lamp? | Boy Who Broke the Night 3
 ```
 YouTube Shorts description:
 ```
