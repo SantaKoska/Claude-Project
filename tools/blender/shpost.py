@@ -1,17 +1,17 @@
 # The Boy With No Shadow EP1, finishing pass: upscale to 1080x1920, impact flashes and zoom blur, word captions (one to three words, key word coloured), cards.
-# python3 tools/blender/shpost.py [src] [dst] [stride]
+# python3 tools/blender/shpost.py [src] [dst] [stride]   (EP=2 for Part 2; SER=nine EP=1 for Nine People)
 import sys, os, json, math, re
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
-ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..')); EP = os.environ.get('EP', '1'); B = os.path.join(ROOT, 'build', 'shadow' + ('' if EP == '1' else EP))
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..')); EP = os.environ.get('EP', '1'); SER = os.environ.get('SER', 'shadow'); B = os.path.join(ROOT, 'build', SER + ('' if EP == '1' and SER == 'shadow' else EP)); OLD1 = EP == '1' and SER == 'shadow'
 src = sys.argv[1] if len(sys.argv) > 1 else os.path.join(B, 'frames'); dst = sys.argv[2] if len(sys.argv) > 2 else os.path.join(B, 'final'); st = int(sys.argv[3]) if len(sys.argv) > 3 else 1
 TM = json.load(open(os.path.join(B, 'timing.json'))); L = TM['lines']; DUR = TM['dur']; FPS = 24; W, H = 1080, 1920; S_ = lambda i: L[i]['s']; E_ = lambda i: L[i]['e']
 F = lambda s: ImageFont.truetype('/usr/share/fonts/opentype/inter/Inter-Black.otf', s); NAVY = (16, 14, 38); WHITE = (255, 255, 255); CX = 500
 C = dict(teal=(74, 240, 220), orange=(255, 160, 50), violet=(200, 150, 255), amber=(255, 200, 60), red=(255, 96, 88), warm=(255, 214, 140))
 KEY = {'wolf': 'teal', 'train': 'teal', "nora's": 'teal', 'bear': 'orange', 'bridge': 'orange', "otto's": 'orange', 'dragon': 'violet', 'dax': 'violet', "dax's": 'violet', 'shadow': 'amber', 'twelve': 'amber', 'fights': 'amber', 'nothing': 'red', 'light': 'amber', 'lights': 'amber', 'laughed': 'red', 'wick': 'warm', 'lamps': 'warm', 'lantern': 'warm', 'grabbing': 'orange', "can't": 'red', 'move': 'red', "didn't": 'amber', 'out': 'amber', 'ring': 'amber', 'final': 'violet', 'empty': 'red', 'hid': 'violet', 'missing': 'amber', 'big': 'amber', 'dark': 'violet', 'first': 'amber', 'second': 'amber', 'never': 'red', 'ground': 'amber'}
 # what changes per episode (EP=2 -> shadow02_post.py overrides these)
-SKIP = {25}; SHOUT = (0, 45); LINECOL = {}; BLACK = [(E_(0) + .1, 2.079)] if EP == '1' else []; ZOOM = [(S_(5) - .05, S_(6) - .05, .018)] if EP == '1' else []; ENDAT = DUR - 1.35; ENDCARD = 'END OF PART 1'; TITLE = 'THE BOY WHO BROKE THE NIGHT'; CARDS = IMP = None
-if EP != '1': import importlib; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); _m = importlib.import_module('shadow%02d_post' % int(EP)); _c = _m.config(S_, E_, DUR, C, WHITE); KEY.update(_c.pop('KEY', {})); globals().update(_c)
+SKIP = {25}; SHOUT = (0, 45); LINECOL = {}; BLACK = [(E_(0) + .1, 2.079)] if OLD1 else []; ZOOM = [(S_(5) - .05, S_(6) - .05, .018)] if OLD1 else []; ENDAT = DUR - 1.35; ENDCARD = 'END OF PART 1'; TITLE = 'THE BOY WHO BROKE THE NIGHT'; CARDS = IMP = None; WHO = {'M': WHITE, 'D': (226, 200, 255), 'W': (255, 226, 170), 'S': (255, 170, 60)}
+if not OLD1: import importlib; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); _m = importlib.import_module('%s%02d_post' % (SER, int(EP))); _c = _m.config(S_, E_, DUR, C, WHITE); KEY.update(_c.pop('KEY', {})); globals().update(_c)
 # caption groups: up to 3 words / 15 letters, new group after punctuation
 G = []
 for l in L:
@@ -49,7 +49,7 @@ def caption(im, t):
     if any(a < t < b for a, b in BLACK): return          # nothing on a black cut
     for k, g in enumerate(G):
         if g['s'] - .02 <= t < g['e']:
-            shout = g['ln'] in SHOUT; base = C[LINECOL[g['ln']]] if g['ln'] in LINECOL else {'M': WHITE, 'D': (226, 200, 255), 'W': (255, 226, 170), 'S': (255, 170, 60)}[g['who']]; ws = [w.upper() if shout else w for w in g['w']]; cols = [C['red'] if shout else C.get(KEY.get(re.sub(r"[^a-z']", '', w.lower()), ''), base) for w in g['w']]
+            shout = g['ln'] in SHOUT; base = C[LINECOL[g['ln']]] if g['ln'] in LINECOL else WHO[g['who']]; ws = [w.upper() if shout else w for w in g['w']]; cols = [C['red'] if shout else C.get(KEY.get(re.sub(r"[^a-z']", '', w.lower()), ''), base) for w in g['w']]
             jx = 5 * math.sin(t * 90) if shout else 0; paste(im, ('g', k), lambda: textimg(ws, cols, 122 if shout else 106, 14), CX + jx, 1345, pop((t - g['s'] + .02) / .12)); return
 if CARDS is None: CARDS = [('ONE WEEK EARLIER', 2.14, 3.62, 620, 122, WHITE), ('THE SHADOW GAMES', S_(25) - .02, S_(26) - .12, 560, 124, C['amber']), ('FIGHT 1', S_(29) - .04, S_(31) + .9, 345, 92, C['teal']), ('FIGHT 2', S_(32) - .04, S_(34) + .9, 345, 92, C['orange']), ('THE FINAL', S_(35) - .04, S_(36) - .08, 345, 100, C['violet'])]
 def cards(im, t):
