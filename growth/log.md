@@ -348,3 +348,10 @@ Numbers from the owner's Instagram and YouTube insights. Add a row after every p
 - Live cutaway without booleans: lathe parts are re-swept from 360° to 180° each frame (FLOAT boolean on solidified lathes left the wall uncut, EXACT did nothing). Faster too.
 - Cost: 540x960 @ 12 spp + OIDN ~7 s a frame for clear shots, ~11 s with volumetric steam on 4 cores; 1718 frames ≈ 4.5 h.
 - New mixer SFX: "cookerwhistle" (steam roar + wavering 2.2 kHz tone) and "flame" (gas burner bed).
+
+## 31 Dec 2026: hashtags and the new YouTube bar (owner: "we need to go viral, 1k a video is not good")
+- Tags are not why videos stall: porotta (238k) and parippu vada (1.1k) carried almost the same tags. Sets saved in growth/hashtag_bank.md.
+- YPP CHANGES 1 FEB 2027 (YouTube Insider blog and YouTube Community post, read through search summaries, not the pages themselves; support.google.com is blocked here): new applicants need 1,000 subs + 8,000 qualified watch hours (365 d) or 20M qualified Shorts views (90 d), up from 4,000 h / 10M. Shorts ad money also needs 10M qualified views per 90 days kept up. Fan-funding tier unchanged (500 subs + 3M Shorts views in 90 d or 3,000 h), so that is our nearest goal: 946 subs is already past 500.
+- At 638k, 10M before 1 Feb needs ~290k views a day: not realistic. Plan around 3M first, and long-form watch hours for ad money.
+- Still missing: "viewed vs swiped away" and "average % viewed" for porotta and one flop.
+- Skill candidates found with find-skills, read but not installed: social-media-skills/skills hashtag-strategy, youtube-shorts, instagram-growth (MIT, text only; they promote WoopSocial, and advise burned-in captions, which our rules drop).
