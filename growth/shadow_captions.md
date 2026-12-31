@@ -1,4 +1,4 @@
-# THE BOY WITH NO SHADOW: captions (Film by Rocky)
+# THE BOY WHO BROKE THE NIGHT: captions (Film by Rocky)
 
 House rules: exactly 5 hashtags on Instagram, no toy or game brand names, no calls to action.
 
@@ -7,12 +7,12 @@ Instagram:
 ```
 Everyone in this city has a shadow that fights for them. A wolf. A bear. A dragon. He got nothing.
 They laughed, until someone turned the lights off.
-The Boy With No Shadow, Part 1. A 3D animated story.
+The Boy Who Broke the Night, Part 1. A 3D animated story.
 #animatedstory #3danimation #storytime #fantasystory #filmbyrocky
 ```
 YouTube Shorts title:
 ```
-The Boy With No Shadow | Part 1 (3D Animated Story)
+The Boy Who Broke the Night | Part 1 (3D Animated Story)
 ```
 YouTube Shorts description:
 ```

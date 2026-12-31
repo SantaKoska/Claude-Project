@@ -1,4 +1,4 @@
-# THE BOY WITH NO SHADOW: Episode 1, "The lights went out"
+# THE BOY WHO BROKE THE NIGHT: Episode 1, "The lights went out"
 
 Original story, world and characters (31 Dec 2026). English, first person, character voices. Final: 81 s, 59 shots (typical shot 1.3 s), 218 words, 2.7 words a second.
 Upload title: **He was the only kid without a shadow. Then the lights went out.** (best of 4 in hookscore: 60, "OK" not "strong")
