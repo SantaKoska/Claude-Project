@@ -51,7 +51,7 @@ Times are estimates until the voices are recorded.
 | 36 | 1:18.2 | CARD | **END OF PART 2** | cuts back into second 0: "Don't! Move!" |
 
 ## Why it should hold
-- **Second 0 is a question you can see:** why can't a boy put his foot down? Answered at about 0:25, then it gets worse.
+- **Second 0 is a question you can see:** why can't a boy put his foot down? Answered by 0:20, then it gets worse.
 - **It works for someone who missed Part 1:** the recap is two lines.
 - **"So did it" three times, faster,** then broken at the end by "It didn't." The rule the video teaches is the rule the ending breaks.
 - **Part 1 turned around:** he won because nobody could grab his shadow. Now everyone has to.
