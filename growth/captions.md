@@ -2189,3 +2189,16 @@ Your ₹30 auto ride: for half the distance, often nobody pays. 🛺
 ആ പത്ത് രൂപ മാറ്റുന്നത് ആരുടെ ദിവസം?
 A committee has recommended a ₹40 minimum auto fare in Kerala. Final decision awaited. Our approximate calculation.
 #keralaauto #autodriver #keralanews #malayalamreels #moneymalayalam
+
+## 84. അകത്ത് EP2: why does an auto have three wheels? (for 1 Jan 2027)
+YouTube title: ഓട്ടോയ്ക്ക് എന്തുകൊണ്ട് 3 ചക്രം? | Why Autos Have 3 Wheels
+YouTube description:
+Why does an auto rickshaw have three wheels and a handlebar, not a steering wheel? Because its ancestor was built to carry goods, not people. In 1948 Italy, the front of a Vespa scooter got two rear wheels and a load tray. In India, N. K. Firodia turned that idea into a passenger vehicle and named it the auto rickshaw.
+ഓട്ടോയ്ക്ക് എന്തുകൊണ്ട് മൂന്ന് ചക്രം? എന്തുകൊണ്ട് സ്റ്റിയറിങ് വീൽ ഇല്ല?
+Turning radius: Bajaj RE 2.88 m, older Maruti Alto (2000-2012) 4.6 m. Low cost and simplicity also explain the three wheels. The scenes are 3D recreations.
+#autorickshaw #malayalam #facts
+Instagram:
+Your auto has no steering wheel, because it was never built to carry you. 🛺
+ഓട്ടോയ്ക്ക് എന്തുകൊണ്ട് മൂന്ന് ചക്രം?
+The auto rickshaw story, from a 1948 Italian goods scooter to Kerala roads. 3D recreation.
+#autorickshaw #keralaauto #malayalamfacts #malayalamreels #vespa
