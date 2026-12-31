@@ -1,6 +1,6 @@
 # Blender skills: how they run in this project
 
-Installed 31 Dec 2026 from public MIT repos (read in full before install):
+Installed 31 Dec 2026 from public MIT repos (checked 31 Dec 2026: every script parsed for imports and risky calls, none use the network, `run_in_blender.py` only launches Blender, `animation_contact_sheet.py` writes a report file; not read line by line):
 - roble3/cc-blender-skill: animation-quality-gate, blender-cameras, blender-lighting
 - el4cteo/blender-skills: blender-core, blender-weather-fx, blender-facial-shapekeys
 - arjun988/blender-skills: camera-cinematography

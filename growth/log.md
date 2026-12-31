@@ -348,3 +348,8 @@ Numbers from the owner's Instagram and YouTube insights. Add a row after every p
 - Live cutaway without booleans: lathe parts are re-swept from 360° to 180° each frame (FLOAT boolean on solidified lathes left the wall uncut, EXACT did nothing). Faster too.
 - Cost: 540x960 @ 12 spp + OIDN ~7 s a frame for clear shots, ~11 s with volumetric steam on 4 cores; 1718 frames ≈ 4.5 h.
 - New mixer SFX: "cookerwhistle" (steam roar + wavering 2.2 kHz tone) and "flame" (gas burner bed).
+
+## 31 Dec 2026: second channel restart, reference analysis and new look
+- Owner's reference (blocky 3D tournament story, 131 s): about 83 shots, typical shot 1.5 s, 2.8 words/s, 1 dark frame in 129. Our Blade Part 2: 24 shots, 3.2 s, 1.9 words/s, 32 dark frames in 85. Full beat map and template: growth/story_reference_analysis.md.
+- New original series proposed: The Boy With No Shadow (growth/shadow_01_script.md). Look test: out/shadow_look_test.jpg.
+- New kit tools/blender/shadowkit.py: strand hair as Cycles hair curves in pointed clumps, painted anime eyes, stitched clothes, arena with crowd, blocky shadow dragon. Khronos PBR Neutral keeps colours saturated where AgX washed them out. Building parts through the data API instead of operators cut the dragon scene from 162 s to about 26 s in total.
