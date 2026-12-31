@@ -30,8 +30,9 @@ def balance(k, t, a=1., wob=1., tip=0.):
     w = lambda s, f: wob * nz(t, s, f); k.add_rot('hips', x=.05 * w(1, 3) + tip * .5, z=.10 * w(2, 2.6)); k.add_rot('chest', x=-.06 + .10 * w(3, 3) + tip * .3, z=.16 * w(4, 2.6)); k.add_rot('head', x=.05 + .1 * w(5, 3) - tip * .3, z=-.12 * w(4, 2.6))
     aim(k, 'thR', (-.18 + .08 * w(6, 5), -.95, -.18 + .10 * w(7, 5)), a); aim(k, 'shR', (-.05, .12 + .10 * w(8, 6), -1), a); aim(k, 'ftR', (-.05, -1, -.12 + .1 * w(9, 6)), a); aim(k, 'thL', (.05, -.04, -1), a); aim(k, 'shL', (0, .10, -1), a); aim(k, 'ftL', (.05, -1, -.35), a)
     for s, sx in (('L', 1), ('R', -1)): q = w(10 + sx, 3.2) * .55 + sx * .22 * w(2, 2.6); aim(k, 'ua' + s, (sx, -.10, .10 + q), a); aim(k, 'fa' + s, (sx, -.22, .35 + q * 1.2), a)
-def waving(k, t, a=1., f=9.):
-    s = math.sin(t * f); aim(k, 'uaR', (-.62, -.25, .45), a); aim(k, 'faR', (-.10 + .42 * s, -.22, 1), a); k.add_rot('head', z=-.08 * a)
+def waving(k, t, a=1., f=9., out=0.):
+    """out = 1: arm wide of the head, for silhouettes"""
+    s = math.sin(t * f); aim(k, 'uaR', (-.62 - .5 * out, -.25, .45 - .15 * out), a); aim(k, 'faR', (-.10 - .42 * out + .42 * s, -.22, 1), a); k.add_rot('head', z=-.08 * a)
 
 # ---------------------------------------------------------------- lamps that go out and come back in a wave: one node group used by every lamp, window and street
 MK = {}
@@ -132,9 +133,18 @@ def _gfoot():
     for q in (-1, 1): bx((1.3, 34, 1.5), (q * 9.6, 0, .3), m3, .4, 2)
     return r
 def gfoot(x, y, z, rz=0., rx=0., ry=0., s=1.): r = need('gfoot', _gfoot); r.location = (x, y, z); r.rotation_euler = (rx, ry, rz); r.scale = (s,) * 3; return r
+def _milohair():
+    """Part 1 gave the big head spikes; from Part 2 on it wears Milo's own hair, so every view of the giant matches"""
+    col = REG['giant'][1]
+    for o in col.objects:
+        if o.name.startswith('hornc'): o.hide_render = True
+    hw, hh = Kid.HW, Kid.HH; m = bpy.data.materials['giant']; h = strands('ghair', hair_locks('messy', hw, hh, 3), m, 60, rad=.006, seed=3); h.scale = (50 / hw, 14 / hw, 44 / hh); h.location = (0, 50, 30)
+    for c in list(h.users_collection): c.objects.unlink(h)
+    col.objects.link(h)
 def ghead(open_=1., lx=0., lz=0., tilt=0., nod=0., loc=(0, 0, 0), s=1., rz=0., hands=False):
     """the giant's head from Part 1, now on a pivot"""
-    giant(open_, lx, lz)
+    new = 'giant' not in REG; giant(open_, lx, lz)
+    if new: _milohair()
     if hands: need('ghands', _hands)
     for q in ('giant', 'ghands'):
         if q in REG and q + '_c' not in REG:
@@ -268,7 +278,7 @@ def alone(lt, D, t):         # I didn't know what to do: tiny in an empty ring
 def wave_cu(lt, D, t):       # so I waved
     night_arena(t, 'gloom', 1.1, (1,)); a = ease(lt / .3); k = stand(kid('milo'), 0, 0, -.08, t=t, mood='shock' if lt < .35 else 'calm', mouth='small' if lt > .3 else 'closed', look=(.0, -.5)); waving(k, lt, a, 10); k.no_shadow(); h = H(k); light(0, h + V3(-2.8, -5, 1.8), h, 330, '#ffe9d0', 3); light(1, h + V3(3, 3, 2.2), h, 560, '#ff9a30', 2); light(2, h + V3(-3, 3, 2.2), h, 460, '#7a6cff', 2); _skyfill(1600); cam_at(cam, h + V3(-.35, -6.3 + .5 * lt, .15), h + V3(-.28, 0, -.25), 36, .02, fstop=2.4)
 def giant_waves(lt, D, t):   # so did it: a hand as big as a street sweeps the sky
-    bigcity(); lampwave(1e6); look('gloom', 1.0); g = gkid(0, 74, -8, 0, 82, 'Idle_Loop', t, 1., rim=.6); waving(g, lt + .1, 1., 8.); g.add_rot('head', x=.12); light(2, (0, 0, 40), (0, 74, 90), 160000, '#ff9a3c', 20); light(3, (-120, 20, 60), (0, 74, 90), 420000, '#6a5cff', 30); u = lt / D; cam_at(cam, V3(8 - 8 * u, -104, 24) + shake(t, .5, 7), (-14, 74, 84), 17.5, .03)
+    bigcity(); lampwave(1e6); look('gloom', 1.0); g = gkid(0, 74, -8, 0, 82, 'Idle_Loop', t, 1., rim=.6); waving(g, lt + .1, 1., 8., 1.); g.add_rot('head', x=.12); light(2, (0, 0, 40), (0, 74, 90), 160000, '#ff9a3c', 20); light(3, (-120, 20, 60), (0, 74, 90), 420000, '#6a5cff', 30); u = lt / D; cam_at(cam, V3(8 - 8 * u, -104, 24) + shake(t, .5, 7), (-14, 74, 84), 17.5, .03)
 def wind_street(lt, D, t):   # the wind of it: lamps blow out down the street
     city(); u = lt / D; r = lerp(120, -6, ease(u) * .9 + .1 * u); lampwave(r, 1e6, (0, -14), 0, 6); look('gloom', 1.25 - .5 * u); need('mt_wind', lambda: Motes(mat('leafm', '#ffd08a', .7), 160, 9)).set((0, 16 - lt * 60 % 30, 0), (6, 30, 10), t * 3, .22, .4); n = stand(kid('nora'), -1.5, -5.5, math.pi + .1, 'Idle_Shield_Loop', t); aim(n, 'uaL', (.5, -.9, .4)); aim(n, 'faL', (-.5, -.3, .8)); n.add_rot('chest', x=-.25); light(0, (-4, -12, 6), (0, -4, 3), 900 - 500 * u, '#ffc890', 3); light(1, (3, 14, 8), (0, 0, 3), 2600 * (1 - u) + 500, '#ffa860' if u < .5 else '#7a7cff', 4); cam_at(cam, V3(.8, -14.5 + lt, 2.2) + shake(t, .22, 10), (0, 10, 5.6), 20, .05)
 def lamps_top(lt, D, t):     # from above: darkness rolls out from the arena
@@ -300,7 +310,7 @@ def giant_tilt(lt, D, t):    # far above, the giant head tilts too. Its eyes sta
 def wick_tells(lt, D, t):    # it's your shadow, boy
     night_arena(t, 'gloom', 1.1); w = stand(kid('wick'), 0, 0, -.1, t=t, mood='calm', mouth=talk(t, 'W'), look=(-.2, -.1)); w.add_rot('head', x=.03, z=.05); keyrim(w, 220, 460, '#ffe6c8', '#ff9a50', -1); light(2, H(w) + V3(3.4, 2.4, 1), H(w), 420, '#7a7cff', 2); cu(w, 4.9 - lt * .4, -.3, -.15, 44, .45, 1.8, -.02)
 def baby(lt, D, t):          # the day you were born: noon, a yellow bundle
-    city(); lampwave(1e6); look('noon'); w = stand(kid('ywick'), 0, 0, .0, 'Walk_Carry_Loop', .35, mood='calm', mouth='closed', look=(0, .7)); w.add_rot('head', x=.30, z=.06 * math.sin(t * 2)); [aim(w, 'ua' + s, (sx * .55, -.5, -.75)) or aim(w, 'fa' + s, (-sx * .55, -.8, .12)) for s, sx in (('L', 1), ('R', -1))]; b = need('bundle', _bundle); b.location = (.1, -.98, 2.42 + .03 * math.sin(t * 2.4)); b.scale = (.84,) * 3; b.rotation_euler = (-.42, .10, 0); h = H(w); light(0, (-3, -7, 6), (0, -.6, 2.8), 420, '#fff2d8', 3); light(1, (4, 3, 7), h, 700, '#ffe0a0', 2); u = lt / D; cam_at(cam, V3(.4 - .4 * u, -7.0 + 1.1 * u, 3.5), (-.1, -.3, 2.95), 33, .02, fstop=2.8, focus=6.0)
+    city(); lampwave(1e6); look('noon'); w = stand(kid('ywick'), 0, 0, .0, 'Walk_Carry_Loop', .35, mood='calm', mouth='closed', look=(0, .7)); w.add_rot('head', x=.30, z=.06 * math.sin(t * 2)); [aim(w, 'ua' + s, (sx * .55, -.5, -.75)) or aim(w, 'fa' + s, (-sx * .55, -.8, .12)) for s, sx in (('L', 1), ('R', -1))]; b = need('bundle', _bundle); b.location = (.12, -.92, 2.36 + .03 * math.sin(t * 2.4)); b.scale = (.62,) * 3; b.rotation_euler = (-.42, .10, 0); h = H(w); light(0, (-3, -7, 6), (0, -.6, 2.8), 420, '#fff2d8', 3); light(1, (4, 3, 7), h, 700, '#ffe0a0', 2); u = lt / D; cam_at(cam, V3(.4 - .4 * u, -7.0 + 1.1 * u, 3.5), (-.1, -.3, 2.95), 33, .02, fstop=2.8, focus=6.0)
 def sun_gone(lt, D, t):      # it swallowed the sun
     a = ease((lt - .15) / .8); city(); lampwave(-50); look('noon', lerp(1., .10, a), lerp(1., .02, a)); s = need('sunr', _sun); s.location = (0, 190, 92); s.scale = (21,) * 3; bpy.data.materials['sun_halo'].node_tree.nodes['Principled BSDF'].inputs['Emission Strength'].default_value = 2.6; g = gkid(0, 128, lerp(-128, -76, a), 0, 74, 'Idle_Loop', t, ease((lt - .95) / .3), rim=1.2); g.add_rot('head', x=.05); w = stand(kid('ywick'), 0, -5, math.pi, 'Walk_Carry_Loop', .35, mood='shock'); w.add_rot('head', x=-.4); light(0, (-5, -13, 6), (0, -5, 3), 900 * (1 - .8 * a), '#fff0d0', 3); light(1, (0, 30, 40), (0, -5, 3), 16000, '#ffd080', 8); cam_at(cam, V3(.6, -15.5, 1.5) + shake(t, .05 + .1 * a, 7), (0, 10, 11.6), 17.5)
 def first_lamp(lt, D, t):    # so I lit ten thousand lamps
@@ -375,7 +385,7 @@ def bite_wide(lt, D, t):     # the smallest beast against the biggest: light run
         o, k, a, b, c, z = S.o[i]; an = a * math.tau; en = V3(foot.x + math.cos(an) * (13 + 8 * c), foot.y - 8 + math.sin(an) * 22, foot.z - 10 + 52 * b); S.put(i, 'run' if k == 'f' else 'leap', .4, en, an, 4.6, .4)
     shockring('bw', '#c890ff', (foot.x, foot.y - 6, foot.z), lt / .7, 120); bpy.data.materials['giantk'].node_tree.nodes['Principled BSDF'].inputs['Emission Color'].default_value = (*hexrgb('#b070ff' if lt < .5 else '#ff9a3c'), 1); light(2, (0, -10, 50), (0, 80, 90), 200000, '#ff9a3c', 20); light(3, (-130, 20, 60), (0, 84, 90), 460000, '#6a5cff', 30); light(0, foot + V3(0, -30, 0), foot, 90000 * math.exp(-lt * 2), '#c890ff', 10); cam_at(cam, V3(4 - 5 * lt, -114, 22) + hit(t, t - lt, 1.6, 5), (0, 70, 82), 17, .02)
 def froze_milo(lt, D, t):    # and I froze: mid-fall, everything still
-    night_arena(t, 'gloom', 1.05); k = stand(kid('milo'), 0, 0, 0, t=1.0, mood='shock', mouth='o', blink=0., look=(0, 0)); balance(k, 1.0, 1, 1.4, tip=.42); k.no_shadow(); motes('fz', 'violet').set((0, 0, .4), (2.6, 2, 4.6), 3.3, .085, 0.); h = H(k); light(0, h + V3(-2.4, -5, 1.6), h, 330, '#e8e0ff', 3); light(1, h + V3(3, 3, 2), h, 900, '#a45cff', 1.8); light(2, h + V3(-3, 3, 2), h, 700, '#1fd6c4', 1.8); an = -.35 + .7 * lt / D; cam_at(cam, (math.sin(an) * 8.2, -math.cos(an) * 8.2, 1.7), (0, -.1, 2.35), 30, -.05)
+    night_arena(t, 'gloom', 1.05); k = stand(kid('milo'), 0, 0, 0, t=1.0, mood='shock', mouth='o', look=(0, 0)); k.face(blink=0.); balance(k, 1.0, 1, 1.4, tip=.42); k.no_shadow(); motes('fz', 'violet').set((0, 0, .4), (2.6, 2, 4.6), 3.3, .085, 0.); h = H(k); light(0, h + V3(-2.4, -5, 1.6), h, 330, '#e8e0ff', 3); light(1, h + V3(3, 3, 2), h, 900, '#a45cff', 1.8); light(2, h + V3(-3, 3, 2), h, 700, '#1fd6c4', 1.8); an = -.35 + .7 * lt / D; cam_at(cam, (math.sin(an) * 8.2, -math.cos(an) * 8.2, 1.7), (0, -.1, 2.35), 30, -.05)
 def froze_gap(lt, D, t):     # a boot's width above the roofs
     _under(1., 2.3, 15.6); S = swarm()
     for i in range(110):
@@ -388,9 +398,9 @@ def _flame(n, r, h, c, e):
     for v in o.data.vertices: z = v.co.z; k = 1 - .62 * max(0, z) ** 1.2; v.co = (v.co.x * r * k, v.co.y * r * k, z * h * (1.5 if z > 0 else .7))
     [setattr(p, 'use_smooth', True) for p in o.data.polygons]; o.data.materials.append(nosamp(glow(n, c, e))); return o
 def match_(lt, D, t):        # now!
-    night_arena(t, 'deep', .5); a = ease((lt - .1) / .1); w = stand(kid('wick'), 0, 0, 0, t=t, mood='angry', mouth=talk(t, 'W', 'open'), look=(0, 0)); aim(w, 'uaR', (-.5, -.8, .15)); aim(w, 'faR', (.3, -.45, .85)); bpy.context.view_layer.update(); hw = w.cur.arm.matrix_world @ w.cur.bone('hR').tail; need('match', lambda: (setattr(rbox('mst', .05, .05, .7, .01, mat('mst', '#e8c890', .8), 1), 'location', (0, 0, .35)), _flame('mfl', .105, .30, '#ff9a20', 7.), _flame('mf2', .06, .17, '#fff0b0', 16.))); [setattr(o, 'scale', (1, 1, 1)) for o in ()]
-    for o in REG['match'][1].objects: z = {'mst': .35, 'mfl': .86, 'mf2': .80}[o.name.split('.')[0]]; o.location = hw + V3(0, -.05, z); o.hide_render = o.name.startswith('mf') and a <= 0; o.scale = (1 + .15 * nz(t, 3, 14), 1, 1 + .3 * nz(t, 4, 12)) if o.name.startswith('mf') else (1, 1, 1)
-    h = H(w); f = a * (1 + .12 * nz(t, 6, 14)); light(0, hw + V3(.1, -.9, 1.3), h, 95 * f, '#ffb050', .6); light(1, h + V3(3.2, 3, 2), h, 360, '#7a6cff', 2); light(2, h + V3(-3, -5, 1), h, 60 + 90 * f, '#ffc070', 3); cu(w, 5.2 - lt * .6, .0, -.1, 38, .35, 2., .02, shake(t, .04, 8))
+    night_arena(t, 'deep', .5); a = ease((lt - .1) / .1); w = stand(kid('wick'), 0, 0, 0, t=t, mood='angry', mouth=talk(t, 'W', 'open'), look=(0, 0)); aim(w, 'uaR', (-.5, -.8, .15)); aim(w, 'faR', (.3, -.45, .85)); bpy.context.view_layer.update(); hw = w.cur.arm.matrix_world @ w.cur.bone('hR').tail; need('match', lambda: (setattr(rbox('mst', .05, .05, .5, .01, mat('mst', '#e8c890', .8), 1), 'location', (0, 0, .25)), _flame('mfl', .105, .30, '#ff9a20', 7.), _flame('mf2', .06, .17, '#fff0b0', 16.))); [setattr(o, 'scale', (1, 1, 1)) for o in ()]
+    for o in REG['match'][1].objects: z = {'mst': .25, 'mfl': .62, 'mf2': .57}[o.name.split('.')[0]]; o.location = hw + V3(0, -.05, z); o.hide_render = o.name.startswith('mf') and a <= 0; o.scale = (1 + .15 * nz(t, 3, 14), 1, 1 + .3 * nz(t, 4, 12)) if o.name.startswith('mf') else (1, 1, 1)
+    h = H(w); f = a * (1 + .12 * nz(t, 6, 14)); light(0, hw + V3(.1, -.9, 1.3), h, 95 * f, '#ffb050', .6); light(1, h + V3(3.2, 3, 2), h, 360, '#7a6cff', 2); light(2, h + V3(-3, -5, 1), h, 60 + 90 * f, '#ffc070', 3); cu(w, 5.6 - lt * .6, .0, .05, 36, .0, 2., .02, shake(t, .04, 8))
 def wick_light(lt, D, t):    # light everything!
     night_arena(t, 'gloom', .9); w = stand(kid('wick'), 0, 0, .1, 'Idle_Rail_Call', t, mood='angry', mouth=talk(t, 'W', 'open')); aim(w, 'uaR', (-.45, -.2, 1)); aim(w, 'faR', (-.1, -.25, 1)); h = H(w); light(0, h + V3(-1.6, -2.4, 2.4), h, 200, '#ffb050', 1); light(1, h + V3(3.2, 3, 2), h, 620, '#7a6cff', 2); light(2, h + V3(-3, 3, 1.4), h, 620, '#ff9a40', 2); cam_at(cam, V3(.3, -8.0 + lt * 1.5, 1.4) + shake(t, .07, 9), (0, 0, 3.0), 30, .05, fstop=3)
 def one_lamp(lt, D, t):      # one lamp
@@ -423,13 +433,13 @@ def room_wide(lt, D, t):     # that night
 def room_shadow(lt, D, t):   # I had a normal shadow
     _bed(t); a = ease((lt - .25) / .4); k = _mroom(t, mood='shock' if lt < .8 else 'calm', mouth='closed' if lt < .8 else 'grin', look=(round(.8 * a, 1), 0)); k.add_rot('head', y=.38 * a); g = _wall(t, 0); g.add_rot('head', y=.38 * a); u = lt / D; cam_at(cam, (.9, -8.6 + .7 * u, 3.3), (1.15, 1, 3.25), 29, fstop=4.5, focus=8.6)
 def room_wave(lt, D, t):     # I waved
-    _bed(t); a = ease(lt / .25); k = _mroom(t, mood='calm', mouth='grin', look=(.7, 0)); k.add_rot('head', y=.3); waving(k, lt, a, 9); g = _wall(t, 0); g.add_rot('head', y=.3); waving(g, lt - .07, a, 9); h = H(k); cam_at(cam, h + V3(.1, -6.7 + .3 * lt, .15), h + V3(.85, 0, .05), 28, .02, fstop=4)
+    _bed(t); a = ease(lt / .25); k = _mroom(t, mood='calm', mouth='grin', look=(.7, 0)); k.add_rot('head', y=.3); waving(k, lt, a, 9); g = _wall(t, 0); g.add_rot('head', y=.3); waving(g, lt - .07, a, 9, .7); h = H(k); cam_at(cam, h + V3(-.35, -7.6 + .3 * lt, .25), h + V3(.55, 0, .30), 27, .02, fstop=4)
 def wall_wave(lt, D, t):     # so did it
-    _bed(t); k = _mroom(t, mood='calm', look=(.7, 0)); waving(k, lt + .9, 1, 9); g = _wall(t, 0); g.add_rot('head', y=.3); waving(g, lt + .83, 1, 9); u = lt / D; cam_at(cam, (1.9, -7.2 + .8 * u, 3.4), (2.0, 2, 3.75), 27, -.02, fstop=5, focus=9.4)
+    _bed(t); k = _mroom(t, mood='calm', look=(.7, 0)); waving(k, lt + .9, 1, 9); g = _wall(t, 0); g.add_rot('head', y=.3); waving(g, lt + .83, 1, 9, .7); u = lt / D; cam_at(cam, (1.9, -7.2 + .8 * u, 3.4), (2.0, 2, 3.75), 27, -.02, fstop=5, focus=9.4)
 def room_stop(lt, D, t):     # I stopped
-    _bed(t); a = 1 - ease((lt - .12) / .35); q = ease((lt - .95) / .3); k = _mroom(t, mood='calm' if lt < .95 else 'shock', mouth='grin' if lt < .9 else 'closed', look=(round(.4 + .5 * q, 1), 0)); k.add_rot('head', y=.2 + .25 * q); waving(k, lt + 2.1, a, 9 * a + .01); g = _wall(t, 0); g.add_rot('head', y=.3); waving(g, lt + 2.03, 1, 9); h = H(k); cam_at(cam, h + V3(.6 + .1 * lt, -5.6, .1), h + V3(.4 + .25 * q, 0, -.15), 34, .02, fstop=2.2 if lt < 1 else 3.6)
+    _bed(t); a = 1 - ease((lt - .12) / .35); q = ease((lt - .95) / .3); k = _mroom(t, mood='calm' if lt < .95 else 'shock', mouth='grin' if lt < .9 else 'closed', look=(round(.4 + .5 * q, 1), 0)); k.add_rot('head', y=.2 + .25 * q); waving(k, lt + 2.1, a, 9 * a + .01); g = _wall(t, 0); g.add_rot('head', y=.3); waving(g, lt + 2.03, 1, 9, .7); h = H(k); cam_at(cam, h + V3(.6 + .1 * lt, -5.6, .1), h + V3(.4 + .25 * q, 0, -.15), 34, .02, fstop=2.2 if lt < 1 else 3.6)
 def wall_still(lt, D, t):    # it didn't
-    f = 1 - .5 * ease(lt / D); _bed(t, f); k = _mroom(t, mood='shock', look=(.9, 0)); k.add_rot('head', y=.5); g = _wall(t, 0); g.add_rot('head', y=.3); waving(g, lt + 3.6, 1, 9 - 3 * lt / D); u = ease(lt / D); cam_at(cam, (1.7, -7.0 + 2.2 * u, 3.4), (2.0, 2, 3.8), 27 + 3 * u, -.02 - .03 * u, fstop=5, focus=9.2 - 2.0 * u)
+    f = 1 - .5 * ease(lt / D); _bed(t, f); k = _mroom(t, mood='shock', look=(.9, 0)); k.add_rot('head', y=.5); g = _wall(t, 0); g.add_rot('head', y=.3); waving(g, lt + 3.6, 1, 9 - 3 * lt / D, .7); u = ease(lt / D); cam_at(cam, (1.7, -7.0 + 2.2 * u, 3.4), (2.0, 2, 3.8), 27 + 3 * u, -.02 - .03 * u, fstop=5, focus=9.2 - 2.0 * u)
 def wall_eyes(lt, D, t):     # don't move
     o = ease((lt - .02) / .3); f = .42 - .2 * o; _bed(t, f if lt < 1.0 else f * math.exp(-(lt - 1.0) * 12)); k = _mroom(t, mood='terror', look=(.9, 0)); k.add_rot('head', y=.5); g = _wall(t, 0, mood_dark=0); aim(g, 'uaR', (-.62, -.25, .45), 1 - ease(lt / .5)); aim(g, 'faR', (-.2, -.22, 1), 1 - ease(lt / .5)); _walleyes(g, o); u = ease(lt / D); cam_at(cam, (1.9, -4.6 + 2.0 * u, 3.7), (2.2, 2, 4.35), 30 + 5 * u, -.05, fstop=5, focus=7)
     if lt > 1.35: look('dark', 0., 0.); [setattr(a, 'hide_render', True) for a in AR]
