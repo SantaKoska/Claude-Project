@@ -61,8 +61,7 @@ The night over the city *is* Milo's shadow. Wick, the lamplighter, has kept ever
 
 ## Next episodes (one fight and one reveal each)
 2. "Don't move": the shadow copies everything Milo does, so he must stand still. Full script: `growth/shadow_02_script.md`.
-3 to 5: see "The whole story: five parts" in the Part 2 file.
-Decision point: make Episodes 1-3, then look at the numbers before writing more.
+3. The final part: see "The whole story: three parts" in the Part 2 file.
 
 ## As built (31 Dec 2026)
 - Film: `tools/blender/shadow01.py` (59 shots), characters, beasts and arena in `tools/blender/shadowkit.py`, voice cut `shvoice.py`, captions and cards `shpost.py`, score and sound `shmix.py`. Final voice: `audio/shadow_01.mp3`.
