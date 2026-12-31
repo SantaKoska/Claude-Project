@@ -6,7 +6,7 @@ def run(G):
     if c == 'shots':
         for i, (s, f) in enumerate(SH): print(i, round(s, 2), round(end(i) - s, 2), f.__name__)
         d = sorted(end(i) - s for i, (s, f) in enumerate(SH)); print('shots', len(SH), 'median', round(d[len(d) // 2], 2), 'longest', round(d[-1], 2), 'shortest', round(d[0], 2), 'frames', FR, 'dur', DUR)
-    if c == 'cover': clear(); G['cover_shot'](); shoot(sys.argv[2])
+    if c == 'cover': clear(); G[sys.argv[3] if len(sys.argv) > 3 else 'cover_shot'](); shoot(sys.argv[2])
     if c == 'still': frame(round(float(sys.argv[2]) * FPS)); shoot(sys.argv[3])
     if c == 'sheet':
         os.makedirs(sys.argv[3], exist_ok=True)
