@@ -2202,3 +2202,16 @@ Your auto has no steering wheel, because it was never built to carry you. 🛺
 ഓട്ടോയ്ക്ക് എന്തുകൊണ്ട് മൂന്ന് ചക്രം?
 The auto rickshaw story, from a 1948 Italian goods scooter to Kerala roads. 3D recreation.
 #autorickshaw #keralaauto #malayalamfacts #malayalamreels #vespa
+
+## 85. അകത്ത് EP3: Idukki dam has no shutters (for 2 Jan 2027)
+YouTube title: ഇടുക്കി ഡാമിന് ഷട്ടർ ഇല്ല! പിന്നെ 2018-ൽ കണ്ടത്?
+YouTube description:
+Idukki Dam has no shutters. The five shutters everyone saw on TV in 2018 are on Cheruthoni Dam, right next to it. One lake, three main dams: Idukki, Cheruthoni and Kulamavu. The Idukki arch wall is about 169 m high and only about 20 m thick at its foot, and its curve sends much of the water's push into the Kuravan and Kurathi hills.
+ഇടുക്കി ഡാമിന് ഷട്ടർ ഇല്ല! പിന്നെ വെള്ളം എങ്ങോട്ട് പോകും?
+Water for power leaves through a 2 km tunnel near Kulamavu and drops to the underground power house at Moolamattom. All scenes are 3D recreations; the mountain cutaway is not to scale. Terrain: AWS Terrain Tiles (SRTM). Satellite: Sentinel-2 cloudless 2016 by EOX (contains modified Copernicus Sentinel data 2016).
+#idukkidam #malayalam #kerala
+Instagram:
+You never saw Idukki Dam's shutters open in 2018, because it has none. 🌊
+ഇടുക്കി ഡാമിന് ഷട്ടർ ഇല്ല! പിന്നെ ടിവിയിൽ കണ്ടത് ഏതാണ്?
+How the Idukki arch dam holds a lake, and where the water really goes. 3D recreation.
+#idukkidam #cheruthonidam #idukki #malayalamfacts #malayalamreels
