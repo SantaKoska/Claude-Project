@@ -107,7 +107,7 @@ def another(lt, D, t):       # I know another door: she takes his hand and pulls
 def six_behind(lt, D, t):    # six guards right behind us
     armour(1.15); e, k, y = _pair(lt, t, 17.5, 5.6); e.root.location.x, k.root.location.x = 1.62, -1.5
     for n, x, dy in ROW: g_(n, x * .92, y + 3.3 + dy * 1.8 + .3 * abs(x), 0, 'Sprint_Loop', t, mood='cocky', mouth='laugh')
-    h = H(k); two_light(h, 460, 500); light(2, (0, y + 2, 8), (0, y + 5, 3), 700, '#ffe0b0', 3); cam_at(cam, V3(.10, y - 7.6, 3.7) + shake(t, .06, 3), (.05, y + 2, 3.0), 18)
+    h = H(k); two_light(h, 460, 500); light(2, (0, y + 2, 8), (0, y + 5, 3), 700, '#ffe0b0', 3); cam_at(cam, V3(.10, y - 7.8, 2.2) + shake(t, .06, 3), (.05, y + 2, 3.25), 18)
 def the_kick(lt, D, t):      # the one thing I'm good at
     L = armour(1.15); a = .92; y = 5.4 - 3.0 * min(lt, a); w = math.sin(PI * min(1, max(0, (lt - a + .30) / .46))); k = stand(sam(), -.25, y, .0, 'Sprint_Loop' if lt < a - .2 else 'Idle_Loop', t, mood='cocky' if lt < a - .15 else 'determined', mouth=talk(t, 'S', 'grin') if lt < a else 'scream', look=(0, -.5 if lt < a else 0)); f = lt > a - .10
     if w > 0: aim(k, 'thR', V3(.05, .9 - 2.0 * f, -.5 + .15 * f), .95 * w); aim(k, 'shR', V3(0, .9 - 1.8 * f, -.35), .9 * w); k.add_rot('chest', x=-.18 * w)
