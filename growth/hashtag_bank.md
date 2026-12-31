@@ -38,4 +38,4 @@ Only winners were looked at, so this shows how they tag, not that the tags made 
 
 Never #roblox, #minecraft or #lego, although the big channels use the first two: our films are not made in those games, so it would mislead people and use somebody else's brand.
 Instagram tag sizes are still not checked (no access).
-Skills: `hashtag-strategy` (installed, the most installed hashtag skill on skills.sh). The live-trend ones need a paid Apify key.
+Skills: `hashtag-strategy` (installed, the most installed hashtag skill on skills.sh). The live-trend one (apidojo-io, 1.1K installs) needs an Apify account key and has two security warnings on skills.sh: not installed.
