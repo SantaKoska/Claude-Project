@@ -27,6 +27,7 @@ def back(u, k=1.7): u = max(0., min(1., u)) - 1; return u * u * ((k + 1) * u + k
 
 # ---------------------------------------------------------------- scene, lights, worlds
 sc = new_scene(FPS); film(sc, int(os.environ.get('RW', 648)), int(os.environ.get('RH', 1152)), int(os.environ.get('SPP', 8))); sc.cycles.max_bounces = 3; sc.view_settings.look = 'None'; sc.view_settings.view_transform = 'Khronos PBR Neutral'
+sc.cycles.use_light_tree = False      # few lights: same picture, 10-20% faster
 if os.environ.get('NT'): sc.render.threads_mode = 'FIXED'; sc.render.threads = int(os.environ['NT'])
 cam = bpy.data.objects.new('cam', bpy.data.cameras.new('cam')); sc.collection.objects.link(cam); sc.camera = cam; cam.data.sensor_width = 24; cam.data.clip_end = 900; GL = compositor(sc, 1.2, .38, .55); load_rigs()
 sun = bpy.data.objects.new('sun', bpy.data.lights.new('sun', 'SUN')); sc.collection.objects.link(sun); AR = []
