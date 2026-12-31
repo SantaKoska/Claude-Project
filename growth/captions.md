@@ -2178,7 +2178,7 @@ New series അകത്ത് (Inside): everyday things cut open. Pressure cooke
 ```
 
 ## 83. Split EP31: ₹30 auto ride, maybe ₹40 (31 Dec 2026)
-YouTube title: ₹30 auto fare: half the distance is unpaid | Kerala auto ₹40?
+YouTube title: ഓട്ടോ ₹40 ആയാൽ ആർക്കാണ് ലാഭം? | Kerala Auto Fare Explained
 YouTube description:
 Kerala auto fare 2027: a government committee has recommended raising the minimum auto fare from ₹30 to ₹40. The final decision is still awaited. What does that ₹10 change for the driver? About 50 minimum rides a day could become 34.
 ഓട്ടോയുടെ മിനിമം ചാർജ് 30 രൂപയിൽ നിന്ന് 40 ആകുമോ? ആ പത്ത് രൂപ മാറ്റുന്നത് ആരുടെ ദിവസം?

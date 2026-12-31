@@ -16,6 +16,8 @@ Benchmark (3-31 Dec 2026): average watched 65-73% on hits (lottery 65, porotta 7
 ## 2. See what is working outside
 Feeds of alexplain, Anurag Talks, Sharique Samsudheen, The Mallu Analyst, Julius Manuel, Kerala Business Katha: rank by views against that channel's own median. Then today's Kerala news (WebSearch). Gemini can watch a YouTube link (file_uri), but check anything it claims.
 
+YouTube Data API (key injected by the environment, `https://youtube.googleapis.com/youtube/v3/`): 10,000 free units a day; `search` costs 100, everything else 1. **At most 3 searches a day** (owner: be careful with the quota). Search order=viewCount, videoDuration=short, regionCode=IN, relevanceLanguage=ml, publishedAfter = 10 days ago; look for small channels with big views.
+
 ## 3. Pick one topic
 In the news or a price people pay this week, not done before (growth/split_*_script.md, captions.md), hook 75+ on hookscore.
 
