@@ -1,6 +1,6 @@
 # How others split a story into parts (YouTube Shorts, checked 31 Dec 2026)
 
-Read from public YouTube search and channel pages: about 150 channels, 243 numbered series (view counts on that day; a newer part has had less time to collect views, so later parts look a little worse than they are).
+Read from public YouTube search and channel pages: 169 channels, 243 numbered series (view counts on that day; a newer part has had less time to collect views, so later parts look a little worse than they are).
 
 ## Views per part, compared with Part 1
 | | Part 2 | Part 3 | Part 4 |
