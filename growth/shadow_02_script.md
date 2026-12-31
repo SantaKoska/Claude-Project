@@ -74,7 +74,7 @@ Changed from five to three on 31 Dec 2026 (owner's idea, backed by `growth/short
 1. **The lights went out.** The boy with no shadow has the biggest one of all.
 2. **Don't move.** It copies everything he does. Until it doesn't.
 3. **The last lamp (Final).** Every night another street goes dark. Milo hunts for whoever is doing it. It is Milo, asleep: now he copies *it*. Only one lamp is left, and he turns it off himself, to ask his shadow what it wants. It never wanted the city. It wanted its boy.
-Parts 1 and 2 stay exactly as they are. After Part 3: a new story with the same characters, not a Part 4.
+Parts 1 and 2 stay exactly as they are. After Part 3: a completely different story (owner), see `growth/next_stories.md`. One door stays open in Part 3 in case the numbers are big. Script: `growth/shadow_03_script.md`.
 
 ## As recorded (31 Dec 2026)
 - Final voice: `audio/shadow_02.mp3`, 80.7 s, 204 words, cut with `EP=2 python3 tools/blender/shvoice.py` (phrases and times in `tools/blender/shadow02_voice.py`).

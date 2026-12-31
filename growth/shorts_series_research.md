@@ -24,7 +24,7 @@ Medians. In the 17 bigger series (over 10,000 views) that reached a Part 3, no P
 - **Three parts.** Long cliffhanger chains lose people; most series stop at 2 or 3.
 - **1 to 2 days between parts**, so all three should be nearly ready before Part 1 goes out.
 - **Say "Final" in the last title.**
-- **Same characters can go on for ever** when each new story starts fresh (OkCorz). After Part 3: a new story, not Part 4.
+- **Same characters can go on for ever** when each new story starts fresh (OkCorz). After Part 3 we start a new story (owner: a different one).
 - Titles that state the world's rule ("Everyone has... mine is...") did **not** beat other titles on the same channels (1.0x the channel's usual in both groups). Do not claim they do.
 - YouTube announced "Shorts series" (seasons, episodes, play in order) on 23 Sep 2026, first for Partner Program channels. Until we have it: a playlist and the related-video link.
 
