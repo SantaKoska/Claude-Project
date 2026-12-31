@@ -1,4 +1,4 @@
-# THE BOY WITH NO SHADOW: Episode 3, "The last lamp" (Final)
+# THE BOY WHO BROKE THE NIGHT: Episode 3, "The last lamp" (Final)
 
 Original story (31 Dec 2026). Draft for the owner: no voice recorded, nothing built.
 Length: 197 words, about 77 s (from the pace of Part 1's recording).
@@ -50,3 +50,7 @@ The big question is answered: the shadow never wanted the city, it wanted to com
 - **Part 2 turned around:** "It does whatever I do" becomes "Now I copied it."
 - **The scariest thing in the city was lonely.** The city only sees its stars because he turned off the last light.
 - **Wick's last line answers his line from Part 1** ("Who do you think I've kept these lamps burning for?").
+
+## As recorded (31 Dec 2026)
+- Final voice: `audio/shadow_03.mp3`, 85.8 s, 197 words, cut with `EP=3 python3 tools/blender/shvoice.py` (phrases and times in `tools/blender/shadow03_voice.py`).
+- One Gemini take each for Milo, Wick and Dax; every word matches the script.

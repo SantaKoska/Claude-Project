@@ -1,5 +1,9 @@
-import sys; from PIL import Image,ImageDraw,ImageFont
-im=Image.open(sys.argv[1]).convert('RGB').resize((1080,1920),Image.LANCZOS); d=ImageDraw.Draw(im); F=lambda s: ImageFont.truetype('/usr/share/fonts/opentype/inter/Inter-Black.otf',s)
-for t,s,y,c in (('THE BOY WITH',86,925,(255,255,255)),('NO SHADOW',150,1005,(255,200,60))):
-    f=F(s); w=f.getlength(t); d.text((540-w/2,y+8),t,font=f,fill=(8,6,20),stroke_width=16,stroke_fill=(8,6,20)); d.text((540-w/2,y),t,font=f,fill=c,stroke_width=10,stroke_fill=(16,14,38))
-f=F(44); t='PART 1'; w=f.getlength(t); d.rounded_rectangle((540-w/2-34,1585,540+w/2+34,1667),41,fill=(255,200,60)); d.text((540-w/2,1598),t,font=f,fill=(16,14,38)); im.save(sys.argv[2],quality=94)
+# cover text for "The Boy Who Broke the Night": python3 shcover.py <textless image> <out.jpg> [part] [small line] [big line]
+import sys; from PIL import Image, ImageDraw, ImageFont
+a = sys.argv + [None] * 4; part = a[3] or 'PART 1'; l1 = a[4] or 'THE BOY WHO'; l2 = a[5] or 'BROKE THE NIGHT'
+im = Image.open(a[1]).convert('RGB').resize((1080, 1920), Image.LANCZOS); d = ImageDraw.Draw(im); F = lambda s: ImageFont.truetype('/usr/share/fonts/opentype/inter/Inter-Black.otf', s)
+s2 = 150
+while F(s2).getlength(l2) > 900: s2 -= 2
+for t, s, y, c in ((l1, 86, 925, (255, 255, 255)), (l2, s2, 1012, (255, 200, 60))):
+    f = F(s); w = f.getlength(t); d.text((540 - w / 2, y + 8), t, font=f, fill=(8, 6, 20), stroke_width=16, stroke_fill=(8, 6, 20)); d.text((540 - w / 2, y), t, font=f, fill=c, stroke_width=10, stroke_fill=(16, 14, 38))
+f = F(44); w = f.getlength(part); d.rounded_rectangle((540 - w / 2 - 34, 1585, 540 + w / 2 + 34, 1667), 41, fill=(255, 200, 60)); d.text((540 - w / 2, 1598), part, font=f, fill=(16, 14, 38)); im.save(a[2], quality=94)

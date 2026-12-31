@@ -1,8 +1,8 @@
-# THE BOY WITH NO SHADOW: Episode 2, "Don't move"
+# THE BOY WHO BROKE THE NIGHT: Episode 2, "Don't move"
 
 Original story (31 Dec 2026). English, first person, same voices as Part 1. Voices recorded; the film is not built yet.
 Length: 204 words, about 80 s (estimated from the pace of Part 1's recording).
-Upload title: **The Boy With No Shadow | Part 2 (3D Animated Story)** (title check 100/100). Cover words: **DON'T MOVE**.
+Upload title: **The Boy Who Broke the Night | Part 2 (3D Animated Story)** (title check 100/100). Cover words: **DON'T MOVE**.
 
 ## The idea in one line
 His shadow is the size of the city and copies every move he makes, so the boy nobody could freeze has to stand perfectly still.
