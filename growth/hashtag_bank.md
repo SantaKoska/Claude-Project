@@ -18,6 +18,13 @@ Tag sizes were NOT checked (no Instagram access here); tap a tag before using it
 
 Pressure cooker (അകത്ത് EP1): Instagram #pressurecooker #cookerwhistle #howitworks #malayalam #അകത്ത് ; YouTube #pressurecooker #howitworks #malayalam
 
+## Tested on real numbers (31 Dec 2026, tools/tagcheck.py)
+- Our 76 videos, middle views by number of hashtags: 1 tag 2,927 (4 videos), 2 tags 2,236 (13), 3 tags 1,106 (13), 5 tags 1,448 (36). No pattern that more tags bring more views.
+- #malayalam: with 1,508, without 2,017. #shorts: with 1,706, without 1,106. #kerala: 1,706 vs 1,601. Topic explains far more than tags.
+- Lottery (94k) had only #shorts. Anurag Talks' biggest recent upload (2.06M) had none, but its title says the topic in Malayalam plus "Shorts Malayalam". alexplain puts its own #alexplain on 45 of 50 videos.
+- So: the searched words go in the TITLE (Malayalam + the English/Manglish search word + "Malayalam"); YouTube 3 tags = exact topic, #malayalam, our series tag; Instagram 5 as in the table above.
+- One series tag each, always the same: #orurupayudekanakku (split), #insidemalayalam (അകത്ത്). Tap #insidemalayalam on Instagram first to see that nobody else owns it.
+
 ## Film by Rocky (31 Dec 2026)
 What three big blocky story channels do (YouTube Data API, last 27 to 50 uploads each): they pick one set and keep it on almost every video. The set never decides the result:
 
