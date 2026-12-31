@@ -60,7 +60,7 @@ The night over the city *is* Milo's shadow. Wick, the lamplighter, has kept ever
 - The last line before the reveal is the first line of the video, so it loops.
 
 ## Next episodes (one fight and one reveal each)
-2. The shadow looks down at Milo and says one word: "Finally." Wick's story: the night Milo was born, the sun went out for an hour.
+2. "Don't move": the shadow copies everything Milo does, so he must stand still. Full script: `growth/shadow_02_script.md`.
 3. Dax's dragon will not come back. It wants to follow Milo.
 4. Someone is putting the lamps out on purpose, street by street.
 5. Milo must stand in the dark, alone, and ask his shadow what it wants.
