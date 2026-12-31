@@ -99,6 +99,7 @@ Every day = **one Kerala Yatra + one more reel, either a news explainer or a spl
 
 ## Two channels (owner, 1 Dec 2026)
 - **info.inmalayalam (voice, Malayalam):** 2 Shorts a day: **1:00 PM** Kerala Yatra, **7:30 PM** split episode (or a trending news explainer when the news is big).
+- **FILM BY ROCKY (was STICK MAN; owner, 31 Dec 2026): 2 videos a day, both story parts, no satisfying videos.** Two stories run side by side, one part of each a day: story A 8:30 AM IST, story B 9:30 PM IST (the slots this channel already had). That keeps one day between the parts of a story and gives new people two ways in. Start only when both three-part stories are finished (six films = three days). First pair: The Boy Who Broke the Night + Nine People. Next pair: The Hundred-Year Race + Don't Press It (`growth/next_stories.md`). The line below is the old plan.
 - **STICK MAN (no voice, any language):** 2 Shorts a day: **8:30 AM IST** (US/UK evening) and **9:30 PM IST** (Europe evening / US morning). English titles, numbers in frame 1, seamless loops. Channel art: out/stickman_channel_banner.png (2560x1440, text inside the 1546x423 safe area) and out/stickman_channel_profile.png (800x800); source brand/stickman_channel_art.html.
 - Cross-link: each Stick Man description ends with the series name; the info channel can link the Stick Man channel in its "Related video" only when a topic overlaps (e.g. a money split + a money Stick Man), never as a call to action.
 
