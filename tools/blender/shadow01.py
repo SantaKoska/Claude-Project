@@ -158,8 +158,20 @@ def _giant():
         for (kx, kz, y, mm) in ((6.6, 2.9, 0, m), (.95, 2.45, -.3, sl)):
             vs = [(math.cos(a) * kx, 0, (math.sin(a) * kz * (1 - .5 * math.cos(a) ** 2) + math.cos(a) * sx * 1.9) if mm is m else math.sin(a) * kz * (1 - .75 * math.cos(a) ** 2)) for a in [i / 48 * math.tau for i in range(48)]]; me = bpy.data.meshes.new('ge'); me.from_pydata(vs, [], [list(range(48))]); me.materials.append(mm); o = bpy.data.objects.new('ge', me); sc.collection.objects.link(o); o.parent = j; o.location = (0, y, 0); pr.append(o)
         eyes.append((j, pr[1], sx))
-    for i in range(7): c = cone('hornc', 3.4, 13 + (i % 2) * 6, dk, 4); c.location = ((i - 3) * 7.2, 50, 55); c.rotation_euler = (0, (i - 3) * .16, 0)
+    b = dk.node_tree.nodes['Principled BSDF']; b.inputs['Roughness'].default_value = 1; b.inputs['Specular IOR Level'].default_value = 0.
+    R_ = random.Random(8)
+    def tuft(x, y, z, r, h, rx, ry): c = cone('hornc', r, h, dk, 5); c.rotation_euler = (rx, ry, R_.uniform(0, 1)); c.location = V3(x, y, z) + c.rotation_euler.to_matrix() @ V3(0, 0, h * .36)
+    for i in range(9): q = (i - 4) / 4; tuft(q * 22, 50 + R_.uniform(-3, 3), 50, 6.2, 15 + 7 * (i % 2) + R_.uniform(-2, 3), R_.uniform(-.2, .2), q * .75 + R_.uniform(-.2, .2))      # his messy crown
+    for i in range(8): q = (i - 3.5) / 3.5; tuft(q * 21, 43.4, 52, 4.6, 12 + 5 * ((i * 5) % 3) / 2, math.pi - .06, q * .22 + R_.uniform(-.22, .22))                              # the fringe
+    for sx in (-1, 1): [tuft(sx * 24.5, 46 + 3 * i, 47 - 6 * i, 4.4, 14, math.pi, -sx * (.42 + .1 * i)) for i in range(3)]
+    bd = rbox('gbody', 74, 20, 40, 7., dk); bd.location = (0, 56, -9)
     return eyes
+def _hands():
+    dk = bpy.data.materials['giant']
+    for sx in (-1, 1):
+        a = rbox('garm', 11, 34, 9, 3., dk); a.location = (sx * 29, 39, 9); a.rotation_euler = (-.12, 0, sx * -.3)
+        h = rbox('ghand', 11, 9, 5.5, 2., dk); h.location = (sx * 22.5, 22.5, 11.8); h.rotation_euler = (-.1, 0, sx * -.45)
+        for i in range(4): f = rbox('gfin', 2.4, 7.5, 2.6, 1., dk); f.location = V3(sx * 22.5, 22.5, 11.4) + Euler((0, 0, sx * -.45)).to_matrix() @ V3((i - 1.5) * 2.75, -6.2 + .5 * abs(i - 1.5), -.7); f.rotation_euler = (.42, 0, sx * -.45)
 def giant(open_=1., lx=0., lz=0.):
     for j, sl, sx in need('giant', _giant): j.scale = (1, 1, max(.015, open_)); sl.location = (lx, -.3, lz); sl.hide_render = open_ < .12
 def _ringcity():
@@ -173,7 +185,7 @@ def _ringcity():
 def H(k): return k.head_world()
 def keyrim(k, a=190, b=420, ac='#fff3e2', bc='#ffc46a', s=1, i=0): h = H(k); z = k.root.rotation_euler.z; light(i, h + rgt(z) * 3.2 * s + fwd(z) * 4.6 + UP * 2.2, h, a, ac, 3.2); light(i + 1, h - rgt(z) * 3.4 * s - fwd(z) * 2.6 + UP * 1.9, h, b, bc, 1.6)
 def cu(k, d=4.8, side=.4, up=-.1, lens=44, drop=.42, f=1.8, roll=0., off=(0, 0, 0)): h = H(k); z = k.root.rotation_euler.z; cam_at(cam, h + rgt(z) * side + fwd(z) * d + UP * up + Vector(off), h - UP * drop, lens, roll, focus=d - .7, fstop=f)
-def stand(k, x, y, rz, clip='Idle_Loop', t=0., z=0., **f): k.place(x, y, z, rz); k.pose(clip, t); k.face(blink=blink(t, len(k.name) + x), **({'look': (0, 0)} | f)); return k
+def stand(k, x, y, rz, clip='Idle_Loop', t=0., z=0., **f): k.place(x, y, z, rz); k.pose(clip, t); k.face(blink=blink(t, len(k.name) + x), **({'look': (0, 0), 'mouth': 'closed', 'mood': 'calm'} | f)); return k
 def spot(col='#fff0c8', e=1.6):
     r = _spot(col); r.location = (0, 0, .012); return r
 def _spot(col):
@@ -183,7 +195,7 @@ def _spot(col):
 # ================================================================ the shots: f(lt, D, t)
 def cold_a(lt, D, t):      # Dax screams; amber light grows on him (seen again at the end)
     arena(t, on=(0,) * 6); look('dark', 1.6); k = stand(kid('dax'), 0, 0, 0, 'Idle_Loop', t, mood='terror', mouth='scream' if lt < .1 else talk(t, 'D', 'o'), look=(0, -.4)); k.add_rot('head', x=-.12 + .04 * nz(t, 1, 16), z=.05 * nz(t, 2, 14)); k.add_rot('chest', x=-.1)
-    h = H(k); g = .55 + .45 * ease(lt / 1.2); light(0, h + V3(.8, -4.5, 1.2), h, 300 * g, '#ffd9a4', 3.5); light(4, h + V3(-1.5, -2.5, -2.2), h, 90 * g, '#ff8a1c', 2); light(1, h + V3(-3.2, 2.2, 1.6), h, 520, '#8a5cff', 1.8); light(2, h + V3(3.2, 2.4, 1.2), h, 420, '#5a7cff', 1.8); light(3, (0, 6, 9), (0, 18, 4), 2600, '#6a4cff', 6); u = lt / max(.1, D); cu(k, 4.5 - 1.0 * u, .25, -.35, 40, .3, 1.8, .05 - .1 * u, shake(t, .1, 9))
+    h = H(k); g = .55 + .45 * ease(lt / 1.2); light(0, h + V3(.8, -4.5, 1.2), h, 250 * g, '#ffd9a4', 3.5); light(4, h + V3(-1.5, -2.5, -2.2), h, 90 * g, '#ff8a1c', 2); light(1, h + V3(-3.2, 2.2, 1.6), h, 520, '#8a5cff', 1.8); light(2, h + V3(3.2, 2.4, 1.2), h, 420, '#5a7cff', 1.8); light(3, (0, 6, 9), (0, 18, 4), 2600, '#6a4cff', 6); u = lt / max(.1, D); cu(k, 4.5 - 1.0 * u, .25, -.35, 40, .3, 1.8, .05 - .1 * u, shake(t, .1, 9))
 def cold_b(lt, D, t):      # behind him: something enormous begins to open its eyes. Cut to black.
     arena(t, on=(0,) * 6, no=(1,)); look('dark'); giant(.04 + .3 * ease(lt / .75)); k = stand(kid('dax'), 0, -1, math.pi, 'Idle_Loop', t, mood='shock'); k.add_rot('head', x=-.4); d = drag(); d.root.scale = (.2,) * 3; d.root.location = (.9, -1.9, 0); d.root.rotation_euler = (0, 0, 2.6); d.pose(((0, 0, -.3), (.3, .8, 1.2), (-.4, 1.1, 2.2), (-.2, .4, 3.2), (.2, -.9, 3.2)), .1, .2 * nz(t, 2, 12), .05, fold=1.)
     g = ease(lt / .7); light(0, (0, 30, 26), (0, -1, 1), 5000 * g + 1500, '#ff9a2a', 12); light(1, (-5, -5, 5), (0, -1, 2), 420, '#a07cff', 3); light(2, (5, -4, 5), (0, -1, 2), 340, '#7a94ff', 3); cam_at(cam, V3(.3, -9.6 + lt * .8, 1.3) + shake(t, .05, 8), (0, 12, 9.0), 22, fstop=6, focus=9)
@@ -208,7 +220,7 @@ def train(lt, D, t):       # it can outrun a train
     z = need('train', _train); look('teal'); v = 34 * t; [setattr(o.location, 'y', (v % 59.4) - 60) for o in z['bg']]; z['pol'].location.y = v % 12 - 20; z['slp'].location.y = v % 1.5 - 20; z['tuft'].location.y = v % 60 - 80; z['tr'].location = (0, 7.5 + lt * 3.0, .04 * math.sin(t * 40)); w = wolf(); w.run(t, 2.7); w.place(-2.4, 7.5 - lt * 6.6, 0, 0, 1.25); pool('n', 'teal').set([(-2.4, 5 - lt * 6.6, .5), (-2.4, 7 - lt * 6.6, 1.1), (-2.5, 10 - lt * 6.6, 1.2), (-2.3, 14 - lt * 6.6, .8), (-2.4, 20 - lt * 6.6, .2)], jag=.5, seed=t * 6); motes('t', 'teal').set((-2.4, 13 - lt * 6.6, .5), (1.6, 6, 4), t * 2, .22, .4)
     light(0, (-9, -8, 7), (0, 4, 2.5), 2200, '#f0fff8', 4); light(1, (8, 12, 9), (-1, 5, 3), 1800, '#7affe8', 4); cam_at(cam, V3(-3.6 - lt * .5, -13.5 - lt * .6, 1.2) + shake(t, .14, 11), (.2, 5 - lt * 2, 3.1), 27, .05, fstop=9)
 def otto_pose(lt, D, t):   # hero card: Otto and the bear
-    city(); look('orange'); u = lt / D; k = stand(kid('otto'), .8, -1.8, -.1, 'Idle_FoldArms_Loop', t, mood='cocky', mouth='closed'); b = bear(); b.upright(t, -1.9 + .7 * ease(lt / .5), -.6, -1.35, .25 + .5 * ease((lt - .2) / .3)); b.place(-1.3, 2.4, 0, .12, 1.12); motes('o', 'orange').set((-1, 2, 0), (4, 3, 9), t, .16, .3); pool('o', 'orange').set([(.8, -1.6, .4), (.1, -.4, 1.0), (-.9, 1.8, 2.3), (-1.3, 4.6, 2.0), (-1.3, 6.5, .5)], seed=t); keyrim(k, 230, 420, '#fff6e4', '#ffa040', -1); light(2, (5, -4, 8), (-1, 1, 5), 1100, '#ffe8c0', 3); light(3, (-7, 5, 8), (-1, 2, 5), 1700, '#ff9a3a', 3); cam_at(cam, V3(1.3 - u * .7, -10.6 + u * 1.3, 1.3) + hit(t, t - lt + .4, .18), (-.2, .6, 3.9), 26, .03, fstop=4.5, focus=9)
+    city(); look('orange'); u = lt / D; k = stand(kid('otto'), .8, -1.8, -.1, 'Idle_FoldArms_Loop', t, mood='cocky', mouth='closed'); b = bear(); b.upright(t, -1.9 + 1.65 * ease(lt / .5), -.6, -1.35, .25 + .5 * ease((lt - .2) / .3)); b.place(-1.55, 2.4, 0, .12, 1.12); motes('o', 'orange').set((-1, 2, 0), (4, 3, 9), t, .16, .3); pool('o', 'orange').set([(.8, -1.6, .4), (.1, -.4, 1.0), (-.9, 1.8, 2.3), (-1.3, 4.6, 2.0), (-1.3, 6.5, .5)], seed=t); keyrim(k, 230, 420, '#fff6e4', '#ffa040', -1); light(2, (5, -4, 8), (-1, 1, 5), 1100, '#ffe8c0', 3); light(3, (-7, 5, 8), (-1, 2, 5), 1700, '#ff9a3a', 3); cam_at(cam, V3(1.3 - u * .7, -10.6 + u * 1.3, 1.3) + hit(t, t - lt + .4, .18), (-.2, .6, 3.9), 26, .03, fstop=4.5, focus=9)
 def _bridge_common(lt, t, sag):
     z = need('bridge', _bridge); look('orange'); w = need('bridge_gap', lambda: None); L = z['L']; L[0].rotation_euler = (0, sag, 0); L[1].rotation_euler = (0, -sag, 0); z['pp'].scale = (1.25,) * 3; z['pp'].location = (0, 0, 14.95 - math.sin(sag) * 8.5 + .12 * abs(math.sin(t * 13))); b = bear(); s = 1.62; b.upright(t, -2.95 + .05 * math.sin(t * 20), -.12, -1.4, .75, .015); b.place(0, .4, -.15 - math.sin(sag) * 9.5, 0, s); return b
 def bridge_a(lt, D, t):    # the falling bridge stops: the bear has it
@@ -227,14 +239,14 @@ def _line(t, faces=True):  # the class in the ring: Nora, Otto, Dax with their s
 def milo_line(lt, D, t):   # then it was my turn
     arena(t, .3); look('day'); lans(); u = lt / D; k = stand(kid('milo'), 0, 0, 0, t=t, mood='calm' if lt < .5 else 'sad', look=(0, .2 if lt < .5 else -.1)); k.no_shadow(); k.add_rot('head', x=.1 - .15 * ease(lt / .5)); _line(t); keyrim(k); cu(k, 6.2 - 1.3 * u, .5, -.15, 42, .5, 2.2)
 def boots(lt, D, t):       # red boots step into the light
-    arena(t, .3); look('day'); spot(); r = 1.0; x = lt * r * 2.1; k = kid('milo'); k.place(0, 3.6 - x, 0, 0); k.pose('Walk_Loop', lt * r + .55); k.face(mood='calm', blink=0.); k.no_shadow(); p = k.root.location; light(0, (-3, p.y - 5, 4), (0, p.y, .8), 130, '#fff3e2', 3); light(1, (3, p.y + 3, 4), (0, p.y, 1), 300, '#ffc46a', 2); cam_at(cam, (1.0 - lt * .4, p.y - 5.0, .5), (0, p.y, .78), 38, fstop=2.6)
+    arena(t, .3); look('day'); spot(); r = 1.0; x = lt * r * 2.1; k = kid('milo'); k.place(0, 3.6 - x, 0, 0); k.pose('Walk_Loop', lt * r + .55); k.face(mood='calm', mouth='closed', look=(0, 0), blink=0.); k.no_shadow(); p = k.root.location; light(0, (-3, p.y - 5, 4), (0, p.y, .8), 130, '#fff3e2', 3); light(1, (3, p.y + 3, 4), (0, p.y, 1), 300, '#ffc46a', 2); cam_at(cam, (1.0 - lt * .4, p.y - 5.0, .5), (0, p.y, .78), 38, fstop=2.6)
 def nothing(lt, D, t):     # and... nothing. The empty floor behind him
-    arena(t, 0); look('day'); spot(); k = kid('milo'); k.place(0, 0, 0, 0); a = ease((lt - .35) / .5); k.pose('Idle_Loop', t); k.add_rot('head', y=-.95 * a, x=.22 * a); k.add_rot('chest', y=-.3 * a); k.face(mood='calm' if lt < .4 else 'shock', look=(.0, .1), blink=blink(t)); k.no_shadow(); u = lt / D; _line(t); light(0, (-5, -7, 8), (0, 0, 2), 520, '#fff3e2', 3); light(1, (5, 4, 6), (0, 0, 2), 700, '#ffc46a', 2); cam_at(cam, (-.9, -9.2 + u * .9, 5.4 - u * .5), (-.1, 1.6, 1.4), 28, fstop=7)
+    arena(t, 0); look('day'); spot(); k = kid('milo'); k.place(0, 0, 0, 0); a = ease((lt - .35) / .5); k.pose('Idle_Loop', t); k.add_rot('head', y=-.95 * a, x=.22 * a); k.add_rot('chest', y=-.3 * a); k.face(mood='calm' if lt < .4 else 'shock', mouth='closed', look=(.0, .1), blink=blink(t)); k.no_shadow(); u = lt / D; _line(t); light(0, (-5, -7, 8), (0, 0, 2), 520, '#fff3e2', 3); light(1, (5, 4, 6), (0, 0, 2), 700, '#ffc46a', 2); cam_at(cam, (-.9, -9.2 + u * .9, 5.4 - u * .5), (-.1, 1.6, 1.4), 28, fstop=7)
 def _no(k, t, side): arena(t, 0); look('day'); spot(); k.no_shadow()
 def no_wolf(lt, D, t):     # low behind his boots: nothing on the floor; Nora's wolf in the back
-    k = kid('milo'); _no(k, t, 1); k.place(0, 0, 0, .3); k.pose('Idle_Loop', t); k.face(mood='sad'); stand(kid('nora'), -2.7, 4.8, .25, 'Idle_FoldArms_Loop', t, mood='cocky'); w = wolf(); w.stand(t, .3); w.place(-3.6, 7.4, 0, .3, 1.2); pool('n', 'teal').set([(-2.7, 4.9, .3), (-3, 5.8, .9), (-3.5, 7.2, 1.8), (-4, 9.6, .5)], seed=t); light(0, (-6, -4, 6), (-1, 3, 2), 900, '#fff3e2', 3); light(1, (3, 9, 7), (-3, 6, 3), 1300, '#5affe0', 3); cam_at(cam, (1.8 - lt * .4, -7.2, 1.0), (-1.2, 3, 2.5), 27, .04, fstop=8)
+    k = kid('milo'); _no(k, t, 1); k.place(0, 0, 0, .3); k.pose('Idle_Loop', t); k.face(mood='sad', mouth='closed', look=(0, 0), blink=0.); stand(kid('nora'), -2.7, 4.8, .25, 'Idle_FoldArms_Loop', t, mood='cocky'); w = wolf(); w.stand(t, .3); w.place(-3.6, 7.4, 0, .3, 1.2); pool('n', 'teal').set([(-2.7, 4.9, .3), (-3, 5.8, .9), (-3.5, 7.2, 1.8), (-4, 9.6, .5)], seed=t); light(0, (-6, -4, 6), (-1, 3, 2), 900, '#fff3e2', 3); light(1, (3, 9, 7), (-3, 6, 3), 1300, '#5affe0', 3); cam_at(cam, (1.8 - lt * .4, -7.2, 1.0), (-1.2, 3, 2.5), 27, .04, fstop=8)
 def no_bear(lt, D, t):
-    k = kid('milo'); _no(k, t, -1); k.place(0, 0, 0, -.3); k.pose('Idle_Loop', t + 1); k.face(mood='sad'); stand(kid('otto'), 2.6, 4.8, -.2, 'Idle_FoldArms_Loop', t, mood='cocky'); b = bear(); b.upright(t, -1.0, -.7, -1.35, .3); b.place(3.7, 7.6, 0, -.25, 1.0); pool('o', 'orange').set([(2.6, 4.9, .4), (3, 5.8, 1.1), (3.6, 7.4, 2.0), (4, 9.8, .5)], seed=t); light(0, (6, -4, 6), (1, 3, 2), 900, '#fff3e2', 3); light(1, (-3, 9, 7), (3, 6, 3), 1300, '#ffa040', 3); cam_at(cam, (-1.8 + lt * .4, -7.2, 1.0), (1.2, 3, 2.7), 27, -.04, fstop=8)
+    k = kid('milo'); _no(k, t, -1); k.place(0, 0, 0, -.3); k.pose('Idle_Loop', t + 1); k.face(mood='sad', mouth='closed', look=(0, 0), blink=0.); stand(kid('otto'), 2.6, 4.8, -.2, 'Idle_FoldArms_Loop', t, mood='cocky'); b = bear(); b.upright(t, -1.0, -.7, -1.35, .3); b.place(3.7, 7.6, 0, -.25, 1.0); pool('o', 'orange').set([(2.6, 4.9, .4), (3, 5.8, 1.1), (3.6, 7.4, 2.0), (4, 9.8, .5)], seed=t); light(0, (6, -4, 6), (1, 3, 2), 900, '#fff3e2', 3); light(1, (-3, 9, 7), (3, 6, 3), 1300, '#ffa040', 3); cam_at(cam, (-1.8 + lt * .4, -7.2, 1.0), (1.2, 3, 2.7), 27, -.04, fstop=8)
 def topdown(lt, D, t):     # from above: three beast-shaped shadows with eyes, and one boy with none
     arena(t, 0); look('day'); spot().location = (0, -2.6, .012); K = [kid(q) for q in ('milo', 'nora', 'otto', 'dax')]; [q.no_shadow() for q in K]; stand(K[0], 0, -2.6, 0, t=t, mood='sad', look=(0, -.3)).add_rot('head', x=-.5); stand(K[1], -3.0, .9, .1, t=t); stand(K[2], 0, 1.4, 0, t=t + 1); stand(K[3], 3.0, .9, -.1, 'Idle_FoldArms_Loop', t, mood='cocky')
     flat('wolf', 'teal').set(-3.0, 1.0, .1, .92, t); flat('bear', 'orange').set(0, 1.5, 0, .9, t + 3); flat('dragon', 'violet').set(3.0, 1.0, -.08, .86, t + 6); light(0, (-5, -9, 12), (0, 2, 0), 1500, '#fff3e2', 4); u = ease(lt / D); cam_at(cam, (0, 1.4 - 1.2 * u, 17.5 + 3.4 * u), (0, 1.9, 0), 25, .05 - .07 * u)
@@ -324,7 +336,7 @@ def last_light(lt, D, t):  # the last light: flicker, flicker, out
 def _moon(k, a=170, b=420): h = H(k); z = k.root.rotation_euler.z; light(0, h + rgt(z) * 2.6 + fwd(z) * 5 + UP * 2.4, h, a, '#9fb0ff', 3); light(1, h - rgt(z) * 3.4 - fwd(z) * 2.6 + UP * 1.9, h, b, '#8a5cff', 1.8); light(2, (0, 6, 9), (0, 18, 4), 1500, '#5a4cff', 6)
 TINY = ((0, 0, -.3), (.3, .8, 1.2), (-.4, 1.1, 2.2), (-.2, .4, 3.2), (.2, -.9, 3.2))
 def dragon_hide(lt, D, t): # the great dragon shrinks and scuttles behind his legs
-    arena(t, 0, (0,) * 6); look('dark', 1.5); k = stand(kid('dax'), 0, 0, 0, t=t, mood='shock', look=(round(-.7 * ease((lt - .8) / .2), 1), round(.8 * ease((lt - .8) / .2), 1))); k.add_rot('head', y=.35 * ease((lt - .8) / .25), x=.2 * ease((lt - .8) / .25)); _moon(k, 120, 460); u = ease((lt - .1) / .95); d = drag(); s = lerp(1.0, .3, u); hop = abs(math.sin(lt * 17)) * .25 * (1 - u); d.root.scale = (s,) * 3; p = V3(4.6, 6.0, 0).lerp(V3(.95, .75, 0), u); d.root.location = p + UP * hop; d.root.rotation_euler = (0, 0, lerp(-.5, .15, u)); d.pose(tuple(Vector(a).lerp(Vector(b), u) for a, b in zip(P_IDLE, TINY)), lerp(.4, .05, u), .3 * math.sin(t * 13), .1, 0, 0, u); light(3, p + V3(1.5, -3.5, 3), p + UP, 300, '#c090ff', 2); cam_at(cam, (.6 - lt * .1, -10.2 + lt * .9, 1.7), (.35, 0, 2.3), 29, fstop=4)
+    arena(t, 0, (0,) * 6); look('dark', 1.5); k = stand(kid('dax'), 0, 0, 0, t=t, mood='cocky' if lt < .85 else 'terror', mouth='closed' if lt < .85 else 'o', look=(round(-.7 * ease((lt - .8) / .2), 1), round(.8 * ease((lt - .8) / .2), 1))); k.add_rot('head', y=.35 * ease((lt - .8) / .25), x=.2 * ease((lt - .8) / .25)); _moon(k, 85, 460); u = ease((lt - .1) / .95); d = drag(); s = lerp(1.0, .3, u); hop = abs(math.sin(lt * 17)) * .25 * (1 - u); d.root.scale = (s,) * 3; p = V3(4.6, 6.0, 0).lerp(V3(.95, .75, 0), u); d.root.location = p + UP * hop; d.root.rotation_euler = (0, 0, lerp(-.5, .15, u)); d.pose(tuple(Vector(a).lerp(Vector(b), u) for a, b in zip(P_IDLE, TINY)), lerp(.4, .05, u), .3 * math.sin(t * 13), .1, 0, 0, u); light(3, p + V3(1.5, -3.5, 3), p + UP, 300, '#c090ff', 2); cam_at(cam, (.6 - lt * .1, -10.2 + lt * .9, 1.7), (.35, 0, 2.3), 29, fstop=4)
 def dragon_peek(lt, D, t): # two small frightened eyes between his boots
     arena(t, 0, (0,) * 6); look('dark', 1.5); k = stand(kid('dax'), -.35, 0, .1, t=t, mood='shock'); _moon(k, 100, 260); d = drag(); d.root.scale = (.32,) * 3; tr = nz(t, 1, 24) * .035; d.root.location = (.95 + tr, .85, 0); d.root.rotation_euler = (0, 0, .1); d.pose(TINY, .0 + tr, .5 * math.sin(lt * 3.2), .04 + abs(tr), 0, .12, 1.); light(3, (1.8, -3.4, 2.2), (.9, .4, .9), 170, '#c090ff', 1.5); light(4, (0, -5, 1.2), (.6, .4, .8), 90, '#ffa030', 2); cam_at(cam, (1.1 - lt * .15, -5.3 + lt * .5, .8), (.72, .4, 1.05), 33, .03, fstop=3, focus=5.0)
 def dax_up(lt, D, t):      # what is that?
@@ -336,8 +348,11 @@ def milo_calm(lt, D, t):   # my shadow was never missing
 def eyes_open(lt, D, t):   # it was just too big to see
     arena(t, 0, (0,) * 6, (1,)); look('dark'); T0 = .75; a = ease((lt - T0) / .28); o = .012 + .16 * ease((lt - .15) / .5) + .83 * a; giant(o, 0, -.25 * ease((lt - 1.3) / .4)); k = stand(kid('milo'), 0, 0, 0, t=t, mood='determined', look=(0, 0)); h = H(k); light(0, h + V3(-3.2, -5, 1), h, 110, '#9fb0ff', 2.5); light(1, h + V3(3, 3.5, 2.4), h, 160 + 330 * a, '#ffa030', 2); light(2, (-9, 36, 30), (0, 0, 1), 12000 * o, '#ff9a2a', 7); light(3, (9, 36, 30), (0, 0, 1), 12000 * o, '#ff9a2a', 7); u = lt / D; cam_at(cam, V3(0, -7.6 - 1.7 * u, .9) + hit(t, t - lt + T0, .35, 4), V3(0, 6, 4.0).lerp(V3(0, 6, 6.6), ease(lt / .9)), 20, fstop=6, focus=8.6)
 def eyes_wide(lt, D, t):   # the whole city under two eyes
-    arena(t, 0, (0,) * 6, (1, 4)); look('dark', 1.3); need('ringcity', _ringcity); u = lt / D; bl = 1 - math.exp(-((lt - .95) / .07) ** 2); giant(max(.03, bl), .55 * math.sin(min(1, lt / .8) * 1.5), -.45); k = stand(kid('milo'), 0, 0, 0, t=t); light(0, (-9, 36, 30), (0, -10, 0), 30000, '#ff9a2a', 8); light(1, (9, 36, 30), (0, -10, 0), 30000, '#ff9a2a', 8); light(2, (0, -60, 60), (0, -30, 0), 26000, '#6a6cff', 20); cam_at(cam, (0, -58 - 12 * u, 29 + 6 * u), (0, 22, 17.5), 22)
+    arena(t, 0, (0,) * 6, (1, 4)); look('dark', 1.3); need('ringcity', _ringcity); u = lt / D; bl = 1 - math.exp(-((lt - .95) / .07) ** 2); giant(max(.03, bl), .55 * math.sin(min(1, lt / .8) * 1.5), -.45); need('ghands', _hands); k = stand(kid('milo'), 0, 0, 0, t=t); light(0, (-9, 36, 30), (0, -10, 0), 30000, '#ff9a2a', 8); light(1, (9, 36, 30), (0, -10, 0), 30000, '#ff9a2a', 8); light(2, (0, -60, 60), (0, -30, 0), 26000, '#6a6cff', 20); cam_at(cam, (0, -58 - 12 * u, 29 + 6 * u), (0, 22, 17.5), 22)
 
+def cover_shot(lt=0, D=1, t=1.): # the cover: the boy, and what is behind him
+    arena(t, 0, (0,) * 6, (1,)); look('dark', 1.6); giant(1., 0, -.3); k = stand(kid('milo'), 0, -6.5, .12, t=t, mood='determined', look=(0, 0)); k.add_rot('head', x=.06); h = H(k); light(0, h + V3(-2.6, -5, 1.6), h, 420, '#f6f4ff', 2.5); light(1, h + V3(3, 3, 2.2), h, 620, '#ff9a30', 2); light(2, h + V3(-3, 3, 2.2), h, 560, '#ff9a30', 2); light(3, (-9, 30, 30), (0, 0, 1), 9000, '#ff9a40', 6); light(4, (9, 30, 30), (0, 0, 1), 9000, '#ff9a40', 6)
+    cam_at(cam, h + V3(.1, -7.6, -1.0), h + V3(.22, 0, 1.75), 23.6, fstop=9, focus=7.4)
 W0 = lambda i: S_(i) - .05
 SH = [(0, cold_a), (1.22, cold_b), (2.08, city_fly), (W0(2), feet_wake), (S_(2) + 1.0, wolf_rise), (W0(3), clash), (W0(4), nora_pose), (W0(5), train), (W0(6), otto_pose), (W0(7), bridge_a), (S_(7) + 1.0, bridge_b), (W0(8), dax_smirk), (W0(9), dragon_tilt),
       (W0(10), milo_line), (W0(11), boots), (W0(12), nothing), (W0(13), no_wolf), (W0(14), no_bear), (W0(15), topdown), (W0(16), laugh_wide), (S_(16) + 1.32, dax_empty), (W0(17), laugh_two), (S_(17) + .62, milo_sad), (W0(18), wick_face), (W0(19), wick_full), (W0(20), ots_ground), (W0(21), lantern_drop),
@@ -346,14 +361,14 @@ SH = [(0, cold_a), (1.22, cold_b), (2.08, city_fly), (W0(2), feet_wake), (S_(2) 
 SH = [(round(s * FPS) / FPS, f) for s, f in SH]
 def shot_at(t):
     k = max(i for i in range(len(SH)) if SH[i][0] <= t + 1e-6); return k, SH[k][0], SH[k + 1][0] if k + 1 < len(SH) else DUR
-def frame(f):
-    t = f / FPS; k, t0, t1 = shot_at(t)
+def clear():
     for r, c in REG.values(): c.hide_render = True
     for o in AR: o.hide_render = True
     for q in ('milo', 'nora', 'otto', 'dax', 'wick'):
         if q in REG and not getattr(REG[q][0], '_sh', True): [setattr(o, 'visible_shadow', True) for o in REG[q][0].root.children_recursive]; REG[q][0]._sh = True
     if 'lant' in REG: bpy.data.materials['ln_glass'].node_tree.nodes['Principled BSDF'].inputs['Emission Strength'].default_value = 7.
-    SH[k][1](t - t0, t1 - t0, t); bpy.context.view_layer.update(); return k
+def frame(f):
+    t = f / FPS; k, t0, t1 = shot_at(t); clear(); SH[k][1](t - t0, t1 - t0, t); bpy.context.view_layer.update(); return k
 _ns = Kid.no_shadow
 def _no_shadow(self): _ns(self) if getattr(self, '_sh', True) else None; self._sh = False
 Kid.no_shadow = _no_shadow
@@ -366,6 +381,7 @@ if __name__ == '__main__':
     if c == 'shots':
         for i, (s, f) in enumerate(SH): print(i, round(s, 2), round((SH[i + 1][0] if i + 1 < len(SH) else DUR) - s, 2), f.__name__)
         d = sorted((SH[i + 1][0] if i + 1 < len(SH) else DUR) - s for i, (s, f) in enumerate(SH)); print('shots', len(SH), 'median', round(d[len(d) // 2], 2), 'longest', round(d[-1], 2), 'frames', FR, 'dur', DUR)
+    if c == 'cover': clear(); cover_shot(); sc.render.filepath = os.path.abspath(sys.argv[2]); bpy.ops.render.render(write_still=True)
     if c == 'still': frame(round(float(sys.argv[2]) * FPS)); sc.render.filepath = os.path.abspath(sys.argv[3]); bpy.ops.render.render(write_still=True)
     if c == 'sheet':   # sheet <shots> <dir> <u,u,..>: stills of each shot at the given fractions
         for i in parse(sys.argv[2]):
@@ -382,4 +398,6 @@ if __name__ == '__main__':
             for f in range(a0, min(a1, FR), st):
                 fn = os.path.join(fd, 'f%05d.jpg' % f)
                 if os.path.exists(fn): continue
-                b = time.time(); frame(f); sc.render.filepath = fn + '.tmp.jpg'; bpy.ops.render.render(write_still=True); os.replace(fn + '.tmp.jpg', fn); print('FRAME', f, 'shot', i, round(time.time() - b, 1), 's', flush=True)
+                try: os.close(os.open(fn + '.lock', os.O_CREAT | os.O_EXCL))   # several processes can share one frame folder
+                except FileExistsError: continue
+                b = time.time(); frame(f); sc.render.filepath = fn + '.tmp.jpg'; bpy.ops.render.render(write_still=True); os.replace(fn + '.tmp.jpg', fn); os.remove(fn + '.lock'); print('FRAME', f, 'shot', i, round(time.time() - b, 1), 's', flush=True)
