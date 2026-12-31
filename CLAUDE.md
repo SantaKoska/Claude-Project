@@ -39,7 +39,7 @@ The watch anatomy test (`out/watch_anatomy_test.mp4`, `anatomy_lab.html`) is the
 
 ## Other rules
 
-- **No on-screen subtitles (owner, 9 Dec 2026):** from EP11 onwards, never write the narration on screen as Malayalam captions (no word-by-word karaoke caption box, in any series). The voice carries the words; screen text is only titles, cards, chips, labels and numbers. Drop the captions block when copying an older page.
+- **No on-screen subtitles (owner, 9 Dec 2026):** from EP11 onwards, never write the narration on screen as Malayalam captions (no word-by-word karaoke caption box, in any series). The voice carries the words; screen text is only titles, cards, chips, labels and numbers. Drop the captions block when copying an older page. **Exception (owner, 31 Dec 2026):** the English story channel "Film by Rocky" does show the spoken words, one to three at a time with the key word coloured (from The Boy With No Shadow EP1).
 - No calls to action anywhere (no follow, like, comment or share asks).
 - Research first, keep sources, never invent facts, people or dialogue (`growth/<topic>_script.md` holds sources and accuracy notes).
 - 35-45 s. Bright first frame, big hook card for 0-3 s (`growth/log.md` has the numbers behind this).
