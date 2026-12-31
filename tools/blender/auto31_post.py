@@ -43,7 +43,7 @@ def overlay(im, t, A):
         paid = t < S[6]; L, d = layer(); big(d, 330, f'{km:.1f} km', 0, LIME if paid else (255, 104, 92), num(170)); tagline(d, 440, '₹30 കിട്ടും' if paid else 'തിരിച്ച് · കാലി വണ്ടി · ₹0', LIME if paid else RED, INK if paid else WHITE, 50); put(im, L, 1)
     pin(im, win(t, 18.85, 21.2), A.get('seat'), 'ആളില്ല', WHITE, INK, -330, 50)
     # coins: diesel leaves, twenty stays, and four things wait for it
-    card(im, t, S[7] + .1, 25.3, lambda d: (big(d, 320, 'ഡീസൽ ≈ ₹10', 116, (255, 104, 92)), tagline(d, 410, '3 km ÷ 30 km/L × ₹104', INK, WHITE, 40)))
+    card(im, t, S[7] + .1, 25.3, lambda d: (big(d, 320, 'ഡീസലിന് ₹10', 116, (255, 104, 92)), tagline(d, 410, '3 km ÷ 30 km/L × ₹104', INK, WHITE, 40)))
     card(im, t, 25.35, S[8], lambda d: big(d, 330, 'ബാക്കി ₹20', 136, LIME))
     for i, (s, ta) in enumerate((('ലോൺ', 28.35), ('ഇൻഷുറൻസ്', 29.15), ('റിപ്പയർ', 30.0), ('വീട്ടുചെലവ്', 30.85))):
         v = win(t, ta, S[8], .18)
