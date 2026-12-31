@@ -31,3 +31,12 @@ Title (100/100): ഇടുക്കി ഡാമിന് ഷട്ടർ ഇല
 - Three dams, one lake (Idukki, Cheruthoni, Kulamavu): keralatourism.org, idukki.nic.in. Two small saddle dams also exist, so "three" means the three main dams.
 - Power tunnel 2,027 m, pressure shaft about 975 m, underground power house at Moolamattom, 6 x 130 MW = 780 MW: project pages and Wikipedia.
 - Left out on purpose: Kolumban's story (tribe and dates differ between sources), the drop in metres and the meaning of the name (not confirmed).
+
+## Production notes (31 Dec 2026)
+- Voice: take A of three, `audio/inside03_idukki_gemini.wav` (69.94 s, never re-cut). Every word checked right; the steadiest pitch and loudness of the three.
+- Real ground: AWS terrain tiles (SRTM) and Sentinel-2 cloudless 2016 by EOX (contains modified Copernicus Sentinel data). Prepared by `build/inside03/geo/get.py` and `prep.py`; lake level set to 731 m (2,400 ft).
+- Dam positions from Wikipedia: Idukki 9.84278, 76.97611; Cheruthoni 9.84528, 76.96694; Kulamavu 9.80294, 76.89611 (moved about 1 km west to the wall seen on the satellite picture).
+- The arch wall uses the sourced sizes: about 169 m high, 7.62 m thick at the top, 19.81 m at the foot. The curve's radius is our own estimate from the crest length. The gorge at the wall is shaped by us to meet the arch.
+- The mountain cut and the power house hall are drawings ("NOT TO SCALE" on screen).
+- Scene `tools/blender/idukki03.py` (22 shots, `build/inside03/shots.json`), titles `tools/blender/idukki03_post.py`, sound cues `build/inside03/sfx.json`.
+- Opening picture: Cheruthoni's five open shutters inside a TV frame, with the words "ഇത് ഇടുക്കി ഡാം അല്ല!" (This is not Idukki dam). True, and it makes people wait for the answer.

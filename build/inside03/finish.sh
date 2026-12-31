@@ -1,0 +1,8 @@
+# titles on every frame, then encode with the finished sound mix
+cd /home/user/Claude-Project; set -e
+[ $(ls build/inside03/frames/a*.json | wc -l) -ge 1679 ] || { echo "render not complete"; exit 1; }
+[ -f build/inside03/mix.wav ] || { echo "sound mix missing"; exit 1; }
+rm -rf build/inside03/final; python3 tools/blender/idukki03_post.py build/inside03/frames build/inside03/final 4 | tail -1
+[ $(ls build/inside03/final/f*.jpg | wc -l) -eq 1679 ] || { echo "titles incomplete"; exit 1; }
+ffmpeg -v error -y -framerate 24 -i build/inside03/final/f%05d.jpg -i build/inside03/mix.wav -c:v libx264 -preset medium -crf 17 -pix_fmt yuv420p -c:a aac -b:a 256k -movflags +faststart -shortest out/inside03_idukki.mp4
+ls -la out/inside03_idukki.mp4; ffprobe -v error -show_entries format=duration:stream=width,height,r_frame_rate -of csv=p=0 out/inside03_idukki.mp4
