@@ -36,11 +36,11 @@ Each was checked on YouTube on 31 Dec 2026. Three parts each.
 A bus that takes memories, catching the moon while fishing, letters from the future.
 
 ## Nine People: plan (Part 1 script: `growth/nine_01_script.md`)
-**The one rule everything comes from:** whoever counts themselves belongs to the painting.
+**The one rule everything comes from:** the painting keeps everyone the guard counts, and the guard counts his own reflection.
 Sam, first night as a museum guard, gets badge 9 and one rule from the Boss on the radio: every hour, stand on the star and count them. There must be nine.
 
 - **Part 1.** Midnight nine, one o'clock nine, two o'clock nine (the ninth looks a little more solid each time). Bored, he kicks a knight's helmet about and breaks the glass over the painting. Three o'clock: eight. "What did he look like?" "Yellow cap. Round glasses. Looks scared." He hunts under the whale and inside the knights, finds exactly that person, and it is a mirror. The ninth was always his own reflection in the glass. Then why are there nine chairs? He goes back and reads their badges: one to eight. He looks at his own: nine. The empty chair slides out. Boss: "Sit down, number nine."
-- **Part 2.** The doors are locked and the guards climb out one by one; whoever seats number nine goes free. Badge 8 helps him ("I was you last Tuesday"). At sunrise he runs out of the front door, which has a gold frame. Nobody in the street moves. He touches the sky and it is wet. Pull back: nine people in the painting, and a new guard on the star, counting.
-- **Part 3.** All nine hide under the table. The new guard counts none and calls the Boss, who comes to look, stands on the star and counts the only person he can see: himself. They climb out. "There were nine people in this painting. Now there is one." Open door: the next room holds a painting called The School Trip. Thirty children, and one of them waves.
+- **Part 2** (script: `growth/nine_02_script.md`). The guards climb out; whoever sits Sam down goes free. A girl with badge 8 helps him ("I was you last Tuesday") and shows him a fifth door. Sunrise, a street, and a pigeon that does not move. He touches the sky and it comes off on his fingers. She is standing on the star, free. His badge turns from 9 to 8. The next night a new guard counts nine, and there are only eight of them.
+- **Part 3.** Sam could trick the new guard the same way and go free. He does not. The painting keeps everyone who is counted, so all eight hide under the table. The new guard counts none and calls the Boss, who comes to look, stands on the star and counts the only person he can see: himself. They climb out. "There were nine people in this painting. Now there is one." Open door: the next room holds a painting called The School Trip. Thirty children, and one of them waves.
 
-Clues a viewer can check on a second watch: the ninth person moves when Sam moves; the badges; the gold frame round the front door.
+Clues a viewer can check on a second watch: the ninth person moves when Sam moves; the badges; the gold frame round the fifth door; two empty chairs, not one.
