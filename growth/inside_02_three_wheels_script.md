@@ -31,3 +31,10 @@ Title: ഓട്ടോയ്ക്ക് എന്തുകൊണ്ട് 3 ച
 - N. K. Firodia saw a picture of a goods three-wheeler, brought goods carriers from Piaggio, made a passenger version, coined "auto-rickshaw" (thebetterindia.com/170630; forbesindia.com 45015; swarajyamag.com). Sources disagree on the date (1947/48) and on brochure or trade paper, so the voice gives neither.
 - Three contact points always define a plane: geometry. Three-wheelers tip more easily in fast bends (rollover studies).
 - We do NOT say the goods-carrier origin is the only reason; cost and simplicity also matter.
+
+## Production (31 Dec 2026)
+- Voice: audio/inside02_three_wheels_gemini.wav, take B of three (65.52 s, one continuous take). Gemini's transcription found no wrong words. Take A: "ആൾട്ടോ" heard as "ഓട്ടോ". Take C: pitch falls from about 150 to 100 Hz by the end, so rejected.
+- Film: tools/blender/wheels02.py (19 shots, reuses the auto31.py world), titles in wheels02_post.py, shot starts in build/inside02/shots.json. Render: build/inside02/run.sh.
+- On-screen radius "2.9 m" is 2.88 m rounded; the drawn circles use 2.88 m and 4.6 m.
+- The three-wheeler picture on the desk is our own render, not a historical photo.
+- Lesson: when reusing auto31.py, switch off its 49 parking-lot copies (instance_type NONE); they sat on the auto, made dark stripes and doubled render time.
