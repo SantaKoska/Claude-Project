@@ -35,11 +35,11 @@ Each was checked on YouTube on 31 Dec 2026. Three parts each.
 ## Dropped because they are already common
 A bus that takes memories, catching the moon while fishing, letters from the future.
 
-## Nine People: plan (not scripted yet)
+## Nine People: plan (Part 1 script: `growth/nine_01_script.md`)
 **The one rule everything comes from:** whoever counts themselves belongs to the painting.
 Sam, first night as a museum guard, gets badge 9 and one rule from the Boss on the radio: every hour, stand on the star and count them. There must be nine.
 
-- **Part 1.** Midnight nine, one o'clock nine, two o'clock nine (the ninth looks a little more solid each time). Bored, he kicks a knight's helmet about and breaks the glass over the painting. Three o'clock: eight. "What did he look like?" "Yellow cap. Round glasses. Looks scared." He hunts past the dinosaur and the knights, finds exactly that person, and it is a mirror. The ninth was always his own reflection in the glass. Then why are there nine chairs? He goes back and reads their badges: one to eight. He looks at his own: nine. The empty chair slides out. Boss: "Sit down, number nine."
+- **Part 1.** Midnight nine, one o'clock nine, two o'clock nine (the ninth looks a little more solid each time). Bored, he kicks a knight's helmet about and breaks the glass over the painting. Three o'clock: eight. "What did he look like?" "Yellow cap. Round glasses. Looks scared." He hunts under the whale and inside the knights, finds exactly that person, and it is a mirror. The ninth was always his own reflection in the glass. Then why are there nine chairs? He goes back and reads their badges: one to eight. He looks at his own: nine. The empty chair slides out. Boss: "Sit down, number nine."
 - **Part 2.** The doors are locked and the guards climb out one by one; whoever seats number nine goes free. Badge 8 helps him ("I was you last Tuesday"). At sunrise he runs out of the front door, which has a gold frame. Nobody in the street moves. He touches the sky and it is wet. Pull back: nine people in the painting, and a new guard on the star, counting.
 - **Part 3.** All nine hide under the table. The new guard counts none and calls the Boss, who comes to look, stands on the star and counts the only person he can see: himself. They climb out. "There were nine people in this painting. Now there is one." Open door: the next room holds a painting called The School Trip. Thirty children, and one of them waves.
 
