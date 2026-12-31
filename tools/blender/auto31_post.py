@@ -2,7 +2,8 @@
 # python3 tools/blender/auto31_post.py [src] [dst] [workers] [frames csv]
 import sys, os, json
 from multiprocessing import Pool
-from PIL import ImageEnhance
+import numpy as np
+from PIL import Image, ImageEnhance
 ARG = sys.argv[1:]; sys.argv = sys.argv[:1] + ['/tmp', '/tmp']   # import the shared helpers without their arguments
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import inside01_post as K
@@ -20,8 +21,13 @@ def tagline(d, y, s, bg, fg, size=44): pill(d, CX, y, s, ml(size), bg + (255,), 
 def pin(im, a, anc, s, col, fg, dy=-120, size=46):
     if a <= 0 or not anc or anc[2] <= 0: return
     L, d = layer(); x, y = anc[0] * W, anc[1] * H; f = ml(size); tw = d.textlength(s, font=f) + 60; cx = max(50 + tw / 2, min(930 - tw / 2, x)); d.line([(x, y), (cx, y + dy + 70)], fill=WHITE + (240,), width=4); pill(d, cx, y + dy, s, f, col + (255,), fg, anchor='c'); put(im, L, a, (1 - a) * 14)
+def yellow(im):
+    # the warm sun turns the canopy orange: turn only strong oranges towards Kerala-auto yellow (skin, shirt, soil and red stay)
+    h, s, v = im.convert('HSV').split(); H, S_, V = (np.asarray(c).astype(np.float32) for c in (h, s, v))
+    k = np.clip((H - 14) / 5, 0, 1) * np.clip((34 - H) / 5, 0, 1) * np.clip((S_ - 95) / 50, 0, 1) * np.clip((V - 70) / 60, 0, 1)
+    return Image.merge('HSV', (Image.fromarray((H + 7 * k).clip(0, 255).astype(np.uint8)), s, Image.fromarray((V * (1 + .07 * k)).clip(0, 255).astype(np.uint8)))).convert('RGB')
 def overlay(im, t, A):
-    im.paste(ImageEnhance.Contrast(ImageEnhance.Color(im.convert('RGB')).enhance(1.22)).enhance(1.04))
+    im.paste(yellow(ImageEnhance.Contrast(ImageEnhance.Color(im.convert('RGB')).enhance(1.22)).enhance(1.04)))
     num = lambda n: la(n)
     # hook: one big number from the very first frame
     if t < S[2]:
@@ -41,7 +47,7 @@ def overlay(im, t, A):
     card(im, t, 25.35, S[8], lambda d: big(d, 330, 'ബാക്കി ₹20', 136, LIME))
     for i, (s, ta) in enumerate((('ലോൺ', 28.35), ('ഇൻഷുറൻസ്', 29.15), ('റിപ്പയർ', 30.0), ('വീട്ടുചെലവ്', 30.85))):
         v = win(t, ta, S[8], .18)
-        if v > 0: L, d = layer(); pill(d, (270, 700)[i % 2], 1290 + 105 * (i // 2), s, ml(54), WHITE + (255,), INK, anchor='c'); put(im, L, v, (1 - v) * 24)
+        if v > 0: L, d = layer(); pill(d, (270, 700)[i % 2], 1275 + 92 * (i // 2), s, ml(54), WHITE + (255,), INK, anchor='c'); put(im, L, v, (1 - v) * 24)
     # fifty rides, then thirty-four
     if S[8] <= t < S[9]: L, d = layer(); big(d, 330, str(A.get('count', 0)), 0, WHITE, num(230)); tagline(d, 460, 'ഓട്ടം = ഡീസൽ കഴിഞ്ഞ് ₹1,000', LIME, INK, 46); put(im, L, 1)
     card(im, t, S[9] + .05, S[10], lambda d: (tagline(d, 262, 'സമിതിയുടെ ശുപാർശ', (255, 214, 64), INK, 50), big(d, 460, '₹30 → ₹40', 0, WHITE, num(140)), tagline(d, 560, 'അന്തിമ തീരുമാനം ആയിട്ടില്ല', INK, WHITE, 40)))
