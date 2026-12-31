@@ -79,7 +79,8 @@ def dark_music(dur, cfg):
             add(out, (np.sin(2 * np.pi * ff * t) + .25 * np.sin(4 * np.pi * ff * t)) * lfo * amp * .09, 0, pan, 1)
     wind = onepole_lp(rng.standard_normal(N), 500) - onepole_lp(rng.standard_normal(N), 120)
     gust = 0.5 + 0.5 * np.sin(2 * np.pi * 0.07 * t) * np.sin(2 * np.pi * 0.031 * t + 1)
-    add(out, wind * gust * .25, 0, -0.2, 1); add(out, np.roll(wind, SR // 3) * gust * .2, 0, 0.3, 1)
+    wg = cfg.get("wind", 1.0)                              # wind=0 drops the noise layer (it can sound like murmuring voices)
+    add(out, wind * gust * .25 * wg, 0, -0.2, 1); add(out, np.roll(wind, SR // 3) * gust * .2 * wg, 0, 0.3, 1)
     # sparse piano: minor notes, one every ~3.5 s, random register
     scale = [0, 3, 7, 10, 12, 15, 14, 8]; tk = 2.0; dry = np.zeros((2, N))
     while tk < dur - 2:
