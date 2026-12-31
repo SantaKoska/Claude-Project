@@ -2215,3 +2215,16 @@ You never saw Idukki Dam's shutters open in 2018, because it has none. 🌊
 ഇടുക്കി ഡാമിന് ഷട്ടർ ഇല്ല! പിന്നെ ടിവിയിൽ കണ്ടത് ഏതാണ്?
 How the Idukki arch dam holds a lake, and where the water really goes. 3D recreation.
 #idukkidam #cheruthonidam #idukki #malayalamfacts #malayalamreels
+
+## 86. അകത്ത് EP4: Sabarimala aravana, why only 10 tins? (for 3 Jan 2027; check on the day that the 10-tin limit is still in force)
+YouTube title: ശബരിമല അരവണ ഒരാൾക്ക് 10 ടിൻ മാത്രം! എന്തുകൊണ്ട്?
+YouTube description:
+Sabarimala aravana: about 4 lakh tins a day, more than 4 every second on average. So why can one person buy only 10? The camera follows one tin through the kitchen: jaggery syrup, rice, ghee, steam heat for about three hours, and the slow step most people never see, cooling.
+ശബരിമല അരവണ ഒരാൾക്ക് പത്ത് ടിൻ മാത്രം. കുറച്ച് പാത്രം കൂടി വെച്ചാൽ പോരേ?
+Numbers from December 2026 news reports, approximate. On many busy days, sales crossed 5 lakh tins. All scenes are 3D recreations, not footage of the real plant.
+#sabarimala #aravana #malayalam
+Instagram:
+4 aravana tins every second. So why can you take home only 10? 🥫
+ശബരിമല അരവണ ഒരാൾക്ക് 10 ടിൻ മാത്രം. എന്തുകൊണ്ട്?
+Inside the aravana kitchen: steam-heated pans, cooling chambers, and why it keeps for days. 3D recreation, approximate numbers.
+#sabarimala #aravana #kerala #malayalamfacts #malayalamreels

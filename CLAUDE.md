@@ -13,6 +13,7 @@ Exception: the **Kerala Yatra** travel series uses a calm narrator/navigator sty
 Second exception: the **split series** ("ഒരു രൂപയുടെ കണക്ക്", from 25 Nov 2026) splits the price of an everyday thing (a ₹15 tea, a ticket, a litre of petrol) into its real costs: a real 3D object separates into labelled cost layers while a coin stack shrinks to the seller's profit. Hook = the price everyone knows, twist = the surprising part, payoff = what the seller keeps and the break-even volume. One example business, our own calculation from sourced prices, "EXAMPLE · APPROX." on screen, no advice or income promises; scripts in `growth/split_NN_<topic>_script.md`. **Look (owner, 26 Nov 2026):** the clean business-breakdown pattern he shared, in our own art: white tile wall, lime highlight-bar titles, navy info cards and "+ item ₹price" pills, (the navy karaoke caption box is dropped from 9 Dec 2026: no on-screen captions), one credited real photo in a white frame, slide transitions. Polished flat vector illustration is allowed for this series. See `growth/split_01_chaya_visual_plan.md`.
 
 **Daily plan (owner, 25 Nov 2026):** three series. Every day one Kerala Yatra (1 PM) plus one more reel (7:30 PM): a news explainer when the news is trending hard, otherwise a split episode. Details in `growth/posting_strategy.md`.
+**Two a day confirmed (owner, 31 Dec 2026):** 1 PM a split episode, 7:30 PM an Inside (അകത്ത്) film; Kerala Yatra only when the owner asks.
 
 ## Every video (owner, 28 Nov 2026)
 
