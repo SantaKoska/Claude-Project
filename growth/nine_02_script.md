@@ -88,5 +88,5 @@ New: Eight, the new guard, the seven guards walking (they only sit in Part 1), t
 ## What is already out there (YouTube search, 31 Dec 2026)
 One Short comes close: "This Painting Stole a Donut and Swapped Lives", where by morning the guard is the one in the frame. We read only its description, not the video. Nothing we found has the helper who tricks him, the counting rule, or a next guard who counts himself.
 
-## Next: Part 3 (changed a little by this part)
-Sam is number eight now, so he could do to the new guard exactly what was done to him, and walk free. He does not. If the painting keeps everyone who is counted, then nobody must be counted: all eight hide under the table. The new guard finds nobody and calls the Boss. The Boss comes to look, stands on the star, and counts the only person there is to see: himself. "There were nine people in this painting. Now there is one."
+## Next: Part 3
+Script: `growth/nine_03_script.md`.
