@@ -2190,7 +2190,7 @@ Your ₹30 auto ride: for half the distance, often nobody pays. 🛺
 A committee has recommended a ₹40 minimum auto fare in Kerala. Final decision awaited. Our approximate calculation.
 #keralaauto #autodriver #keralanews #malayalamreels #moneymalayalam
 
-## 84. അകത്ത് EP2: why does an auto have three wheels? (for 1 Jan 2027)
+## 84. അകത്ത് EP2: why does an auto have three wheels? (for 1 Jan 2027, 1:00 PM)
 YouTube title: ഓട്ടോയ്ക്ക് എന്തുകൊണ്ട് 3 ചക്രം? | Why Autos Have 3 Wheels
 YouTube description:
 Why does an auto rickshaw have three wheels and a handlebar, not a steering wheel? Because its ancestor was built to carry goods, not people. In 1948 Italy, the front of a Vespa scooter got two rear wheels and a load tray. In India, N. K. Firodia turned that idea into a passenger vehicle and named it the auto rickshaw.
@@ -2203,28 +2203,28 @@ Your auto has no steering wheel, because it was never built to carry you. 🛺
 The auto rickshaw story, from a 1948 Italian goods scooter to Kerala roads. 3D recreation.
 #autorickshaw #keralaauto #malayalamfacts #malayalamreels #vespa
 
-## 85. അകത്ത് EP3: Idukki dam has no shutters (for 2 Jan 2027)
+## 85. അകത്ത് EP3: Idukki dam has no shutters (for 1 Jan 2027, 7:30 PM)
 YouTube title: ഇടുക്കി ഡാമിന് ഷട്ടർ ഇല്ല! പിന്നെ 2018-ൽ കണ്ടത്?
 YouTube description:
 Idukki Dam has no shutters. The five shutters everyone saw on TV in 2018 are on Cheruthoni Dam, right next to it. One lake, three main dams: Idukki, Cheruthoni and Kulamavu. The Idukki arch wall is about 169 m high and only about 20 m thick at its foot, and its curve sends much of the water's push into the Kuravan and Kurathi hills.
 ഇടുക്കി ഡാമിന് ഷട്ടർ ഇല്ല! പിന്നെ വെള്ളം എങ്ങോട്ട് പോകും?
 Water for power leaves through a 2 km tunnel near Kulamavu and drops to the underground power house at Moolamattom. All scenes are 3D recreations; the mountain cutaway is not to scale. Terrain: AWS Terrain Tiles (SRTM). Satellite: Sentinel-2 cloudless 2016 by EOX (contains modified Copernicus Sentinel data 2016).
-#idukkidam #malayalam #kerala
+#idukkidam #malayalam #insidemalayalam
 Instagram:
 You never saw Idukki Dam's shutters open in 2018, because it has none. 🌊
 ഇടുക്കി ഡാമിന് ഷട്ടർ ഇല്ല! പിന്നെ ടിവിയിൽ കണ്ടത് ഏതാണ്?
 How the Idukki arch dam holds a lake, and where the water really goes. 3D recreation.
-#idukkidam #cheruthonidam #idukki #malayalamfacts #malayalamreels
+#idukkidam #cheruthonidam #kerala #malayalam #insidemalayalam
 
-## 86. അകത്ത് EP4: Sabarimala aravana, why only 10 tins? (for 3 Jan 2027; check on the day that the 10-tin limit is still in force)
+## 86. അകത്ത് EP4: Sabarimala aravana, why only 10 tins? (for 2 Jan 2027, 1:00 PM; check on the day that the 10-tin limit is still in force)
 YouTube title: ശബരിമല അരവണ ഒരാൾക്ക് 10 ടിൻ മാത്രം! എന്തുകൊണ്ട്?
 YouTube description:
 Sabarimala aravana: about 4 lakh tins a day, more than 4 every second on average. So why can one person buy only 10? The camera follows one tin through the kitchen: jaggery syrup, rice, ghee, steam heat for about three hours, and the slow step most people never see, cooling.
 ശബരിമല അരവണ ഒരാൾക്ക് പത്ത് ടിൻ മാത്രം. കുറച്ച് പാത്രം കൂടി വെച്ചാൽ പോരേ?
 Numbers from December 2026 news reports, approximate. On many busy days, sales crossed 5 lakh tins. All scenes are 3D recreations, not footage of the real plant.
-#sabarimala #aravana #malayalam
+#aravana #malayalam #insidemalayalam
 Instagram:
 4 aravana tins every second. So why can you take home only 10? 🥫
 ശബരിമല അരവണ ഒരാൾക്ക് 10 ടിൻ മാത്രം. എന്തുകൊണ്ട്?
 Inside the aravana kitchen: steam-heated pans, cooling chambers, and why it keeps for days. 3D recreation, approximate numbers.
-#sabarimala #aravana #kerala #malayalamfacts #malayalamreels
+#sabarimala #aravana #kerala #malayalam #insidemalayalam
