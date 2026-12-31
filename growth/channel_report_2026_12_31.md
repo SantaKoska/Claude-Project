@@ -19,3 +19,5 @@ Gemini watched four of ours (treat as a rough second opinion; it misread some ti
 - three of the four hold one continuous shot for the first 5 s; the big surprise lands around 0:30-0:40
 - shawarma, our recent hit, is the one with about 5 cuts in the first 5 s. One video is a hint, not proof.
 Tools: public feeds at youtube.com/feeds/videos.xml; Gemini accepts YouTube links (gemini-3.5-flash-lite).
+
+CORRECTION (same day, from real retention data in growth/log.md): the openings are not the problem; viewers leave between seconds 5 and 17.
