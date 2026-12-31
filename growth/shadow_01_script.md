@@ -61,9 +61,7 @@ The night over the city *is* Milo's shadow. Wick, the lamplighter, has kept ever
 
 ## Next episodes (one fight and one reveal each)
 2. "Don't move": the shadow copies everything Milo does, so he must stand still. Full script: `growth/shadow_02_script.md`.
-3. Dax's dragon will not come back. It wants to follow Milo.
-4. Someone is putting the lamps out on purpose, street by street.
-5. Milo must stand in the dark, alone, and ask his shadow what it wants.
+3 to 5: see "The whole story: five parts" in the Part 2 file.
 Decision point: make Episodes 1-3, then look at the numbers before writing more.
 
 ## As built (31 Dec 2026)
