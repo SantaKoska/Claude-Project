@@ -236,6 +236,10 @@ def _hall():
     for i in range(12): a = i * math.tau / 12; curve([(math.cos(a) * 8.6 * math.cos(b), -13 + math.sin(a) * 8.6 * math.cos(b), 20 + 6.5 * math.sin(b)) for b in np.linspace(0, math.pi / 2, 9)], .11, steel2())
     for q in (0, .5, 1.0): b = q; o = torus(8.6 * math.cos(b), .13, steel2(), 48, 6); o.location = (0, -13, 20 + 6.5 * math.sin(b))
     sp = bpy.data.lights.new('pics', 'AREA'); sp.energy = 420; sp.color = hexrgb('#ffd8a0'); sp.size = 4.5; so = bpy.data.objects.new('pics', sp); sc.collection.objects.link(so); so.visible_glossy = False; so.location = (0, -2.7, 13.6); so.rotation_euler = (V3(0, .5, 5) - V3(0, -2.7, 13.6)).to_track_quat('-Z', 'Y').to_euler()
+SILL = []
+def sill(v):   # the wall under the big painting, with its frame and name plate: hidden when a real door stands there instead
+    if 'hall' in REG and not SILL: bpy.context.view_layer.update(); SILL.extend(o for o in REG['hall'][1].objects if o.type != 'LIGHT' and abs(o.matrix_world.translation.x) < .2 and -1.2 < o.matrix_world.translation.y < .1 and o.matrix_world.translation.z < OZ0)
+    for o in SILL: o.hide_render = not v
 def hall(k=1., w='mus', door=False): need('hall', _hall); look(w, k); need('bench', _bench); return door and need('doors', _doors)
 def _bench():
     for s in (-1, 1): o = rbox('be', 1.3, 4.2, .28, .1, redm()); o.location = (s * 7.9, -14.5, 1.15); [setattr(q, 'location', (s * 7.9 + a * .45, -14.5 + b * 1.7, .5)) for a in (-1, 1) for b in (-1, 1) for q in [cyl('bl', .09, 1.0, gold(), 10)]]
@@ -328,20 +332,21 @@ def helm(p=None, rot=(0, 0, 0), s=1.):   # the loose helmet: football
     h = need('fhelm', mk); h.location = p or (0, 0, -50); h.rotation_euler = rot; h.scale = (s,) * 3; return h
 
 # ---------------------------------------------------------------- set 4: the whale
+RIBS = []
 def _whale():
     b = bone(); f = rbox('fl', 70, 70, .2, .01, checker('floor_wh', '#dfe6ee', '#3a5a88', .42), 1); f.location = (0, 0, -.1); w = mat('wall_wh', '#2c4a86', .85); [_wallbox(-26, 26, 14, 15, 0, 26, w), _wallbox(-17, -16, -30, 15, 0, 26, w), _wallbox(16, 17, -30, 15, 0, 26, w)]; r = joint('whale', None, (0, 0, 0))
     spine = lambda u: V3(-11 + 23 * u, 1.2 * math.sin(u * 3), 7.6 + 1.6 * math.sin(u * math.pi) - 1.2 * u)
     for i in range(24): p = spine(i / 23); q = 1 - .6 * max(0, i / 23 - .4); P(rbox('ve', .62 * q, .75 * q, .75 * q, .14, b), r, p); P(rbox('vp', .22 * q, .16, 1.0 * q, .05, b), r, p + V3(0, 0, .75 * q))
-    REG['ribs'] = []
+    RIBS.clear()
     for i in range(9):
         p = spine(.20 + i * .062); R = 3.2 * math.sin(.55 + i * .26)
-        for s in (-1, 1): q = P(curve([(p.x + .5 * v ** 2, p.y + s * R * .82 * math.sin(v * 2.5), p.z - R * 1.02 * (1 - math.cos(v * 2.5)), 1.1 - .55 * v) for v in np.linspace(0, 1, 13)], .19, b), r, (0, 0, 0)); s < 0 and REG['ribs'].append(q)
+        for s in (-1, 1): q = P(curve([(p.x + .5 * v ** 2, p.y + s * R * .82 * math.sin(v * 2.5), p.z - R * 1.02 * (1 - math.cos(v * 2.5)), 1.1 - .55 * v) for v in np.linspace(0, 1, 13)], .19, b), r, (0, 0, 0)); RIBS.append((s, q))
     P(rbox('sk', 5.6, 2.6, 1.3, .5, b), r, (-14.2, 0, 7.4), (0, -.10, 0)); P(rbox('sk', 2.6, 3.4, 2.4, .8, b), r, (-11.4, 0, 7.8)); [P(rbox('ey', .5, .2, .6, .1, mat('hdark', '#0a0a12', 1.)), r, (-11.6, s * 1.72, 7.9)) for s in (-1, 1)]; [P(curve([(-10.6 - 6.8 * v, s * (1.7 - 1.0 * v ** 2), 6.2 - .9 * math.sin(v * 2.4)) for v in np.linspace(0, 1, 9)], .24, b), r, (0, 0, 0)) for s in (-1, 1)]; [P(rbox('tl', 2.6, .5, .3, .12, b), r, (12.6, s * 1.3, 6.4), (0, 0, s * .7)) for s in (-1, 1)]
     for u in (.12, .5, .85): p = spine(u); P(cyl('wi', .03, 20, steel2(), 6), r, p + V3(0, 0, 10.4))
     r.location = (0, 0, -3.0); lamp3((0, -4, 18), 2600, '#b8d0ff', 3); [lamp3((x, 3.5, .8), 420, '#5ad0ff', .8) for x in (-12, -4, 4, 11)]; [lamp3((x, -5, 9), 500, '#ffd8a0', 1.) for x in (-9, 5)]; return r
 def whale(k=1., front=True):   # front=False: the ribs between us and the faces are not drawn, but still throw their shadows
     r = need('whale', _whale); look('mus', k)
-    if not front: [(setattr(o, 'visible_camera', False), CAMH.append(o)) for o in REG['ribs']]
+    if not front: [(setattr(o, 'visible_camera', False), CAMH.append(o)) for s, o in RIBS if s < 0 or front is None]   # None: no ribs at all
     return r
 
 # ---------------------------------------------------------------- set 5: the corridor and the mirror
@@ -412,9 +417,10 @@ def _gate(i):
     r = joint('gate', None, (0, 0, 0)); c = GCOL[i]; m = mat('gm%d' % i, c, .5); m2 = mat('gn%d' % i, sk._rgb and '#%02x%02x%02x' % tuple(min(255, int(v * 1.28 + 14)) for v in sk._rgb(c)), .5); w = mat('gw%d' % i, ('#2c6078', '#c2525a', '#3a7a6a', '#8a6a4a', '#2c6078')[i], .85); [P(rbox('gw', 9, .8, 16, .02, w, 1), r, (s * 8.2, 0, 8)) for s in (-1, 1)]; P(rbox('gw', 8, .8, 6, .02, w, 1), r, (0, 0, 13)); [P(rbox('gp', .8, 1.2, 10.4, .1, cream() if i < 4 else gold()), r, (s * 4.0, -.1, 5.2)) for s in (-1, 1)]; P(rbox('gp', 9.2, 1.3, .9, .12, gold()), r, (0, -.1, 10.5)); f = P(rbox('gf', 26, 40, .2, .01, checker('floorm', '#f0e6d2', '#2f6f78', .42), 1), r, (0, -16, -.1)); L = []
     for s in (-1, 1):
         j = joint('gl', r, (s * 3.6, 0, 0)); P(rbox('gd', 3.58, .34, 10, .06, m), j, (-s * 1.79, 0, 5)); [P(rbox('gd', 2.6, .2, 2.4, .1, m2), j, (-s * 1.79, -.16, z)) for z in (2.0, 5.0, 8.0)]; P(torus(.34, .06, gold(), 24, 8), j, (-s * 3.1, -.32, 4.6), (math.pi / 2, 0, 0)); L.append(j)
-    b = P(rbox('bolt', 5.4, .3, .6, .1, steel()), r, (0, -.45, 3.2)); [P(rbox('bk', .5, .5, .95, .08, gold2()), r, (x, -.38, 3.2)) for x in (-2.2, 2.2)]; return r, L, b
+    b = P(rbox('bolt', 5.4, .3, .6, .1, steel()), r, (0, -.45, 3.2)); [P(rbox('bk', .5, .5, .95, .08, gold2()), r, (x, -.38, 3.2)) for x in (-2.2, 2.2)]; return r, L, b, f
 def gate(i, op, bolt=0., p=(0, 0, 0)):   # op 1 = wide open, 0 = shut; bolt 0..1 slides home
-    r, L, b = need('gate%d' % i, lambda: _gate(i)); r.location = p; [setattr(j, 'rotation_euler', (0, 0, s * op * 1.35)) for j, s in zip(L, (1, -1))]; b.location.x = lerp(6.2, 0, bolt); b.hide_render = bolt <= 0; return r
+    r, L, b, f = need('gate%d' % i, lambda: _gate(i)); f.hide_render = 'hall' in REG and not REG['hall'][1].hide_render; f.hide_render and sill(False); r.location = p;   # two floors in the same place would render black
+    [setattr(j, 'rotation_euler', (0, 0, s * op * 1.35)) for j, s in zip(L, (1, -1))]; b.location.x = lerp(6.2, 0, bolt); b.hide_render = bolt <= 0; return r
 def _broom(): r = joint('broom', None, (0, 0, 0)); P(cyl('bs', .05, 3.4, mat('brw', '#d8a060', .5), 12), r, (0, 0, 2.1)); P(rbox('bh', 1.1, .26, .22, .05, mat('bh', '#c8302a', .5)), r, (0, 0, .42)); P(rbox('bb', 1.05, .22, .36, .03, fabric('bbr', '#e8c878', .95, 40, .9)), r, (0, 0, .18)); return r
 def _rug():
     n, m = 40, 20; vs = []; fs = []; W, L = 5.2, 3.2
@@ -489,6 +495,12 @@ def _fruit():
     ap('#d8302a', -2.4, 1.6, 1.2, 2.0); ap('#e8a020', 2.5, 1.3, 1.2, 1.7); ap('#58a838', 2.0, 2.6, 1.2, 2.4)
     R = random.Random(2)
     for i in range(16): o = rbox('gr', .62, .62, .62, .28, mat('grape', '#6a3aa8', .2), 4); o.location = (-1.2 + R.uniform(-.8, .8), 2.6 + R.uniform(-.4, .4), 1.5 + (i // 5) * .5)
+def posy(p, s=1., rot=(0, 0, 0)):   # a small bunch of flowers
+    def mk():
+        r = joint('posy', None, (0, 0, 0)); R = random.Random(4); g = mat('stem', '#3a8a3a', .7); C = ('#e2483d', '#f7d23e', '#e86fa6', '#ffffff', '#f28a3a')
+        for i in range(9): x, y = R.uniform(-.24, .24), R.uniform(-.16, .16); z = R.uniform(.30, .52); P(cyl('ps', .022, z + .35, g, 6), r, (x * .6, y * .6, (z - .35) / 2)); [P(rbox('pf', .15, .11, .10, .04, mat('pet%d' % (i % 5), C[i % 5], .6), 1), r, (x + .085 * math.cos(a), y - .02, z + .085 * math.sin(a))) for a in (0, 1.57, 3.14, 4.71)]; P(rbox('pc', .09, .15, .09, .03, gold2(), 1), r, (x, y - .02, z))
+        P(rbox('pw', .26, .22, .30, .06, mat('wrap', '#fff4dc', .8)), r, (0, 0, -.18)); return r
+    r = need('posy', mk); r.location = p; r.scale = (s,) * 3; r.rotation_euler = rot; return r
 def pear(p, s=1., rot=(0, 0, 0)):
     def mk(): r = joint('pear', None, (0, 0, 0)); m = mat('pearm', '#b8d048', .35); P(rbox('p', .42, .42, .40, .19, m, 4), r, (0, 0, 0)); P(rbox('p', .27, .27, .34, .12, m, 4), r, (0, 0, .24)); P(cyl('p', .022, .16, wood2(), 8), r, (0, 0, .46)); return r
     r = need('pear', mk); r.location = p; r.rotation_euler = rot; r.scale = (s,) * 3; return r
@@ -555,16 +567,21 @@ def _under():   # under the long table: a low, warm cave of white cloth
     me = bpy.data.meshes.new('uc'); me.from_pydata(vs, [], [(2 * i, 2 * i + 2, 2 * i + 3, 2 * i + 1) for i in range(n)]); [setattr(q, 'use_smooth', True) for q in me.polygons]; me.materials.append(g); o = bpy.data.objects.new('uc', me); sc.collection.objects.link(o); _wallbox(-4.6, 4.6, -3.4, 3.0, 4.2, 4.5, wood2()); [_wallbox(x - .16, x + .16, 1.9, 2.2, 0, 4.2, wood()) for x in (-3.2, 3.2)]
 PI_ = math.pi
 def _boot2(): r = joint('boot2', None, (0, 0, 0)); m = mat('one_shoe', '#2c211c', .45); P(rbox('b', .42, .74, .30, .10, m), r, (0, -.30, .16)); P(rbox('b', .40, .42, .55, .09, m), r, (0, .0, .42), (.35, 0, 0)); P(rbox('b', .16, .06, .14, .02, gold()), r, (0, -.52, .33)); P(rbox('b', .36, 1.0, .36, .1, fabric('one_pants', '#5a4a3a', .9, 190, .4)), r, (0, .55, .62), (.35, 0, 0)); return r
-def _hlamps():   # wall lamps of the great hall, pair after pair
+def _hlamps():   # hanging globe lamps down both sides of the great hall, pair after pair
     L = []
-    for y in (-26, -21, -16, -11, -6): m = nosamp(glow('hlg%d' % y, '#ffd890', 1.)); ls = [lamp3((s * 8.6, y, 6.2), 1., '#ffd8a0', .5) for s in (-1, 1)]; [setattr(rbox('hl', .5, .7, .9, .16, m), 'location', (s * 9.6, y, 6.2)) for s in (-1, 1)]; [setattr(cyl('hlb', .07, .8, gold(), 10), 'location', (s * 9.6, y, 5.5)) for s in (-1, 1)]; L.append((m, ls))
+    for k in range(5):
+        y = -25.4 + 3.6 * k; m = nosamp(glow('hlg%d' % k, '#ffd890', 1.)); ls = [lamp3((s * 3.1, y, 6.6), 1., '#ffd8a0', .5) for s in (-1, 1)]
+        for s in (-1, 1): o = bpy.ops.mesh.primitive_uv_sphere_add(radius=.46, segments=24, ring_count=12, location=(s * 3.1, y, 7.3)); o = bpy.context.object; o.data.materials.append(m); [setattr(q, 'use_smooth', True) for q in o.data.polygons]; curve([(s * 3.1, y, 7.7), (s * 3.1, y, 20)], .05, gold()); q = cyl('hlc', .24, .16, gold(), 20); q.location = (s * 3.1, y, 7.78)
+        L.append((m, ls))
     return L
+def nightdoor(on):   # night outside the front doors instead of the sunrise
+    c = need('nightc', lambda: card('nightc', nosamp(glow('nightcm', '#31509c', .55)), 7.9, 10.8)); c.location = (0, HY + .315, 5.4); c.rotation_euler = (0, 0, math.pi); c.hide_render = not on
 def hlamps(on):
-    for (m, ls), v in zip(need('hlamps', _hlamps), on): m.node_tree.nodes['Principled BSDF'].inputs['Emission Strength'].default_value = .05 + 9 * v; [setattr(l.data, 'energy', 1100 * v + .01) for l in ls]
+    for (m, ls), v in zip(need('hlamps', _hlamps), on): m.node_tree.nodes['Principled BSDF'].inputs['Emission Strength'].default_value = .05 + 9 * v; [setattr(l.data, 'energy', 420 * v + .01) for l in ls]
 def tumble(k, c, a, rz=0.):   # rolling through the air around the belly
     M = Euler((a, 0, rz)).to_matrix(); k.root.rotation_euler = M.to_euler(); k.root.location = Vector(c) - M @ V3(0, 0, 2.0)
 def _shaft():   # first sunlight through the dome
-    m = bpy.data.materials.new('shaft'); m.use_nodes = True; nt = m.node_tree; nt.nodes.clear(); o = nt.nodes.new('ShaderNodeOutputMaterial'); a = nt.nodes.new('ShaderNodeBsdfTransparent'); e_ = nt.nodes.new('ShaderNodeEmission'); e_.name = 'em'; e_.inputs[0].default_value = (*hexrgb('#ffe2a0'), 1); lw = nt.nodes.new('ShaderNodeLayerWeight'); lw.inputs[0].default_value = .5; mr = nt.nodes.new('ShaderNodeMapRange'); mr.inputs[1].default_value = .0; mr.inputs[2].default_value = .85; mr.inputs[3].default_value = 1; mr.inputs[4].default_value = 0; mu = nt.nodes.new('ShaderNodeMath'); mu.operation = 'MULTIPLY'; mu.name = 'amt'; nt.links.new(lw.outputs['Facing'], mr.inputs[0]); nt.links.new(mr.outputs[0], mu.inputs[0]); nt.links.new(mu.outputs[0], e_.inputs[1]); ad = nt.nodes.new('ShaderNodeAddShader'); nt.links.new(a.outputs[0], ad.inputs[0]); nt.links.new(e_.outputs[0], ad.inputs[1]); nt.links.new(ad.outputs[0], o.inputs[0]); m.cycles.emission_sampling = 'NONE'; b = cyl('shaftc', 1.75, 26, m, 40, 1.1); b.visible_shadow = False; b.location = STAR + V3(0, -5.5, 12.2); b.rotation_euler = (-.42, 0, 0); s = bpy.data.lights.new('shs', 'SPOT'); s.spot_size = .30; s.spot_blend = .35; s.color = hexrgb('#ffdf9a'); s.shadow_soft_size = .3; so = bpy.data.objects.new('shs', s); sc.collection.objects.link(so); so.location = STAR + V3(0, -10.7, 23.9); so.rotation_euler = (STAR - so.location).to_track_quat('-Z', 'Y').to_euler(); return m, s
+    m = bpy.data.materials.new('shaft'); m.use_nodes = True; nt = m.node_tree; nt.nodes.clear(); o = nt.nodes.new('ShaderNodeOutputMaterial'); a = nt.nodes.new('ShaderNodeBsdfTransparent'); e_ = nt.nodes.new('ShaderNodeEmission'); e_.name = 'em'; e_.inputs[0].default_value = (*hexrgb('#ffc466'), 1); lw = nt.nodes.new('ShaderNodeLayerWeight'); lw.inputs[0].default_value = .5; mr = nt.nodes.new('ShaderNodeMapRange'); mr.inputs[1].default_value = .0; mr.inputs[2].default_value = .85; mr.inputs[3].default_value = 1; mr.inputs[4].default_value = 0; mu = nt.nodes.new('ShaderNodeMath'); mu.operation = 'MULTIPLY'; mu.name = 'amt'; nt.links.new(lw.outputs['Facing'], mr.inputs[0]); nt.links.new(mr.outputs[0], mu.inputs[0]); nt.links.new(mu.outputs[0], e_.inputs[1]); ad = nt.nodes.new('ShaderNodeAddShader'); nt.links.new(a.outputs[0], ad.inputs[0]); nt.links.new(e_.outputs[0], ad.inputs[1]); nt.links.new(ad.outputs[0], o.inputs[0]); m.cycles.emission_sampling = 'NONE'; b = cyl('shaftc', 1.75, 26, m, 40, 1.1); b.visible_shadow = False; b.location = STAR + V3(0, -5.5, 12.2); b.rotation_euler = (-.42, 0, 0); s = bpy.data.lights.new('shs', 'SPOT'); s.spot_size = .30; s.spot_blend = .35; s.color = hexrgb('#ffdf9a'); s.shadow_soft_size = .3; so = bpy.data.objects.new('shs', s); sc.collection.objects.link(so); so.location = STAR + V3(0, -10.7, 23.9); so.rotation_euler = (STAR - so.location).to_track_quat('-Z', 'Y').to_euler(); return m, s
 def shaft(u): m, s = need('shaft', _shaft); m.node_tree.nodes['amt'].inputs[1].default_value = .11 * u; s.energy = 60000 * u + .1
 def pic_school(S=900, H_=900):
     im = _grad(S, H_, '#3a9ae8', '#d8f2ff'); d = P2(im); [d.ellipse((x + v * w * .28, y + abs(v) * w * .08, x + v * w * .28 + w * .42, y + abs(v) * w * .08 + w * .3), fill='#fffaf0') for x, y, w in ((120, 120, 220), (620, 90, 240)) for v in (-1, 0, 1)]; d.ellipse((-200, 380, 520, 900), fill='#7ac85a'); d.ellipse((380, 420, 1150, 950), fill='#5ab048'); d.rectangle((0, 600, S, H_), fill='#6ab84a'); d.rounded_rectangle((250, 330, 660, 560), 40, fill='#f7b92a'); [d.rounded_rectangle((280 + i * 92, 365, 355 + i * 92, 440), 10, fill='#bfe8fa') for i in range(4)]; [d.ellipse((x, 520, x + 74, 594), fill='#2a2a3a') for x in (310, 530)]; return im
@@ -576,11 +593,11 @@ def _pupils():
             if row == 1 and i == 6: continue
             b += [(x, y, z + .72, .42, .28, .62, 0, c), (x, y, z + 1.26, .48, .42, .46, 0, sk_), (x, y + .03, z + 1.50, .52, .46, .16, 0, h), (x, y + .20, z + 1.32, .52, .10, .36, 0, h), (x - .11, y, z + .22, .17, .2, .44, 0, '#3a3a5a'), (x + .11, y, z + .22, .17, .2, .44, 0, '#3a3a5a'), (x - .28, y, z + .74, .13, .18, .5, 0, c), (x + .28, y, z + .74, .13, .18, .5, 0, c)] + [(x + s * .11, y - .215, z + 1.29, .07, .02, .10, 0, '#201828') for s in (-1, 1)] + [(x, y - .215, z + 1.13, .16, .02, .035, 0, '#a03a3a')]
     return box_cloud('pupils', b, color_attr_mat('housem', .7))
-CAST['pupil'] = dict(name='pupil', scale=.98, coat='#f2b81e', trim='#c8283a', inner='#fff2d8', pants='#3a4a8a', shoes='#c8283a', hair2=('#5a2a14', '#d8863a'), hair_kind='messy', eye='#2f8a5a', brow='#6a3a1c', skin='#f2c8a8', jacket='rain', mood='calm', seed=14, per=40)
+CAST['pupil'] = dict(name='pupil', scale=1.1, coat='#f2b81e', trim='#c8283a', inner='#fff2d8', pants='#3a4a8a', shoes='#c8283a', hair2=('#5a2a14', '#d8863a'), hair_kind='messy', eye='#2f8a5a', brow='#6a3a1c', skin='#f2c8a8', jacket='rain', mood='calm', seed=14, per=40)
 def school(t, wave=True):
     _bigpic('school', pic_school, '#3a4f8a', '#4a5f9a'); need('pupils', _pupils); look('mus', 1.15); pl = need('plate2', lambda: [rbox('plate', 3.9, .1, .56, .04, mat('plm', '#e8b850', .3, 1.)), text('THE SCHOOL TRIP', .33, mat('pltx', '#2a1a10', .6))]); pl[0].location = (0, -1.02, .33); pl[1].location = (0, -1.09, .32); pl[1].rotation_euler = (math.pi / 2, 0, 0); gl = need('pane2', lambda: _wallbox(-3.6, 3.6, -.36, -.33, 1.2, 8.6, glassy(), .0)); bpy.data.materials['glassm'].node_tree.nodes['Mix Shader'].inputs[0].default_value = .07; [setattr(a, 'visible_glossy', False) for a in AR]
-    k = who('pupil'); k.place(-3.05 + 6 * .68 + .10, 1.6, 1.2 + .92, 0); k.pose('Idle_Loop', t); k.face(blink=blink(t, 6), mouth='grin', look=(0, 0), mood='calm')
-    if wave: q = math.sin(t * 9); arm(k, 'R', (-.6, .1, .85), (-.15 + .45 * q, .1, 1))
+    paint(1., 0., .45); k = who('pupil'); k.place(-3.05 + 6 * .68 + .10, 1.52, 1.2 + .92 + .16, 0); k.pose('Idle_Loop', t); k.face(blink=blink(t, 6), mouth='grin', look=(0, 0), mood='calm')
+    if wave: q = math.sin(t * 9); arm(k, 'R', (-.72, .25, .70), (-.10 + .50 * q, .15, 1))
     return k
 
 # ---------------------------------------------------------------- frame bookkeeping
@@ -588,6 +605,7 @@ def clear9():
     for r, c in REG.values(): c.hide_render = True
     for o in AR: o.hide_render = True; o.visible_glossy = True
     while CAMH: CAMH.pop().visible_camera = True
+    if SILL: sill(True)
     if 'pane' in REG: REG['pane'][0].location = (0, 0, 0)
     if 'chair9' in REG: REG['chair9'][0].rotation_euler = (0, 0, 0)
     if 'armour' in REG: [setattr(q, 'location', (((1 if i % 2 == 0 else -1) * KX * 1.18, -1 + (i // 2) * 4.6, .5))) for i, (q, _, _) in enumerate(REG['armour'][0])]

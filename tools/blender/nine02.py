@@ -47,7 +47,7 @@ def rat2(lt, D, t): _rattle(1, lt, t, .1, 2.2)
 def rat3(lt, D, t): _rattle(2, lt, t, -.1, 4.6)
 def rat4(lt, D, t): _rattle(3, lt, t, 0, 2.6)
 def by_me(lt, D, t):         # By me.
-    look('mus', 1.05); gate(3, 0, 1); clockface((1.02, -.75, 5.75), 3, 10, .50); k = stand(sam(), -.25, -4.2, 0, t=t, mood='sad', mouth=talk(t, 'S', 'closed'), look=(0, 0)); keyrim(k, 250, 440); cu(k, 5.6 - .2 * lt, -.35, .0, 36, .18, 4.)
+    look('mus', 1.05); gate(3, 0, 1); clockface((6.35, -.52, 5.15), 3, 10, .62); k = stand(sam(), 5.05, -4.2, 0, t=t, mood='sad', mouth=talk(t, 'S', 'closed'), look=(0, 0)); keyrim(k, 250, 440); cu(k, 6.0 - .2 * lt, .38, .0, 35, .18, 4.)
 # ---------------------------------------------------------------- 4..5: through the other paintings
 def _chase(t0, t, x0, v, gap, names, dz=0.):
     gallery(1.1); x = x0 + v * t0; k = stand(sam(), x, -3.2, X90, 'Sprint_Loop', t, mood='terror', mouth='scream' if (t * 1.3) % 1 < .5 else 'open', look=(-.6, .1)); k.add_rot('head', y=.30)
@@ -92,22 +92,22 @@ def yourself(lt, D, t):      # And you counted yourself
     for j, i in enumerate((0, 1, 2, 3, 7, 6, 5, 4)): numpop(j + 1, S[i], 1)
     numpop(9, S[8], (lt - .72) / .16, 1.8, '#ff5a3a')
 def belong(lt, D, t):        # At sunrise, you belong to it: her fingertips are still paint, and it runs
-    _inside(t); e = _sit2(t, 'sad', talk(t, 'E', 'closed'), (-.2, -.3)); arm(e, 'R', (-.50, .62, -.30), (-.06, .52, .90)); h = H(e); drips(e, ease((lt - .3) / 1.3)); q = hand(e); light(0, h + V3(-2, -4.4, 1.6), h, 300, '#fff0dc', 2.5); light(1, h + V3(2.8, 2.4, 1.5), h, 420, '#5ad0ff', 2); z = -.42; c = (q * .5 + h * .5); cam_at(cam, c + fwd(z) * (4.0 - .35 * lt) + V3(-.15, 0, .0), c - UP * .10, 38, 0)
+    _inside(t); e = _sit2(t, 'sad', talk(t, 'E', 'closed'), (-.2, -.3)); arm(e, 'R', (-.50, .62, -.30), (-.06, .52, .90)); h = H(e); drips(e, ease((lt - .3) / 1.3)); q = hand(e); light(0, h + V3(-2, -4.4, 1.6), h, 300, '#fff0dc', 2.5); light(1, h + V3(2.8, 2.4, 1.5), h, 420, '#5ad0ff', 2); z = -.42; c = (q * .5 + h * .5); cam_at(cam, c + fwd(z) * (4.3 - .35 * lt) + V3(-.05, 0, .0), c - UP * .10 + V3(.10, 0, 0), 38, 0)
 def too_loud(lt, D, t):      # The doors only open at sunrise!
     _inside(t); k = stand(sam(), -.6, .1, .10, t=t, mood='terror', mouth='scream' if venv(t) > .03 else 'o', look=(.2, 0)); crouch(k, t, .15); arm(k, 'R', (-.8, .3, -.1), (-.2, .5, .85)); arm(k, 'L', (.8, .3, -.1), (.2, .5, .85)); h = H(k); light(0, h + V3(-2, -4.4, 1.6), h, 330, '#fff0dc', 2.5); light(1, h + V3(2.8, 2.4, 1.5), h, 460, '#5ad0ff', 2); cam_at(cam, h + V3(.1, -4.9 + .5 * lt, .0) + shake(t, .10 * venv(t) * 4, 14), h - UP * .22, 36, .03)
 def six_heads(lt, D, t):     # six heads turn
-    whale(1.25, False); a = ease((lt - .12) / .18)
+    whale(1.25, None); a = ease((lt - .12) / .18)
     for i, (n, x, dy) in enumerate(ROW): k = g_(n, x * .95 + .1, 7.0 + dy * 1.5, 0, 'Idle_Loop', t, mood='shock' if a < .5 else 'cocky', mouth='closed' if a < .5 else 'grin'); k.add_rot('head', y=(1.0 if i % 2 else -1.0) * (1 - a))
-    light(0, (-2.5, .5, 5.5), (0, 7, 3), 620, '#fff0dc', 3); light(1, (4, 10, 6), (0, 7, 3), 700, '#5ad0ff', 2); cam_at(cam, (0, 0.4 + .8 * lt, 2.9), (0, 7.5, 3.15), 25)
+    light(0, (-2.5, .5, 5.5), (0, 7, 3), 620, '#fff0dc', 3); light(1, (4, 10, 6), (0, 7, 3), 700, '#5ad0ff', 2); cam_at(cam, (0, -.3 + .8 * lt, 3.0), (0, 7.5, 2.95), 20)
 def _pair(lt, t, y, v=5.2, mood='determined'):
     yy = y - v * lt; e = stand(eight(), .75, yy - .5, .05, 'Sprint_Loop', t, mood=mood, mouth='open', look=(0, 0)); aim(e, 'uaR', (-.35, .85, -.35)); aim(e, 'faR', (-.25, .95, -.1)); k = stand(sam(), -.55, yy + .55, .05, 'Sprint_Loop', t + .22, mood='terror', mouth='o', look=(.2, 0)); aim(k, 'uaL', (.45, -.85, -.25)); aim(k, 'faL', (.35, -.95, .05)); return e, k, yy
 def another(lt, D, t):       # I know another door: she takes his hand and pulls
     whale(1.2); e, k, y = _pair(lt, t, -5.5, 4.6); e.face(blink=0, look=(0, 0), mouth=talk(t, 'E', 'grin'), mood='determined'); h = H(e); two_light(h, 420, 480, '#fff0dc', '#5ad0ff'); cam_at(cam, V3(.35, y - 6.6, 2.3) + shake(t, .05, 3), (.1, y + .5, 2.75), 27)
 # ---------------------------------------------------------------- 12: dominoes
 def six_behind(lt, D, t):    # six guards right behind us
-    armour(1.15); e, k, y = _pair(lt, t, 17.5, 5.6); e.root.location.x, k.root.location.x = 1.0, -.95
-    for n, x, dy in ROW: g_(n, x * .78, y + 3.0 + dy * 2.2 + .5 * abs(x), 0, 'Sprint_Loop', t, mood='cocky', mouth='laugh')
-    h = H(k); two_light(h, 460, 500); light(2, (0, y + 2, 8), (0, y + 5, 3), 700, '#ffe0b0', 3); cam_at(cam, V3(.15, y - 7.6, 5.7) + shake(t, .06, 3), (.05, y + 2, 2.75), 23)
+    armour(1.15); e, k, y = _pair(lt, t, 17.5, 5.6); e.root.location.x, k.root.location.x = 1.62, -1.5
+    for n, x, dy in ROW: g_(n, x * .92, y + 3.3 + dy * 1.8 + .3 * abs(x), 0, 'Sprint_Loop', t, mood='cocky', mouth='laugh')
+    h = H(k); two_light(h, 460, 500); light(2, (0, y + 2, 8), (0, y + 5, 3), 700, '#ffe0b0', 3); cam_at(cam, V3(.10, y - 7.6, 3.7) + shake(t, .06, 3), (.05, y + 2, 3.0), 18)
 def the_kick(lt, D, t):      # the one thing I'm good at
     L = armour(1.15); a = .92; y = 5.4 - 3.0 * min(lt, a); w = math.sin(PI * min(1, max(0, (lt - a + .30) / .46))); k = stand(sam(), -.25, y, .0, 'Sprint_Loop' if lt < a - .2 else 'Idle_Loop', t, mood='cocky' if lt < a - .15 else 'determined', mouth=talk(t, 'S', 'grin') if lt < a else 'scream', look=(0, -.5 if lt < a else 0)); f = lt > a - .10
     if w > 0: aim(k, 'thR', V3(.05, .9 - 2.0 * f, -.5 + .15 * f), .95 * w); aim(k, 'shR', V3(0, .9 - 1.8 * f, -.35), .9 * w); k.add_rot('chest', x=-.18 * w)
@@ -139,8 +139,8 @@ def sunrise(lt, D, t):       # Sunrise.
     street(1.1, .0); k = stand(sam(), 0, -9, 0, t=t, mood='calm', mouth=talk(t, 'S', 'grin'), look=(0, .4)); k.add_rot('head', x=-.10); h = H(k); u = ease((lt + .1) / .4); light(0, h + V3(-1.8, -4.4, 2.2), h, 140 + 330 * u, '#ffd890', 3); light(1, h + V3(3, 2.4, 2), h, 420, '#ff9a50', 2); cu(k, 5.0 - .3 * lt, .1, -.05, 38, .3, 3.)
 def a_street(lt, D, t):      # A street.
     street(1.1, .35, .4); cam_at(cam, (1.4 - .5 * lt, -19, 2.4 + .8 * lt), (0, 6, 5.6), 20); k = stand(sam(), -.4, -11.5 + 1.6 * lt, PI, 'Walk_Loop', t); d = dog((2.9, -3.6, 1.7), -1.2, -.30); pigeon((-1.4, -3.5, 4.6), .8, .9)
-def flowers(lt, D, t):       # Fresh air.
-    street(1.1, .35, .4); k = stand(sam(), 4.05, -4.35, 1.05, t=t, mood='closed', mouth='grin'); k.add_rot('chest', x=.16 + .05 * math.sin(lt * 6)); h = H(k); _mday(h); cam_at(cam, h + V3(.35, -5.4, .25), h + V3(.42, 0, -.42), 31)
+def flowers(lt, D, t):       # Fresh air: his nose in a bunch of flowers
+    street(1.1, .35, .4); k = stand(sam(), 1.6, -5.2, .28, t=t, mood='closed', mouth='grin'); w = .05 * math.sin(lt * 6); k.add_rot('chest', x=.06 + w); arm(k, 'R', (-.30, .70, -.60), (.42, .70, .42)); arm(k, 'L', (.30, .70, -.60), (-.42, .70, .42)); h = H(k); posy(h + fwd(.28) * .92 + V3(0, 0, -.86 + w), 1.25, (.15, 0, .28)); _mday(h); cam_at(cam, h + V3(.25, -5.5 + .3 * lt, .15), h + V3(.05, 0, -.36), 33)
 def out_(lt, D, t):          # I was out!
     street(1.1, .35, .4); a = -.6 + 4.6 * lt; k = stand(sam(), 0, -6, a, 'Idle_Loop', t, mood='closed', mouth='laugh'); k.root.location.z = .28 * abs(math.sin(lt * 7)); arm(k, 'R', (-.95, .05, .25), (-.95, .05, .35)); arm(k, 'L', (.95, .05, .25), (.95, .05, .35)); k.add_rot('head', x=-.18); h = H(k); _mday(h, 380, 460); dog((2.9, 1.6, 1.7), -1.2, -.30); u = ease(lt / D); cam_at(cam, (lerp(-1.6, 1.4, u), -14.0, lerp(1.5, 2.6, u)), (0, -5, 3.3), 24)
 def nobody(lt, D, t):        # But nobody was moving
@@ -149,7 +149,7 @@ def pigeon_(lt, D, t):       # Not even the pigeon
     street(1.1, .7, .6); k = stand(sam(), .75, -4.0, -X90 + .55, t=t, mood='calm' if lt < .45 else 'shock', mouth='closed' if lt < .45 else 'o', look=(-.3, 0)); h = H(k); pigeon(h + V3(-1.45, -.10, .02), X90 + .35, .55, .82); _mday(h); w = ease((lt - .30) / .2); arm(k, 'R', (-.1, .85, -.1), (.1, .95, .25), w); cam_at(cam, h + V3(-.95, -6.6 + .35 * lt, .05), h + V3(-.72, 0, -.18), 33)
 SKY = 26.9
 def touch(lt, D, t):         # I touched the sky: his hand stops
-    street(1.05, 1., 1.); u = ease((lt - .10) / .45); k = stand(sam(), -.75, SKY - 1.55, 2.15, t=t, mood='shock', mouth='o', look=(.2, .3)); arm(k, 'R', V3(-.3, .5, -.6).lerp(V3(-.12, .85, .40), u), V3(-.2, .7, -.4).lerp(V3(.02, 1, .42), u)); k.add_rot('head', x=-.08); h = H(k); light(0, h + V3(3.4, -4.4, 2.2), h, 520, '#fff4dc', 3); light(1, h + V3(-3, -3, 2), h, 300, '#ffd8a0', 2); cam_at(cam, h + V3(1.9, -5.9 + .35 * lt, .15), h + V3(.62, 0, -.02), 31)
+    street(1.05, 1., 1.); u = ease((lt - .10) / .45); k = stand(sam(), -.75, SKY - 1.35, 2.25, t=t, mood='shock', mouth='o', look=(.2, .3)); arm(k, 'R', V3(-.3, .5, -.6).lerp(V3(-.30, .95, -.02), u), V3(-.2, .7, -.4).lerp(V3(-.05, 1, .16), u)); q = hand(k); b = need('blot', lambda: [cyl('blot', .5, .03, mat('wetblue', '#1f6fe0', .12), 9), cyl('blot2', .36, .05, mat('wetb2', '#5ab0f0', .15), 7)]); [(setattr(o, 'location', (q.x, SKY - .02, q.z)), setattr(o, 'rotation_euler', (math.pi / 2, .4, 0)), setattr(o, 'scale', (v, v, 1)), setattr(o, 'hide_render', v < .05)) for o in b for v in [ease((lt - .50) / .18)]]; k.add_rot('head', x=-.08); h = H(k); light(0, h + V3(3.4, -4.4, 2.2), h, 520, '#fff4dc', 3); light(1, h + V3(-3, -3, 2), h, 300, '#ffd8a0', 2); cam_at(cam, h + V3(1.9, -5.9 + .35 * lt, .15), h + V3(.62, 0, -.02), 31)
 def fingers(lt, D, t):       # It came off on my fingers: three wet blue fingertips
     street(1.05, 1., .8); k = stand(sam(), 0, SKY - 5, .12, t=t, mood='shock' if lt < 1.1 else 'terror', mouth=talk(t, 'S', 'small'), look=(-.25, -.1) if lt < 1.35 else (0, 0)); arm(k, 'R', (-.52, .62, -.30), (-.08, .50, .90)); m = mat('wetblue', '#1f6fe0', .12); L = need('fpaint', lambda: [rbox('fp', .30, .28, .13, .05, m)]); bpy.context.view_layer.update(); A = k.cur.arm.matrix_world; b = k.cur.bone('hR'); p, q = A @ b.head, A @ b.tail; L[0].location = q; L[0].rotation_euler = (q - p).to_track_quat('Z', 'Y').to_euler(); drips(k, .8 * ease(lt / 1.4)); h = H(k); c = q * .45 + h * .55; light(0, h + V3(-2, -4.6, 2), h, 330, '#fff4dc', 3); light(1, h + V3(3, 2.6, 2), h, 380, '#7ab8ff', 2); cam_at(cam, c + V3(.0, -4.4 + .35 * ease(lt / D), .02), c - UP * .06, 38)
 # ---------------------------------------------------------------- 18..20: she is out, he is in
