@@ -82,5 +82,11 @@ Bright night, never black: moonlight blue through a glass dome, warm gold on the
 ## What is already out there (YouTube search, 31 Dec 2026)
 Small channels now post museum-guard paintings that lose a person: "There Are 7 People in This Painting. Last Night There Were 6" (1,300 views), "11 people in this painting. Tonight there are 10" (1,600), "The Night Guard Who Vanished Into a Painting" (1,600). None of the ones found is big. Only the titles could be read, not the videos, so we do not know whether one of them uses the mirror. That is why our opening is about his job and not about the number of people.
 
+## Put these into the Part 1 film (Part 2 needs them)
+- Guard number 8 is a girl in the same yellow cap and blue jacket as Sam, without glasses, and her paint still looks wet.
+- Behind the table in the painting: a small sunny street with a pigeon hanging in the air.
+- Exactly four doors slam in row 13, clearly one after the other.
+- Number One is very old.
+
 ## Next
-Part 2: the eight guards climb out one by one, and whoever seats number nine goes free. Part 3: the Boss comes to count. Plan: `growth/next_stories.md`.
+Part 2: `growth/nine_02_script.md`. Part 3: the Boss comes to count. Plan: `growth/next_stories.md`.
