@@ -30,11 +30,15 @@ SLOW = {11: 1.0, 20: 1.0, 28: .97, 31: 1.0, 34: 1.0}   # lines that need room
 WET = {i: .26 for i in (0, 40, 43, 44, 45)}; PITCH = {}
 if os.environ.get('EP', '1') != '1':
     import importlib, sys; sys.path.insert(0, os.path.dirname(__file__)); m = importlib.import_module('shadow%02d_voice' % int(os.environ['EP'])); SRC, P, SLOW, WET, PITCH = m.SRC, m.P, m.SLOW, m.WET, m.PITCH; B = os.path.join(ROOT, 'build', 'shadow' + os.environ['EP']); V = os.path.join(B, 'v'); TEMPO['S'] = .82; RMS['S'] = .10
+NAME = {}; GAIN = {}; M9 = None
+if os.environ.get('MOD'):   # another story: MOD=nine01_voice -> build/<OUT>, with its own cast, filters, tempo and levels
+    import importlib, sys; sys.path.insert(0, os.path.dirname(__file__)); M9 = importlib.import_module(os.environ['MOD']); SRC, P, SLOW, WET, PITCH, TEMPO, RMS, NAME, GAIN = M9.SRC, M9.P, M9.SLOW, M9.WET, M9.PITCH, M9.TEMPO, M9.RMS, M9.NAME, M9.GAIN; B = os.path.join(ROOT, 'build', M9.OUT); V = os.path.join(B, 'v')
 def load(f, af='anull'):
     raw = subprocess.run(['ffmpeg', '-loglevel', 'error', '-i', f, '-af', af, '-ar', str(SR), '-ac', '1', '-f', 'f32le', '-'], capture_output=True, check=True).stdout; return np.frombuffer(raw, np.float32).copy()
 def env(a, w=480): n = len(a) // w; return np.sqrt((a[:n * w].reshape(n, w) ** 2).mean(1))   # 10 ms
 EQ = dict(M='highpass=f=110,equalizer=f=3200:t=q:w=1:g=2,acompressor=threshold=-20dB:ratio=3:attack=6:release=90:makeup=2', D='highpass=f=90,equalizer=f=2800:t=q:w=1:g=2,acompressor=threshold=-20dB:ratio=3:attack=5:release=90:makeup=2', S='highpass=f=45,equalizer=f=140:t=q:w=1:g=4,acompressor=threshold=-24dB:ratio=3:attack=6:release=120:makeup=2', W='highpass=f=60,equalizer=f=160:t=q:w=1:g=2,equalizer=f=3000:t=q:w=1:g=2,acompressor=threshold=-20dB:ratio=3:attack=6:release=90:makeup=2')
-A = {k: load(os.path.join(V, f), (f'rubberband=pitch={PITCH[k]}:formant=preserved,' if k == 'M' and k in PITCH else f'rubberband=pitch={PITCH[k]},' if k in PITCH else '') + EQ[k]) for k, f in SRC.items()}
+if M9: EQ = M9.EQ
+A = {k: load(os.path.join(V, f), (f'rubberband=pitch={PITCH[k]}:formant=preserved,' if k in 'MAJ' and k in PITCH else f'rubberband=pitch={PITCH[k]},' if k in PITCH else '') + EQ[k]) for k, f in SRC.items()}
 for k in A: e = env(A[k]); A[k] *= RMS[k] / np.sqrt((e[e > .02] ** 2).mean())
 def cut(who, t0, t1):
     """snap both ends to a quiet point (up to 0.12 s outside the words), then drop inner pauses longer than 0.22 s to 0.16 s"""
@@ -54,10 +58,10 @@ def verb(x, d=.9, wet=.2):
     n = int(d * SR); ir = np.random.default_rng(3).standard_normal(n) * np.exp(-np.arange(n) / SR * 6 / d); ir /= np.sqrt((ir ** 2).sum()); L = 1 << int(np.ceil(np.log2(len(x) + n))); return np.concatenate([x, np.zeros(n)]) + wet * np.fft.irfft(np.fft.rfft(x, L) * np.fft.rfft(ir, L), L)[:len(x) + n]
 t = LEAD; lines = []; parts = []
 for i, (who, txt, a, b, gap) in enumerate(P):
-    s = tempo(cut(who, a, b), SLOW.get(i, TEMPO[who])); parts.append((t, s, who, i)); lines.append(dict(i=i, who=who, text=txt, s=round(t, 3), e=round(t + len(s) / SR, 3))); t += len(s) / SR + gap
+    s = tempo(cut(who, a, b), SLOW.get(i, TEMPO[who])); parts.append((t, s, who, i)); lines.append(dict(i=i, who=NAME.get(who, who), text=txt, s=round(t, 3), e=round(t + len(s) / SR, 3))); t += len(s) / SR + gap
 DUR = round(t, 2); N = int(DUR * SR); mix = np.zeros(N + SR * 2)
 for (t0, s, who, i) in parts:
-    wet = WET[i] if i in WET else .14 if who == 'D' else .1 if who == 'W' else .03; y = verb(s, 1.3 if wet > .2 else .5, wet); k = int(t0 * SR); mix[k:k + len(y)] += y[:len(mix) - k]
+    wet = WET[i] if i in WET else .14 if who == 'D' else .1 if who == 'W' else .03; y = verb(s, 1.3 if wet > .2 else .5, wet); k = int(t0 * SR); mix[k:k + len(y)] += y[:len(mix) - k] * 10 ** (GAIN.get(i, 0) / 20)
 mix = mix[:N]; pk = np.abs(mix).max(); mix *= min(1, .97 / pk)
 with wave.open(os.path.join(B, 'voice_cut.wav'), 'wb') as w: w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((mix * 32767).astype(np.int16).tobytes())
 # word times on the finished track
@@ -69,7 +73,12 @@ for L in lines:
     if groups[-1] and L['e'] - groups[-1][0]['s'] > 10: groups.append([])
     groups[-1].append(L)
 def words(g, prompt=None):
-    o = max(0, g[0]['s'] - .3); x, _ = model.transcribe(a16[int(o * 16000):int((g[-1]['e'] + .3) * 16000)], word_timestamps=True, initial_prompt=prompt, condition_on_previous_text=False); return [(w.word, w.start + o, w.end + o) for y in x for w in y.words]
+    o = max(0, g[0]['s'] - .3); x, _ = model.transcribe(a16[int(o * 16000):int((g[-1]['e'] + .3) * 16000)], word_timestamps=True, initial_prompt=prompt, condition_on_previous_text=False); R = []
+    for y in x:
+        for w in y.words:
+            if R and not w.word.startswith(' '): R[-1] = (R[-1][0] + w.word, R[-1][1], w.end + o)   # " o" + "'clock." is one word
+            else: R.append((w.word, w.start + o, w.end + o))
+    return R
 def match(L, W): h = [w for w in W if L['s'] - .12 < (w[1] + w[2]) / 2 < L['e'] + .12]; return h, [norm(w[0]) for w in h] == [norm(w) for w in L['text'].split()]
 for g in groups:
     W = words(g); W2 = None

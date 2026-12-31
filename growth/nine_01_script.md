@@ -1,7 +1,7 @@
 # NINE PEOPLE: Part 1, "The night shift"
 
-Original story, world and characters (31 Dec 2026). **Draft for the owner: no voice recorded, nothing built.** Starts after the three parts of The Boy Who Broke the Night.
-Length: 202 words, about 86 s (counted at 2.75 words a second plus the pauses below).
+Original story, world and characters (31 Dec 2026). **Voices recorded 31 Dec 2026** (`audio/nine_01_voice.mp3`), film not built. Starts after the three parts of The Boy Who Broke the Night.
+Length: 202 words, 74.4 s. The times below are the real ones from the recording (every word: `growth/nine_01_timing.json`).
 
 Upload title: **I Lost Someone From a Painting | Nine People, Part 1** (title check 94 of 100)
 
@@ -24,38 +24,38 @@ The old line is not lost: Sam says it at the turn (row 11), and Part 3 answers i
 | **The Boss** | never seen: a radio with one red light | deep, dry, tired. Shouts twice, whispers once |
 | **The eight** | guards from eight different times, painted, badges 1 to 8 | no line in Part 1 |
 
-New voices, so nobody sounds like Milo, Dax or Wick. To be tested before recording.
+Voices: Sam = Puck, two full takes, the best reading of each line used. The Boss = Algenib through a walkie-talkie filter. Raw takes in `audio/takes/`, cut list in `tools/blender/nine01_voice.py`.
 
 ## Script
 | # | Time | Who | Line | Picture |
 |---|---|---|---|---|
 | 0 | 0:00.0 | SAM | I get paid to count nine people in a painting. Tonight I lost one. | Sam's frightened face lit by his torch, broken glass on the floor. Behind him a huge gold frame: eight people at a table and one empty chair |
-| 1 | 0:05.2 | BOSS | Lock the doors! | the radio on Sam's belt screams, red light flashing. White flash |
-| 2 | 0:06.4 | CARD | **THREE HOURS EARLIER** | the museum at midnight from outside, moon through a glass dome |
-| 3 | 0:07.3 | SAM | It was my first night as a museum guard. | Sam gets a yellow cap that is too big and a badge. He pins it on backwards: we never see the number |
-| 4 | 0:10.8 | BOSS | One rule. Every hour, stand on the star and count them. There must be nine. | a brass star in the floor, Sam's boots land on it. The painting fills the screen behind clean, shiny glass |
-| 5 | 0:16.5 | SAM | Midnight. Nine people. Nine chairs. Easy. | the camera slides along the table, a small number pops over each head: 1 to 9. The ninth is a little pale |
-| 6 | 0:19.0 | SAM | One o'clock. Nine. | same angle, faster. Sam eats a sandwich. The ninth one is chewing too |
+| 1 | 0:04.7 | BOSS | Lock the doors! | the radio on Sam's belt screams, red light flashing. White flash |
+| 2 | 0:05.7 | CARD | **THREE HOURS EARLIER** | the museum at midnight from outside, moon through a glass dome |
+| 3 | 0:06.7 | SAM | It was my first night as a museum guard. | Sam gets a yellow cap that is too big and a badge. He pins it on backwards: we never see the number |
+| 4 | 0:08.5 | BOSS | One rule. Every hour, stand on the star and count them. There must be nine. | a brass star in the floor, Sam's boots land on it. The painting fills the screen behind clean, shiny glass |
+| 5 | 0:15.7 | SAM | Midnight. Nine people. Nine chairs. Easy. | the camera slides along the table, a small number pops over each head: 1 to 9. The ninth is a little pale |
+| 6 | 0:18.7 | SAM | One o'clock. Nine. | same angle, faster. Sam eats a sandwich. The ninth one is chewing too |
 | 7 | 0:20.3 | SAM | Two o'clock. Nine. I was so bored, I played football with a knight's helmet. | same angle, faster. Then Sam dribbles the helmet down a hall of armour and shoots |
-| 8 | 0:25.6 | SAM | And I broke the glass. | slow motion: the helmet hits the glass over the painting. One big crash, then silence |
-| 9 | 0:28.3 | SAM | Only the glass. The painting was fine. | Sam sweeps the pieces under a carpet and whistles |
-| 10 | 0:31.1 | SAM | Three o'clock. Eight. | same angle, numbers 1 to 8 pop up. The ninth chair is empty. The number 9 does not come |
-| 11 | 0:32.8 | SAM | Boss? There were nine people in this painting. Now there are eight. | Sam whispers into the radio. Only static |
-| 12 | 0:38.0 | BOSS | Then one of them got out. Lock the doors! | the shot from second 1 comes back |
-| 13 | 0:41.5 | SAM | So I locked myself in. With him. | four huge doors slam, one after the other. The last bolt is slow. Sam realises what he has done |
-| 14 | 0:44.5 | BOSS | What did he look like? | the radio, very close |
-| 15 | 0:46.5 | SAM | Yellow cap. Round glasses. He looked scared. | **the camera is on Sam the whole time: yellow cap, round glasses, scared.** He does not notice. We do |
-| 16 | 0:49.5 | SAM | I checked under the whale. I checked inside every knight. | a whale skeleton in the moonlight. Then ten visors snapped open in three seconds. In the last one sits a mouse |
-| 17 | 0:53.4 | SAM | And then I saw him. Yellow cap. Round glasses. | the end of a dark corridor: a small figure, looking straight at him |
-| 18 | 0:57.2 | SAM | I lifted my torch. He lifted his. | two lights rise together |
-| 19 | 1:00.3 | SAM | It was a mirror. | the light shows a gold mirror frame. Sam, alone |
-| 20 | 1:02.3 | SAM | Nobody got out. The ninth person was me, in the glass. | quick flashback: Sam on the star, his reflection landing exactly on the ninth chair |
-| 21 | 1:06.7 | SAM | I laughed all the way back. | he skips past the knights, bright silly music |
-| 22 | 1:09.2 | SAM | Then I stopped. Eight people. So who was the ninth chair for? | music stops. The painting without its glass, close: a real, painted, empty chair |
-| 23 | 1:14.1 | SAM | I read their badges. One. Two. Three. All the way to eight. They were all guards. | badge after badge, uniforms from eight different times. All eight look frightened |
-| 24 | 1:20.3 | SAM | Then I read mine. | he turns his badge around: **9** |
-| 25 | 1:22.7 | BOSS | Sit down, number nine. | quiet, almost kind. In the painting the ninth chair slides out by itself. Eight painted heads turn to Sam |
-| 26 | 1:24.8 | CARD | **END OF PART 1** | cut on the eight faces |
+| 8 | 0:24.4 | SAM | And I broke the glass. | slow motion: the helmet hits the glass over the painting. One big crash, then silence |
+| 9 | 0:26.7 | SAM | Only the glass. The painting was fine. | Sam sweeps the pieces under a carpet and whistles |
+| 10 | 0:28.7 | SAM | Three o'clock. Eight. | same angle, numbers 1 to 8 pop up. The ninth chair is empty. The number 9 does not come |
+| 11 | 0:30.7 | SAM | Boss? There were nine people in this painting. Now there are eight. | Sam whispers into the radio. Only static |
+| 12 | 0:34.5 | BOSS | Then one of them got out. Lock the doors! | the shot from second 1 comes back |
+| 13 | 0:37.2 | SAM | So I locked myself in. With him. | four huge doors slam, one after the other. The last bolt is slow. Sam realises what he has done |
+| 14 | 0:39.7 | BOSS | What did he look like? | the radio, very close |
+| 15 | 0:40.9 | SAM | Yellow cap. Round glasses. He looked scared. | **the camera is on Sam the whole time: yellow cap, round glasses, scared.** He does not notice. We do |
+| 16 | 0:44.2 | SAM | I checked under the whale. I checked inside every knight. | a whale skeleton in the moonlight. Then ten visors snapped open in three seconds. In the last one sits a mouse |
+| 17 | 0:47.2 | SAM | And then I saw him. Yellow cap. Round glasses. | the end of a dark corridor: a small figure, looking straight at him |
+| 18 | 0:50.5 | SAM | I lifted my torch. He lifted his. | two lights rise together |
+| 19 | 0:53.1 | SAM | It was a mirror. | the light shows a gold mirror frame. Sam, alone |
+| 20 | 0:54.7 | SAM | Nobody got out. The ninth person was me, in the glass. | quick flashback: Sam on the star, his reflection landing exactly on the ninth chair |
+| 21 | 0:57.8 | SAM | I laughed all the way back. | he skips past the knights, bright silly music |
+| 22 | 0:59.5 | SAM | Then I stopped. Eight people. So who was the ninth chair for? | music stops. The painting without its glass, close: a real, painted, empty chair |
+| 23 | 1:03.5 | SAM | I read their badges. One. Two. Three. All the way to eight. They were all guards. | badge after badge, uniforms from eight different times. All eight look frightened |
+| 24 | 1:08.8 | SAM | Then I read mine. | he turns his badge around: **9** |
+| 25 | 1:10.5 | BOSS | Sit down, number nine. | quiet, almost kind. In the painting the ninth chair slides out by itself. Eight painted heads turn to Sam |
+| 26 | 1:12.9 | CARD | **END OF PART 1** | cut on the eight faces |
 
 ## Two twists, not one
 1. **The audience is ahead of Sam** (rows 15 to 19). He describes himself, and we watch him fail to notice. That is the part people comment on.

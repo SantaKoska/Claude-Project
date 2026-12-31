@@ -20,5 +20,8 @@ for k in range(6):
         if e.code not in (429, 500, 503): raise SystemExit(1)
         time.sleep(30 * (k + 1))
 pcm = base64.b64decode(d['candidates'][0]['content']['parts'][0]['inlineData']['data'])
-with wave.open(a.out, 'wb') as w: w.setnchannels(1); w.setsampwidth(2); w.setframerate(24000); w.writeframes(pcm)
+if pcm[:4] == b'RIFF':   # the 3.8 models answer with a finished WAV (header + a C2PA credentials block at the end): keep it exactly as it is, never wrap it again
+    open(a.out, 'wb').write(pcm)
+else:
+    with wave.open(a.out, 'wb') as w: w.setnchannels(1); w.setsampwidth(2); w.setframerate(24000); w.writeframes(pcm)
 print(a.out, round(len(pcm) / 48000, 2), 's', a.voice, a.model)
