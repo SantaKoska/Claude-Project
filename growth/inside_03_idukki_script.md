@@ -40,3 +40,5 @@ Title (100/100): ഇടുക്കി ഡാമിന് ഷട്ടർ ഇല
 - The mountain cut and the power house hall are drawings ("NOT TO SCALE" on screen).
 - Scene `tools/blender/idukki03.py` (22 shots, `build/inside03/shots.json`), titles `tools/blender/idukki03_post.py`, sound cues `build/inside03/sfx.json`.
 - Opening picture: Cheruthoni's five open shutters inside a TV frame, with the words "ഇത് ഇടുക്കി ഡാം അല്ല!" (This is not Idukki dam). True, and it makes people wait for the answer.
+- Hill labels checked against terrain data: the hill on the north-west side (towards Cheruthoni) peaks at about 832 m, matching Kuravan (839 m in KSEB's figures); the south-east hill climbs past 915 m, matching Kurathi (925 m). No written source naming the sides was found.
+- 31 Dec evening fixes: burnt sun spot on the lake removed (shot 7), ground no longer pokes through the Kulamavu wall, trees and bushes on the bare valley floors, clean waterline at the dams.

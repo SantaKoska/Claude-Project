@@ -373,3 +373,5 @@ Numbers from the owner's Instagram and YouTube insights. Add a row after every p
 - https://youtube.com/shorts/bTarq7D7Nd8, uploaded by the owner at 5:48 PM IST (12:18 UTC), public. Baseline for comparison: ₹20 Thums Up 878 views in 20.6 h; cooker 307 views in 4.6 h.
 - Watch: still watching at 17 s (target 70%), views at 24 h and 7 days. The fare was still only a committee recommendation at posting time.
 - Lessons: run `tools/shakescan.py` on every video before sending (the meter close-up shook 28 px a frame); check every title character exists in the font ("≈" showed as a box).
+- Tools: `tools/audio.py` took over 14 minutes per film because of one smoothing step (a 16,800-point average on 3 million samples, repeated for every "dip"); a running sum gives the same numbers and the whole mix now takes 12 s. Never run test renders or mixes beside a full render without `OPENBLAS_NUM_THREADS=1`: they cut the render speed to a third.
+- Long renders: start them as a tracked background task (2 h limit) and restart the resume script for the missing frames; a container restart kills plain background processes.

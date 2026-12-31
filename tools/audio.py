@@ -56,6 +56,12 @@ def add(buf, sig, t0, pan=0.0, gain=1.0):
     buf[1, i:i + len(s)] += s * r * 1.414
 
 
+def boxavg(x, n):
+    """same result as np.convolve(x, ones(n) / n, "same"), with a running sum instead of n multiplications per sample"""
+    c = np.concatenate([[0.0], np.cumsum(x)]); k = np.arange(len(x)) + (n - 1) // 2
+    return np.maximum((c[np.clip(k + 1, 0, len(x))] - c[np.clip(k + 1 - n, 0, len(x))]) / n, 0.0)
+
+
 def onepole_lp(x, cut):
     """time-varying one-pole lowpass; cut may be an array (Hz)."""
     cut = np.broadcast_to(cut, x.shape)
@@ -499,7 +505,7 @@ def main():
     m *= (vr / mr) * 10 ** ((-5 if silent else -13) / 20) * meta.get("music", {}).get("level", 1.0)
     # ducking: smooth envelope of the voice -> gain
     win = int(0.03 * SR)
-    env = np.sqrt(np.convolve(v ** 2, np.ones(win) / win, "same"))
+    env = np.sqrt(boxavg(v ** 2, win))
     mask = np.clip(env / (vr * 0.5), 0, 1)
     att, rel = np.exp(-1 / (0.03 * SR)), np.exp(-1 / (0.35 * SR))
     sm = np.empty_like(mask); z = 0.0
@@ -515,7 +521,7 @@ def main():
         a, b = int(e["t"] * SR), int((e["t"] + e.get("dur", 2)) * SR)
         r = int(0.35 * SR)
         env = np.zeros(N); env[a:b] = 1
-        env = np.convolve(env, np.ones(r) / r, "same")
+        env = boxavg(env, r)
         dipg = np.minimum(dipg, 1 - 0.85 * env)
     m *= dipg
 
