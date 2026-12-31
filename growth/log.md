@@ -375,3 +375,5 @@ Numbers from the owner's Instagram and YouTube insights. Add a row after every p
 - Lessons: run `tools/shakescan.py` on every video before sending (the meter close-up shook 28 px a frame); check every title character exists in the font ("≈" showed as a box).
 - Tools: `tools/audio.py` took over 14 minutes per film because of one smoothing step (a 16,800-point average on 3 million samples, repeated for every "dip"); a running sum gives the same numbers and the whole mix now takes 12 s. Never run test renders or mixes beside a full render without `OPENBLAS_NUM_THREADS=1`: they cut the render speed to a third.
 - Long renders: start them as a tracked background task (2 h limit) and restart the resume script for the missing frames; a container restart kills plain background processes.
+- EP31 early number: 776 views and 16 likes 2 h 20 min after posting (Thums Up: 878 in 20.6 h; cooker: 380 in about 7 h).
+- Inside EP2 (three wheels) finished: out/inside02_three_wheels.mp4, 65.5 s, -11.2 LUFS, peak -1.9 dBFS. Encoding to AAC pushed the peak up to -0.2 dBFS until the limiter ran at 192 kHz.
