@@ -9,7 +9,7 @@ allowed-tools: Read Bash mcp__blender__execute_blender_code mcp__blender__get_sc
 
 Use when: Any camera placement, framing, focal length, DoF, or animated camera setup in Blender.
 
-Before the first Blender call, read [../text-to-blender/references/mcp-backends.md](../text-to-blender/references/mcp-backends.md). Prefer official MCP for shared capabilities; preserve the selected backend for the whole task. Tool names in recipes are client/legacy examples: map them through that reference and its agent-host guide.
+Before the first Blender call, read [../text-to-blender-refs/mcp-backends.md](../text-to-blender-refs/mcp-backends.md). Prefer official MCP for shared capabilities; preserve the selected backend for the whole task. Tool names in recipes are client/legacy examples: map them through that reference and its agent-host guide.
 # Blender Cameras
 
 Set up cameras with the same decisions a real cinematographer makes: focal length for feel, f-stop for focus, composition for storytelling.
