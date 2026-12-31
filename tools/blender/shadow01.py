@@ -27,6 +27,7 @@ def back(u, k=1.7): u = max(0., min(1., u)) - 1; return u * u * ((k + 1) * u + k
 
 # ---------------------------------------------------------------- scene, lights, worlds
 sc = new_scene(FPS); film(sc, int(os.environ.get('RW', 648)), int(os.environ.get('RH', 1152)), int(os.environ.get('SPP', 8))); sc.cycles.max_bounces = 3; sc.view_settings.look = 'None'; sc.view_settings.view_transform = 'Khronos PBR Neutral'
+sc.cycles.use_light_tree = False      # few lights: same picture, 10-20% faster
 if os.environ.get('NT'): sc.render.threads_mode = 'FIXED'; sc.render.threads = int(os.environ['NT'])
 cam = bpy.data.objects.new('cam', bpy.data.cameras.new('cam')); sc.collection.objects.link(cam); sc.camera = cam; cam.data.sensor_width = 24; cam.data.clip_end = 900; GL = compositor(sc, 1.2, .38, .55); load_rigs()
 sun = bpy.data.objects.new('sun', bpy.data.lights.new('sun', 'SUN')); sc.collection.objects.link(sun); AR = []
@@ -162,7 +163,7 @@ def _giant():
     R_ = random.Random(8)
     def tuft(x, y, z, r, h, rx, ry): c = cone('hornc', r, h, dk, 5); c.rotation_euler = (rx, ry, R_.uniform(0, 1)); c.location = V3(x, y, z) + c.rotation_euler.to_matrix() @ V3(0, 0, h * .36)
     for i in range(9): q = (i - 4) / 4; tuft(q * 22, 50 + R_.uniform(-3, 3), 50, 6.2, 15 + 7 * (i % 2) + R_.uniform(-2, 3), R_.uniform(-.2, .2), q * .75 + R_.uniform(-.2, .2))      # his messy crown
-    for i in range(8): q = (i - 3.5) / 3.5; tuft(q * 21, 43.4, 52, 4.6, 12 + 5 * ((i * 5) % 3) / 2, math.pi - .06, q * .22 + R_.uniform(-.22, .22))                              # the fringe
+    for i in range(8): q = (i - 3.5) / 3.5; tuft(q * 21, 43.6 - 3.2 * (i % 2), 52, 4.3, 13 + 5 * ((i * 5) % 3) / 2, math.pi - .06, q * .2 + R_.uniform(-.16, .16))                              # the fringe
     for sx in (-1, 1): [tuft(sx * 24.5, 46 + 3 * i, 47 - 6 * i, 4.4, 14, math.pi, -sx * (.42 + .1 * i)) for i in range(3)]
     bd = rbox('gbody', 74, 20, 40, 7., dk); bd.location = (0, 56, -9)
     return eyes

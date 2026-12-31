@@ -146,7 +146,7 @@ def clunk(t, g=.5): F('metal_hit_01', t, g, .45, 0, .5); X(np.sin(2 * np.pi * 58
 def buzz(t, d, g=.06): q = tt(d); X(lp(np.sign(np.sin(2 * np.pi * 100 * q)), 1800) * (.6 + .4 * (rng.random(len(q) // 1200 + 1) > .35).repeat(1200)[:len(q)]), t, g)
 def night(t0, t1, g=.05): bed('crickets', t0, t1, g, 1., 0, .3, .3)
 bed('crowd', 0, 1.9, .10, .9, 4, .02, .2, 1800); F('dragon_roar', 1.21, .55, .55, 0, .4, .2, 1.1, 900); F('metal_hit_01', 0.0, .3, .6, .4)
-whoosh(2.02, .7, .35); night(2.1, 5.9, .02); dark(3.8, 1.0, .5); F('snarls', 4.85, .28, .8, .2, .3, .2, .55); F('wolf', 4.72, .30, 1.15, .2, .45); whoosh(5.95, .7, .3); F('snarl_attack', 6.02, .4, .9, -.4, .2, 13.6, .6); F('bear_1', 6.05, .5, .8, .4); impact(6.62, 1.); cheer(6.6, 1.1, .16); F('dog_growl', 7.8, .5, .7, .2, .2)
+whoosh(2.02, .7, .35); night(2.1, 5.9, .02); dark(3.8, 1.0, .5); F('snarls', 4.85, .28, .8, .2, .3, .2, .55); F('wolf', 4.72, .55, 1.15, .2, .45); whoosh(5.95, .7, .3); F('snarl_attack', 6.02, .4, .9, -.4, .2, 13.6, .6); F('bear_1', 6.05, .5, .8, .4); impact(6.62, 1.); cheer(6.6, 1.1, .16); F('dog_growl', 7.8, .5, .7, .2, .2)
 # train: engine, rail clatter and a two-tone horn; gallop on top
 bed('engine', 8.76, 10.17, .30, 1.35, 1, .08, .08); [X(np.tanh(sum(saw(hz(n), tt(.75)) for n in (62, 65, 69, 74)) * .4) * np.minimum(tt(.75) / .03, 1) * np.minimum((.75 - tt(.75)) / .2, 1), 9.0, .10, .3, .4)]; [(step(8.8 + i * .125, .30, -.3)) for i in range(11)]; whoosh(8.8, 1.3, .22, 300, 2500)
 F('bear_2', 10.22, .6, .72, -.2, .35); F('cave_in', 11.5, .40, 1.1, 0, .3, 0, 2.0); impact(11.84, .7); F('bear_1', 12.0, .40, .62, 0, .3); F('rock_falling_01', 12.5, .7, .8, .3, .3); F('rock_falling_03', 12.8, .7, .7, -.3, .3); F('rock_breaking_01', 13.0, .6, .8)
