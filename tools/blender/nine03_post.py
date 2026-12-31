@@ -1,0 +1,8 @@
+# Nine People, Part 3: what the finishing pass (SER=nine EP=3 python3 tools/blender/shpost.py) needs to know: cards, word colours, impacts.
+WHO = {'S': (255, 255, 255), 'B': (255, 150, 120), 'G': (255, 226, 150), 'E': (140, 235, 255)}   # Sam, the Boss, the new guard, Eight
+def config(S_, E_, DUR, C, WHITE):
+    return dict(
+        SHOUT=(20, 21, 26, 27, 45), SKIP=set(), ENDAT=DUR - 1.40, ENDCARD='THE END?', TITLE='NINE PEOPLE', BLACK=[], ZOOM=[], WHO=WHO,
+        KEY={'trapped': 'red', 'painting': 'amber', 'way': 'amber', 'out': 'orange', 'you': 'red', 'instead': 'red', 'door': 'amber', 'first': 'amber', 'free': 'teal', 'me': 'red', 'nice': 'teal', 'bedtime': 'amber', 'story': 'amber', 'morning': 'amber', 'open': 'amber', 'closed': 'red', 'keeps': 'red', 'count': 'amber', 'nobody': 'red', 'last': 'amber', 'night': 'teal', 'everybody': 'orange', 'under': 'orange', 'table': 'amber', 'one': 'amber', 'left': 'red', 'handsome': 'teal', 'nine': 'red', 'down': 'red', 'boss': 'red', 'paint': 'red', 'hands': 'red', 'painter': 'amber', 'everybody?': 'red', 'breathed': 'teal', 'ugly': 'red', 'himself': 'red', 'eight': 'amber', 'fell': 'orange', 'in': 'red', 'sunrise': 'amber', 'street': 'teal', 'air': 'teal', 'pigeon': 'amber', 'flew': 'amber', 'break': 'red', 'glass': 'red', 'late': 'amber', 'people': 'amber', 'now': 'red', 'thirty': 'amber', 'thirty-one': 'red', 'stop': 'red', 'counting': 'red'},
+        CARDS=[],
+        IMP=[(S_(1) + 1.81, 0, .03), (17.78, .1, .04), (33.55, .2, .04), (S_(25) + .5, 0, .04), (42.20, .2, .04), (54.62, .55, .05), (56.74, .2, .04), (S_(41) + .57, 0, .03), (73.33, .15, .04)])

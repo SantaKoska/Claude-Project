@@ -1,9 +1,9 @@
 # shsound: instruments, sound effects and mastering for the Film by Rocky story films (Parts 2 and 3; Part 1 keeps its own copy in shmix.py).
-# EP=2 -> build/shadow2. Use: from shsound import *; write the score with M/P/choir/drive..., effects with F/X/impact..., then master(shouts, quiet, parts).
+# EP=2 -> build/shadow2; SER=nine EP=1 -> build/nine1. Use: from shsound import *; write the score with M/P/choir/drive..., effects with F/X/impact..., then master(shouts, quiet, parts).
 import os, sys, json, subprocess, re, functools
 import numpy as np
 from scipy.signal import butter, sosfilt, fftconvolve, resample_poly
-ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..')); EP = int(os.environ.get('EP', 2)); B = os.path.join(ROOT, 'build', 'shadow%d' % EP); SR = 48000; rng = np.random.default_rng(12)
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..')); EP = int(os.environ.get('EP', 2)); B = os.path.join(ROOT, 'build', '%s%d' % (os.environ.get('SER', 'shadow'), EP)); SR = 48000; rng = np.random.default_rng(12)
 TM = json.load(open(os.path.join(B, 'timing.json'))); L = TM['lines']; DUR = TM['dur'] + .15; N = int(DUR * SR); S_ = lambda i: L[i]['s']; E_ = lambda i: L[i]['e']
 def dec(p, ch=1): return np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', p, '-ac', str(ch), '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True, check=True).stdout, np.float32).astype(np.float64)
 tt = lambda d: np.arange(int(d * SR)) / SR; hz = lambda n: 440 * 2 ** ((n - 69) / 12)
