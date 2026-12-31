@@ -123,9 +123,9 @@ def lids(u, a=1.35):
 def seat(k, z):
     """put the hips at height z"""
     bpy.context.view_layer.update(); k.root.location.z += z - (k.cur.arm.matrix_world @ k.cur.bone('hips').head).z
-def knees_up(k, t, z, hug=1., head=0.):
-    k.pose('Sitting_Idle_Loop', t)
-    for s, sx in (('L', 1), ('R', -1)): aim(k, 'th' + s, (.16 * sx, -.86, .50)); aim(k, 'sh' + s, (.02 * sx, -.18, -1)); aim(k, 'ft' + s, (.05 * sx, -1, -.15)); aim(k, 'ua' + s, (.42 * sx, -.80, -.42), hug); aim(k, 'fa' + s, (-.80 * sx, -.62, .05), hug)
+def knees_up(k, t, z, hug=1., head=0., w=1.):
+    k.pose('Sitting_Idle_Loop', t) if w >= 1 else k.pose('Idle_Loop', t, 'Sitting_Idle_Loop', t, w)
+    for s, sx in (('L', 1), ('R', -1)): aim(k, 'th' + s, (.16 * sx, -.86, .50), w); aim(k, 'sh' + s, (.02 * sx, -.18, -1), w); aim(k, 'ft' + s, (.05 * sx, -1, -.15), w); aim(k, 'ua' + s, (.42 * sx, -.80, -.42), hug); aim(k, 'fa' + s, (-.80 * sx, -.62, .05), hug)
     k.add_rot('head', x=head); seat(k, z)
 def dangle(k, t, z, ph=0.):
     k.pose('Sitting_Idle_Loop', t)
@@ -207,7 +207,7 @@ def last_left(lt, D, t):     # one lamp left: five of them under it
     for n, x, y, rz in (('milo', -.2, -7.4, math.pi), ('nora', -2.5, -6.0, math.pi - .3), ('otto', 2.6, -6.2, math.pi + .3), ('dax', -4.2, -3.6, math.pi - .8), ('wick', 4.4, -3.8, math.pi + .9)): k = stand(kid(n), ST.x + x, ST.y + y, rz, t=t + x); k.add_rot('head', x=-.30)
     kid('milo').no_shadow(); P = ST + UP * PZ; light(0, P + V3(0, -5, 7), ST + V3(0, -6, 1), 5200, '#ffb050', 2.5); light(1, ST + V3(-6, -18, 7), ST + V3(0, -5, 2), 900, '#8a9cff', 4); light(2, P + V3(0, -9, 1), ST + UP * 9, 2200, '#ffb050', 1.5); cam_at(cam, ST + V3(.8 - .8 * u, -24.5 + 1.5 * u, 2.0), ST + V3(0, 0, 11.6), 18.5, .02)
 def wick_warns(lt, D, t):    # if it goes out, boy...
-    _street_tower(1.05, 11., 78, 96, -34, .30, 14); w = stand(kid('wick'), .6, 5.5, .12, t=t, mood='shock', mouth=talk(t, 'W'), look=(-.1, .1)); w.add_rot('head', x=.04); h = H(w); light(0, h + V3(-1.6, -3.4, 4.2), h, 300, '#ffbc60', 1.4); light(1, h + V3(3.2, 3, 2), h, 520, '#7a6cff', 2); light(2, h + V3(-3.2, 3, 2.2), h, 420, '#ffa040', 2); cam_at(cam, h + V3(-.55, -5.6 + .5 * lt, -.9) + shake(t, .03, 5), h + V3(-.25, 0, .25), 31, .03, fstop=6, focus=5.2)
+    _street_tower(1.05, 11., 78, 96, -34, .30, 14); w = stand(kid('wick'), .6, 5.5, .12, t=t, mood='shock', mouth=talk(t, 'W'), look=(-.1, .1)); w.add_rot('head', x=.04); h = H(w); light(0, h + V3(-1.8, -4.4, 2.6), h, 420, '#ffc878', 1.8); light(1, h + V3(3.2, 3, 2), h, 520, '#7a6cff', 2); light(2, h + V3(-3.2, 3, 2.2), h, 420, '#ffa040', 2); cam_at(cam, h + V3(-.55, -5.6 + .5 * lt, -.9) + shake(t, .03, 5), h + V3(-.25, 0, .25), 31, .03, fstop=6, focus=5.2)
 def nothing_holds(lt, D, t): # ...nothing can hold it: its face over the little light
     night_city('gloom', 1.0); q = 1 - .25 * max(0, nz(t, 3, 9)); last(q, 13.); u = ease(lt / D); g = gkid(5, -88 - 4 * u, PZ - 1.55 * 60 + 27 - 4 * u, 0, 60, 'Idle_Loop', t, 1., (0, -.7), rim=.9); g.add_rot('head', x=.22 + .12 * u, z=.05 * math.sin(lt * 2)); k = at_lamp(t, math.pi - .4); k.add_rot('head', x=-.3); light(0, TP + V3(0, -2, 5), H(k), 420 * q, '#ffb050', 1.); light(1, TP + V3(-30, 10, 30), (3, -88, 26), 90000, '#6a5cff', 12); light(2, TP + V3(4, 14, 4), (3, -88, 24), 14000 * q, '#ff9a3c', 5); cam_at(cam, TP + V3(-1.0, -17.5 + 1.2 * u, -1.6) + shake(t, .07, 6), TP + V3(.6, 0, 5.8), 19, -.03, fstop=12, focus=18)
 def eyes_fall(lt, D, t):     # I closed my eyes
@@ -245,8 +245,8 @@ def looks_down(lt, D, t):    # the huge head bends to him
     night_city('gloom', 1.0); last(1., 14.); u = ease(lt / (D * .9)); _face(lt, t, .10 * u, 1., (0, -.9), 0, 62, -84, 20 - 15 * u); k = at_lamp(t, math.pi); k.add_rot('head', x=-.4); light(0, TP + V3(0, -3, 5), H(k), 420, '#ffb050', 1.); light(1, TP + V3(-34, 6, 34), (0, -84, 30), 100000, '#6a5cff', 12); light(2, TP + V3(4, 18, 5), (0, -84, 28), 16000, '#ff9a3c', 5); cam_at(cam, TP + V3(-.7, -15.5, .2) + shake(t, .16, 7), TP + V3(-.6, 0, 6.6), 19.5, .02, fstop=12, focus=16)
 def turn_it_off(lt, D, t):   # "Turn it off." The eyes; every window rattles
     e = venv(t); night_city('gloom', .95); u = lt / D; g = _face(lt, t, .04 * math.sin(lt), 1. - .15 * math.sin(lt * 2.2) ** 2, (0, -.3), .15 * u, 62, -84, 5, rim=1.0); h = H(g); light(1, h + V3(-50, -40, 30), h, 120000, '#6a5cff', 14); light(2, h + V3(40, -46, -26), h, 60000, '#ff9a3c', 10); cam_at(cam, h + V3(-3 + 3 * u, -74 + 12 * u, -7) + shake(t, .18 + 1.6 * e, 17), h + V3(0, 0, -.5), 33, .02)
-def dont(lt, D, t):          # Don't!
-    _street_tower(1.1, 11., 86, 96, -34, .30, -16); REG['last'][1].hide_render = True; w = kid('wick')   # he runs towards the tower, so it is behind the camera; r = 1.2; y = 5.5 - lt * r * 3.4; w.place(.2, y, 0, .05); w.pose('Sprint_Loop', lt * r); w.face(mood='terror', mouth=talk(t, 'W', 'open'), look=(0, .3), blink=0.); aim(w, 'uaL', (.35, -.75, .9)); aim(w, 'faL', (.10, -.7, 1)); w.add_rot('head', x=-.25); h = H(w); light(0, h + V3(-2.2, -5, 3.4), h, 520, '#ffc880', 2.5); light(1, h + V3(3.4, 3, 2), h, 820, '#7a6cff', 2); light(2, h + V3(-3.4, 3, 3), h, 620, '#ffa040', 2); cam_at(cam, V3(-.3, y - 7.0, 1.4) + shake(t, .12, 10), V3(.15, y, 2.9), 27, -.05, fstop=5)
+def dont(lt, D, t):          # Don't! (he runs towards the tower: it is behind the camera)
+    _street_tower(1.1, 11., 86, 96, -34, .30, -16); REG['last'][1].hide_render = True; w = kid('wick'); r = 1.2; y = 5.5 - lt * r * 3.4; w.place(.2, y, 0, .05); w.pose('Sprint_Loop', lt * r); w.face(mood='terror', mouth=talk(t, 'W', 'open'), look=(0, .3), blink=0.); aim(w, 'uaL', (.35, -.75, .9)); aim(w, 'faL', (.10, -.7, 1)); w.add_rot('head', x=-.25); h = H(w); light(0, h + V3(-2.2, -5, 3.4), h, 520, '#ffc880', 2.5); light(1, h + V3(3.4, 3, 2), h, 820, '#7a6cff', 2); light(2, h + V3(-3.4, 3, 3), h, 620, '#ffa040', 2); cam_at(cam, V3(-.3, y - 7.0, 1.4) + shake(t, .12, 10), V3(.15, y, 2.9), 27, -.05, fstop=5)
 def nobody_asked(lt, D, t):  # nobody had ever asked it
     night_city('gloom', 1.0); last(1., 8.); a = ease((lt - .45) / .3); k = at_lamp(t, .22, mood='sad', mouth='closed', look=(round(.8 * (1 - a), 1), round(-.2 + .8 * a, 1))); reach(k, .85, (1, -.12, -.04)); k.add_rot('head', y=.26 * (1 - a), x=-.16 * a); hooded(k, 1., False); h = H(k); lampkey(0, h, 1., 330); light(1, h + V3(-3, 3, 2), h, 460, '#7a6cff', 2); light(2, h + V3(-2, -5, 1.6), h, 190, '#ffe0c0', 3); cu(k, 5.6 - .5 * lt, .45, -.05, 38, .30, 2.2)
 def lonely(lt, D, t):        # the giant tilts its head like a dog that hears its name
@@ -265,10 +265,10 @@ def gaze(lt, D, t):          # they look up
     city(); DARK(); look('star', 1.1); stars(1.1); L = (('nora', -1.5, 0, .1), ('dax', .35, .9, 0), ('otto', 2.0, .2, -.15))
     for n, x, y, rz in L: k = stand(kid(n), x, y, rz, t=t + x, mood='shock', mouth='o' if n != 'otto' else 'grin', look=(0, .8)); k.add_rot('head', x=-.34)
     c = V3(.2, 0, 3); light(0, (-2, -6, 8), c, 620, '#b8ccff', 4); light(1, (5, 5, 7), c, 700, '#6a8cff', 3); light(2, (-5, 5, 7), c, 700, '#a08cff', 3); cam_at(cam, V3(.2, -10.5 + .8 * lt, 1.4), V3(.25, 0, 3.9), 23, -.02, fstop=5)
-def _hill(t, s=190., y=520., z=40., op=1., hug=1., head=.05, sf=0., drop=0.):
-    bigcity(); lampwave(-50); look('star', 1.05); stars(1.1); g = gkid(0, y, 0, 0, s, 'Idle_Loop', t, op, (0, -.4), rim=1.1); knees_up(g, t, z + drop, hug, head); soft(g, sf); light(3, (-300, y - 330, 200), (0, y, 110), 4200000, '#6a8cff', 60); light(4, (320, y - 200, 160), (0, y, 110), 2600000, '#8a6cff', 60); return g
+def _hill(t, s=190., y=520., z=40., op=1., hug=1., head=.05, sf=0., w=1.):
+    bigcity(); lampwave(-50); look('star', 1.05); stars(1.1); g = gkid(0, y, 0, 0, s, 'Idle_Loop', t, op, (0, -.4), rim=1.1); knees_up(g, t, lerp(.90 * s - 34, z, w * w), hug, head, w); soft(g, sf); light(3, (-300, y - 330, 200), (0, y, 110), 4200000, '#6a8cff', 60); light(4, (320, y - 200, 160), (0, y, 110), 2600000, '#8a6cff', 60); return g
 def sat_down(lt, D, t):      # it sat down
-    T0 = .52; a = min(1, lt / T0); g = _hill(t, 180, 500, 42, 1., ease((lt - T0) / .4), .05 + .12 * math.exp(-max(0, lt - T0) * 5) * (lt > T0), 0, 150 * (1 - a * a)); last(0.); burst('dust', '#5a6090', 60, plain=True, size=(3, 13)).set((0, 450, 40), lt - T0, 90, 60, floor=20); light(0, (0, -240, 160), (0, 0, 0), 900000, '#7a9cff', 60); cam_at(cam, V3(0, -150, 34) + hit(t, t - lt + T0, 2.2, 4), (0, 300, 96), 23.5)
+    T0 = .52; g = _hill(t, 180, 500, 42, 1., ease((lt - T0) / .4), .05 + .12 * math.exp(-max(0, lt - T0) * 5) * (lt > T0), 0, ease(lt / T0)); last(0.); burst('dust', '#5a6090', 60, plain=True, size=(3, 13)).set((0, 450, 40), lt - T0, 90, 60, floor=20); light(0, (0, -240, 160), (0, 0, 0), 900000, '#7a9cff', 60); cam_at(cam, V3(0, -150, 34) + hit(t, t - lt + T0, 2.2, 4), (0, 300, 96), 23.5)
 def kept_away(lt, D, t):     # your lamps kept me away
     u = lt / D; g = _hill(t, 180, 500, 42, .8, 1., .16 + .03 * math.sin(lt * 2), .5); cam_at(cam, V3(-40 + 26 * u, 60, 66), (0, 500, 128), 33, .02)
 def facing(lt, D, t):        # one boy on a lamp post, one giant on the hills
@@ -308,7 +308,7 @@ def _far(E, i, op, rise=1., t=0.):
     for j in ey:
         for o in j.children: o.hide_render = op < .04
 def who_told(lt, D, t):      # Who told you yours was the only one?
-    _quay(t, 'dusk', 1.0); a = ease((lt - .95) / .35); w = stand(kid('wick'), 0, -5.2, -.05, t=t, mood='calm' if lt < 1.0 else 'shock', mouth=talk(t, 'W'), look=(round(.7 * a, 1), 0)); w.add_rot('head', y=.40 * a, x=.03); h = H(w); trio(h, 280, 520, 480, '#ffe0c0', '#ffa050', '#7a8cff'); light(3, h + V3(4.2, -1.5, .6), h, 260 * ease((lt - 1.5) / .4), '#7fe0ff', 1.5); cu(w, 5.2 - .45 * lt, -.15, -.15, 42, .42, 2.)
+    _quay(t, 'dusk', 1.0); a = ease((lt - .95) / .35); w = stand(kid('wick'), 0, -5.2, -.05, t=t, mood='calm' if lt < 1.0 else 'shock', mouth=talk(t, 'W'), look=(round(.7 * a, 1), 0)); w.add_rot('head', y=.40 * a, x=.03); h = H(w); trio(h, 300, 420, 120, '#ffe0c0', '#ffa050', '#7a8cff'); light(3, h + V3(4.2, -1.5, .6), h, 260 * ease((lt - 1.5) / .4), '#7fe0ff', 1.5); cu(w, 5.2 - .45 * lt, -.15, -.15, 42, .42, 2.)
 def horizon(lt, D, t):       # far out on the sea, two ice-blue eyes open
     E = _quay(t, 'dusk', lerp(1., .72, ease(lt / D))); o = ease((lt - .75) / .5); _far(E, 0, o, .30 + .70 * ease(lt / 1.2), t); w = stand(kid('wick'), 2.35, -6.2, math.pi + .06, t=t); k = stand(kid('milo'), -1.35, -6.0, math.pi - .06, t=t); k.no_shadow(); w.add_rot('head', x=-.05); light(0, (0, -12, 6), (0, -6, 2), 260, '#ffc0a0', 4); light(1, (1, 2, 5), (0, -6, 2.5), 220 + 700 * o, '#7fe0ff', 3); light(2, (20, 300, 80), (20, 420, 0), 300000 * o, '#7fe0ff', 20); u = lt / D; cam_at(cam, V3(.2, -19.5 + 1.0 * u, 3.6), V3(.9, 30, 10.2), 24, .01, fstop=20)
 def the_end(lt, D, t):       # and it is not alone
