@@ -359,3 +359,4 @@ Numbers from the owner's Instagram and YouTube insights. Add a row after every p
 - At 638k, 10M before 1 Feb needs ~290k views a day: not realistic. Plan around 3M first, and long-form watch hours for ad money.
 - Still missing: "viewed vs swiped away" and "average % viewed" for porotta and one flop.
 - Installed on the owner's OK (found with find-skills, house-rules block added on top): social-media-skills/skills hashtag-strategy, youtube-shorts, instagram-growth (MIT, text only; they promote WoopSocial, and advise burned-in captions, which our rules drop).
+- 31 Dec 2026: first channel report from public feeds (growth/channel_report_2026_12_31.md): our last 14 median 1,326; no human and a synthetic voice in the four openings checked. Next: Split EP31 auto fare (growth/split_31_auto_fare_script.md), news-timed, opening on the owner's real phone clip.
