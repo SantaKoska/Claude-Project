@@ -84,6 +84,9 @@ for x in BX:
     box((1.35, 60, .16), (x, 17, BZ), 'belt', .05, LN); [box((.10, 60, .34), (x + s * .72, 17, BZ + .04), 'inox', .03, LN) for s in (1, -1)]
     for y in range(-8, 44, 6): [cyl(.10, BZ, (x + s * .55, y, BZ / 2), 'inox2', par=LN, seg=16) for s in (1, -1)]
     for i in range(NB): o = inst(TINM, (x, i * SP, BZ + .08), LN, (0, 0, rnd.uniform(-.55, .55))); o['x'] = x; o['i'] = i; o['r'] = rnd.uniform(-.55, .55); LT.append(o)
+_r = __import__('random').Random(7); LX = []   # extra tins, only in shot 1: there the row runs on past the camera (own random numbers, so nothing else moves)
+for x in BX:
+    for i in range(NB, NB + 6): o = inst(TINM, (x, i * SP, BZ + .08), LN); o['x'] = x; o['i'] = i; o['r'] = _r.uniform(-.55, .55); LX.append(o)
 TT = empty('TT', (0, -8, 0), LN); box((7.4, 3.6, .22), (0, 0, 8.6), 'inox', .06, TT); [cyl(.14, 8.5, (sx * 3.3, sy * 1.4, 4.25), 'inox2', par=TT, seg=20) for sx in (1, -1) for sy in (1, -1)]
 TEN = [inst(TINM, (x, y, 8.71 + z), TT, (0, 0, rnd.uniform(-.3, .3))) for x, y, z in [(-1.35 + .9 * i, 0, 0) for i in range(4)] + [(-.9 + .9 * i, 0, .66) for i in range(3)] + [(-.45 + .9 * i, 0, 1.32) for i in range(2)] + [(0, 0, 1.98)]]
 # YARD: whole steam pans, a pipe, cooling chambers
