@@ -16,7 +16,8 @@ for k in range(6):
         req = urllib.request.Request(url, data=json.dumps(body).encode(), headers={'Content-Type': 'application/json'})
         d = json.load(urllib.request.urlopen(req, timeout=600)); break
     except urllib.error.HTTPError as e:
-        msg = e.read().decode()[:300]; print('HTTP', e.code, msg, flush=True)
+        full = e.read().decode(); print('HTTP', e.code, full[:300], flush=True)
+        if 'PerDay' in full: raise SystemExit('daily voice limit reached (10 requests a day on the free tier, back at 1:30 PM IST)')   # retrying would not help
         if e.code not in (429, 500, 503): raise SystemExit(1)
         time.sleep(30 * (k + 1))
 pcm = base64.b64decode(d['candidates'][0]['content']['parts'][0]['inlineData']['data'])

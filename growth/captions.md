@@ -2228,3 +2228,16 @@ Instagram:
 ശബരിമല അരവണ ഒരാൾക്ക് 10 ടിൻ മാത്രം. എന്തുകൊണ്ട്?
 Inside the aravana kitchen: steam-heated pans, cooling chambers, and why it keeps for days. 3D recreation, approximate numbers.
 #sabarimala #aravana #kerala #malayalam #insidemalayalam
+
+## 87. Split EP32: ₹349 recharge, 13 months a year (for 2 Jan 2027, 7:30 PM)
+YouTube title: വർഷം 12 മാസം, റീചാർജ് 13! എന്തുകൊണ്ട്?
+YouTube description:
+Why do you recharge 13 times in a 12-month year? A 28-day plan is 2 or 3 days shorter than most months. And where does a ₹349 recharge go? About ₹53 GST, ₹24 licence fee, ₹112 towers, power and staff, ₹99 worn-out machines, interest and tax, and about ₹61 stays with the company.
+₹349 റീചാർജ് എങ്ങോട്ട് പോകുന്നു? നോക്കേണ്ടത് മാസത്തെ വിലയല്ല, ദിവസത്തെ വില.
+Our own approximate example from Jio Platforms' July to September 2026 results (company-wide averages) and a ₹349, 28-day plan. Prices can differ by circle.
+#recharge #malayalam #orurupayudekanakku
+Instagram:
+12 months in a year. 13 recharges on your phone. 📱
+വർഷം 12 മാസം, റീചാർജ് 13! ആ ഒരെണ്ണം എവിടുന്ന് വന്നു?
+Where a ₹349 mobile recharge really goes. Our approximate calculation.
+#mobilerecharge #jio #trai #malayalam #orurupayudekanakku
