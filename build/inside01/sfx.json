@@ -1,0 +1,132 @@
+{
+ "duration": 71.59,
+ "sfx": [
+  {
+   "t": 0.0,
+   "type": "hiss",
+   "gain": 0.5
+  },
+  {
+   "t": 9.0,
+   "type": "flame"
+  },
+  {
+   "t": 12.5,
+   "type": "flame"
+  },
+  {
+   "t": 16,
+   "type": "flame"
+  },
+  {
+   "t": 19.5,
+   "type": "flame"
+  },
+  {
+   "t": 23,
+   "type": "flame"
+  },
+  {
+   "t": 26.5,
+   "type": "flame"
+  },
+  {
+   "t": 30,
+   "type": "flame"
+  },
+  {
+   "t": 33.5,
+   "type": "flame"
+  },
+  {
+   "t": 62.1,
+   "type": "flame"
+  },
+  {
+   "t": 65.6,
+   "type": "flame"
+  },
+  {
+   "t": 68.4,
+   "type": "flame"
+  },
+  {
+   "t": 9.0,
+   "type": "whoosh"
+  },
+  {
+   "t": 14.3,
+   "type": "whoosh"
+  },
+  {
+   "t": 27.0,
+   "type": "whoosh"
+  },
+  {
+   "t": 62.0,
+   "type": "whoosh"
+  },
+  {
+   "t": 38.3,
+   "type": "dip",
+   "dur": 1.2
+  },
+  {
+   "t": 29.1,
+   "type": "hiss",
+   "gain": 0.8
+  },
+  {
+   "t": 30.4,
+   "type": "cookerwhistle"
+  },
+  {
+   "t": 32.4,
+   "type": "cookerwhistle",
+   "gain": 0.9
+  },
+  {
+   "t": 39.25,
+   "type": "hit",
+   "gain": 0.8
+  },
+  {
+   "t": 53.0,
+   "type": "boom"
+  },
+  {
+   "t": 53.0,
+   "type": "hiss",
+   "gain": 1.2
+  },
+  {
+   "t": 56.0,
+   "type": "click"
+  },
+  {
+   "t": 59.5,
+   "type": "thud",
+   "gain": 0.7
+  },
+  {
+   "t": 64.1,
+   "type": "cookerwhistle",
+   "gain": 0.8
+  },
+  {
+   "t": 68.5,
+   "type": "cookerwhistle",
+   "gain": 0.7
+  },
+  {
+   "t": 66.2,
+   "type": "shimmer"
+  }
+ ],
+ "music": {
+  "style": "dark",
+  "key": "D",
+  "level": 1.1
+ },
+ "beat": null
+}

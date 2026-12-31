@@ -328,3 +328,23 @@ Numbers from the owner's Instagram and YouTube insights. Add a row after every p
 - Glitch scan (frame-to-frame diff outside known cuts) caught a wind-whipped scarf crossing the lens in a shoulder close-up: hide cloth tails in tight over-the-shoulder shots.
 - Grainy frames make huge files at CRF 20 (252 MB, over GitHub's 100 MB limit): encode at ~5.3 Mbps (≈58 MB for 85 s).
 - Gemini Charon TTS: generate in chunks and verify every word with faster_whisper; long single takes produce runaway silences.
+
+### 30 Dec 2026: split EP30 cold drink (₹20: sugar ₹1, GST ₹6)
+- Varied the twist after two farmer episodes: a tax twist (40% "sin" slab = luxury cars, private jets). Hook 84.4. Dropped the "taxed like a cigarette" line: cigarettes' move to 40% is not clearly in force.
+- Voice: 5 TTS calls (take 4 timed out once at 250 s; the retry with a 400 s timeout worked). All takes 110-133 Hz, floors fine, STT clean on the first try.
+- 3D: transparent PET bottle (MeshPhysicalMaterial, opacity .28, depthWrite false, renderOrder 2) over a dark emissive liquid reads well on the tile wall. A label texture with 3 repeats of the text so a full word always faces the camera. Tall objects need camR ~84-96 and camTY ~7.5-8.5.
+- Final: out/split30_cold_drink.mp4, 56.9 s, glitch 23 flagged / 0 real, -10.8 LUFS, envelope corr 0.89/0.89/0.90. Small: the coin pill sits over the bottle's left side through most shots; the stack hides behind the bottle in the twist.
+
+### 30 Dec 2026: owner feedback and EP30 v2 (Thums Up)
+- Owner: subscribers stuck at ~946; "which cold drink? Sprite, Coca-Cola?" A generic unnamed product feels vague and unsearchable. New rule from the owner: name real brands; worry about takedowns only if a company asks (then take the video down). Keep brand facts exact (label, MRP, tax), and mark our estimates as estimates.
+- Owner also said the effort has dropped since the start. Honest causes: template conveyor (same hook formula daily), more estimates than sourced numbers, repeated twists, the real-photo frame 1 rule skipped, Gemini voice. Fix: fewer, better videos; topics already in the news; real photos and ElevenLabs where possible; ask for retention/swipe data.
+- EP30 v2: Thums Up (label 10.4 g/100 ml), Campa ₹10 cola-war beat. 62 s voice, over target (TTS quota used up). Bug caught in stills: wAt('ആറ്') matched a later phrase because the line says 'ആറര'; check every cue word against the exact phrase text.
+- Final v2: out/split30_thums_up.mp4, 64.2 s (over the 55 s target), glitch 21 flagged / 0 real, -10.7 LUFS, envelope corr 0.92/0.91/0.88. Frame 1 still 3D (waiting for the owner's phone photo).
+
+## 30 Dec 2026: new series അകത്ത് (Inside) EP1, pressure cooker (Blender Cycles)
+- Owner: splits alone are not enough; wants a new series with a new look ("HDR lighting, latest animation tech, top notch"). Answer: path-traced Blender Cycles films of everyday objects cut open, one per episode, own playlist.
+- Hook "Without this small weight, water in your cooker can't get past 100 degrees" scored 84.2 (the history hook "347-year-old invention" only 45.4, so history became the twist, not the hook).
+- Pipeline: tools/blender/inside01.py (scene + time-based state, writes 3D label anchors per frame), tools/blender/inside01_post.py (upscale, bloom, grain, Malayalam labels with PIL+raqm; merged Baloo Chettan Malayalam+Latin into assets/fonts_ttf/baloo-chettan-2-800-full.ttf because the Malayalam subset has no "!" or digits).
+- Live cutaway without booleans: lathe parts are re-swept from 360° to 180° each frame (FLOAT boolean on solidified lathes left the wall uncut, EXACT did nothing). Faster too.
+- Cost: 540x960 @ 12 spp + OIDN ~7 s a frame for clear shots, ~11 s with volumetric steam on 4 cores; 1718 frames ≈ 4.5 h.
+- New mixer SFX: "cookerwhistle" (steam roar + wavering 2.2 kHz tone) and "flame" (gas burner bed).

@@ -2100,3 +2100,79 @@ Example, approx.: our own calculation from online prices.
 
 #omelette #egg #kerala #malayalam #thattukada
 ```
+
+
+## 81. Split EP30: ₹20 cold drink (30 Dec 2026)
+
+YouTube title:
+```
+₹20 Cold Drink: Sugar ₹1, Tax ₹6 (40% GST)
+```
+YouTube description:
+```
+A ₹20 bottle of cold drink: the sugar inside (about 25 g, 6 cubes) costs about ₹1. But ₹6 of the price is GST, because sweetened aerated drinks sit in the 40% slab, the same rate as luxury cars and private jets.
+₹20 കോൾഡ് ഡ്രിങ്ക്: പഞ്ചസാര ₹1, നികുതി ₹6.
+ഒരു രൂപയുടെ കണക്ക് EP30. Example, approximate: our own calculation from published GST rates and trade estimates. Not advice.
+
+#colddrink #gst #kerala #malayalam #shorts
+```
+Instagram caption:
+```
+₹20 cold drink. The sugar inside? ₹1. The tax? ₹6.
+കോൾഡ് ഡ്രിങ്കിന് 40% GST, ആഡംബര കാറിന്റെ അതേ നിരക്ക്.
+Cold drink price breakdown, GST 40 percent, soft drink tax India, Kerala.
+Example, approx.: our own calculation from published rates.
+
+#colddrink #gst #kerala #malayalam #pricebreakdown
+```
+
+
+## 81b. Split EP30 v2: ₹20 Thums Up (30 Dec 2026) - post this, not 81
+
+YouTube title:
+```
+₹20 Thums Up: Sugar ₹1, Tax ₹6 (40% GST)
+```
+YouTube description:
+```
+A ₹20 Thums Up (250 ml): the label says 26 g of sugar, about 6½ cubes, worth about ₹1. But ₹6 of the price is GST: cold drinks sit in the 40% slab, the same as luxury cars and private jets. Even a ₹10 Campa Cola pays the same 40%.
+₹20 തംസ് അപ്പ്: പഞ്ചസാര ₹1, നികുതി ₹6.
+ഒരു രൂപയുടെ കണക്ക് EP30. Our own calculation from the label and GST rates; shop and distributor shares are estimates.
+
+#thumsup #gst #kerala #malayalam #shorts
+```
+Instagram caption:
+```
+₹20 Thums Up. The sugar inside? ₹1. The tax? ₹6.
+തംസ് അപ്പിനും കാമ്പയ്ക്കും 40% GST, ആഡംബര കാറിന്റെ അതേ നിരക്ക്.
+Thums Up price breakdown, Campa Cola, GST 40 percent, cold drink tax India.
+Our own calculation from the label and GST rates.
+
+#thumsup #campacola #gst #kerala #malayalam
+```
+
+
+## NEW SERIES: അകത്ത് (Inside), everyday things cut open (Blender Cycles), playlist "അകത്ത് · Inside"
+
+## 82. അകത്ത് EP1: pressure cooker whistle (30 Dec 2026)
+
+YouTube title:
+```
+Why your pressure cooker whistles (120°C inside) #shorts
+```
+YouTube description:
+```
+Without that small weight on the lid, the water in your cooker can't go past 100°C. Seal it with the gasket, let the pressure climb about 1 bar, and water boils at 120°C, so rice cooks in a fraction of the time. The whistle is that weight lifting to let steam out. And the idea goes back to 1679, when Denis Papin showed the Royal Society a "steam digester" that could soften bones. The early ones exploded, so he added a safety valve, and that valve led him to the steam engine.
+ഈ ചെറിയ ഭാരം ഇല്ലെങ്കിൽ കുക്കറിലെ വെള്ളം 100°C കടക്കില്ല. അകത്ത് EP1.
+Sources: Wikipedia (Pressure cooking, Denis Papin, Steam digester), Hawkins cooker manual.
+
+#pressurecooker #science #malayalam #kitchenscience #shorts
+```
+Instagram caption:
+```
+Without this small weight, the water in your cooker can't pass 100°C.
+ഈ ചെറിയ ഭാരം ഇല്ലെങ്കിൽ ചോറ് വേവാൻ ഇരട്ടി സമയം. പിന്നെ 1679-ലെ ഒരു പൊട്ടിത്തെറിയും.
+New series അകത്ത് (Inside): everyday things cut open. Pressure cooker science, gasket, 120°C, the whistle weight, Denis Papin's steam digester.
+
+#pressurecooker #malayalam #science #kitchenscience #അകത്ത്
+```
