@@ -4,7 +4,7 @@ description: Run the info.inmalayalam YouTube channel day to day - read the real
 ---
 # Channel manager
 
-One strong video a day. **Never upload, edit, comment or delete on the channel without the owner's yes for that exact video.**
+Two videos a day from 1 Jan 2027 (owner, 31 Dec 2026): 1 PM a split price video, 7:30 PM an Inside film. Check with `python3 tools/perday.py` after 7 days; if the middle views per video fall clearly below 1,300, tell the owner. Never drop the frame, voice or fact checks to make the second slot. **Never upload, edit, comment or delete on the channel without the owner's yes for that exact video.**
 
 ## 1. Read the numbers (Windsor.ai for Social Media, connector `youtube`)
 - `get_data` fields: video, video_title, published_at, views, engaged_views, average_view_percentage, likes, shares, subscribers_gained. The trial reads the last 30 days only; per-day data lags about 3 days.
