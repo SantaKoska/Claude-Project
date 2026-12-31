@@ -19,7 +19,7 @@ def run(G):
     if c == 'render':
         st = int(sys.argv[3]) if len(sys.argv) > 3 else 1; fd = os.environ.get('FDIR', os.path.join(OUT, 'frames')); os.makedirs(fd, exist_ok=True)
         for i in G['parse'](sys.argv[2]):
-            for f in range(round(SH[i][0] * FPS), min(round(end(i) * FPS), FR), st):
+            for f in range(round(SH[i][0] * FPS), min(round(end(i) * FPS), FR) if i + 1 < len(SH) else FR, st):
                 fn = os.path.join(fd, 'f%05d.jpg' % f)
                 if os.path.exists(fn): continue
                 try: os.close(os.open(fn + '.lock', os.O_CREAT | os.O_EXCL))
