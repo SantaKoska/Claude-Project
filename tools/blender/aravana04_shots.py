@@ -7,8 +7,9 @@ def state(t):
     for k, q in KID.items(): show(q, k == pl)
     BG.inputs[1].default_value = .60 if pl == 'LINE' else .45; BG.inputs[0].default_value = (.75, .82, .92, 1); A_ = lambda *p: O.location + V3(p); sc.view_settings.exposure = float(os.environ.get('EXPO', 0))
     if pl == 'LINE':
-        L_ = NB * SP; v = 4.4
-        for o in LT: o.location.y = (o['i'] * SP + (o['x'] * .31) - v * t) % L_ - 3.6; o.rotation_euler.z = o['r']
+        L_ = NB * SP; v = 4.4; n1 = n == 1; LL = L_ + 6 * SP if n1 else L_; tb = 0 if n in (2, 20, 27) else t   # the belt stands still behind the table; in shot 1 the tins loop only once they are behind the camera
+        show(LX, n1)
+        for o in LT + LX: o.location.y = (o['i'] * SP + (o['x'] * .31) - v * tb) % LL - (8.2 if n1 else 3.6); o.rotation_euler.z = o['r']
         ten = n in (2, 20, 27); show(kids(TT) + [TT], ten)
         if n == 1: rig(LN, (0, 2, BZ), 7, 1.5, 1.5, 1.2, 1.5); look(LN, (lerp(-1.7, 1.5, e), lerp(-7.4, -5.6, u), BZ + lerp(2.7, 3.5, e)), (lerp(.2, -.1, e), 4.0, BZ - .3), 27, .5)
         elif n == 4:
