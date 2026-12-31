@@ -207,7 +207,8 @@ def state(t):
     elif n == 3: # from above: lime out, red back
         x = lerp(6, -2.2, e); drive(x, -1.5, True); PASSX = 0; strip(LIME, -40, 40); strip(REDL, x, 40); look((lerp(-7.5, -6.5, e), 0, lerp(7.5, 9.0, e)), (2.6, 0, 0), 30, 8)
     elif n == 4: # the meter
-        x = -30 + 4 * v; drive(x, 1.5); FILL.hide_render = False; FILL.location = (x + .0, 1.5 + .1, 1.38); FILL.data.energy = 5; FILL.data.size = .4; FILL.rotation_euler = (Vector((.55, .3, 1.17)) - Vector((0, .1, 1.38))).to_track_quat('-Z', 'Y').to_euler(); look((x + lerp(.10, .16, e), 1.5 + lerp(.13, .17, e), 1.235), (x + .55, 1.5 + .29, 1.165), 38, 3.5, (x + .5, 1.8, 1.172))
+        x = -30 + 4 * v; drive(x, 1.5); AUTO.location.z *= .10; AUTO.rotation_euler = [q * .10 for q in AUTO.rotation_euler];   # so close, full vibration would shake the picture
+        FILL.hide_render = False; FILL.location = (x + .0, 1.5 + .1, 1.38); FILL.data.energy = 5; FILL.data.size = .4; FILL.rotation_euler = (Vector((.55, .3, 1.17)) - Vector((0, .1, 1.38))).to_track_quat('-Z', 'Y').to_euler(); look((x + lerp(.10, .16, e), 1.5 + lerp(.13, .17, e), 1.235), (x + .55, 1.5 + .29, 1.165), 38, 3.5, (x + .5, 1.8, 1.172))
     elif n == 5: # over the driver's shoulder, his road ahead
         x = -20 + 4.2 * v; drive(x, 1.5); FILL.hide_render = False; FILL.location = (x - .5, 1.5 - .1, 1.5); FILL.data.energy = 9; FILL.data.size = .5; FILL.rotation_euler = Vector((1, .1, -.5)).to_track_quat('-Z', 'Y').to_euler(); look((x - lerp(.78, .62, e), 1.5 - .20, 1.44), (x + 1.2, 1.5 + .12, 1.08), 24, 3.2, (x + .05, 1.5, 1.2))
     elif n == 6: # paid way out
