@@ -386,4 +386,6 @@ if __name__ == '__main__':
             for f in range(a0, min(a1, FR), st):
                 fn = os.path.join(fd, 'f%05d.jpg' % f)
                 if os.path.exists(fn): continue
-                b = time.time(); frame(f); sc.render.filepath = fn + '.tmp.jpg'; bpy.ops.render.render(write_still=True); os.replace(fn + '.tmp.jpg', fn); print('FRAME', f, 'shot', i, round(time.time() - b, 1), 's', flush=True)
+                try: os.close(os.open(fn + '.lock', os.O_CREAT | os.O_EXCL))   # several processes can share one frame folder
+                except FileExistsError: continue
+                b = time.time(); frame(f); sc.render.filepath = fn + '.tmp.jpg'; bpy.ops.render.render(write_still=True); os.replace(fn + '.tmp.jpg', fn); os.remove(fn + '.lock'); print('FRAME', f, 'shot', i, round(time.time() - b, 1), 's', flush=True)
