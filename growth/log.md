@@ -377,3 +377,5 @@ Numbers from the owner's Instagram and YouTube insights. Add a row after every p
 - Long renders: start them as a tracked background task (2 h limit) and restart the resume script for the missing frames; a container restart kills plain background processes.
 - EP31 early number: 776 views and 16 likes 2 h 20 min after posting (Thums Up: 878 in 20.6 h; cooker: 380 in about 7 h).
 - Inside EP2 (three wheels) finished: out/inside02_three_wheels.mp4, 65.5 s, -11.2 LUFS, peak -1.9 dBFS. Encoding to AAC pushed the peak up to -0.2 dBFS until the limiter ran at 192 kHz.
+- 31 Dec 9:10 PM IST: EP31 still shows 776 views at 3.4 h (same as at 2.3 h): either the counter lags or the first push has ended. 947 subscribers, 660,577 channel views. Videos since 20 Dec sit at 0.9k-3.2k; best held: egg puffs 73% watched, 3.2k views; weakest: popcorn 39%, bus ticket 41%, water 45%, kappa 45%.
+- Topic pick for 3 Jan: aravana limit (news + season + hidden process). Script growth/inside_04_aravana_script.md.
