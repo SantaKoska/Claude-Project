@@ -5,7 +5,7 @@ Title (100/100): ശബരിമല അരവണ ഒരാൾക്ക് 10 ട
 
 Why this topic: Makaravilakku is on 14 January 2027, so the season is at its peak; the 10-tin limit is current news; a Sabarimala explainer from a 5.5k-subscriber channel reached 952k views in late December. Tone: respectful, about the kitchen only. No deity, no rituals, no blame on the Devaswom Board.
 
-## Voice (one take, Charon, no style prompt, take B, 65.03 s, never re-cut)
+## Voice (one take, Charon, no style prompt, take F, 68.61 s, never re-cut)
 ```
 ശബരിമലയിൽ, ഓരോ സെക്കൻഡിലും, നാല് ടിന്നിലധികം അരവണ ഉണ്ടാക്കുന്നു. എന്നിട്ടും, ഒരാൾക്ക് കിട്ടുന്നത്, പത്ത് ടിൻ മാത്രം! എന്തുകൊണ്ട്?
 
@@ -19,11 +19,13 @@ Why this topic: Makaravilakku is on 14 January 2027, so the season is at its pea
 
 അപ്പോൾ, എന്തുകൊണ്ട്, പത്ത് മാത്രം? ഉണ്ടാക്കുന്നത്, ദിവസം നാല് ലക്ഷം. പക്ഷേ, തിരക്കുള്ള ദിവസം വിറ്റത്, അഞ്ച് ലക്ഷത്തിലധികം!
 
-പാത്രം മാത്രം കൂട്ടിയാൽ, പോരാ. തണുപ്പിക്കാനുള്ള അറയും, കൂട്ടണം. തീ, കൂട്ടാം. പക്ഷേ, തണുക്കാൻ... സമയം, കൊടുത്തേ പറ്റൂ!
+പാത്രം മാത്രം കൂട്ടിയാൽ, പോരാ. തണുപ്പിക്കാനുള്ള അറയും, കൂട്ടണം. തീ, കൂട്ടാം. പക്ഷേ, തണുക്കാൻ, സമയം കൊടുത്തേ പറ്റൂ.
+
+തീരുമാനം നിങ്ങളുടേതായിരുന്നെങ്കിൽ, ഒരാൾക്ക് എത്ര ടിൻ കൊടുക്കും?
 ```
 
 ## Shots
-1 river of tins on a belt, a counter spins; ten tins stop in front of a pilgrim's hands. 2 the camera dives into one tin. 3 big steel pan in section: syrup bubbles, rice falls in, ghee ribbon, steam jacket glows underneath. 4 a hot tin is sealed: vapour rises, drops form under the lid, one falls; freeze. 5 cooling chamber: rows of trays, steam fades from orange to blue. 6 milk payasam glass and an aravana tin side by side, one night passes. 7 inside the syrup: jaggery holds the water drops, a microbe finds none. 8 two stacks of tins: 4 lakh made, 5 lakh sold. 9 more pans arrive, then more cooling chambers; end on one tin cooling, the lid closes.
+1 river of tins on a belt, a counter spins; ten tins stop in front of a pilgrim's hands. 2 the camera dives into one tin. 3 big steel pan in section: syrup bubbles, rice falls in, ghee ribbon, steam jacket glows underneath. 4 a hot tin is sealed: vapour rises, drops form under the lid, one falls; freeze. 5 cooling chamber: rows of trays, steam fades from orange to blue. 6 milk payasam glass and an aravana tin side by side, one night passes. 7 inside the syrup: jaggery holds the water drops, a microbe finds none. 8 two stacks of tins: 4 lakh made, 5 lakh sold. 9 more pans arrive, then more cooling chambers; one tin cools and the lid closes; last, a hand counter on screen (1, 10, 20, 50?) under the closing question.
 
 ## Sources and accuracy (pages are blocked here: read through search summaries, not the pages themselves)
 - Limit of 10 tins a person, still in force on 31 Dec 2026; about 4 lakh tins made a day; 13 to 14 lakh in stock: sabarimalauptodate.in 2026/12 (sabarimala-aravana-sales-10-tin-per, over-13-lakh-aravana-tins-in-stock), expresskerala.com, onmanorama.com 2026/12/25. **Check again on posting day.**
