@@ -17,3 +17,25 @@ Tag sizes were NOT checked (no Instagram access here); tap a tag before using it
 | News | #<topic> #<person or place> #keralanews #kerala #malayalam | #<topic> #keralanews #malayalam |
 
 Pressure cooker (അകത്ത് EP1): Instagram #pressurecooker #cookerwhistle #howitworks #malayalam #അകത്ത് ; YouTube #pressurecooker #howitworks #malayalam
+
+## Film by Rocky (31 Dec 2026)
+What three big blocky story channels do (YouTube Data API, last 27 to 50 uploads each): they pick one set and keep it on almost every video. The set never decides the result:
+
+| channel | one identical set on | lowest | middle | highest |
+| --- | --- | --- | --- | --- |
+| RibutApaSih (animation in Indonesian) | 14 videos | 213K | 1.7M | 9.4M |
+| Eyeris | 14 videos | 917K | 3.6M | 36.4M |
+| Ok Corz | 23 videos | 1.8M | 19.8M | 68.1M |
+
+Their set = what it looks like + what kind of story + (Ok Corz) the channel's own name. #shorts is on only 21 of RibutApaSih's 50 and on none of Eyeris's top 3, so we use that place for the story type.
+Only winners were looked at, so this shows how they tag, not that the tags made them win.
+
+| story | Instagram (5) | YouTube (3) |
+| --- | --- | --- |
+| The Boy Who Broke the Night | #animatedstory #3danimation #animation #fantasystory #filmbyrocky | #animatedstory #3danimation #fantasystory |
+| Nine People | #animatedstory #3danimation #animation #mysterystory #filmbyrocky | #animatedstory #3danimation #mysterystory |
+| next stories | the same, with the story type changed | the same, with the story type changed |
+
+Never #roblox, #minecraft or #lego, although the big channels use the first two: our films are not made in those games, so it would mislead people and use somebody else's brand.
+Instagram tag sizes are still not checked (no access).
+Skills: `hashtag-strategy` (installed, the most installed hashtag skill on skills.sh). The live-trend ones need a paid Apify key.
