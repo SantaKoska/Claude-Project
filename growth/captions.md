@@ -2176,3 +2176,16 @@ New series അകത്ത് (Inside): everyday things cut open. Pressure cooke
 
 #pressurecooker #malayalam #science #kitchenscience #അകത്ത്
 ```
+
+## 83. Split EP31: ₹30 auto ride, maybe ₹40 (31 Dec 2026)
+YouTube title: ഓട്ടോ ₹40 ആയാൽ ആർക്കാണ് ലാഭം? | Kerala Auto Fare Explained
+YouTube description:
+Kerala auto fare 2027: a government committee has recommended raising the minimum auto fare from ₹30 to ₹40. The final decision is still awaited. What does that ₹10 change for the driver? About 50 minimum rides a day could become 34.
+ഓട്ടോയുടെ മിനിമം ചാർജ് 30 രൂപയിൽ നിന്ന് 40 ആകുമോ? ആ പത്ത് രൂപ മാറ്റുന്നത് ആരുടെ ദിവസം?
+Our own approximate calculation: diesel auto, 30 km a litre, ₹104.15 a litre, 3 km per ride including an empty return, ₹1,000 a day after diesel (before loan, insurance and repairs).
+#keralaauto #autofare #malayalam
+Instagram:
+Your ₹30 auto ride: for half the distance, often nobody pays. 🛺
+ആ പത്ത് രൂപ മാറ്റുന്നത് ആരുടെ ദിവസം?
+A committee has recommended a ₹40 minimum auto fare in Kerala. Final decision awaited. Our approximate calculation.
+#keralaauto #autodriver #keralanews #malayalamreels #moneymalayalam
