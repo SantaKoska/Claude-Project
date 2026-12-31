@@ -1,6 +1,6 @@
 # THE BOY WITH NO SHADOW: Episode 1, "The lights went out"
 
-Original story, world and characters (31 Dec 2026). English, first person, character voices. Target 80-90 s, about 55 shots.
+Original story, world and characters (31 Dec 2026). English, first person, character voices. Final: 81 s, 59 shots (typical shot 1.3 s), 218 words, 2.7 words a second.
 Upload title: **He was the only kid without a shadow. Then the lights went out.** (best of 4 in hookscore: 60, "OK" not "strong")
 
 ## The world in one line
@@ -65,3 +65,10 @@ The night over the city *is* Milo's shadow. Wick, the lamplighter, has kept ever
 4. Someone is putting the lamps out on purpose, street by street.
 5. Milo must stand in the dark, alone, and ask his shadow what it wants.
 Decision point: make Episodes 1-3, then look at the numbers before writing more.
+
+## As built (31 Dec 2026)
+- Film: `tools/blender/shadow01.py` (59 shots), characters, beasts and arena in `tools/blender/shadowkit.py`, voice cut `shvoice.py`, captions and cards `shpost.py`, score and sound `shmix.py`. Final voice: `audio/shadow_01.mp3`.
+- Voices (Gemini): Milo = Leda, one continuous take, Dax = Fenrir, Wick = Charon.
+- Changes against the table above: Dax's line 9 is "Ha ha! He's empty!"; lines 18 and 19 end on "Out of the ring!"; the overhead shot shows three beast-shaped shadows and one boy with none.
+- Word captions on screen, one to three at a time, key word in the hero's colour (allowed for this channel only).
+- Real recordings used are CC0, listed in `assets/sfx_cc0/SOURCES.md`. Music is written in code for this film.

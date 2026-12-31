@@ -338,6 +338,9 @@ def eyes_open(lt, D, t):   # it was just too big to see
 def eyes_wide(lt, D, t):   # the whole city under two eyes
     arena(t, 0, (0,) * 6, (1, 4)); look('dark', 1.3); need('ringcity', _ringcity); u = lt / D; bl = 1 - math.exp(-((lt - .95) / .07) ** 2); giant(max(.03, bl), .55 * math.sin(min(1, lt / .8) * 1.5), -.45); k = stand(kid('milo'), 0, 0, 0, t=t); light(0, (-9, 36, 30), (0, -10, 0), 30000, '#ff9a2a', 8); light(1, (9, 36, 30), (0, -10, 0), 30000, '#ff9a2a', 8); light(2, (0, -60, 60), (0, -30, 0), 26000, '#6a6cff', 20); cam_at(cam, (0, -58 - 12 * u, 29 + 6 * u), (0, 22, 17.5), 22)
 
+def cover_shot(lt=0, D=1, t=1.): # the cover: the boy, and what is behind him
+    arena(t, 0, (0,) * 6, (1,)); look('dark', 1.6); giant(1., 0, -.3); k = stand(kid('milo'), 0, -6.5, .12, t=t, mood='determined', look=(0, 0)); k.add_rot('head', x=.06); h = H(k); light(0, h + V3(-2.6, -5, 1.6), h, 420, '#f6f4ff', 2.5); light(1, h + V3(3, 3, 2.2), h, 620, '#ff9a30', 2); light(2, h + V3(-3, 3, 2.2), h, 560, '#ff9a30', 2); light(3, (-9, 30, 30), (0, 0, 1), 9000, '#ff9a40', 6); light(4, (9, 30, 30), (0, 0, 1), 9000, '#ff9a40', 6)
+    cam_at(cam, h + V3(.1, -7.6, -1.0), h + V3(.22, 0, 1.75), 23.6, fstop=9, focus=7.4)
 W0 = lambda i: S_(i) - .05
 SH = [(0, cold_a), (1.22, cold_b), (2.08, city_fly), (W0(2), feet_wake), (S_(2) + 1.0, wolf_rise), (W0(3), clash), (W0(4), nora_pose), (W0(5), train), (W0(6), otto_pose), (W0(7), bridge_a), (S_(7) + 1.0, bridge_b), (W0(8), dax_smirk), (W0(9), dragon_tilt),
       (W0(10), milo_line), (W0(11), boots), (W0(12), nothing), (W0(13), no_wolf), (W0(14), no_bear), (W0(15), topdown), (W0(16), laugh_wide), (S_(16) + 1.32, dax_empty), (W0(17), laugh_two), (S_(17) + .62, milo_sad), (W0(18), wick_face), (W0(19), wick_full), (W0(20), ots_ground), (W0(21), lantern_drop),
@@ -346,14 +349,14 @@ SH = [(0, cold_a), (1.22, cold_b), (2.08, city_fly), (W0(2), feet_wake), (S_(2) 
 SH = [(round(s * FPS) / FPS, f) for s, f in SH]
 def shot_at(t):
     k = max(i for i in range(len(SH)) if SH[i][0] <= t + 1e-6); return k, SH[k][0], SH[k + 1][0] if k + 1 < len(SH) else DUR
-def frame(f):
-    t = f / FPS; k, t0, t1 = shot_at(t)
+def clear():
     for r, c in REG.values(): c.hide_render = True
     for o in AR: o.hide_render = True
     for q in ('milo', 'nora', 'otto', 'dax', 'wick'):
         if q in REG and not getattr(REG[q][0], '_sh', True): [setattr(o, 'visible_shadow', True) for o in REG[q][0].root.children_recursive]; REG[q][0]._sh = True
     if 'lant' in REG: bpy.data.materials['ln_glass'].node_tree.nodes['Principled BSDF'].inputs['Emission Strength'].default_value = 7.
-    SH[k][1](t - t0, t1 - t0, t); bpy.context.view_layer.update(); return k
+def frame(f):
+    t = f / FPS; k, t0, t1 = shot_at(t); clear(); SH[k][1](t - t0, t1 - t0, t); bpy.context.view_layer.update(); return k
 _ns = Kid.no_shadow
 def _no_shadow(self): _ns(self) if getattr(self, '_sh', True) else None; self._sh = False
 Kid.no_shadow = _no_shadow
@@ -366,6 +369,7 @@ if __name__ == '__main__':
     if c == 'shots':
         for i, (s, f) in enumerate(SH): print(i, round(s, 2), round((SH[i + 1][0] if i + 1 < len(SH) else DUR) - s, 2), f.__name__)
         d = sorted((SH[i + 1][0] if i + 1 < len(SH) else DUR) - s for i, (s, f) in enumerate(SH)); print('shots', len(SH), 'median', round(d[len(d) // 2], 2), 'longest', round(d[-1], 2), 'frames', FR, 'dur', DUR)
+    if c == 'cover': clear(); cover_shot(); sc.render.filepath = os.path.abspath(sys.argv[2]); bpy.ops.render.render(write_still=True)
     if c == 'still': frame(round(float(sys.argv[2]) * FPS)); sc.render.filepath = os.path.abspath(sys.argv[3]); bpy.ops.render.render(write_still=True)
     if c == 'sheet':   # sheet <shots> <dir> <u,u,..>: stills of each shot at the given fractions
         for i in parse(sys.argv[2]):
