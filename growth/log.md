@@ -433,6 +433,14 @@ Numbers from the owner's Instagram and YouTube insights. Add a row after every p
 - The Gemini voice limit is shared with the Malayalam channel: agree who records first each day (new allowance 1:30 PM IST).
 
 - **1 Jan 2027, 8:47 PM IST: three wheels (Inside EP2) 47,777 views, 641 likes, 1 comment at 8.7 h; auto fare 48,740 views, 631 likes, 26 comments at 27 h.** Two best starts in a row, both about the auto, in two different series: the topic is what carries them. Idukki dam 876 views, 17 likes at 1.1 h (no subject overlap with the autos). Channel 1,070 subscribers, 701,572 views.
+
+## Film by Rocky: Don't Press It, Part 2 finished (1 Jan 2027)
+
+- `out/button_02.mp4`, 65.2 s, 1565 frames, -10.3 LUFS, true peak -2.0 dBTP, at most 1 flash in any second. Cover `out/button_02_cover.jpg`, captions in `growth/january_captions.md`. Kept until the owner asks for it.
+- Speech check: all 37 lines heard as written. The 52 frames the glitch check listed are cuts, waves, falling tears and the dog; 25 of them were looked at beside their neighbours, none broken.
+- What works: the twist is shown, not told (height marks on the door go up, Toby's stay at 10), then three quick PROOF shots, then the chest opens. Same picture of the button from Part 1 explains the switch-off.
+- Ends on "Until midnight." with a clock already shown, so Part 3 has a deadline from its first second.
+
 - **1 Jan 2027, 9:45 PM IST:** three wheels 60,693 / 743 likes at 9.7 h; auto fare 50,708 / 653 at 27.9 h; Idukki 3,427 / 124 at 2.0 h: like rate 3.6%, the highest of the newest 30 (autos 1.2%). Drivers correct our numbers in the comments (Ape 25 to 27 km a litre): use the cautious figure in trade scripts.
 
 - **1 Jan 2027, 11:56 PM IST:** three wheels 94,246 views / 1,144 likes at 11.9 h (our second biggest video ever, after porotta 275,150); auto fare 54,159 at 30.1 h; Idukki 9,487 / 367 likes at 4.2 h (3.9% like rate); cooker 633. Channel 1,130 subscribers, up 50 in two hours.
