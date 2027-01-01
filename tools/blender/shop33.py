@@ -55,7 +55,7 @@ room(PN, 'sand'); box((5.0, 3.4, 2.7), (0, 2.6, 1.35), 'paper', .12, PN)
 def page(name, line):
     w, h = 740, 1560; im, d = im_(w, h, (2, 2, 3)); d.rounded_rectangle([20, 20, w - 20, h - 20], 70, fill=(250, 250, 252)); tx(d, (74, 74), '9:41', 34, INKc, a='lm'); d.ellipse([w / 2 - 16, 52, w / 2 + 16, 84], fill=(0, 0, 0)); d.rounded_rectangle([60, 130, w - 60, 200], 30, fill=(232, 234, 240)); d.rounded_rectangle([60, 236, w - 60, 850], 36, fill=(222, 232, 248)); c_ = (26, 84, 200); q = lambda *p: d.polygon(p, fill=c_)
     q((250, 330), (330, 305), (410, 305), (490, 330), (600, 430), (530, 505), (492, 470), (492, 790), (248, 790), (248, 470), (210, 505), (140, 430)); d.ellipse([322, 268, 418, 342], fill=(222, 232, 248)); tx(d, (70, 930), 'T-SHIRT', 54, (90, 94, 104), a='lm'); tx(d, (70, 1040), '₹499', 130, INKc, a='lm'); tx(d, (420, 1052), '₹2,499', 62, (140, 142, 150), a='lm'); d.line([414, 1054, 660, 1050], fill=(140, 142, 150), width=6); d.rounded_rectangle([70, 1130, 400, 1216], 20, fill=REDc); tx(d, (235, 1174), '80% OFF', 62, (255, 255, 255))
-    if line: d.rounded_rectangle([50, 1250, w - 50, 1456], 30, fill=LIMc); tx(d, (w / 2, 1302), '30 ദിവസത്തെ കുറഞ്ഞ വില', 50, INKc, FB); tx(d, (w / 2, 1392), '₹599', 100, INKc)
+    if line: d.rounded_rectangle([50, 1250, w - 50, 1456], 30, fill=LIMc); tx(d, (w / 2, 1304), '30 ദിവസത്തെ വില', 62, INKc, FB); tx(d, (w / 2, 1392), '₹599', 100, INKc)
     else: d.rounded_rectangle([70, 1300, w - 70, 1420], 50, fill=(255, 160, 20)); tx(d, (w / 2, 1361), 'BUY', 62, INKc)
     return pic(name, im, .12, 1., .55)
 page('pg0', False); page('pg1', True); PH = [phone(PN, k) for k in ('pg0', 'pg1')] if 0 else None
