@@ -93,7 +93,7 @@ def visors(lt, D, t):        # visors snap open as we rush past
     for j, i in enumerate(R_): L[i][2].rotation_euler = (-1.25 * back(max(0, min(1, (y + 3.0 - (-1 + j * 4.6)) / 1.7)), 2.2), 0, 0)
     light(0, (1.5, y - 1.0, 6.5), (-3.6, y + 3.0, 3.2), 620, '#fff0dc', 2.5); cam_at(cam, (-.55, y - .4, 3.45), (-3.66, y + 2.5, 3.45), 19, -.03)
 def mouse(lt, D, t):         # in the last one sits a mouse
-    L = armour(1.05); r, h, v = L[0]; v.rotation_euler = (-1.25 * back(min(1, lt / .10), 2.2), 0, 0); m = need('mouse', _mouse); bpy.context.view_layer.update(); w = h.matrix_world @ V3(0, -.34, .30); m.location = w + V3(0, 0, .02 * math.sin(lt * 40)); m.rotation_euler = (0, 0, r.rotation_euler.z); d = fwd(r.rotation_euler.z); light(0, w + d * 3 + V3(0, -2, 1.5), w, 260, '#fff0dc', 1.5); cam_at(cam, w + d * 2.9 + V3(0, -.7, .15), w + V3(0, 0, .12), 40, .04)
+    L = armour(1.05); r, h, v = L[0]; v.rotation_euler = (-1.25 * back(min(1, lt / .10), 2.2), 0, 0); m = need('mouse', _mouse); bpy.context.view_layer.update(); w = h.matrix_world @ V3(0, -.34 + .30 * max(0, 1 - lt / .05), .30); m.location = w + V3(0, 0, .02 * math.sin(lt * 40)); m.rotation_euler = (0, 0, r.rotation_euler.z); d = fwd(r.rotation_euler.z); light(0, w + d * 3 + V3(0, -2, 1.5), w, 260, '#fff0dc', 1.5); cam_at(cam, w + d * 2.9 + V3(0, -.7, .15), w + V3(0, 0, .12), 40, .04)
 def _corr(t, up, y=-13., d=0.):
     corridor(1.25); k = stand(sam(), 0, y, PI, t=t, mood='terror', mouth='small'); arm(k, 'R', V3(-.12, .30, -.95).lerp(V3(-.82, .30, .02), up), V3(-.05, .6, -.8).lerp(V3(-.10, .35, .92), up)); return k
 def saw_him(lt, D, t):       # the end of a dark corridor: a small figure looking straight at him
