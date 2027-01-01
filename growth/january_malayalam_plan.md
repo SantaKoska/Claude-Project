@@ -7,7 +7,7 @@ How it works: finished films wait in `out/`, captions in `growth/captions.md` (s
 | 2 Jan | Aravana, 10 tins (§86) FINISHED, recheck the limit | Auto meter (§89) FINISHED, recheck the ₹40 fare |
 | 3 Jan | 80% OFF (§88) FINISHED | ₹349 recharge (§87) FINISHED |
 | 4 Jan | Diesel or electric auto (§90) needs voice and render | Inside your petrol, E20 (§91) needs voice and render |
-| 5 Jan | Lorry wheels in the air (§92) needs voice and render | Idukki power house inside a mountain: script next |
+| 5 Jan | Lorry wheels in the air (§92) needs voice and render | Your fan drinks 370 litres: Idukki power house (§93) needs voice and render |
 | 6 Jan | Why a tanker lorry drags a chain (lorry model reused) | KSRTC: one litre of diesel, how many passengers (split) |
 
 ## Ideas for 7 to 31 January (not researched yet; vehicles and big Kerala things first, because they win)

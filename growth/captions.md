@@ -2306,3 +2306,16 @@ That lorry ahead of you has 14 wheels. 4 of them never touch the road! 🚛
 കേടായതല്ല, ഡ്രൈവർ പൊക്കി വെച്ചതാണ്. എന്തിന്?
 How a lorry's lift axle works: the air bag, 250 bags of cement, and what it does to our roads.
 #lorry #liftaxle #truck #malayalam #insidemalayalam
+
+## 93. അകത്ത് EP8: your fan drinks 370 litres a night, the Idukki power house (for 5 Jan 2027, 7:30 PM)
+YouTube title: ഫാൻ ഒരു രാത്രി കുടിച്ചത് 370 ലിറ്റർ വെള്ളം! | Idukki Power
+YouTube description:
+You slept for 8 hours. Your fan drank about 370 litres of water! If that current came from Idukki, the water fell 660 metres inside a mountain, shot out at about 400 km/h and spun a wheel 375 times a minute. And it didn't happen at the dam: the power house is at Moolamattom, more than 40 km away, underground.
+ഇടുക്കി ഡാമിലല്ല, മലയ്ക്കുള്ളിലാണ് കറന്റ് ഉണ്ടാക്കുന്നത്. ഒരു രാത്രി എസി ഇട്ടാൽ എത്ര ലിറ്റർ വേണ്ടിവരും?
+Our own approximate calculation: a 75 W fan for 8 hours = 0.6 unit, about 618 litres a unit at 660 m. Satellite pictures: Sentinel-2 cloudless by EOX (contains modified Copernicus Sentinel data).
+#idukki #malayalam #insidemalayalam
+Instagram:
+You slept for 8 hours. Your fan drank 370 litres of water! 💧
+കറന്റ് ഉണ്ടാക്കുന്നത് ഇടുക്കി ഡാമിലല്ല... ഒരു മലയ്ക്കുള്ളിൽ!
+Inside the Idukki power house at Moolamattom: 660 metres down, 400 km/h water, 6 machines.
+#idukki #moolamattom #kseb #malayalam #insidemalayalam
