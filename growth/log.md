@@ -425,3 +425,9 @@ Numbers from the owner's Instagram and YouTube insights. Add a row after every p
 - The Gemini voice limit is shared with the other session: it ran out after 7 of ours today.
 - **EP31 auto fare at 24.3 h (1 Jan, 6:08 PM IST): 41,803 views, 595 likes, 20 comments: the best video so far (Doomsday ~36k).** Three wheels 16,883 views, 372 likes, 0 comments at 6.1 h. Channel 1,030 subscribers, 662,838 views. The two auto films lift each other: the second went up two hours before the first one's big wave.
 - Labels inside a 3D screen: check at full size, not only on the contact sheet. The phone label in EP33 ran past its box and was caught after 1,275 frames (108 redone).
+
+## Film by Rocky: Don't Press It, Part 1 finished (1 Jan 2027)
+- out/button_01.mp4, 59.1 s, 43 shots, -10.3 LUFS, at most 1 flash in any second, every spoken word checked against the script. Cover out/button_01_cover.jpg (the button, the finger, DON'T PRESS IT). Captions in growth/january_captions.md. Kept until the owner asks for it.
+- Cover words go below the object that tells the story: in the first version the title covered half the button and the finger.
+- Scores for all 12 remaining films are written against guessed timing with relative times only (start and end of each line), so they fit as soon as the real voices are cut.
+- The Gemini voice limit is shared with the Malayalam channel: agree who records first each day (new allowance 1:30 PM IST).
