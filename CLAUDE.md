@@ -26,6 +26,8 @@ OmniVoice (k2-fsa, one take, cloned) was tried on 28-29 Nov and rejected: flat, 
 
 **Satisfying series** (silent channel, owner 2 Dec 2026): physics/visual "satisfying" videos (rings escape, Galton board, blossom tree), built from a direction sheet first (camera, order, beat, light, sound per shot). **No title or explanation on screen while it plays**: the viewer must wonder what is happening; counters are fine; the meaning is revealed only at the end as the payoff. No stick man in these. Use the `satisfying` skill (`.claude/skills/satisfying/`: 12 research-based rules, timeline template, a 24-point score before building; sources in references.md; full report in growth/satisfying_research.html).
 
+**Film by Rocky production (owner, 1 Jan 2027):** make the planned films one after another (`growth/january_plan.md`), starting the next one as soon as one is finished, without asking for permission. Keep every finished film and cover in `out/` and its captions in `growth/january_captions.md`; hand over the video and captions when the owner asks for that one.
+
 **Delivery (owner, 2 Dec 2026):** every time a video is delivered, give in the same reply a YouTube Shorts caption (title + description with hashtags) and an Instagram caption with exactly 5 hashtags, each in its own code block so it can be copied in one tap. Also save them in the series' caption file.
 
 ## Quality bar (owner, 19 Nov 2026)

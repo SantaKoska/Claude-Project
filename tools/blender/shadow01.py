@@ -186,7 +186,7 @@ def _ringcity():
 def H(k): return k.head_world()
 def keyrim(k, a=190, b=420, ac='#fff3e2', bc='#ffc46a', s=1, i=0): h = H(k); z = k.root.rotation_euler.z; light(i, h + rgt(z) * 3.2 * s + fwd(z) * 4.6 + UP * 2.2, h, a, ac, 3.2); light(i + 1, h - rgt(z) * 3.4 * s - fwd(z) * 2.6 + UP * 1.9, h, b, bc, 1.6)
 def cu(k, d=4.8, side=.4, up=-.1, lens=44, drop=.42, f=1.8, roll=0., off=(0, 0, 0)): h = H(k); z = k.root.rotation_euler.z; cam_at(cam, h + rgt(z) * side + fwd(z) * d + UP * up + Vector(off), h - UP * drop, lens, roll, focus=d - .7, fstop=f)
-def stand(k, x, y, rz, clip='Idle_Loop', t=0., z=0., **f): k.place(x, y, z, rz); k.pose(clip, t); k.face(blink=blink(t, len(k.name) + x), **({'look': (0, 0), 'mouth': 'closed', 'mood': 'calm'} | f)); return k
+def stand(k, x, y, rz, clip='Idle_Loop', t=0., z=0., **f): k.place(x, y, z, rz); k.pose(clip, t); k.face(**({'blink': blink(t, len(k.name) + x), 'look': (0, 0), 'mouth': 'closed', 'mood': 'calm'} | f)); return k
 def spot(col='#fff0c8', e=1.6):
     r = _spot(col); r.location = (0, 0, .012); return r
 def _spot(col):

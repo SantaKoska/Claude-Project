@@ -9,7 +9,7 @@ parts = []
 for l in open(a.lines):
     if '|' in l and not l.startswith('#'): st, tx = l.split('|', 1); parts.append({'text': tx.strip(), 'speechMetadata': {'style': st.strip()}})
 body = {'contents': [{'role': 'user', 'parts': parts}], 'generationConfig': {'responseModalities': ['AUDIO'], 'speechConfig': {'voiceConfig': {'prebuiltVoiceConfig': {'voiceName': a.voice}}}}}
-try: d = json.load(urllib.request.urlopen(urllib.request.Request(f'https://generativelanguage.googleapis.com/v1beta/models/{a.model}:generateContent', data=json.dumps(body).encode(), headers={'Content-Type': 'application/json'}), timeout=100))
+try: d = json.load(urllib.request.urlopen(urllib.request.Request(f'https://generativelanguage.googleapis.com/v1beta/models/{a.model}:generateContent', data=json.dumps(body).encode(), headers={'Content-Type': 'application/json'}), timeout=280))
 except urllib.error.HTTPError as e:
     t = e.read().decode()
     try: j = json.loads(t)['error']; q = [(v.get('quotaId'), v.get('quotaValue')) for x in j.get('details', []) for v in x.get('violations', [])]; w = [x['retryDelay'] for x in j.get('details', []) if 'retryDelay' in x]; print('HTTP', e.code, q or j.get('message', '')[:400], 'retry after', w)

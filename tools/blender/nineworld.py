@@ -52,7 +52,9 @@ def _m(ng, op, a, b):
         if isinstance(v, (int, float)): n.inputs[i].default_value = v
         else: ng.links.new(v, n.inputs[i])
     return n.outputs[0]
-def paint(behind=1., full=0., size=1.): MASK['y'].default_value = behind; MASK['all'].default_value = full; MASK['size'].default_value = PT * size
+def paint(behind=1., full=0., size=1.):
+    if not MASK: return      # stories without the oil paint (NOPAINT=1)
+    MASK['y'].default_value = behind; MASK['all'].default_value = full; MASK['size'].default_value = PT * size
 def painted(k, v=True):   # a person made of paint, also outside the frame
     if getattr(k, '_pt', None) != v:
         for o in k.root.children_recursive: o.pass_index = int(v)
@@ -113,6 +115,18 @@ def hair_locks(style, w, h, seed=3, wind=.25):
                 for i in range(6): add(s * x2 * .99, (-.55 + i * .26) * x2, z2 * (.66 - row * .32), (s * .85, .15, .25 - row * .25), r.uniform(.16, .25), .3, .034, .6 * s)
         for row in range(4):
             for i in range(7): u = i / 6 * 2 - 1; add(u * x2 * .95, x2 * .9, z2 * (.66 - row * .32), (u * .5, .7, .2 - row * .25), r.uniform(.16, .24), .4, .036, .5)
+    elif style == 'neat':     # a tidy side parting, combed flat to both sides
+        px = -.34
+        for row in range(7):
+            y = (-.86 + row * .27) * x2
+            for i in range(6): u = px + (i + .3) / 6 * (1 - px); q = max(0, (u - .30) / .7); add(u * x2 * .96, y, z2 + .002, (1. - .80 * q, -.10 - .25 * (row == 0), .30 - .34 * q), r.uniform(.14, .18) * (1 - .30 * q), .85, .034, .05)
+            for i in range(3): u = px - (i + .3) / 3 * (1 + px); q = i / 2; add(u * x2 * .96, y, z2 + .002, (-1. + .78 * q, -.06, .28 - .34 * q), r.uniform(.11, .14) * (1 - .25 * q), .85, .032, -.05)
+        for i in range(6): u = px + .06 + i / 5 * (.60 - px); add(u * x2, -x2 * .87, z2 - .002, (.80, -.55, .12), r.uniform(.13, .17) * (1 - .3 * i / 5), .9, .030, .18)
+        for s in (-1, 1):
+            for row in range(2):
+                for i in range(6): add(s * (x2 + .004), (-.58 + i * .27) * x2, z2 * (.92 - row * .24), (s * .18, .12, -1.), r.uniform(.07, .10), .15, .032, .05 * s)
+        for row in range(3):
+            for i in range(7): u = i / 6 * 2 - 1; add(u * x2 * .95, x2 * .93, z2 * (.86 - row * .32), (u * .12, .18, -1.), r.uniform(.13, .17), .15, .036)
     else: return _hl(style, w, h, seed, wind)
     return L
 sk.hair_locks = hair_locks
@@ -612,4 +626,4 @@ def clear9():
     paint(); GL.inputs['Strength'].default_value = .30
     if 'radio_red' in bpy.data.materials: bpy.data.materials['radio_red'].node_tree.nodes['Principled BSDF'].inputs['Emission Strength'].default_value = 14.
 def red(on, e=30.): bpy.data.materials['radio_red'].node_tree.nodes['Principled BSDF'].inputs['Emission Strength'].default_value = e if on else .6
-_paintcomp()
+if not os.environ.get('NOPAINT'): _paintcomp()
