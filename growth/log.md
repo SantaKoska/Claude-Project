@@ -446,3 +446,8 @@ Numbers from the owner's Instagram and YouTube insights. Add a row after every p
 - **1 Jan 2027, 11:56 PM IST:** three wheels 94,246 views / 1,144 likes at 11.9 h (our second biggest video ever, after porotta 275,150); auto fare 54,159 at 30.1 h; Idukki 9,487 / 367 likes at 4.2 h (3.9% like rate); cooker 633. Channel 1,130 subscribers, up 50 in two hours.
 - YouTube search, last 10 days: "why" questions about KSRTC and lorries reach 0.5 to 2 million on channels with 1,000 to 5,000 subscribers. So 5 January = why some lorry wheels hang in the air.
 - Blender scenes: anything moved inside one shot must be put back at the top of state(); the lorry's diesel tank stayed in the air in every later shot.
+
+## 2 January 2027, 12:35 AM IST: six films ready for a voice (4 to 6 January)
+- Waiting only for voice and render: EP34 electric auto, Inside EP6 petrol, EP7 lorry, EP8 power house, EP9 tanker chain, Split EP35 bus against scooter. The free voice allowance (10 a day, shared) is now the limit, not the building.
+- The 7 January pair is chosen after the 24 h numbers of three wheels and Idukki (2 January, 10:15 AM), not before. Five of these six films are about vehicles or fuel: if the lorry or tanker starts weakly, put a different subject on 7 January.
+- Tried here, to compare at 7 days: a winner question ("scooter or bus?") as the closing line, and a twist that corrects the popular answer (the chain is not the real protection).
