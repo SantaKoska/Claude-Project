@@ -433,3 +433,4 @@ Numbers from the owner's Instagram and YouTube insights. Add a row after every p
 - The Gemini voice limit is shared with the Malayalam channel: agree who records first each day (new allowance 1:30 PM IST).
 
 - **1 Jan 2027, 8:47 PM IST: three wheels (Inside EP2) 47,777 views, 641 likes, 1 comment at 8.7 h; auto fare 48,740 views, 631 likes, 26 comments at 27 h.** Two best starts in a row, both about the auto, in two different series: the topic is what carries them. Idukki dam 876 views, 17 likes at 1.1 h (no subject overlap with the autos). Channel 1,070 subscribers, 701,572 views.
+- **1 Jan 2027, 9:45 PM IST:** three wheels 60,693 / 743 likes at 9.7 h; auto fare 50,708 / 653 at 27.9 h; Idukki 3,427 / 124 at 2.0 h: like rate 3.6%, the highest of the newest 30 (autos 1.2%). Drivers correct our numbers in the comments (Ape 25 to 27 km a litre): use the cautious figure in trade scripts.

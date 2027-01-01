@@ -6,39 +6,38 @@
 - Outside: ten-day search "ഓട്ടോ": six Malayalam auto videos above 100,000 views, mostly small channels.
 - Check again before recording: if the auto meter film (2 Jan, 7:30 PM) falls well below 1,300 views in 12 h, viewers have had enough autos: pick another topic.
 
-Hook: "Same ₹30 ride: a diesel auto burns ₹10. An electric auto? Just ₹2.50!"
-Title: ഡീസൽ ഓട്ടോ ₹10, ഇലക്ട്രിക് ₹2.50? | Electric vs Diesel Auto
+Hook: "Same ₹30 ride: a diesel auto burns ₹11. An electric auto? Just ₹2.50!"
+Title: ഡീസൽ ഓട്ടോ ₹11, ഇലക്ട്രിക് ₹2.50? | Electric vs Diesel Auto
 
 ## Voice (one take, Charon, no style prompt; about 60 s)
 ```
-മുപ്പത് രൂപയുടെ ഒരു ഓട്ടം, പോയി വരാൻ, ഡീസൽ ഓട്ടോയ്ക്ക് വേണ്ടത് പത്ത് രൂപ. ഇലക്ട്രിക് ഓട്ടോയ്ക്കോ? വെറും, രണ്ടര രൂപ!
+മുപ്പത് രൂപയുടെ ഒരു ഓട്ടം, പോയി വരാൻ, ഡീസൽ ഓട്ടോയ്ക്ക് വേണ്ടത് പതിനൊന്ന് രൂപ. ഇലക്ട്രിക് ഓട്ടോയ്ക്കോ? വെറും, രണ്ടര രൂപ!
 
-എന്നിട്ടും, കേരളത്തിൽ പുതിയ ഓട്ടോ എടുക്കുന്ന, നാലിൽ മൂന്ന് പേരും, ഇലക്ട്രിക് എടുക്കുന്നില്ല. എന്തുകൊണ്ട്?
+എന്നിട്ടും, പലരും ഇപ്പോഴും, ഡീസൽ ഓട്ടോ തന്നെ എടുക്കുന്നു. എന്തുകൊണ്ട്?
 
-ആദ്യം, ലാഭം നോക്കാം. ദിവസം നൂറ് കിലോമീറ്റർ ഓടിയാൽ, ഡീസലിന്, മുന്നൂറ്റിയമ്പത് രൂപ. കറന്റിന്, എൺപത്. ബാക്കി, ഇരുനൂറ്റിയെഴുപത്. ദിവസവും!
+ആദ്യം, ലാഭം നോക്കാം. ദിവസം നൂറ് കിലോമീറ്റർ ഓടിയാൽ, ഡീസലിന്, മുന്നൂറ്റിയെഴുപത് രൂപ. കറന്റിന്, എൺപത്. ബാക്കി, ഇരുനൂറ്റിത്തൊണ്ണൂറ്. ദിവസവും!
 
-ഇനി, മറുവശം. വില. ഇലക്ട്രിക് ഓട്ടോയ്ക്ക്, ഒരു ലക്ഷത്തിലധികം രൂപ കൂടുതൽ.
+ഇനി, മറുവശം. ഇലക്ട്രിക് ഓട്ടോയ്ക്ക്, ഒരു ലക്ഷത്തിലധികം രൂപ, കൂടുതൽ കൊടുക്കണം.
 
 ഡീസൽ അടിക്കാൻ, അഞ്ച് മിനിറ്റ്. ചാർജ് ചെയ്യാൻ, മണിക്കൂറുകൾ.
 
 ഏറ്റവും വലിയ പേടി, ഇതാണ്. ബാറ്ററി! വാറന്റി കഴിഞ്ഞ് മാറ്റേണ്ടി വന്നാൽ, വീണ്ടും വലിയൊരു ചെലവ്.
 
-അപ്പോൾ, ലാഭം ആർക്ക്? ദിവസം നൂറ് കിലോമീറ്റർ ഓടുന്നയാൾക്ക്, കൂടുതൽ കൊടുത്ത വില, ഏകദേശം ഒന്നര വർഷം കൊണ്ട് തിരിച്ചുകിട്ടും. അമ്പത് കിലോമീറ്റർ മാത്രമാണെങ്കിൽ... മൂന്ന് വർഷം!
+അപ്പോൾ, ലാഭം ആർക്ക്? ദിവസം നൂറ് കിലോമീറ്റർ ഓടിയാൽ, കൂടുതൽ കൊടുത്ത പണം, ഏകദേശം ഒന്നര വർഷം കൊണ്ട് തിരിച്ചുകിട്ടും. അമ്പത് കിലോമീറ്റർ മാത്രമാണെങ്കിൽ... മൂന്ന് വർഷം!
 
 നിങ്ങളാണെങ്കിൽ, ഏത് ഓട്ടോ എടുക്കും?
 ```
 
-## Numbers (our calculation, EXAMPLE · APPROX. on screen)
-- Diesel: ₹104.15 a litre (30 Dec 2026), 30 km a litre = ₹3.47 a km; 3 km = ₹10.4; 100 km = ₹347.
-- Electric: about 0.07 kWh a km (8.9 kWh battery, certified 178 km = 0.05; we allow more for real roads) plus 12% charging loss, ₹8.50 to ₹10.12 a unit = ₹0.73 to ₹0.79 a km; 3 km = ₹2.20 to ₹2.40, said as about 2.50; 100 km = about ₹80.
-- Price: RE diesel ₹2.16 lakh, RE E-TEC 9.0 ₹3.33 lakh ex-showroom = ₹1.17 lakh more. ₹1.17 lakh ÷ ₹270 = 433 working days; at 26 days a month 16.7 months, about 1.5 years. At 50 km a day, about 2.8 years.
-- Left out of the sum: service, insurance, loan interest, battery.
+## Numbers (our calculation, EXAMPLE · APPROX. on screen; v2, 1 Jan, 9:50 PM IST)
+- Diesel ₹104.15 a litre (30 Dec 2026). 28 km a litre: EP31 used 30, and a driver under it wrote 25 to 27 for an Ape. ₹3.72 a km; 3 km = ₹11.2; 100 km = ₹372.
+- Electric: 12.1 kWh, about 180 km on the road = 0.067 kWh a km, plus 12% charging loss, at ₹8.50 to ₹10.12 a unit = ₹0.70 to ₹0.80 a km; 3 km = about ₹2.40; 100 km = about ₹80.
+- Price: RE diesel ₹2.16 lakh; Bajaj GoGo P7012 ₹3.27 to ₹3.83 lakh (ex-showroom, sources differ) = ₹1.1 to ₹1.7 lakh more. At ₹290 a day and 26 days a month: 15 to 22 months, "about one and a half years". At 50 km a day: about 3 years.
+- Left out of the sum: service, insurance, loan interest, subsidy, a new battery. Say so on screen: "സർവീസ്, പലിശ, ബാറ്ററി ചേർത്തിട്ടില്ല".
 
 ## Sources (search summaries)
-- E-autos and e-rickshaws 27.9% of Kerala's new three-wheelers, 2026 to 13 Dec: freshers.in/2026/12/ev-share-by-state-india-2026.html (Vahan data). "Three in four" is 72% rounded: show 27.9% on screen.
-- 8.9 kWh, 178 km: gaadibazaar.in and cardekho.com (RE E-TEC 9.0). One page calls the model discontinued: check again, or use a current model.
-- Prices: trucks.tractorjunction.com (Ernakulam ₹3.33-3.35 lakh; diesel ₹2.16 lakh in six districts). Some pages are over a year old: recheck before recording.
+- GoGo P7012: 12.1 kWh, certified 251 km, about 180 km on the road, 5-year or 1.2 lakh km battery warranty: rushlane.com, electricvehicletalks.com, evsoch.com; Kerala price pages: trucks.tractorjunction.com.
+- Diesel RE ₹2.16 lakh in six Kerala districts: trucks.tractorjunction.com (some pages over a year old).
 - Tariffs: home slabs ₹6.75 to ₹9.20, KSEB public AC ₹8.50: jasper.solar, tcmsolar.com.
-- Independent range for e-autos: ₹70 to ₹150 per 100 km: asianetnews.com electric-auto-vs-petrol-auto.
-- Battery replacement prices vary too much between sources (₹35,000 to ₹1,20,000): no number in the voice.
-- ₹40,000 bonus in the Kerala budget: announced, not confirmed as paid: not used.
+- Independent range for e-autos, ₹70 to ₹150 per 100 km: asianetnews.com electric-auto-vs-petrol-auto.
+- Charging trouble: Wayanad e-auto drivers charge at home at night because stations are missing: madhyamam.com/kerala/no-charging-stations-electric-auto-drivers-in-distress-1585284.
+- Dropped: "three in four buyers don't take electric" (the 27.9% figure mixes autos and e-rickshaws; a viewer says most new ones are electric). Battery prices (₹35,000 to ₹1,20,000) differ too much: no number in the voice. The ₹40,000 budget bonus is not confirmed as paid.
