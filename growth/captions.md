@@ -2241,3 +2241,16 @@ Instagram:
 വർഷം 12 മാസം, റീചാർജ് 13! ആ ഒരെണ്ണം എവിടുന്ന് വന്നു?
 Where a ₹349 mobile recharge really goes. Our approximate calculation.
 #mobilerecharge #jio #trai #malayalam #orurupayudekanakku
+
+## 88. Split EP33: 80% OFF and the new 30-day price rule (for 3 Jan 2027, 1:00 PM; waiting for the owner's yes to the script)
+YouTube title: ഓൺലൈൻ ഷോപ്പിംഗ് 80% OFF: ശരിക്കും എത്ര ലാഭം?
+YouTube description:
+80% OFF, but how much did you really save? From 1 January 2027, when an online shop in India announces a discount, it must also show the lowest price of the previous 30 days. We open up a ₹499 T-shirt: about ₹24 GST, ₹117 app fee and delivery, ₹170 to make it, ₹58 returns and packing, and about ₹130 left for the seller before adverts and staff.
+80% ഓഫർ കണ്ടാൽ വെട്ടിയ വിലയല്ല, 30 ദിവസത്തെ വില നോക്കാം.
+Our own approximate example, not a real product or shop. Rule: Consumer Protection (E-Commerce) (Amendment) Rules, 2026.
+#onlineshopping #malayalam #orurupayudekanakku
+Instagram:
+80% OFF. But you really saved only ₹100. 🛍️
+ഓൺലൈൻ ഓഫർ ശരിക്കും ഓഫറാണോ? ജനുവരി 1 മുതൽ പുതിയ നിയമം!
+What the new 30-day price rule shows you, and where ₹499 of a T-shirt goes. Our approximate example.
+#onlineshopping #discount #consumerrights #malayalam #orurupayudekanakku
