@@ -440,3 +440,5 @@ Numbers from the owner's Instagram and YouTube insights. Add a row after every p
 - Speech check: all 37 lines heard as written. The 52 frames the glitch check listed are cuts, waves, falling tears and the dog; 25 of them were looked at beside their neighbours, none broken.
 - What works: the twist is shown, not told (height marks on the door go up, Toby's stay at 10), then three quick PROOF shots, then the chest opens. Same picture of the button from Part 1 explains the switch-off.
 - Ends on "Until midnight." with a clock already shown, so Part 3 has a deadline from its first second.
+
+- **1 Jan 2027, 9:45 PM IST:** three wheels 60,693 / 743 likes at 9.7 h; auto fare 50,708 / 653 at 27.9 h; Idukki 3,427 / 124 at 2.0 h: like rate 3.6%, the highest of the newest 30 (autos 1.2%). Drivers correct our numbers in the comments (Ape 25 to 27 km a litre): use the cautious figure in trade scripts.

@@ -2267,3 +2267,29 @@ No meter? Your auto ride is free! Kerala's rule lasted just 10 days. 🛺
 മീറ്റർ ഇട്ടില്ലെങ്കിൽ ഓട്ടോ ഫ്രീ! എന്തുകൊണ്ട് ആ ഉത്തരവ് വീണു?
 What 5 km should cost in a Kerala auto: ₹82.50 at today's government fare.
 #autorickshaw #keralaauto #autofare #malayalam #insidemalayalam
+
+## 90. Split EP34: diesel or electric auto (for 4 Jan 2027, 1:00 PM; recheck the diesel price and the GoGo price on the day)
+YouTube title: ഡീസൽ ഓട്ടോ ₹11, ഇലക്ട്രിക് ₹2.50? | Electric vs Diesel Auto
+YouTube description:
+The same ₹30 auto ride burns about ₹11 of diesel, or about ₹2.50 of electricity. So why do many drivers still buy diesel? About ₹290 saved every 100 km, but the electric auto costs over ₹1 lakh more, needs hours to charge, and the battery is the big worry. We work out when it pays back: about 1.5 years at 100 km a day, about 3 years at 50 km.
+ഡീസൽ ഓട്ടോയോ ഇലക്ട്രിക് ഓട്ടോയോ? ഏതാണ് ശരിക്കും ലാഭം?
+Our own approximate example; service, loan interest and battery replacement are not included.
+#electricauto #malayalam #orurupayudekanakku
+Instagram:
+Same ₹30 ride: diesel auto burns ₹11, electric just ₹2.50! 🛺⚡
+എന്നിട്ടും പലരും ഡീസൽ വാങ്ങുന്നത് എന്തുകൊണ്ട്?
+Electric vs diesel auto: running cost, price and payback. Our approximate example.
+#electricauto #autorickshaw #ev #malayalam #orurupayudekanakku
+
+## 91. അകത്ത് EP6: what is inside your petrol (for 4 Jan 2027, 7:30 PM; recheck for new Kerala test results first)
+YouTube title: പെട്രോളിൽ 20% പെട്രോളല്ല! | E20 Petrol Test Explained
+YouTube description:
+Pay ₹100 for petrol and up to 20% of it isn't petrol. It is ethanol, mostly made from maize and rice. We show the lab test: 100 ml of petrol and 30 ml of water, and the water layer grows to about 50 ml. Kerala tested petrol from 17 pumps and found 17 to 20% ethanol, within the limit. Official controlled tests found mileage 2 to 6% lower than with E10 petrol.
+പെട്രോളിൽ എഥനോൾ എത്ര? മൈലേജ് കുറയുമോ? ലാബ് പരിശോധന കാണാം.
+Lab test only: petrol vapour catches fire easily, never try this at home. Sources: Kerala lab results of December 2026 and ARAI comments of July 2026, as reported in the news.
+#e20petrol #malayalam #insidemalayalam
+Instagram:
+You pay ₹100 for petrol. Up to 20% of it isn't petrol! ⛽
+പെട്രോളിനുള്ളിൽ ശരിക്കും എന്താണ്? 30 ml വെള്ളം അത് കാണിച്ചുതരും.
+E20 petrol and ethanol explained with a lab test. Don't try it at home.
+#e20petrol #petrol #ethanol #malayalam #insidemalayalam
