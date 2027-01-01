@@ -1,6 +1,6 @@
 # NINE PEOPLE: Part 2, "The fifth door"
 
-Original story, world and characters (31 Dec 2026). Script only: no voices, no film yet. Starts after the three parts of The Boy Who Broke the Night.
+Original story, world and characters (31 Dec 2026). **Voices recorded 31 Dec 2026 and 1 Jan 2027** (`audio/nine_02_voice.mp3`), film built 1 Jan 2027 (`out/nine_02.mp4`). Starts after the three parts of The Boy Who Broke the Night.
 Length: 207 words, about 76 s. The times below are estimates at the pace Sam had in Part 1; the recording will give the real ones.
 
 Upload title: **I Was You Last Tuesday | Nine People, Part 2** (title check 98 of 100). Cover words: **THEY GOT OUT**
