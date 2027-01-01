@@ -1,5 +1,7 @@
 # Next stories after the shadow series (31 Dec 2026)
 
+**Update (1 Jan 2027):** stories 1, 2 and 3 now have full three-part scripts, together with three new ones (Lost and Found, The Gravity Bill, The Queue). Calendar and build order: `growth/january_plan.md`.
+
 **Owner's choice (31 Dec 2026): number 4, Nine People.** Starts after the shadow series is finished; the full plan is at the end of this file.
 
 Owner: after Part 3 go to a completely different story, not the same pattern as the shadow. So none of these is "everyone has a power, I have nothing", and none ends with a scary thing that was only lonely.
