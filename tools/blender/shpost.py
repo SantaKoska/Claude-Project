@@ -12,6 +12,7 @@ KEY = {'wolf': 'teal', 'train': 'teal', "nora's": 'teal', 'bear': 'orange', 'bri
 # what changes per episode (EP=2 -> shadow02_post.py overrides these)
 SKIP = {25}; SHOUT = (0, 45); LINECOL = {}; BLACK = [(E_(0) + .1, 2.079)] if OLD1 else []; ZOOM = [(S_(5) - .05, S_(6) - .05, .018)] if OLD1 else []; ENDAT = DUR - 1.35; ENDCARD = 'END OF PART 1'; TITLE = 'THE BOY WHO BROKE THE NIGHT'; CARDS = IMP = None; WHO = {'M': WHITE, 'D': (226, 200, 255), 'W': (255, 226, 170), 'S': (255, 170, 60)}
 if not OLD1: import importlib; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); _m = importlib.import_module('%s%02d_post' % (SER, int(EP))); _c = _m.config(S_, E_, DUR, C, WHITE); KEY.update(_c.pop('KEY', {})); globals().update(_c)
+PIX = globals().get('PIX')      # optional: a picture effect of this part, PIX(image, t) -> image (an old television switching off)
 # caption groups: up to 3 words / 15 letters, new group after punctuation
 G = []
 for l in L:
@@ -73,6 +74,7 @@ def process(f):
         if -.001 <= d < .5: fl = max(fl, a * math.exp(-d * 16)); zb = max(zb, z * math.exp(-d * 9))
     for (z0, z1, zk) in ZOOM:
         if z0 <= t < z1: zb = max(zb, zk)     # speed (EP1: the train shot)
+    if PIX: im = PIX(im, t)
     if zb > .004: im = Image.blend(im, zoomblur(im, zb), min(.85, zb * 26))
     a = np.asarray(im, np.float32) * VIG; g = np.random.default_rng(f).standard_normal((H // 2, W // 2)).astype(np.float32); a += np.kron(g, np.ones((2, 2), np.float32))[:, :, None] * 1.9
     if fl > .01: a = a + (255 - a) * min(1, fl)

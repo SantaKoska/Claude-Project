@@ -1,0 +1,77 @@
+# LOST AND FOUND: lines of all three parts, with the direction for the voice. (who, line, pause after the line, direction, options)
+# I = Ivy, P = Mr Pym, B = the Bear, D = Dad. Options: in_ = pause between sentences, slow = tempo, wet = echo, shout = loud caption, keep = longest pause kept inside a sentence
+NAME = 'LOST AND FOUND'
+_eq = 'equalizer=f=3200:t=q:w=1:g=2,acompressor=threshold=-20dB:ratio=3:attack=6:release=90:makeup=2'
+VOICES = dict(
+    I=dict(voice='Autonoe', tempo=1.10, pitch=1.10, whole=1, rms=.13, eq='highpass=f=125,' + _eq),
+    P=dict(voice='Schedar', tempo=1.06, pitch=1.0, rms=.13, eq='highpass=f=80,' + _eq),
+    B=dict(voice='Algenib', tempo=1.10, pitch=.94, rms=.13, eq='highpass=f=65,equalizer=f=150:t=q:w=1:g=2,' + _eq),
+    D=dict(voice='Enceladus', tempo=1.06, pitch=1.0, rms=.13, eq='highpass=f=80,' + _eq))
+_i = 'An eleven-year-old girl telling you something strange and true, curious, honest, close to your ear. '
+_p = 'A dry, exact old office clerk who never shows a feeling. '
+_b = 'A very old, gruff teddy bear, tired and loyal, a low rough voice. '
+_d = 'A warm, gentle father who is lost and does not know why. '
+PARTS = {1: [
+ ('I', 'I work at the Lost and Found. Last week, somebody handed in me.', .42, _i + 'Matter of fact, then a small odd surprise.', dict(in_=.26)),
+ ('I', 'Everything you lose comes here, on the night train.', .22, _i + 'Proud of the place, lively.', {}),
+ ('I', 'Umbrellas. Teeth. One sock, never two.', .28, _i + 'Counting things off, amused.', dict(in_=.14)),
+ ('I', 'You come to the window. You say what it looks like. You take it home.', .30, _i + 'Explaining the rule, quick and neat.', dict(in_=.14)),
+ ('I', 'A knight came for his head. A king came for his marbles. A singer came for her voice.', .32, _i + 'Having fun, a tiny laugh.', dict(in_=.16)),
+ ('P', 'Seven days. If nobody comes, it stays for ever.', .32, _p + 'Reading a rule, cold.', dict(in_=.18)),
+ ('I', "That's Mr Pym. He has never lost anything. And he has never gone home.", .48, _i + 'Whispering about her boss, the last sentence puzzled.', dict(in_=.18)),
+ ('I', 'This morning I cleaned the back room. And there was a box. Exactly my size.', .42, _i + 'Slower, curious.', dict(in_=.22)),
+ ('I', 'Found, one girl. Brown hair. Bites her nails.', .36, _i + 'Reading a label aloud, slowly.', dict(in_=.20)),
+ ('I', 'I laughed. Who loses a girl?', .40, _i + 'Light, laughing it away.', dict(in_=.14)),
+ ('I', 'The box was empty. Only one yellow mitten.', .85, _i + 'Quiet, the last words almost a whisper.', dict(in_=.24)),
+ ('I', 'Mr Pym? How long have I worked here?', .45, 'An eleven-year-old girl asking a question she is afraid of, small voice.', dict(in_=.20)),
+ ('P', 'Six days.', .40, _p + 'Short, not looking up.', {}),
+ ('I', 'And before that? I tried to remember. My street. My mum. Nothing.', .42, _i + 'Searching, more and more frightened.', dict(in_=.26)),
+ ('I', 'Even my name was only the number of a shelf.', .50, _i + 'Stunned, quiet.', {}),
+ ('I', "I don't work here. I'm one of the things.", .48, _i + 'The truth, very quiet.', dict(in_=.30)),
+ ('P', 'And nobody has asked for you.', .45, _p + 'Almost gentle, still dry.', {}),
+ ('I', 'That was day six. Tomorrow is day seven.', 1.9, _i + 'Frightened, holding her breath.', dict(in_=.24)),
+], 2: [
+ ('I', 'Somebody lost me. I have until midnight to find out who.', .34, _i + 'Determined, in a hurry.', dict(in_=.18)),
+ ('P', "Lost things don't look for people. People look for lost things.", .32, _p + 'Correcting her.', dict(in_=.16)),
+ ('I', 'But he told me one rule himself. What gets lost together, stays together.', .36, _i + 'Clever, a plan.', dict(in_=.16)),
+ ('I', "So I went down to my own shelf. Past the keys. Past the kites. Past somebody's whole Tuesday.", .42, _i + 'Walking through a strange place, wonder, the last one funny.', dict(in_=.16)),
+ ('B', 'Psst. Are you him?', .26, _b + 'Whispering out of the dark.', dict(in_=.14)),
+ ('I', 'Who?', .22, 'An eleven-year-old girl, startled, whispering.', {}),
+ ('B', "My boy. He said he'd be right back.", .30, _b + 'Full of trust.', dict(in_=.16)),
+ ('I', 'When was that?', .24, 'An eleven-year-old girl, gentle question.', {}),
+ ('B', 'Forty years ago. Any minute now.', .70, _b + 'Completely sure of it.', dict(in_=.30)),
+ ('B', 'Very tidy boy, mine. Buttoned his coat right up to the top.', .36, _b + 'Proud, chatting.', dict(in_=.14)),
+ ('I', 'Shelf four. Row Y. Half a song in a bottle. And a jar with a light in it.', .36, _i + 'Finding things, slower and slower.', dict(in_=.18)),
+ ('I', "Found, one memory. A man's. Same night as me. Same train.", .32, _i + 'Reading a label, her breath catches.', dict(in_=.20)),
+ ('B', "Don't open it. That's private.", .30, _b + 'Warning her.', dict(in_=.14)),
+ ('I', 'I opened it.', .55, _i + 'Small and guilty.', {}),
+ ('D', 'La la, la la...', .30, 'A father softly singing two small notes to his little daughter, twice, then stopping in the middle.', {}),
+ ('I', 'That was my dad.', .45, _i + 'Breathless, sudden love.', dict(slow=1.02)),
+ ('I', 'He slipped. He hit his head. And two things fell onto the night train.', .34, _i + 'Quick, seeing it happen.', dict(in_=.18)),
+ ('I', 'Me. And everything he knew about me.', .55, _i + 'Slowly understanding.', dict(in_=.34)),
+ ('I', "So he isn't late. He isn't looking.", .45, _i + 'Quiet, her voice shakes.', dict(in_=.26)),
+ ('I', "My dad doesn't know I exist.", 1.9, _i + 'Very small and very sad.', dict(slow=1.0)),
+], 3: [
+ ('I', 'My dad lost me. Then he lost his memory of me.', .36, _i + 'Quiet and clear.', dict(in_=.24)),
+ ('I', "And now he's standing at the window.", .46, _i + 'Hope, holding her breath.', {}),
+ ('D', "Hello. I've lost something. I don't know what.", .30, _d + 'Embarrassed, friendly.', dict(in_=.18)),
+ ('P', 'What does it look like?', .26, _p + 'Routine question.', {}),
+ ('D', "I don't know.", .26, _d + 'Sad, helpless.', {}),
+ ('P', "Then I can't help you. Next!", .40, _p + 'Done with him, calling the next one.', dict(in_=.14)),
+ ('I', "I screamed. But lost things can't speak at the window. That's the rule.", .40, _i + 'Desperate.', dict(in_=.18)),
+ ('B', "Kid. Singing isn't speaking.", .38, _b + 'Quiet and clever.', dict(in_=.24)),
+ ('I', 'Half a song.', 1.9, _i + 'Whispering, understanding.', {}),
+ ('D', 'La la, la la...', .70, 'A father softly singing two small notes, twice, surprised that he knows them.', {}),
+ ('P', 'Sir?', .45, _p + 'Much quieter than before, careful.', {}),
+ ('P', 'What does it look like?', .55, _p + 'The same question, but now he really wants to know, soft.', dict(slow=1.0)),
+ ('D', "It's about this high. It bites its nails. And I think it's the best thing I ever had.", .75, _d + 'Slow, remembering, close to tears at the end.', dict(in_=.34, slow=1.03)),
+ ('P', 'Found.', .60, _p + 'One word, like a stamp, warm underneath.', {}),
+ ('I', 'And he knew my name. My real one.', 1.0, _i + 'Overjoyed, soft.', dict(in_=.26)),
+ ('I', 'We were almost out of the door. Then the Bear looked back.', .45, _i + 'Happy, then she notices something.', dict(in_=.24)),
+ ('I', 'Right up to the top.', .55, _i + 'Slow whisper, realising.', dict(slow=1.0)),
+ ('I', 'And under his collar there was a label. Found, one boy. Day fourteen thousand.', .55, _i + 'Reading it very quietly.', dict(in_=.28)),
+ ('I', "Mr Pym? I'd like to hand something in.", .42, 'An eleven-year-old girl, kind and gentle, speaking to an old man.', dict(in_=.24)),
+ ('P', 'What does it...', 1.0, _p + 'Starts the usual question and his voice breaks off.', {}),
+ ('B', 'You said right back.', .70, _b + 'Tender, no blame at all.', dict(slow=1.0)),
+ ('P', 'I got lost.', 4.8, 'An old man who sounds like a small boy, close to tears, very quiet.', dict(slow=1.0)),
+]}

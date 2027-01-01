@@ -11,8 +11,8 @@ A boy is sure his little brother is a robot, because of the button on his back. 
 | Who and look | Voice |
 |---|---|
 | Toby, ten "for ages", narrator: big ears, tidy parting, blue jumper | cheerful, sure of himself, never suspects anything (boy) |
-| Max at 8: missing front teeth, red vest with a button on the back | loud, offended |
-| Max at 19: same freckles, same red vest sewn into his jacket, tired eyes | soft, careful, close to tears |
+| Max at 8: missing front teeth, yellow vest with a big red button on the back | loud, offended |
+| Max at 19: same freckles, same yellow vest sewn into his jacket, tired eyes | soft, careful, close to tears |
 
 ## The rule, checked
 A quick press switches Toby off. Holding the button charges him. He needs both at once: the button on Max, and Toby's back against it. That is why nobody found it alone.
@@ -50,7 +50,7 @@ Length: 162 words, about 62 s (estimate). Upload title: **I Blinked and My Littl
 |---|---|---|---|---|
 | 0 | 0:00.0 | TOBY | I blinked. Now my little brother is eleven years older than me. | black, then a white dot opens into a picture: a tall young man, very close |
 | 1 | 0:04.3 | TOBY | One second ago he was eight. He had no front teeth. | little Max for half a second, daring him |
-| 2 | 0:08.2 | MAX 19 | Hi, Toby. | freckles, a red vest sewn into his jacket, tears |
+| 2 | 0:08.2 | MAX 19 | Hi, Toby. | freckles, a yellow vest sewn into his jacket, tears |
 | 3 | 0:09.0 | TOBY | This man was leaking. |  |
 | 4 | 0:10.5 | TOBY | Who are you? What did you do with Max? | Toby holds up a slipper, ready to fight |
 | 5 | 0:13.7 | MAX 19 | Every night we counted the stars. You always cheated. |  |

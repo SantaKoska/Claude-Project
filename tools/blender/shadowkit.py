@@ -21,9 +21,13 @@ bkit.rbox = rbox
 # ---------------------------------------------------------------- faces
 def _mix(a, b, u): return tuple(int(x + (y - x) * u) for x, y in zip(a, b))
 def _rgb(h): h = h.lstrip('#'); return tuple(int(h[i:i + 2], 16) for i in (0, 2, 4))
-def face2(key, skin='#f0c19a', eye='#e8951c', brow='#8d8fa0', mood='calm', blink=0., look=(0, 0), mouth='closed', freckles=True, old=False):
+def face2(key, skin='#f0c19a', eye='#e8951c', brow='#8d8fa0', mood='calm', blink=0., look=(0, 0), mouth='closed', freckles=True, old=False, gap=False):
+    """moods: calm shock terror angry cocky determined sad closed; cry = sad with streams of tears, teary = brave with one tear, off = switched-off screens. gap = two missing front teeth"""
     fn = os.path.join(FACE_DIR, f's2_{key}_{mood}_{blink:.1f}_{look[0]:+.1f}{look[1]:+.1f}_{mouth}.png')
     if os.path.exists(fn): return fn
+    tears = mood if mood in ('cry', 'teary') else ''; off = mood in ('off', 'boot'); boot = mood == 'boot'
+    if tears: mood = 'sad'
+    if off: mood = 'calm'; blink = 0.
     S = 1536; k = S / 512; im = Image.new('RGB', (S, S), skin); sk = _rgb(skin); s = lambda *v: [int(x * k) for x in v]
     def soft(boxes, col, a, r):
         nonlocal im
@@ -67,6 +71,9 @@ def face2(key, skin='#f0c19a', eye='#e8951c', brow='#8d8fa0', mood='calm', blink
                 q.rectangle(s(px - hw, yy, px + hw, yy + 2 * rr * 1.1 / 25 + .5), fill=_mix(_mix(ec, (30, 10, 20), .45), _mix(ec, (255, 255, 210), .45), u))
             q.ellipse(s(px - r * .45, py - r * .52, px + r * .45, py + r * .52), fill=(20, 12, 22))
             q.ellipse(s(px + 5, py - 27, px + 23, py - 8), fill=(255, 255, 255)); q.ellipse(s(px - 19, py + 13, px - 10, py + 22), fill=(255, 255, 255))
+            if off:      # dark glass with the last line of light in it
+                q.rectangle(s(x - 60, ey - 70, x + 60, ey + 70), fill=(22, 26, 44)); q.polygon(s(x - 50, ey - 60, x - 8, ey - 60, x - 40, ey + 60, x - 60, ey + 60), fill=(40, 47, 74)); lc = (150, 240, 255) if boot else (70, 92, 130); q.rectangle(s(x - 30, ey - (5 if boot else 2), x + 30, ey + (5 if boot else 2)), fill=lc)
+            if tears: q.ellipse(s(x - 40, ey + h - 24, x + 40, ey + h + 16), fill=(190, 228, 255))
             im.paste(e, (0, 0), m); d = ImageDraw.Draw(im)
             ed = np.array(m.filter(ImageFilter.MaxFilter(9))).astype(int) - np.array(m).astype(int); ol = Image.fromarray((ed > 60).astype(np.uint8) * 255); im.paste(Image.new('RGB', (S, S), ink), (0, 0), ol); d = ImageDraw.Draw(im)
             inn, out = (x - ew, x + ew) if o > 0 else (x + ew, x - ew); yi = ey - h + (cut if cut > 0 else 2); yo = ey - h + (2 if cut >= 0 else -cut)
@@ -93,6 +100,13 @@ def face2(key, skin='#f0c19a', eye='#e8951c', brow='#8d8fa0', mood='calm', blink
         m = Image.new('L', (S, S), 0); ImageDraw.Draw(m).chord(s(mx - w, my - 14 - h, mx + w, my - 14 + h), 0, 180, fill=255) if mouth in ('grin', 'open', 'wide', 'laugh') else ImageDraw.Draw(m).ellipse(s(mx - w, my - h, mx + w, my + h), fill=255)
         e = Image.new('RGB', (S, S), (104, 22, 36)); q = ImageDraw.Draw(e); q.rectangle(s(mx - w, my - 14 - (0 if mouth != 'o' else h), mx + w, my - 14 + h * .34), fill=(255, 255, 255)); q.ellipse(s(mx - w * .6, my - 14 + h * .55, mx + w * .6, my + h * 1.3), fill=(226, 92, 100))
         im.paste(e, (0, 0), m); ed = np.array(m.filter(ImageFilter.MaxFilter(9))).astype(int) - np.array(m).astype(int); im.paste(Image.new('RGB', (S, S), ink), (0, 0), Image.fromarray((ed > 60).astype(np.uint8) * 255))
+    if gap and mouth in ('grin', 'laugh', 'wide', 'open', 'scream'): d = ImageDraw.Draw(im); top = {'scream': 346}.get(mouth, my - 14); hh = {'laugh': 24, 'wide': 16, 'grin': 12, 'open': 10, 'scream': 24}[mouth]; d.rectangle(s(mx - 11, top + 3, mx + 13, top + hh), fill=(92, 18, 32)); d.line(s(mx + 1, top + 3, mx + 1, top + hh * .3), fill=(140, 40, 52), width=int(2 * k))
+    if tears == 'cry':
+        for o, x in ((-1, 158), (1, 354)):
+            for w, c, a in ((15, (122, 196, 250), 205), (8, (206, 238, 255), 235)):
+                l = Image.new('RGBA', (S, S), (0, 0, 0, 0)); dl = ImageDraw.Draw(l); dl.line(s(x + o * 14, ey + 48, x + o * 19, ey + 96, x + o * 15, ey + 250), fill=c + (a,), width=int(w * k), joint='curve'); dl.ellipse(s(x + o * 14 - w * .6, ey + 40, x + o * 14 + w * .6, ey + 62), fill=c + (a,)); im = Image.alpha_composite(im.convert('RGBA'), l).convert('RGB')
+    if tears == 'teary':
+        d = ImageDraw.Draw(im); tx, ty, q = 372, ey + 92, 1.; d.line(s(366, ey + 56, tx, ty), fill=(190, 230, 255), width=int(6 * k)); d.ellipse(s(tx - 11, ty - 4, tx + 11, ty + 20), fill=(150, 212, 255)); d.polygon(s(tx - 9, ty + 3, tx, ty - 18, tx + 9, ty + 3), fill=(150, 212, 255)); d.ellipse(s(tx - 6, ty + 4, tx - 1, ty + 11), fill=(255, 255, 255))
     im.resize((1024, 1024), Image.LANCZOS).save(fn); return fn
 
 # ---------------------------------------------------------------- materials
@@ -201,7 +215,7 @@ class Kid(Character):
     HW, HH = .47, .42
     def _face_png(self):
         s = self.face_state; o = self.o
-        return face2(self.name, o.get('skin', '#f0c19a'), o.get('eye', '#e8951c'), o.get('brow', '#77798c'), s['mood'], s['blink'], s['look'], s['mouth'], o.get('freckles', True), o.get('old', False))
+        return face2(self.name, o.get('skin', '#f0c19a'), o.get('eye', '#e8951c'), o.get('brow', '#77798c'), s['mood'], s['blink'], s['look'], s['mouth'], o.get('freckles', True), o.get('old', False), o.get('gap', False))
     def _build(self, r):
         o = self.o; P = lambda k, w='head': r.bind_world(k, w); n = self.name; sw, sd = .5, .29
         coat = fabric(n + '_coat', o['coat'], o.get('coat_rough', .8), o.get('weave', 150), o.get('weave_k', .35)); trim = fabric(n + '_trim', o['trim'], .7, 200, .25); pants = fabric(n + '_pants', o['pants'], .9, 190, .4)
@@ -212,10 +226,10 @@ class Kid(Character):
             b = rbox(nm, sx, sy, sz, bev, m); M = T(Vector(c)); r.attach(b, k, M @ rot.to_matrix().to_4x4() if rot else M); return b
         cz = (mid.z + neck.z) / 2; ch = neck.z - mid.z + .03; fy = mid.y - sd / 2
         box('chest', sw, sd, ch, (0, mid.y, cz), coat, bev=.055)
-        long = .34 if o['jacket'] == 'keeper' else .13
+        long = .34 if o['jacket'] in ('keeper', 'coat') else .13
         box('abdomen', sw * 1.0, sd * 1.02, mid.z - hips.z + .1 + long * .5, (0, hips.y, (mid.z + hips.z) / 2 - long * .3), coat, 'hips', .05)
-        box('belt', sw * 1.03, sd * 1.06, .055, (0, hips.y, mid.z - .1), trim, 'hips', .015); box('buckle', .085, .03, .07, (0, hips.y - sd * .53, mid.z - .1), metal, 'hips', .012)
-        box('placket', .085, .02, ch * .96, (0, fy - .006, cz), trim)
+        if o['jacket'] != 'knit': box('belt', sw * 1.03, sd * 1.06, .055, (0, hips.y, mid.z - .1), trim, 'hips', .015); box('buckle', .085, .03, .07, (0, hips.y - sd * .53, mid.z - .1), metal, 'hips', .012)
+        if o['jacket'] not in ('knit', 'vest', 'dress'): box('placket', .085, .02, ch * .96, (0, fy - .006, cz), trim)
         if o['jacket'] == 'rain':
             hd = rbox('hood', .43, .2, .2, .08, coat); r.attach(hd, 'chest', T((0, neck.y + .17, neck.z + .02)) @ Euler((-.35, 0, 0)).to_matrix().to_4x4())
             for s in (-1, 1): box('collar', .16, .06, .1, (s * .1, fy + .01, neck.z - .01), inner, bev=.025, rot=Euler((.25, 0, s * -.35)))
@@ -224,6 +238,21 @@ class Kid(Character):
             box('patch', .1, .012, .1, (.15, fy - .006, cz + .06), trim, bev=.008, rot=Euler((0, .12, 0)))
             for (dx, dz, a) in ((0, .043, 0), (0, -.043, 0), (.043, 0, 1), (-.043, 0, 1)):
                 for j in (-1, 0, 1): box('st', .018, .006, .005, (.15 + dx + (0 if a else j * .028), fy - .014, cz + .06 + dz + (j * .028 if a else 0)), stitch, bev=.001, rot=Euler((0, a * math.pi / 2, 0)))
+        elif o['jacket'] == 'knit':      # a chunky jumper: rolled collar, ribbed hem, stripes, elbow-high cuffs
+            for i, z in enumerate((neck.z + .015, neck.z + .05)): box('roll', .30 - i * .03, .27 - i * .02, .055, (0, neck.y + .005, z), trim, bev=.025)
+            for z, h in ((cz - .01, .07), (cz - .115, .03)): box('stripe', sw * 1.012, sd * 1.018, h, (0, mid.y, z), inner, bev=.012)
+            box('hem', sw * 1.05, sd * 1.08, .075, (0, hips.y, hips.z + .0), trim, 'hips', .025)
+            if o.get('patch'): box('patch', .15, .014, .13, (.0, fy - .012, cz - .01), mat(n + '_patch', o['patch'], .5), bev=.02)
+        elif o['jacket'] in ('vest', 'dress'):
+            m2 = fabric(n + '_vest', o.get('vest', '#e02a2a'), .42, 70, .10)
+            if o['jacket'] == 'vest':      # quilted sleeveless vest, open at the front over a striped shirt
+                for i, z in enumerate((cz + ch * .31, cz, cz - ch * .31)):
+                    for s in (-1, 1): box('quilt', sw * .43, sd * 1.24, ch * .36, (s * sw * .315, mid.y + .012, z), m2, bev=.055)
+                    box('quiltb', sw * 1.04, sd * .42, ch * .36, (0, mid.y + sd * .42, z), m2, bev=.055)
+                box('vhem', sw * 1.07, sd * 1.2, .09, (0, hips.y + .01, mid.z - .0), m2, 'hips', .04); [box('zip', .022, .02, ch * 1.0, (s * .052, fy - .024, cz), metal, bev=.006) for s in (-1, 1)]; box('vcol', .34, .12, .10, (0, neck.y + .09, neck.z + .035), m2, bev=.045)
+                for i in (-1, 0, 1): box('shst', .10, .012, .035, (0, fy - .004, cz + i * .09), trim, bev=.004)
+            else:
+                box('skirt', sw * 1.12, sd * 1.25, .30, (0, hips.y, hips.z - .04), m2, 'hips', .07); box('bib', .30, .02, ch * .7, (0, fy - .01, cz - .03), m2, bev=.02); [box('strapd', .06, .02, ch * .7, (s * .12, fy - .012, cz + .07), m2, bev=.01) for s in (-1, 1)]
         elif o['jacket'] == 'uniform':
             for s in (-1, 1):
                 box('collar', .2, .07, .15, (s * .115, neck.y - .06, neck.z + .035), coat, bev=.02, rot=Euler((.12, 0, s * -.2))); box('collart', .2, .02, .025, (s * .115, neck.y - .1, neck.z + .105), metal, bev=.006, rot=Euler((.12, 0, s * -.2)))
@@ -231,9 +260,9 @@ class Kid(Character):
                 for i in range(3): c = cyl('btn', .018, .014, metal, 16); r.attach(c, 'chest', T((s * .14, fy - .008, cz + .09 - i * .1)) @ Euler((math.pi / 2, 0, 0)).to_matrix().to_4x4())
                 box('epaulet', .17, sd * 1.08, .05, (s * .2, mid.y, neck.z + .005), trim, bev=.018); box('epg', .175, sd * 1.1, .014, (s * .2, mid.y, neck.z - .02), metal, bev=.004)
             box('sash', .09, .02, .62, (.0, fy - .02, cz - .04), trim, bev=.006, rot=Euler((0, .72, 0)))
-        else:
+        elif o['jacket'] != 'coat':
             for s in (-1, 1): box('lapel', .11, .03, ch * .8, (s * .1, fy - .006, cz + .03), trim, bev=.012, rot=Euler((0, s * .22, 0)))
-            box('strap', .06, .022, .66, (0, fy - .02, cz - .02), mat(n + '_leather', '#5a3420', .5), bev=.008, rot=Euler((0, -.68, 0)))
+            if not o.get('nostrap'): box('strap', .06, .022, .66, (0, fy - .02, cz - .02), mat(n + '_leather', '#5a3420', .5), bev=.008, rot=Euler((0, -.68, 0)))
         hw, hh = self.HW, self.HH; nk = cyl('neck', .085, .12, skin); r.attach(nk, 'neck', T((0, neck.y, neck.z + .04)))
         hd = rbox('head', hw, hw * .9, hh, .075, skin, seg=5); hd.data.materials.append(self.face_mat); me = hd.data; uv = me.uv_layers[0] if me.uv_layers else me.uv_layers.new(name='f')
         for p in me.polygons:

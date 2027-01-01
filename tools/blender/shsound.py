@@ -133,7 +133,7 @@ def master(shouts=(), quiet=(), parts=()):
     def save(p, x): subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(SR), '-ac', '2', '-i', '-', '-c:a', 'pcm_f32le', p], input=x.astype(np.float32).T.copy().tobytes(), check=True)
     pre = os.path.join(B, 'premaster.wav'); out = os.path.join(B, 'mix.wav'); save(pre, mix * .5); save(os.path.join(B, 'music_stem.wav'), mus * .5); g = 0.
     for it in range(6):
-        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', pre, '-af', f'acompressor=threshold=-20dB:ratio=2.2:attack=10:release=160,volume={g:.2f}dB,alimiter=limit=0.72:attack=3:release=90:level=false,aresample=48000', '-c:a', 'pcm_s24le', out], check=True)
+        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', pre, '-af', f'acompressor=threshold=-20dB:ratio=2.2:attack=10:release=160,volume={g:.2f}dB,aresample=192000,alimiter=limit=0.74:attack=3:release=90:level=false,aresample=48000', '-c:a', 'pcm_s24le', out], check=True)
         e = subprocess.run(['ffmpeg', '-hide_banner', '-i', out, '-af', 'ebur128=peak=true', '-f', 'null', '-'], capture_output=True, text=True).stderr; I = float(re.findall(r'I:\s+(-?[\d.]+) LUFS', e)[-1]); tp = float(re.findall(r'Peak:\s+(-?[\d.]+) dBFS', e)[-1]); print(f'master pass {it}: {I:.1f} LUFS, peak {tp:.1f} dBFS', flush=True)
         if abs(I + 10) < .3: break
         g += (-10 - I) * 1.1
