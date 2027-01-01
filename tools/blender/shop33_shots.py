@@ -68,7 +68,7 @@ def state(t):
         rig(RT, (0, 0, 3), 10, 1, 1.1, 1.2, .9); a = s0 + .55
         for i, o in enumerate(R4):
             k = ramp(t, s0 - .25 + i * .06, .5); x = (i - 1.5) * 2.95; o.location = (x, lerp(-9, 3.5, k), .01); o.rotation_euler = (0, 0, .05 * (i - 1.5))
-            if i == 2: r = ramp(t, a, .75); o.location = (lerp(x, 0, r), lerp(o.location.y, -2.4, r), .01 + .9 * math.sin(r * math.pi)); o.rotation_euler = (0, 0, -TAU * r + .0); o.scale = (1 + .25 * r,) * 3
+            if i == 2: r = ramp(t, a, .75); o.location = (lerp(x, 0, r), lerp(o.location.y, -.9, r), .01 + .9 * math.sin(r * math.pi)); o.rotation_euler = (0, 0, -TAU * r + .0); o.scale = (1 + .25 * r,) * 3
         ANC['r'] = A_(0, -4.2, 3.0); look(RT, mix((-4.0, -18.5, 9.5), (1.6, -18.0, 8.4), e), (0, 0, 5.0), 32, .11, (0, -2, 1.6))
     elif pl == 'SELL':
         rig(SE, (0, 0, 3), 10, 1, 1.1, 1.3, .9); S13_.location.z = .01; b_ = back((t - T[33] + .1) / .4); S13_.scale = (max(.01, b_),) * 3; S13_.hide_render |= t < T[33] - .1

@@ -1,12 +1,12 @@
-# Nine People, Part 2: phrase table for shvoice.py (MOD=nine02_voice python3 tools/blender/shvoice.py). A, J = Sam takes 1 and 2, B = the Boss on the radio, G = the new guard, E = Eight.
+# Nine People, Part 2: phrase table for shvoice.py (MOD=nine02_voice python3 tools/blender/shvoice.py). A, J, M = Sam takes 1, 2 and 3, B = the Boss on the radio, G = the new guard, E = Eight.
 import nine01_voice as _n
-OUT = 'nine2'; NAME = dict(A='S', J='S', B='B', C='B', G='G', E='E')
-SRC = dict(A='sam1.wav', J='sam2.wav', B='boss.wav', G='guard_orus.wav', E='eight_aoede.wav')
-PITCH = dict(A=1.05, J=1.05); TEMPO = dict(A=1.04, J=1.04, B=1.12, C=1.10, G=1.06, E=1.03); RMS = dict(A=.13, J=.13, B=.13, C=.14, G=.13, E=.13)
-_S = _n.EQ['A']; EQ = dict(A=_S, J=_S, B=_n.EQ['B'], C='highpass=f=70,equalizer=f=170:t=q:w=1:g=2,equalizer=f=3000:t=q:w=1:g=2,acompressor=threshold=-22dB:ratio=3:attack=6:release=90:makeup=2', G='highpass=f=70,equalizer=f=3000:t=q:w=1:g=2,acompressor=threshold=-22dB:ratio=3:attack=6:release=90:makeup=2', E='highpass=f=120,equalizer=f=3400:t=q:w=1:g=2,acompressor=threshold=-22dB:ratio=3.5:attack=5:release=90:makeup=2')
+OUT = 'nine2'; NAME = dict(A='S', J='S', M='S', B='B', C='B', G='G', E='E')
+SRC = dict(A='sam1.wav', J='sam2.wav', M='sam3.wav', B='boss.wav', G='guard_orus.wav', E='eight_aoede.wav')
+PITCH = dict(A=1.05, J=1.05, M=1.05); TEMPO = dict(A=1.04, J=1.04, M=1.04, B=1.12, C=1.10, G=1.06, E=1.03); RMS = dict(A=.13, J=.13, M=.13, B=.13, C=.14, G=.13, E=.13)
+_S = _n.EQ['A']; EQ = dict(A=_S, J=_S, M=_S, B=_n.EQ['B'], C='highpass=f=70,equalizer=f=170:t=q:w=1:g=2,equalizer=f=3000:t=q:w=1:g=2,acompressor=threshold=-22dB:ratio=3:attack=6:release=90:makeup=2', G='highpass=f=70,equalizer=f=3000:t=q:w=1:g=2,acompressor=threshold=-22dB:ratio=3:attack=6:release=90:makeup=2', E='highpass=f=120,equalizer=f=3400:t=q:w=1:g=2,acompressor=threshold=-22dB:ratio=3.5:attack=5:release=90:makeup=2')
 P = [
  ('A', 'I broke a painting.', 0.00, 1.35, 0.16),
- ('A', 'Eight people climbed out, and they need a ninth.', 1.68, 3.44, 0.22),
+ ('M', 'Eight people climbed out, and they need a ninth.', 5.95, 7.66, 0.187),
  ('B', 'First one to sit him down goes free!', 0.00, 2.22, 0.55),
  ('A', 'Okay, I only broke the glass.', 4.28, 5.66, 0.12),
  ('A', 'Turns out, it was keeping them in.', 5.52, 7.34, 0.24),
@@ -51,4 +51,4 @@ P = [
  ('G', 'Easy.', 2.42, 2.86, 0.60),
  ('A', 'There are only eight of us.', 53.66, 55.04, 2.20),
 ]
-SLOW = {12: 1.0, 20: 1.12, 30: 1.0, 31: 1.0, 32: 1.0, 33: 1.0, 34: 1.0, 35: 1.0, 38: 1.12, 39: 1.0, 44: 1.0}; WET = {2: 0.16, 12: 0.1, 13: 0.1, 14: 0.1, 32: 0.1, 33: 0.14, 44: 0.2}; GAIN = {}
+SLOW = {1: 1.08, 12: 1.0, 20: 1.12, 30: 1.0, 31: 1.0, 32: 1.0, 33: 1.0, 34: 1.0, 35: 1.0, 38: 1.12, 39: 1.0, 44: 1.0}; WET = {2: 0.16, 12: 0.1, 13: 0.1, 14: 0.1, 32: 0.1, 33: 0.14, 44: 0.2}; GAIN = {}
