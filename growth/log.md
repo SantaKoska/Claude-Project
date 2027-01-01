@@ -423,3 +423,5 @@ Numbers from the owner's Instagram and YouTube insights. Add a row after every p
 - EP31 says half the ride is never paid for. The top comment (20 likes) and four others: the government fare already covers the return. The 2022 order does allow +50% above the minimum for one-way trips. Before a script on a trade, read the rule itself and the comments of our last video on it (`commentThreads`, 1 unit).
 - Before every video: read the comments too. Viewers also ask for the electric auto.
 - The Gemini voice limit is shared with the other session: it ran out after 7 of ours today.
+- **EP31 auto fare at 24.3 h (1 Jan, 6:08 PM IST): 41,803 views, 595 likes, 20 comments: the best video so far (Doomsday ~36k).** Three wheels 16,883 views, 372 likes, 0 comments at 6.1 h. Channel 1,030 subscribers, 662,838 views. The two auto films lift each other: the second went up two hours before the first one's big wave.
+- Labels inside a 3D screen: check at full size, not only on the contact sheet. The phone label in EP33 ran past its box and was caught after 1,275 frames (108 redone).
