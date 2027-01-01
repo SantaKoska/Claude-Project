@@ -1,12 +1,12 @@
 # അകത്ത് EP5: "No meter? The ride is free" and why it lasted 10 days (script v2, 1 Jan 2027; waiting for the owner's yes)
 
 Owner on v1 (how the meter counts wheel turns): "in Kerala no one run on meter bro". Right: v2 is about exactly that.
-Hook: "No meter? Your auto ride is free! Kerala made this rule, and dropped it in 10 days. Why?"
-Title: മീറ്റർ ഇട്ടില്ലെങ്കിൽ ഓട്ടോ ഫ്രീ? 5 km ശരിക്കും എത്ര? | Auto Meter
+Hook: "No meter? Your auto ride is free! Kerala's rule lasted just 10 days."
+Title: മീറ്റർ ഇട്ടില്ലെങ്കിൽ ഓട്ടോ ഫ്രീ? | 5 km Auto Fare
 
 ## Voice (one take, gemini-3.8-flash-tts, Charon, no style prompt; about 60 s)
 ```
-മീറ്റർ ഇട്ടില്ലെങ്കിൽ, ഓട്ടോ യാത്ര ഫ്രീ! കേരളത്തിൽ, ഇങ്ങനെയൊരു ഉത്തരവ് ഉണ്ടായിരുന്നു. പക്ഷേ, പത്താം ദിവസം, അത് വീണു.
+മീറ്റർ ഇട്ടില്ലെങ്കിൽ, ഓട്ടോ യാത്ര ഫ്രീ! കേരളത്തിലെ ഈ ഉത്തരവ്, പത്ത് ദിവസമേ നിന്നുള്ളൂ.
 
 എന്തുകൊണ്ട്? മീറ്റർ ഇട്ടാൽ, നിങ്ങൾ ശരിക്കും, എത്ര കൊടുക്കണം?
 
