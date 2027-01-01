@@ -67,7 +67,7 @@ def zoomblur(im, k):
     return Image.fromarray((acc / n).astype(np.uint8)).resize((W, H), Image.BILINEAR)
 def process(f):
     fn = os.path.join(src, 'f%05d.jpg' % f); out = os.path.join(dst, 'f%05d.jpg' % f)
-    if not os.path.exists(fn) or os.path.exists(out): return 0
+    if not os.path.exists(fn) or (os.path.exists(out) and os.path.getmtime(out) >= os.path.getmtime(fn)): return 0    # a frame that was rendered again is finished again
     t = f / FPS; im = Image.open(fn).convert('RGB').resize((W, H), Image.LANCZOS).filter(ImageFilter.UnsharpMask(1.8, 60, 2)); fl = zb = 0.
     for (t0, a, z) in IMP:
         d = t - t0

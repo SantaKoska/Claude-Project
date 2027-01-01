@@ -442,3 +442,11 @@ Numbers from the owner's Instagram and YouTube insights. Add a row after every p
 - Ends on "Until midnight." with a clock already shown, so Part 3 has a deadline from its first second.
 
 - **1 Jan 2027, 9:45 PM IST:** three wheels 60,693 / 743 likes at 9.7 h; auto fare 50,708 / 653 at 27.9 h; Idukki 3,427 / 124 at 2.0 h: like rate 3.6%, the highest of the newest 30 (autos 1.2%). Drivers correct our numbers in the comments (Ape 25 to 27 km a litre): use the cautious figure in trade scripts.
+
+## Film by Rocky: Don't Press It, Part 3 finished (2 Jan 2027 IST)
+
+- `out/button_03.mp4`, 75.6 s, 1815 frames, -10.2 LUFS, true peak -1.7 dBTP, at most 1 flash in any second. Cover and captions ready. The three-part story is complete. Kept until the owner asks for it.
+- Speech check: all lines heard as written except three single words a small recogniser guessed wrong ("Noon", "Grandad"; "at midnight" was right on a second listen); the captions show them.
+- **Fault found and fixed:** in "Four hundred and six" the moon and stars were missing in 22 of 41 frames. Cause: the sunrise shot hides the night sky with `hide_render`, and the second render process drew that shot before this one. Rule: a shot that hides something must never be the only place that decides it; the set function (`roof`, `hall`, `stomach`) switches everything back on every frame. Fixed in Lost and Found and the pizza film before their render too.
+- New check `tools/blender/onoff.py` (runs in `storyfinish.sh`): finds anything that switches on and off for one frame. All eight earlier films were run through it: only blinks, shakes and lamp flickers that are meant to be there.
+- `shpost.py` now finishes a frame again when its raw frame is newer. The AAC encoder's noise substitution made single spikes of 2 dB, so it is off (`-aac_pns 0`).

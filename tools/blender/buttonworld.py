@@ -249,7 +249,7 @@ def _roofset():
         for q in range(3):
             if R.random() < .62: wn.append((x + R.uniform(-1.6, 1.6), y - w / 2 - .05, z + R.uniform(1.4, h - .8), .8, .1, 1.0, 0, '#ffffff'))
     box_cloud('town', hs, color_attr_mat('townm', .8)); box_cloud('townw', wn, s1.nosamp(glow('townw', '#ffc05a', 4.))); g = rbox('tg', 400, 400, .2, .01, mat('tgm', '#1a2a5a', .95), 1); P(g, r, (0, 150, -16)); return r
-def roof(k=1., w='broof'): r = need('roofset', _roofset); look(w, k); return r
+def roof(k=1., w='broof'): r = need('roofset', _roofset); look(w, k); [setattr(o, 'hide_render', False) for o in REG['roofset'][0].children_recursive if o.name.split('.')[0] in ('stars', 'moon', 'crat', 'townw')]; return r    # Part 3's dawn shot hides the night sky: always bring it back
 SEAT = .24      # top of the ridge: the boys sit on a little brick box, their feet on the ridge
 def sitback(k, side, z, t, lean=-.30, turn=.34, gap=.0, clip='Sitting_Idle_Loop'):
     """sitting upright with the back at x = 0: side -1 = on the left, facing left"""

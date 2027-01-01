@@ -116,7 +116,7 @@ def slip(p, rot=(0, 0, 0), s=1., un=1., t=0., wave=.06):      # un = how far it 
         for k in (0, 1): me.vertices[2 * i + k].co = ((k * 2 - 1), y + wave * math.sin(t * 2 + i * .35) * (i / n), z)
         if i >= un * n: a += .95
         y -= math.sin(a) * h * (.8 if a else 1); z -= math.cos(a) * h * (.8 if a else 1)
-    me.update(); [setattr(bpy.data.objects[q], 'hide_render', un < .98 or bpy.data.objects[q].hide_render) for q in r['d'].split(',')]; return r
+    me.update(); [setattr(bpy.data.objects[q], 'hide_render', un < .98) for q in r['d'].split(',')]; return r
 def _contract(pg):
     def dr(d, W, H):
         d.rectangle((18, 18, W - 18, H - 18), outline='#8a5228', width=7); d.text((W / 2, H * .075), 'CONTRACT', font=fnt(int(W * .115)), fill='#2a1810', anchor='mm'); d.text((W / 2, H * .145), 'PAGE %s' % ('ONE', 'TWO')[pg], font=fnt(int(W * .065)), fill='#a02018', anchor='mm'); y = H * .25
@@ -222,7 +222,7 @@ def bigone(t, c=(0, 0, 0), s=1., rz=0., mouth=0., lid=.12, look_=(0, 0), brow=0.
         d = i / (n - 1) * (7.2 + 9.5 * tongue); q = y0 - min(d, 8.6); o = max(0, d - 8.6); hump = 2.35 * math.exp(-((q - .9) / 1.6) ** 2) * min(1, tongue * 3); path.append(V3(0, q - o * .45, z0 + hump - o * .95 + .06 * math.sin(t * 4 + i * .6)))
     for i, o in enumerate(BG['tong']):
         a, b = path[i], path[min(n - 1, i + 1)] if i < n - 1 else path[i] * 2 - path[i - 1]; dv = b - a; ang = math.atan2(dv.z, -dv.y); o.location = a; o.rotation_euler = (-ang, 0, 0); o.scale = (1, max(.6, dv.length / .88), 1)
-        for e, sd in zip(BG['edge'], (-1, 1)): e[i].location = a + V3(sd * 2.05, 0, .0); e[i].rotation_euler = (-ang, 0, 0); e[i].scale = (1, max(.6, dv.length / .88), 1); e[i].hide_render = e[i].hide_render or tongue < .05
+        for e, sd in zip(BG['edge'], (-1, 1)): e[i].location = a + V3(sd * 2.05, 0, .0); e[i].rotation_euler = (-ang, 0, 0); e[i].scale = (1, max(.6, dv.length / .88), 1); e[i].hide_render = tongue < .05
     for i, (m0, c0) in enumerate((('bg_r0', '#7a86c8'), ('bg_r1', '#6a74b4'), ('bg_r2', '#8c98d8'), ('bg_r3', '#5a62a0'))):
         mt = bpy.data.materials.get(m0); a, b = hexrgb(c0), hexrgb(('#8ac850', '#74b044', '#a4dc62', '#5a9040')[i]); mt and [setattr(nq.inputs['Base Color'], 'default_value', (*[lerp(u, v, sick) for u, v in zip(a[:3], b[:3])], 1)) for nq in mt.node_tree.nodes if nq.type == 'BSDF_PRINCIPLED' and not nq.inputs['Base Color'].is_linked]
     return r
@@ -312,8 +312,8 @@ def _stom():
     for y in (3, 13, 24): l = lamp3((0, 0, 0), 360, '#fff0e4', 2.); P(l, r, (0, y, 8.0))
     return r
 def stomach(k=1., on=99, t=0.):      # a street inside a monster; on = how many lamps are lit
-    need('stom', _stom); look('pstom', k)
-    for i, (g, h, l) in enumerate(LM): v = i < on; h.hide_render = h.hide_render or not v; l.hide_render = l.hide_render or not v
+    need('stom', _stom); look('pstom', k); [setattr(o, 'hide_render', False) for o in REG['stom'][0].children if o.type == 'LIGHT']
+    for i, (g, h, l) in enumerate(LM): v = i < on; h.hide_render = l.hide_render = not v
     return k
 def _bus():
     r = grp('bus'); m, w, gl = mat('bu_m', '#e8403a', .25), cream(), glow('bu_w', '#ffe0a0', 1.6); BU['w'] = []; box(r, (2.9, 7.6, 2.6), (0, 0, 1.95), m, .32, seg=5); box(r, (2.94, 7.5, .26), (0, 0, 1.45), w, .05); box(r, (2.6, 7.2, .3), (0, 0, 3.3), w, .13, seg=4); [box(r, (.08, 1.05, 1.0), (s * 1.44, -2.6 + i * 1.3, 2.42), gl, .10, seg=3) for s in (-1, 1) for i in range(5)]; box(r, (2.3, .08, 1.15), (0, -3.80, 2.35), gl, .14, seg=4); box(r, (1.7, .12, .42), (0, -3.80, 3.14), blackm(), .05); P(text('HOME', .34, glow('bu_t', '#ffcf3a', 4.), .01), r, (0, -3.88, 3.14), (X90, 0, 0)); [P(cyl('bl', .22, .1, glow('bu_l', '#fff4c8', 7.), 24), r, (s * .98, -3.82, 1.2), (X90, 0, 0)) for s in (-1, 1)]; box(r, (2.5, .2, .3), (0, -3.84, .78), steel(), .08, seg=3)
