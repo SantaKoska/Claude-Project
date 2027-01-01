@@ -2293,3 +2293,55 @@ You pay ₹100 for petrol. Up to 20% of it isn't petrol! ⛽
 പെട്രോളിനുള്ളിൽ ശരിക്കും എന്താണ്? 30 ml വെള്ളം അത് കാണിച്ചുതരും.
 E20 petrol and ethanol explained with a lab test. Don't try it at home.
 #e20petrol #petrol #ethanol #malayalam #insidemalayalam
+
+## 92. അകത്ത് EP7: why are some lorry wheels in the air? (for 5 Jan 2027, 1:00 PM)
+YouTube title: 14 ചക്രം, 4 എണ്ണം വായുവിൽ! എന്തിന്? | Why Lorry Wheels Lift
+YouTube description:
+That lorry ahead of you has 14 wheels, but 4 of them don't touch the road. They are not broken: the driver lifted them. An air bag raises the axle when the lorry is empty, to save tyres and diesel. With a load the axle comes down and the lorry may carry 12.5 tonnes more, about 250 bags of cement. And if it stays up with a full load? Double the weight on an axle and the harm to the road is about 16 times.
+ലോറിയുടെ ചില ചക്രങ്ങൾ വായുവിൽ നിൽക്കുന്നത് എന്തുകൊണ്ട്? ലിഫ്റ്റ് ആക്സിൽ എങ്ങനെ പ്രവർത്തിക്കുന്നു?
+Weights are for a 14-wheel 8x2 lorry; tyre price approximate; 16 times comes from the fourth power law, an approximation. Overloading fine: Motor Vehicles Act, Section 194.
+#lorry #malayalam #insidemalayalam
+Instagram:
+That lorry ahead of you has 14 wheels. 4 of them never touch the road! 🚛
+കേടായതല്ല, ഡ്രൈവർ പൊക്കി വെച്ചതാണ്. എന്തിന്?
+How a lorry's lift axle works: the air bag, 250 bags of cement, and what it does to our roads.
+#lorry #liftaxle #truck #malayalam #insidemalayalam
+
+## 93. അകത്ത് EP8: your fan drinks 370 litres a night, the Idukki power house (for 5 Jan 2027, 7:30 PM)
+YouTube title: ഫാൻ ഒരു രാത്രി കുടിച്ചത് 370 ലിറ്റർ വെള്ളം! | Idukki Power
+YouTube description:
+You slept for 8 hours. Your fan drank about 370 litres of water! If that current came from Idukki, the water fell 660 metres inside a mountain, shot out at about 400 km/h and spun a wheel 375 times a minute. And it didn't happen at the dam: the power house is at Moolamattom, more than 40 km away, underground.
+ഇടുക്കി ഡാമിലല്ല, മലയ്ക്കുള്ളിലാണ് കറന്റ് ഉണ്ടാക്കുന്നത്. ഒരു രാത്രി എസി ഇട്ടാൽ എത്ര ലിറ്റർ വേണ്ടിവരും?
+Our own approximate calculation: a 75 W fan for 8 hours = 0.6 unit, about 618 litres a unit at 660 m. Satellite pictures: Sentinel-2 cloudless by EOX (contains modified Copernicus Sentinel data).
+#idukki #malayalam #insidemalayalam
+Instagram:
+You slept for 8 hours. Your fan drank 370 litres of water! 💧
+കറന്റ് ഉണ്ടാക്കുന്നത് ഇടുക്കി ഡാമിലല്ല... ഒരു മലയ്ക്കുള്ളിൽ!
+Inside the Idukki power house at Moolamattom: 660 metres down, 400 km/h water, 6 machines.
+#idukki #moolamattom #kseb #malayalam #insidemalayalam
+
+## 94. അകത്ത് EP9: why does a tanker drag a chain? (for 6 Jan 2027, 1:00 PM)
+YouTube title: 20,000 ലിറ്റർ പെട്രോൾ, ഒരു ചങ്ങല! എന്തിന്? | Tanker Chain
+YouTube description:
+Why does a petrol tanker drag a chain on the road? Moving petrol builds up static charge, and one spark is enough. The chain takes that charge to the ground. But chains wear out, so the real protection is at the pump: 10 still minutes, then an earthing wire clipped on before the pipe.
+പെട്രോൾ ടാങ്കറിന് പിന്നിലെ ചങ്ങല ആരോ മറന്നതല്ല! നിങ്ങളുടെ നാട്ടിലെ ടാങ്കറിൽ അത് ഇപ്പോഴും ഉണ്ടോ?
+Sources: Petroleum Rules 2002 (PESO), IOCL Marketing Discipline Guidelines 2024, IS 13187.
+#petrol #malayalam #insidemalayalam
+Instagram:
+20,000 litres of petrol, and a chain dragging on the road. Nobody forgot it! ⛓️
+ടാങ്കറിന് പിന്നിൽ ചങ്ങല എന്തിന്? ശരിക്കുള്ള രക്ഷകൻ പക്ഷേ, പമ്പിലാണ്.
+Static charge, one spark, and the small earthing wire that comes before the pipe.
+#petroltanker #lorry #howitworks #malayalam #insidemalayalam
+
+## 95. Split EP35: a 4 km a litre bus beats your 50 km scooter (for 6 Jan 2027, 7:30 PM)
+YouTube title: 4 km മൈലേജ് ബസ് സ്കൂട്ടറിനെ തോൽപ്പിച്ചു! | KSRTC vs Scooter
+YouTube description:
+A KSRTC bus runs only about 4 km on a litre of diesel. Your scooter runs about 50 on a litre of petrol. But the bus carries 50 people: 4 x 50 = 200 km a litre for each person. With only 5 on board the scooter wins; with 13 the bus is ahead.
+ബസിന്റെ മൈലേജ് കൂട്ടുന്നത് എഞ്ചിനല്ല, നിങ്ങളാണ്! നാളെ സ്കൂട്ടറോ, ബസോ?
+Our own approximate calculation, fuel only: one person on the scooter, 50 km a litre; an ordinary bus, 4 km a litre. Two people on the scooter double its number.
+#ksrtc #malayalam #mileage
+Instagram:
+This bus gives only 4 km a litre. And it beats your 50 km scooter! 🚌🛵
+ജയിക്കാൻ എത്ര പേർ വേണം? വെറും 13!
+One litre against one litre, counted per person. Fuel only, approximate.
+#ksrtc #keralabus #scooter #mileage #malayalam
