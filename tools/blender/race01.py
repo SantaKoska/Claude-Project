@@ -71,7 +71,7 @@ def drums(lt, D, t): place('town', 4 + lt, 1.05, v=5); [folk(20 + i, (i - 1) * 2
 def flags(lt, D, t): place('town', 8 + lt, 1.05, v=10); confetti(t, 1.2); cam_at(cam, V3(1.4, -3, 1.9), V3(0, 7, 9.4), 24, -.10 + .1 * lt, None, 5); light(0, (-3, -3, 9), (0, 6, 9), 700, '#fff0dc', 5)
 def bcake(lt, D, t): place('town', 4, 1.05); u = ease(lt / D); cake(0, 0, t, 10, 1.); folk(3, -2.9, 2.0, .4, t, 'clap', mouth='laugh'); folk(4, 2.9, 2.2, -.4, t, 'cheer', mouth='laugh'); light(0, (-3, -5, 6), (0, 0, 3.4), 430, '#fff0dc', 3); light(1, (3, 3, 6), (0, 0, 3.4), 400, '#b8ccff', 2); light(2, (0, -1.2, 5.2), (0, 0, 3.4), 26, '#ffb040', .8); cam_at(cam, V3(lerp(1.6, -.4, u), lerp(-5.9, -5.0, u), 4.5), V3(0, 0, 3.72), 32, 0, None, 2.6)
 def dontstop1(lt, D, t):     # her own eyes: arms on both sides
-    place('town', t, 1.05); crowd(t, 20, 'beg', 2.7, 1.35, mood='shock', mouth='open', face=-.45); confetti(t); day(V3(0, 2, 3), 420, 320, 300); rcam(t, (0, -6.8, 2.7), (0, 4, 2.7), 24, .10, 4)
+    place('town', t, 1.05); crowd(t, 20, 'beg', 1.75, 1.35, mood='shock', mouth='open', face=-.35, shift=.10); confetti(t); day(V3(0, 2, 3), 420, 320, 300); rcam(t, (0, -6.8, 2.7), (0, 4, 2.7), 24, .10, 4)
 def dontstop2(lt, D, t): place('town', t, 1.05); [folk(q, (i - 1.5) * 1.35, 1.4 + .8 * (i % 2), 0, t + i, 'beg', mood='shock', mouth='open' if venv(t) > .05 else 'small') for i, q in enumerate((6, 9, 2, 13))]; day(V3(0, 1, 3), 480, 320, 300); cam_at(cam, V3(.2, -5.4 + .8 * lt, 3.0) + shake(t, .04, 5), V3(0, 1.5, 2.75), 30, 0, None, 2.8)
 def highfive(lt, D, t):      # a high five in passing
     place('town', t, 1.05); k = kit(t, mouth='laugh', mood='calm', look=(.5, .1)); crowd(t, 18, 'cheer', 4.2, mouth='laugh'); y = -3.4 + 7.5 * lt; f = folk(8, -2.25, y, PI - 1.1, t, 'wave', mouth='laugh'); arm(k, 'R', (-.75, .2, .35), (-.75, .2, .7)); p = hand(k, 'R'); spark(t, p, t - lt + .42, 'b', 4) if lt > .42 else None; confetti(t); sun3(k, 420, 320, 300); rcam(t, (-.9, -7.6, 2.6), (-.5, 0, 2.95), 31, .06)
@@ -103,7 +103,7 @@ def nlights(k, a=150, b=420): h = H(k); light(0, h + V3(-3, -5, 2), h, a * 1.7, 
 def thought(lt, D, t): place('night', t, 1.); k = kit(t, mood='sad', mouth='small', look=(.2, -.3)); k.add_rot('head', x=-.08, y=.1); nlights(k, 260); u = ease(lt / D); h = hs(k); rcam(t, h + V3(lerp(5.0, 4.4, u), -4.4, -.1), h + V3(.15, .2, -.35), 32, .05)
 def nineyears(lt, D, t):     # very small in a very big night
     place('night', t, 1.); u = ease(lt / D); k = kit(t); nlights(k, 260, 500); moon(); cam_at(cam, V3(lerp(-15, -13, u), -7, lerp(2.2, 3.2, u)), V3(0, 2, 6.4), 26, 0, None, 8)
-def moon(): r = need('moon', lambda: P(rbox('moon', 9, 1, 9, 2.6, glow('moonm', '#fff4d0', 1.25), 6), grp('mo'), (0, 0, 0)).parent); r.location = (52, 84, 46); r.rotation_euler = (.35, 0, -.55)
+def moon(): r = need('moon', lambda: P(rbox('moon', 9, 1, 9, 2.6, glow('moonm', '#fff4d0', 1.25), 6), grp('mo'), (0, 0, 0)).parent); r.location = (62, 46, 47); r.rotation_euler = (.35, 0, -.55)
 def thanks(lt, D, t): place('night', t, 1.); k = kit(t, mood='teary', mouth='small', look=(0, -.2)); nlights(k, 210, 460); h = H(k); u = ease(lt / D); rcam(t, h + V3(lerp(1.5, .8, u), lerp(-4.3, -3.6, u), -.05), h + V3(0, 0, -.22), 40, .04)
 def wave_(lt, D, t):         # one little wave: her free hand comes up
     place('night', t, 1.05); k = kit(t, mood='calm', mouth='small', look=(-.5, 0)); u = ease(min(1, lt / .5)); arm(k, 'R', (lerp(-.2, -.75, u), -.25, lerp(-.8, .1, u)), (-.35, -.25, lerp(-.3, .95, u))); nlights(k, 200, 440); rcam(t, (-1.1, -5.6, 2.9), (-.25, 0, 2.95), 36, .05)
@@ -115,7 +115,7 @@ def _white(t, rz=PI, **f):
 def notown(lt, D, t):        # behind her shoulder: paper, and footprints that stop ten steps away
     k = _white(t); prints(1.2, 12); u = ease(lt / D); light(0, (-3, -5, 6), (0, 0, 3), 200, '#fff0dc', 4); cam_at(cam, V3(lerp(1.9, 1.5, u), lerp(-5.4, -4.9, u), 4.4), V3(0, 7, .9), 27, 0, None, 5.6)
 def noroad(lt, D, t):        # from high above: one girl, twelve footprints, nothing else
-    k = _white(t); prints(1.2, 12); u = ease(lt / D); light(0, (-4, -4, 9), (0, 0, 2), 260, '#fff0dc', 4); cam_at(cam, V3(lerp(5.5, 6.5, u), lerp(-2, -1, u), lerp(15, 18, u)), V3(.4, 7.0, 0), 31, .25, None, None)
+    k = _white(t); prints(1.2, 12); u = ease(lt / D); light(0, (-4, -4, 9), (0, 0, 2), 260, '#fff0dc', 4); cam_at(cam, V3(lerp(4.5, 5.5, u), lerp(-5, -4, u), lerp(17, 20, u)), V3(.5, 5.2, 0), 28, .12, None, None)
 def nosky(lt, D, t): k = _white(t, 0., look=(0, .6)); k.add_rot('head', x=-.35); day(H(k), 110, 110, 60); u = ease(lt / D); cam_at(cam, V3(.5, lerp(-4.6, -5.6, u), 1.0), V3(0, 0, 3.15), 34, 0, None, 2.4)
 def nofinn(lt, D, t): k = _white(t, 0., mood='teary', mouth='small', look=(0, .1)); u = ease(min(1, lt / D)); day(H(k), 120, 120, 60); cam_at(cam, V3(0, lerp(-6.5, -25, u ** .8), lerp(3.0, 5.5, u)), V3(0, 0, lerp(2.7, 1.2, u)), 33, 0, None, 4)
 def cover_shot(): hook2(1.0, 1.95, 2.4)

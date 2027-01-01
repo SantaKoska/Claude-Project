@@ -38,8 +38,9 @@ def _egroup():
     fac = sm(e, 0., .55)
     oi = N.new('ShaderNodeObjectInfo'); n2 = N.new('ShaderNodeTexNoise'); n2.inputs['Scale'].default_value = 3.; L.new(PS, n2.inputs['Vector']); fd = M('SUBTRACT', M('MULTIPLY', M('SUBTRACT', 1., oi.outputs['Alpha']), 1.7), n2.outputs['Fac']); of = sm(fd, -.02, .10); has = M('GREATER_THAN', M('SUBTRACT', 1., oi.outputs['Alpha']), .004); of = M('MULTIPLY', of, has)
     # pencil: slanted hatching plus dark outlines
-    mp = N.new('ShaderNodeMapping'); mp.inputs['Rotation'].default_value = (.5, .6, .8); L.new(PS, mp.inputs[0]); wv_ = N.new('ShaderNodeTexWave'); wv_.inputs['Scale'].default_value = 2.1; wv_.inputs['Distortion'].default_value = 1.2; wv_.inputs['Detail'].default_value = 1.; L.new(mp.outputs[0], wv_.inputs['Vector']); hatch = sm(wv_.outputs['Fac'], .80, .97)
-    lw = N.new('ShaderNodeLayerWeight'); lw.inputs[0].default_value = .5; edge = sm(lw.outputs['Facing'], .72, .86); ink = M('MAXIMUM', M('MULTIPLY', hatch, .55), edge)
+    lw = N.new('ShaderNodeLayerWeight'); lw.inputs[0].default_value = .5;
+    mp = N.new('ShaderNodeMapping'); mp.inputs['Rotation'].default_value = (.5, .6, .8); L.new(PS, mp.inputs[0]); wv_ = N.new('ShaderNodeTexWave'); wv_.inputs['Scale'].default_value = 2.1; wv_.inputs['Distortion'].default_value = 1.2; wv_.inputs['Detail'].default_value = 1.; L.new(mp.outputs[0], wv_.inputs['Vector']); hatch = M('MULTIPLY', sm(wv_.outputs['Fac'], .80, .97), M('SUBTRACT', 1., M('MULTIPLY', sm(lw.outputs['Facing'], .80, .93), .9)))
+    sn = N.new('ShaderNodeSeparateXYZ'); L.new(geo.outputs['Normal'], sn.inputs[0]); edge = M('MULTIPLY', sm(lw.outputs['Facing'], .72, .86), M('SUBTRACT', 1., sm(M('ABSOLUTE', sn.outputs[2]), .86, .96))); ink = M('MAXIMUM', M('MULTIPLY', hatch, .55), edge)
     def colr(k): mx = N.new('ShaderNodeMix'); mx.data_type = 'RGBA'; mx.inputs[6].default_value = (1, 1, 1, 1); mx.inputs[7].default_value = (.05, .06, .10, 1); L.new(k, mx.inputs[0]); return mx.outputs[2]
     near = M('MULTIPLY', M('SUBTRACT', 1., sm(e, V('ink0', .8), V('ink1', 4.2))), V('ink', 1.)); L.new(M('MAXIMUM', fac, of), out.inputs['Fac']); L.new(of, out.inputs['Obj']); L.new(colr(M('MULTIPLY', ink, M('MAXIMUM', near, M('MULTIPLY', of, sm(oi.outputs['Alpha'], .02, .25))))), out.inputs['Color']); L.new(colr(M('MULTIPLY', ink, sm(oi.outputs['Alpha'], .0, .25))), out.inputs['ObjColor']); L.new(V('paper', 1.15), out.inputs['Paper'])
     return g
@@ -93,8 +94,9 @@ CAST.update(
     ggma=dict(_R, name='ggma', scale=1.98, coat='#fff6e6', trim='#b88a5a', inner='#fff6e6', pants='#fff6e6', shoes='#5a3a28', hair2=('#2a120a', '#7a3f1e'), hair_kind='bob', eye='#c8781c', brow='#3a1a0e', skin='#eab48a', jacket='dress', vest='#8a9ac0', scarf='#e8262a', band='#8a9ac0', seed=5),
     oli=dict(_R, name='oli', scale=1.74, coat='#ff8a2a', trim='#2f6fd8', inner='#fff2d8', pants='#3a6a4a', shoes='#2f6fd8', hair2=('#8a5a1e', '#ffdc8a'), hair_kind='messy', eye='#2f8ae0', brow='#a8742e', skin='#f8cca6', jacket='knit', party='#f0488a', seed=7),
     jun=dict(_R, name='jun', scale=1.96, coat='#f4f0e8', trim='#28345a', inner='#c8d8f0', pants='#28345a', hair2=('#0c0a10', '#2c2a3a'), hair_kind='neat', eye='#3a2a1e', brow='#15101a', skin='#edbf94', jacket='rain', scarf='#2a7af0', seed=5),
+    junp=dict(_R, name='junp', scale=2.3, coat='#28345a', trim='#c8d8f0', inner='#f4f0e8', pants='#f4f0e8', hair2=('#0c0a10', '#3a3848'), hair_kind='neat', eye='#3a2a1e', brow='#15101a', skin='#e2b088', jacket='plain', scarf='#2a7af0', seed=11),
     oldw=dict(_R, name='oldw', scale=1.9, coat='#7a5aa0', trim='#4a3468', inner='#efe2f4', pants='#4a3468', shoes='#3a2a3a', hair2=('#b8b0b8', '#ffffff'), hair_kind='bob', eye='#5a7a98', brow='#e0d8de', skin='#dca886', jacket='dress', vest='#6a4a90', shawl='#c8a8d8', old=True, freckles=False, seed=9))
-RUN = ('kit', 'finn', 'mum', 'grandpa', 'ggma', 'jun')
+RUN = ('kit', 'finn', 'mum', 'grandpa', 'ggma', 'jun', 'junp')
 def who(n):
     def mk(): k = Runner(CAST[n]); drawn(k.root, n not in RUN); return k
     return need('p_' + n, mk)
@@ -170,12 +172,13 @@ class Folk:
         self.a = []
         for a in (-1, 1): j = joint('fa', r, (a * .64, 0, 2.28)); box(j, (.30, .32, .96), (0, 0, -.42), c, .07); box(j, (.27, .28, .26), (0, 0, -1.0), s, .08); self.a.append(j)
         if kind == 'drum': d = joint('drum', r, (0, -.72, 1.35)); self.dr = d; P(cyl('dm', .55, .62, mat('fk_red', '#d8282c', .7), 28), d, (0, 0, 0)); [P(torus(.555, .045, mat('fk_gold', '#ffc83a', .5), 32, 8), d, (0, 0, q * .30)) for q in (-1, 1)]; P(cyl('dt', .53, .02, mat('fk_wh', '#ffffff', .7), 28), d, (0, 0, .32)); [P(cyl('stk', .035, .75, oak_(), 8), self.a[q], (0, -.24, -1.15), (1.2, 0, 0)) for q in (0, 1)]
+        if kind == 'cand': P(cyl('hc', .09, .75, mat('ck_c%d' % (i % 3), ('#ff5a7a', '#4ab8f0', '#ffd23a')[i % 3], .6), 12), self.a[1], (0, -.05, -1.35)); P(rbox('hf', .24, .24, .42, .10, glow('ck_fl', '#ffb030', 2.2), 3), self.a[1], (0, -.05, -1.95))
         drawn(r); [erasable(_fmat(i, *q)) for q in (('calm', 'laugh'), ('sad', 'small'))]
     def set(self, x, y, rz=0., t=0., act='cheer', mood=None, mouth=None, a=1.):
-        r = self.root; i = self.i; ph = i * 1.7; j = abs(math.sin(t * 6.5 + ph)) * .22 if act == 'cheer' else 0; r.location = (x, y, j); r.rotation_euler = (0, 0, rz); r.scale = (self.h,) * 3; visible(r, True); w = math.sin(t * 9 + ph)
-        R_ = {'cheer': ((2.75 + .22 * w, .18), (2.75 - .22 * w, -.18)), 'wave': ((.15, .1), (2.7 + .3 * w, -.25)), 'beg': ((1.35 + .05 * w, -.42), (1.35 - .05 * w, .42)), 'still': ((.05, .08), (.05, -.08)), 'drum': ((1.05 + .35 * max(0, math.sin(t * 15)), -.28), (1.05 + .35 * max(0, -math.sin(t * 15)), .28)), 'look': ((1.25, -.35), (1.25, .35)), 'clap': ((1.5, -.35 - .18 * w), (1.5, .35 + .18 * w))}[act]
+        r = self.root; i = self.i; ph = i * 1.7; j = abs(math.sin(t * 6.5 + ph)) * .22 if act == 'cheer' else abs(math.sin(t * 11 + ph)) * .30 if act == 'dash' else 0; r.location = (x, y, j); r.rotation_euler = Euler((.16 if act == 'dash' else 0, .10 * math.sin(t * 11 + ph) if act == 'dash' else 0, rz)); r.scale = (self.h,) * 3; visible(r, True); w = math.sin(t * 9 + ph)
+        R_ = {'cheer': ((2.75 + .22 * w, .18), (2.75 - .22 * w, -.18)), 'wave': ((.15, .1), (2.7 + .3 * w, -.25)), 'beg': ((1.35 + .05 * w, -.42), (1.35 - .05 * w, .42)), 'still': ((.05, .08), (.05, -.08)), 'drum': ((1.05 + .35 * max(0, math.sin(t * 15)), -.28), (1.05 + .35 * max(0, -math.sin(t * 15)), .28)), 'look': ((1.25, -.35), (1.25, .35)), 'light': ((.15, .1), (2.55 + .05 * w, -.15)), 'dash': ((.9 * w, .15), (2.5 + .12 * w, -.15)), 'clap': ((1.5, -.35 - .18 * w), (1.5, .35 + .18 * w))}[act]
         for q, (u, v) in zip(self.a, R_): q.rotation_euler = (u, v, 0) if act != 'cheer' else (0, v + (2.75 if v > 0 else -2.75) + .2 * w, 0)
-        self.hd.rotation_euler = (.05 * math.sin(t * 5 + ph) if act == 'cheer' else {'beg': -.12, 'look': .35, 'still': 0., 'drum': .1}.get(act, 0), 0, .06 * math.sin(t * 4 + ph)); mo = mood or ('calm' if act in ('cheer', 'wave', 'drum', 'clap') else 'sad'); mu = mouth or ('laugh' if mo == 'calm' else 'small'); m = _fmat(i, mo, mu); erasable(m); self.fc.data.materials[0] = m; fade(r, a); return self
+        self.hd.rotation_euler = (.05 * math.sin(t * 5 + ph) if act == 'cheer' else {'beg': -.12, 'look': .35, 'still': 0., 'drum': .1}.get(act, 0), 0, .06 * math.sin(t * 4 + ph)); mo = mood or ('calm' if act in ('cheer', 'wave', 'drum', 'clap', 'light', 'dash') else 'sad'); mu = mouth or ('laugh' if mo == 'calm' else 'small'); m = _fmat(i, mo, mu); erasable(m); self.fc.data.materials[0] = m; fade(r, a); return self
 oak_ = lambda: mat('r_oak', '#b87a3e', .6)
 FW = {}
 def _fw(f): FW[f.root.name] = f; return f.root
@@ -310,6 +313,28 @@ def _town(r, Ln=32.):
         pts = [(x, y_ + .6 * math.sin(x * .4 + k), 8.2 - 1.5 * (1 - (x / 7.6) ** 2)) for x in np.linspace(-7.6, 7.6, 25)]; P(curve(pts, .03, mat('r_trim', '#fff8ea', .7)), r, (0, 0, 0))
         for i, (x, yy, z) in enumerate(pts[1:-1:2]): me = bpy.data.meshes.new('fl'); me.from_pydata([(-.48, 0, 0), (.48, 0, 0), (0, .06, -1.05)], [], [(0, 1, 2)]); me.materials.append(fl[(i + k) % 6]); o = bpy.data.objects.new('fl', me); sc.collection.objects.link(o); P(o, r, (x, yy, z), (.2, 0, 0))
 def _nightside(r, Ln=36.): _tufts(r, Ln, 260, ('#2c5a5a', '#3a6a5a', '#1f4a52'), h=.6); [_tree(r, x, y, q, mat('r_nleaf', '#1f4a4a', .9), i) for i, (x, y, q) in enumerate(((-8, 8, 1.6), (9, 20, 1.9), (-12, 30, 2.)))]
+def _boat(r, x, y, s, c, rz=0., mast=1):
+    b = joint('boat', r, (x, y, 0)); b.rotation_euler = (0, .03, rz); m = mat('bt' + c, c, .5); w = mat('r_trim', '#fff8ea', .7); d = mat('r_fence', '#c08a54', .85); box(b, (2.3 * s, 5.6 * s, 1.3 * s), (0, 0, .55 * s), m, .42 * s, seg=4); box(b, (2.45 * s, 5.8 * s, .22 * s), (0, 0, 1.12 * s), w, .10 * s, seg=3); box(b, (1.7 * s, 4.6 * s, .2 * s), (0, 0, 1.20 * s), d, .06)
+    if mast: P(cyl('ms', .08 * s, 7 * s, d, 10), b, (0, -.4 * s, 4.4 * s)); me = bpy.data.meshes.new('sail'); me.from_pydata([(0, -.2 * s, 2. * s), (0, 2.9 * s, 2.2 * s), (0, -.2 * s, 7.6 * s)], [], [(0, 1, 2)]); me.materials.append(w); o = bpy.data.objects.new('sail', me); sc.collection.objects.link(o); o.parent = b; q = o.modifiers.new('s', 'SOLIDIFY'); q.thickness = .06
+    else: box(b, (1.3 * s, 1.5 * s, 1.5 * s), (0, .6 * s, 1.95 * s), w, .12); box(b, (1.5 * s, 1.7 * s, .16 * s), (0, .6 * s, 2.75 * s), m, .05)
+    return b
+def _harbour(r, Ln=34.):
+    y = .2; R = random.Random(4)
+    for i, w in enumerate((8., 8.8, 7.8, 8.6)): _house(r, 1, y + w / 2, w - .1, 6.5, (7.2, 9.6, 8.2, 10.)[i], HCOL[(i * 3 + 1) % 8], i + 1); y += w + .1
+    _boat(r, -12.5, 6, 1., '#e8483a', .1); _boat(r, -13.5, 17, 1.15, '#2f7ad0', -.08, 0); _boat(r, -12., 28, .95, '#ffc23a', .05); d = mat('r_bark', '#7a4a2c', .9); rp = mat('r_rope', '#e8d8b0', .9)
+    for i in range(9): P(cyl('po', .26, 2.2, d, 12), r, (-7.6, 1 + i * 3.8, .6)); P(curve([(-7.6, 1 + i * 3.8 + q * 3.8, 1.45 - .5 * math.sin(PI * q)) for q in np.linspace(0, 1, 9)], .06, rp), r, (0, 0, 0))
+    for q, (x, yy) in enumerate(((-6., 5), (-6.3, 6.1), (5.9, 12), (-6.1, 21), (5.8, 27))): P(cyl('br', .48, 1.15, mat('r_fence', '#c08a54', .85), 20), r, (x, yy, .58)); [P(torus(.49, .035, mat('r_iron', '#28303c', .5, .5), 24, 6), r, (x, yy, z)) for z in (.25, .9)]
+    for q, (x, yy) in enumerate(((-5.9, 12.5), (5.7, 20))): box(r, (1.3, 1.6, .8), (x, yy, .4), mat('r_fence', '#c08a54', .85), .05); [ball(r, (x + R.uniform(-.4, .4), yy + R.uniform(-.55, .55), .9), .20, mat('fk_c%d' % (e % 3), CC[e % 3], .8)) for e in range(9)]
+def _water():
+    m = bpy.data.materials.new('waterm'); m.use_nodes = True; nt = m.node_tree; N, L = nt.nodes, nt.links; b = N['Principled BSDF']; b.inputs['Roughness'].default_value = .10; g = N.new('ShaderNodeGroup'); g.node_tree = _sgroup(); n = N.new('ShaderNodeTexNoise'); n.inputs['Scale'].default_value = .7; n.inputs['Detail'].default_value = 5; L.new(g.outputs[0], n.inputs['Vector']); r = N.new('ShaderNodeValToRGB'); r.color_ramp.elements[0].position = .35; r.color_ramp.elements[0].color = (*hexrgb('#0f7fb8'), 1); r.color_ramp.elements[1].position = .68; r.color_ramp.elements[1].color = (*hexrgb('#3fd0e0'), 1); L.new(n.outputs['Fac'], r.inputs[0]); L.new(r.outputs[0], b.inputs['Base Color']); q = N.new('ShaderNodeBump'); q.inputs['Strength'].default_value = .5; q.inputs['Distance'].default_value = .4; L.new(n.outputs['Fac'], q.inputs['Height']); L.new(q.outputs[0], b.inputs['Normal']); erasable(m)
+    me = bpy.data.meshes.new('wat'); me.from_pydata([(-300, -260, .06), (-7.9, -260, .06), (-7.9, 260, .06), (-300, 260, .06)], [], [(0, 1, 2, 3)]); me.materials.append(m); o = bpy.data.objects.new('wat', me); sc.collection.objects.link(o); return o
+def _planet():       # the whole world, seen from above
+    r = grp('planet'); m = bpy.data.materials.new('planetm'); m.use_nodes = True; nt = m.node_tree; N, L = nt.nodes, nt.links; b = N['Principled BSDF']; b.inputs['Roughness'].default_value = .6; tc = N.new('ShaderNodeTexCoord'); n = N.new('ShaderNodeTexNoise'); n.inputs['Scale'].default_value = .11; n.inputs['Detail'].default_value = 6; L.new(tc.outputs['Object'], n.inputs['Vector']); cr = N.new('ShaderNodeValToRGB'); e = cr.color_ramp; e.elements[0].position = .0; e.elements[0].color = (*hexrgb('#1a7fc8'), 1); e.elements[1].position = .80; e.elements[1].color = (*hexrgb('#ffffff'), 1)
+    for p_, c in ((.44, '#2f9fe0'), (.485, '#5fd0e8'), (.49, '#f4dc98'), (.51, '#7cc848'), (.58, '#4fa63a'), (.66, '#c8a060')): q = e.elements.new(p_); q.color = (*hexrgb(c), 1)
+    L.new(n.outputs['Fac'], cr.inputs[0]); L.new(cr.outputs[0], b.inputs['Base Color']); bp = N.new('ShaderNodeBump'); bp.inputs['Distance'].default_value = .9; bp.inputs['Strength'].default_value = .6; L.new(n.outputs['Fac'], bp.inputs['Height']); L.new(bp.outputs[0], b.inputs['Normal']); erasable(m); bpy.ops.mesh.primitive_uv_sphere_add(segments=96, ring_count=64, radius=20); o = bpy.context.object; o.data.materials.append(m); [setattr(p, 'use_smooth', True) for p in o.data.polygons]; P(o, r, (0, 0, 0)); R = random.Random(12); cw = mat('cloudw', '#ffffff', .95); CLD[:] = []
+    for i in range(16): a, h = R.uniform(0, 6.28), R.uniform(.15, .97); d = V3(math.cos(a) * math.sqrt(1 - h * h), math.sin(a) * math.sqrt(1 - h * h), h); j = joint('cl', r, d * 21.2); j.rotation_euler = d.to_track_quat('Z', 'Y').to_euler(); [ball(j, (q * 1.1 - 1.6, R.uniform(-.3, .3), 0), (R.uniform(.7, 1.15), R.uniform(.6, .9), .38), cw) for q in range(4)]; CLD.append(j)
+    return r
+CLD = []
 # ---------------------------------------------------------------- the cake with long candles
 def _cake():
     r = grp('cake'); w = mat('ck_cream', '#fff4e0', .6); p = mat('ck_pink', '#ff8ab4', .6); ck = mat('ck_choc', '#8a4a2a', .7); P(cyl('tb', 2.0, .16, mat('r_oak', '#b87a3e', .6), 32), r, (0, 0, 2.30)); P(cyl('tl', 1.9, 2.2, mat('r_cloth', '#ffffff', .8), 36, 1.75), r, (0, 0, 1.15)); [P(cyl('c%d' % i, R_, .62, m, 40), r, (0, 0, 2.72 + i * .62)) for i, (R_, m) in enumerate(((1.45, ck), (1.08, p)))]; [P(torus(R_, .10, w, 40, 8), r, (0, 0, z)) for R_, z in ((1.44, 3.03), (1.07, 3.65), (1.46, 2.46))]
@@ -327,14 +352,15 @@ V_ = 12.5       # how fast the world passes a runner
 def place(n, t, k=1., v=V_, y0=0., sky=None):
     """n = meadow, corn, storm, wedding, town, night, sea, void; t = seconds of running"""
     scr(y0 + t * v); need('hills', _hills) if n not in ('void', 'storm') else None; W = dict(meadow='rdawn', corn='rday', storm='rstorm', wedding='rwed', town='rday', night='rnight', sea='rsea', void='rpaper')[n]; look(sky or W, k)
-    g = dict(meadow=('#d8a868', '#c08a50', '#6ab240', '#8ccc4c'), corn=('#c89a5c', '#a87a44', '#7a8a34', '#8a9a3c'), storm=('#5a5048', '#463e3a', '#3a5444', '#4a6450'), wedding=('#e8d0a0', '#d0b080', '#74c048', '#94d458'), town=('#d0b890', '#b89c78', '#c8b08c', '#b8a080'), night=('#5a5a7a', '#48486a', '#24484e', '#2c5a58'), sea=('#f0d8a0', '#e0c080', '#f4dca8', '#ecd090'), void=('#ffffff',) * 4)[n]
-    need('gr_' + n, lambda: _plane(_gmat('gr_' + n, *g, brick=.9 if n == 'town' else 0, wet=n == 'storm') if n != 'void' else paperm()))
+    g = dict(meadow=('#d8a868', '#c08a50', '#6ab240', '#8ccc4c'), corn=('#c89a5c', '#a87a44', '#7a8a34', '#8a9a3c'), storm=('#5a5048', '#463e3a', '#3a5444', '#4a6450'), wedding=('#e8d0a0', '#d0b080', '#74c048', '#94d458'), town=('#d0b890', '#b89c78', '#c8b08c', '#b8a080'), night=('#5a5a7a', '#48486a', '#24484e', '#2c5a58'), sea=('#c8965c', '#b07c46', '#f4dca8', '#ecd090'), void=('#ffffff',) * 4)[n]
+    need('gr_' + n, lambda: _plane(_gmat('gr_' + n, *g, brick=.9 if n == 'town' else .5 if n == 'sea' else 0, wet=n == 'storm') if n != 'void' else paperm()))
     if n == 'meadow': tiles('meadow', _meadow, 36.)
     if n == 'corn': tiles('corn', _corn, 18., 7, 2)
     if n == 'storm': tiles('storm', _storm, 36.); rain(t)
     if n == 'wedding': tiles('wedding', _wedding, 30.)
     if n == 'town': tiles('town', _town, 32., 5, 2)
     if n == 'night': tiles('night', _nightside, 36.)
+    if n == 'sea': tiles('harbour', _harbour, 34., 5, 2); need('water', _water)
 def paperm():
     m = bpy.data.materials.get('paperm')
     if m: return m
@@ -353,11 +379,11 @@ def rcam(t, loc, look_, lens=34, sh=.05, f=2.4, roll=0., bob=.10): b = math.sin(
 def kit(t, x=0., y=0., rz=0., flame=1., up=1., clip='Sprint_Loop', v=1., wind=1., n='kit', s='L', tr=True, **f):
     """somebody running with the torch and the flying scarf"""
     k = run(n, t, x, y, rz, v, clip, **({'mood': 'determined', 'mouth': 'small' if math.sin(t * 9) > 0 else 'open'} | f)); tr and carry(k, t, s, flame, up); tails(k, t, wind); return k
-def crowd(t, n=16, act='cheer', x0=4.0, gap=1.5, a=None, face=None, v=V_, first=0, span=None, **k):
+def crowd(t, n=16, act='cheer', x0=4.0, gap=1.5, a=None, face=None, v=V_, first=0, shift=.32, **k):
     """people on both sides of the street, moving past with the world; a(i, y) = how whole each one still is"""
     L_ = gap * (n // 2)
     for i in range(n):
-        s = 1 if i % 2 else -1; y = (SCR[0] + (i // 2) * gap + .7 * (i % 3)) % L_ - L_ * .32; folk(first + i, s * (x0 + .75 * ((i * 5) % 3)), y, s * (-.95 if face is None else face) * 1., t, act if isinstance(act, str) else act(i), a=1. if a is None else a(i, y), **k)
+        s = 1 if i % 2 else -1; y = (SCR[0] + (i // 2) * gap + .7 * (i % 3)) % L_ - L_ * shift; folk(first + i, s * (x0 + .75 * ((i * 5) % 3)), y, s * (-.95 if face is None else face) * 1., t, act if isinstance(act, str) else act(i), a=1. if a is None else a(i, y), **k)
 def confetti(t, k=1., c=(0, -1, 3), sp=(9, 9, 8), n=5):
     for i in range(n): need('conf%d' % i, lambda: Motes(mat('cf%d' % i, CC[i], .7), 46, i + 3)).set((c[0], c[1], c[2] - 2.5), (sp[0], sp[1], -sp[2]) if 0 else sp, 7 - t * .9, .10 * k, .22)
 def dust(t, y=.6, x=0, k=1., col='#e8cfa0'): need('dst' + col, lambda: Motes(mat('dstm' + col, col, .95), 60, 5)).set((x, y + 1.6, -.1), (.9, 2.4, 1.1), t * 2.2, .10 * k, .5)
@@ -369,3 +395,6 @@ def _prints(n, gap):
     for i in range(n): box(r, (.26, .52, .012), ((-1) ** i * .24, i * gap, .012), m, .05, (0, 0, .1 * (-1) ** i)); box(r, (.24, .2, .012), ((-1) ** i * .24, i * gap + .42, .012), m, .05)
     return r
 def warmface(k, e=55, off=(1.5, -2.4, .5)): h = H(k); light(3, h + V3(*off), h, e, '#ffb56a', .8)      # the torch on her face
+def _chair():
+    r = grp('chair'); m = mat('ch_wood', '#c8823e', .6); c = mat('ch_cush', '#e83a5a', .85); box(r, (1.5, 1.4, .18), (0, 0, 1.30), m, .06); box(r, (1.3, 1.2, .18), (0, -.02, 1.45), c, .08); [box(r, (.17, .17, 1.3), (x * .62, y * .56, .65), m, .05) for x in (-1, 1) for y in (-1, 1)]; [box(r, (.17, .17, 2.0), (x * .62, .60, 2.2), m, .05) for x in (-1, 1)]; [box(r, (1.3, .11, .24), (0, .60, 2.05 + .45 * i), m, .05) for i in range(3)]; return drawn(r)
+def chair(x, y, rz=0., z=0.): r = need('chair', _chair); r.location = (x, y, z); r.rotation_euler = (0, 0, rz); return r
