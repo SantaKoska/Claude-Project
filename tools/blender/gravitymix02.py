@@ -1,0 +1,26 @@
+# THE GRAVITY BILL, Part 2: score, sound design and master -> build/gravity2/mix.wav.   python3 tools/blender/gravitymix02.py
+import os, sys; os.environ['SER'] = 'gravity'; os.environ['EP'] = '2'; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from gravity_sound import *
+_m = lambda i, k: S_(i) + k * (E_(i) - S_(i))
+# --- everyone who can't pay ends up here
+M(boom(2., 30, 90), 0, .45); town(0, T(6), 138, ('Dg', 'Gg', 'Dg', 'Ag'), 1.05, mel=UP); slide(0, .8, 400, 1200, .12); wind(0, T(2), .12); cheer(.3, 1.2, .1); M(bell(86), T(1), .14, 0, 1.); choir((62, 66, 69), T(1), T(2) - T(1), .3, .3); snore(T(3) + .1, .12, .8); slide(T(4) + .2, .6, 900, 400, .10); thump(T(5) + .25, .5); slide(T(5) + .3, .8, 500, 1100, .09); ticks_ = tick(_m(5, .45), T(6), .25, .07)
+# --- but you can't go home
+t = T(6); lowg(t, T(8) - t, 33, .15); M(pizz(57), t, .3); M(pizz(54), E_(6), .3); slide(T(7) + .2, 1.1, 300, 1600, .11); M(heart(), E_(7), .5); t = T(8); floaty_(t, T(9), ('Gg',), .14); tune(UP[:6], t + .1, .26, piano, .15); rope_(E_(8) - .5, .3, .10)
+# --- a baby was born
+t = T(9); town(t, T(11), 112, ('Dg', 'Gg', 'Ag', 'Dg'), .6, drums=False); [M(bell(n), t + .1 + i * .26, .12, (-.3, .3)[i % 2], 1.) for i, n in enumerate((78, 81, 86, 81, 78, 81))]; cheer(E_(9) - .5, .9, .10); F('cute_01', E_(9) - .6, .1, 1.6); rope_(T(10) + .5, .3, .10); M(riser(max(.6, _m(10, .9) - _m(10, .62)), 5000), _m(10, .62), .14)
+t = T(11); thump(t - .08, .6); M(boom(1.8, 30, 60), t - .05, .4); wind(t, T(13) - t, .06); M(heart(), E_(11), .6); t = T(12); P((38, 50, 57, 62, 66), t, T(13) - t, .16, 1500, .4, .5); choir((62, 66, 69, 74), t, T(13) - t, .30, .5); sparkle(t + .3, .12); M(pizz(62), T(13) + .1, .25); M(pizz(66), E_(13), .25)
+# --- I thought about it all night. Then I got it
+t = T(14); tiptoe(t, T(15), 120, (66, 0, 64, 66, 69, 0, 62, 0), .13, (38, 38, 35, 33)); ticks2 = tick(t, T(15), .5, .09); t = T(15); M(bell(93), t + .02, .26, 0, 1.); M(crash(.9), t, .07); pop(t, .25); brass((57, 62, 66), t, .4, .2)
+t = T(16); drive(t, T(18), 132, ('Bg', 'Gg'), .6, drums=False); letter(t + .2, .2); M(pizz(59), T(17), .3); t = T(18); M(boom(2.2, 30, 80), t, .45); choir((62, 66, 69, 74), t, T(19) - t, .36, .1); P((38, 50, 57, 62, 66), t, T(19) - t, .18, 2000, .05, .4); t = T(19); M(taiko(0), t, .6); click(E_(19) - .1, .9); powerdown(E_(19) - .05, .9, .24); brass((45, 50, 56), E_(19) - .1, .5, .22)
+# --- I made a snowball and let go
+t = T(20); tiptoe(t, E_(20), 126, (62, 0, 64, 66, 69, 0, 71, 0), .13, (38, 38, 35, 33)); [crunch(t + .1 + i * .17, .2) for i in range(4)]; slide(E_(20) - .1, .7, 1300, 300, .15); t = T(21); snowfx(E_(21) - .2, .35); thump(E_(21) - .2, .5); M(bell(74), E_(21), .18, 0, 1.); M(pizz(62), T(22) + .1, .25); M(pizz(69), E_(22), .25); town(T(23), T(24), 138, ('Dg',), .8)
+# --- so we needed a bigger one
+t = T(24); drive(t, T(25), 150, ('Dg', 'Ag', 'Bg', 'Gg'), 1., fun=True); [crunch(t + .1 + i * .15, .18) for i in range(7)]; M(riser(max(.8, E_(24) - t), 7000), t, .2); t = T(25); M(crash(.7), t, .05); M(pizz(50), t, .35); M(pizz(50), E_(25), .35); t = T(26); M(boom(2.4, 28, 100), t, .55); M(crash(1.6), t, .12); cheer(t, 1., .18); brass((57, 62, 66, 69), t, .6, .28); dn_(t, .16, None, .2, 12); slide(t + .1, 1.4, 1400, 260, .17); whoosh(t, 1.3, .5, 300, 3500); wind(t, T(28) - t, .2)
+t = T(27); drive(t, T(31), 156, ('Bg', 'Gg', 'Eg', 'Ag'), 1.); [(M(taiko(0), T(i), .6), brass((47, 54, 59), T(i), .35, .2)) for i in (28, 29, 30)]; machine_(T(29), T(31) - T(29), .12, 50, 62); M(riser(max(1., T(31) - T(28)), 8000), T(28), .25); click(T(30) + .1, .6)
+# --- who is throwing snow at my tower?
+t = T(31); snowfx(t - .05, .5); M(boom(1.8, 30, 80), t, .5); lowg(t, T(34) - t, 33, .18); machine_(t, T(34) - t, .09, 50); brass((45, 52, 57), t, .5, .24); iron(T(32) + .05, .7); iron(T(32) + .65, .7); M(heart(), T(33), .6); M(riser(max(.8, E_(33) - T(33)), 7000), T(33), .26); click(E_(33) - .05, 1.); clunk(E_(33) - .02, .5)
+t = T(34); powerdown(t - .1, 1.8, .34); M(boom(3., 26, 90), t, .7); P((38, 50, 57, 62, 66), t + .2, E_(34) - t, .17, 1400, .6, .4); slide(t + .4, 1.6, 200, 1100, .16); [slide(t + .6 + i * .22, .8, rng.uniform(300, 500), rng.uniform(900, 1700), .05) for i in range(6)]; cheer(t + .9, 1.6, .18, ) ; moo(t + 1.1, .16); up_(t + .3, .22, None, .18, 9); choir((62, 66, 69), t + .3, E_(34) - t, .3, .6)
+t = E_(34) + .15; lowg(t, DUR - 1.45 - t, 33, .16); wind(t, DUR - t, .16); slide(t, max(.5, DUR - 1.5 - t), 1200, 400, .12); M(riser(max(.5, DUR - 1.5 - t), 6000), t, .25)
+t = DUR - 1.45; M(boom(2.4, 28, 80), t, .55); brass((38, 45, 50, 54), t, 1., .2); M(bell(50), t, .28, 0, 1.); [M(harpn(n), t + .05 + i * .07, .14, 0, 1.) for i, n in enumerate((62, 66, 69, 74, 78, 81))]
+if __name__ == '__main__':
+    master([(S_(25), E_(26) + .05), (S_(31), E_(31) + .05)], [(_m(10, .95), T(11) - .06, .4), (E_(14) + .02, T(15), .4), (E_(20) + .5, E_(21) - .22, .6), (E_(33) + .05, T(34) - .05, .3)], [('hook', 0, T(2)), ('fine', T(2), T(6)), ('cant', T(6), T(9)), ('baby', T(9), T(13)), ('night', T(13), T(16)), ('free', T(16), T(20)), ('snow', T(20), T(24)), ('big', T(24), T(27)), ('tower', T(27), T(31)), ('ounce', T(31), T(34)), ('all', T(34), DUR - 1.5)])
