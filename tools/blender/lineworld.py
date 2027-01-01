@@ -146,12 +146,12 @@ def _rcol(X, Y, Z):
 def _ringland():
     r = grp('ringland'); o = field('ringland', _rz, -100, 100, -100, 100, 300, 300, _rcol); o.parent = r; P(_plane(mat('rl_sea', '#3a98e0', .2), 600), r, (0, 0, -6)); R = random.Random(5)
     for i in range(120):
-        a = R.uniform(0, math.tau); d = R.choice((R.uniform(14, 38), R.uniform(50, 84), R.uniform(50, 84))); x, y = d * math.cos(a), d * math.sin(a); z = float(_rz(np.array(x), np.array(y))); s = R.uniform(.7, 1.4) * (.55 if d < 40 else 1.3); ball(r, (x, y, z + 1.0 * s), (1.3 * s, 1.3 * s, 1.5 * s), (G1, G2, G3)[i % 3]())
+        a = R.uniform(0, math.tau); d = R.choice((R.uniform(14, 38), R.uniform(50, 84), R.uniform(50, 84))); x, y = d * math.cos(a), d * math.sin(a); z = float(_rz(np.array(x), np.array(y))); s = R.uniform(.7, 1.4) * (.55 if d < 40 else 1.3); (abs(x) > 5 or y > 0 or d > 40) and ball(r, (x, y, z + 1.0 * s), (1.3 * s, 1.3 * s, 1.5 * s), (G1, G2, G3)[i % 3]())
     for a, c in ((.9, '#e8605a'), (2.5, '#f0a040'), (4.2, '#4aa8b8'), (5.3, '#e884a8'), (3.3, '#7a6ad0')):      # villages
         for k in range(7): x, y = 62 * math.cos(a) + R.uniform(-7, 7), 62 * math.sin(a) + R.uniform(-7, 7); z = float(_rz(np.array(x), np.array(y))); w = R.uniform(1.8, 3); box(r, (w, w * 1.2, w), (x, y, z + w / 2), mat('rl_h' + c[1:], c, .8) if k % 2 else white_(), .06); _pw._lw.rw.prism(r, (x, y, z + w), w * 1.2, w, w * .55, mat('rl_r', '#b84a34', .8), .15)
     return r
 def ringp(s, R_=RR): a = -PI / 2 + s / R_; return V3(R_ * math.cos(a), R_ * math.sin(a), 0)
-def _ringdoor(): r = grp('ringdoor'); j = joint('rd', r, (0, -RR, 0)); j.rotation_euler = (0, 0, X90); w = white_(); [box(j, (3.4, .5, 3.6), (s * 2.9, 0, 1.8), w, .06) for s in (-1, 1)]; box(j, (2.4, .5, .8), (0, 0, 3.9), w, .04); box(j, (2.2, .36, 3.4), (0, 0, 1.7), gdoor(), .05); [box(j, (.6, .9, .16), (x, 0, (3.68 if abs(x) > 1.2 else 4.38)), mat('gt_t', '#d8643c', .7), .05) for x in np.arange(-4.4, 4.5, .55)]; return r
+def _ringdoor(): r = grp('ringdoor'); j = joint('rd', r, (0, -RR, 0)); j.rotation_euler = (0, 0, X90); w = white_(); [box(j, (1.3, .5, 3.6), (s * 1.75, 0, 1.8), w, .06) for s in (-1, 1)]; box(j, (2.4, .5, .8), (0, 0, 3.9), w, .04); box(j, (2.2, .36, 3.4), (0, 0, 1.7), gdoor(), .05); [box(j, (.6, 1.3, .18), (x, 0, 4.38), mat('gt_t', '#d8643c', .7), .05) for x in np.arange(-2.2, 2.3, .55)]; [box(j, (1.3, .5, .8), (s * 1.75, 0, 3.9), w, .04) for s in (-1, 1)]; [ball(j, (1.05 * s, .22 * s, 1.75), .13, brass()) for s in (-1, 1)]; return r
 RN = 300
 def ringland(t=0., k=1., w='qtop', fn=None, door=True, n=RN, people=True):
     """fn(j, u) -> (x, y, z, rz) moves everybody; without it they stand in the ring"""
@@ -302,4 +302,4 @@ def _tall(y0=-24., n=1500):      # flowers up to here
 def tall(): return need('tallfl_', _tall)
 gz = lambda x, y: float(_rz(np.array(float(x)), np.array(float(y))))      # the height of the meadow inside the ring
 def mother(t, q1, q2):      # a child in the line turns her head; a hand turns it back
-    m = folk(5, .10, 1.3, 0, t, 'still', mood='calm', mouth='small'); c = folk(9, 0, 0, 0, t, 'still', mood='calm', mouth='small' if q1 < .5 else 'laugh'); F = FW['folk9']; F.root.scale = (.80,) * 3; F.hd.rotation_euler = (0, 0, -1.15 * q1 * (1 - q2)); return F
+    m = folk(5, .46, 1.02, 0, t, 'still', mood='calm', mouth='small'); c = folk(9, 0, 0, 0, t, 'still', mood='calm', mouth='small' if q1 < .5 else 'laugh'); F = FW['folk9']; F.root.scale = (.64,) * 3; FW['folk5'].a[0].rotation_euler = (1.42 * ease(q2 * 1.0 if q2 > 0 else 0), .0, 0); F.hd.rotation_euler = (0, 0, -1.15 * q1 * (1 - q2)); return F

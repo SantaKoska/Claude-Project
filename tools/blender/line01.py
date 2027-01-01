@@ -26,7 +26,7 @@ def school(lt, D, t): schoolset(t, 1.05); u = ease(lt / D); a = lerp(-.25, .30, 
 # ---------------------------------------------------------------- 4..7: one rule
 def tenk(lt, D, t): hland(t, 1.05); u = ease(lt / D); cam_at(cam, V3(lerp(-9, -12, u), lerp(1, -3, u), lerp(9, 15, u)), V3(5, 34, 5), 22, 0, None, None)
 def onerule(lt, D, t):       # a knee-high rope, a row of shoes, and two boots walking past
-    gate(1.05); line('b', 26, 5).set(lambda s: V3(.2 + .0, 6.5 - s, 0), 1.15, 0, t); rope('a', [(-1.15, 3.0), (-1.15, .2), (-1.15, -2.6), (-1.15, -5.4), (-1.15, -8.2)]); u = lt / D; k = at('ward', -2.0, lerp(-2.6, 1.0, u), PI, 'Walk_Formal_Loop', t); L1((-1, -1, 1), 520, 300); cam_at(cam, V3(-2.35, -7.9, .62), V3(-.75, 1.2, 1.0), 24, 0, None, 4)
+    gate(1.05); line('b', 26, 5).set(lambda s: V3(.2 + .0, 6.5 - s, 0), 1.15, 0, t); rope('a', [(-1.15, 3.0), (-1.15, .2), (-1.15, -2.6), (-1.15, -5.4), (-1.15, -8.2)]); u = lt / D; k = at('ward', -2.0, lerp(-2.6, 1.0, u), PI, 'Walk_Formal_Loop', t); L1((-1, -1, 1), 520, 300); cam_at(cam, V3(-2.35, -7.9, .75), V3(-.8, 1.2, .62), 25, 0, None, 4)
 def stepout(lt, D, t):       # the Warden and his list
     front(t); k = bo(t, .62, -.9, 0); w = at('ward', -.72, -1.7, .25, 'Idle_FoldArms_Loop', t, mood='determined', look=(.5, -.3)); h = H(w); L1(h + V3(.5, 0, -.4), 430, 280); cam_at(cam, V3(lerp(.5, .2, lt / D), -8.4, 2.9), V3(-.05, 0, 2.75), 29, 0, None, 4)
 def nopushing(lt, D, t):     # right next to our ear
@@ -77,7 +77,7 @@ def shoes(lt, D, t):         # I wiped my shoes
 def hair(lt, D, t):          # I combed my hair
     front(t); q = (lt * 1.5) % 1; k = bo(t, 0, -1.2, 0, mouth=B_(t), look=(.0, .7)); h = hs(k); p = h + V3(lerp(-.34, .22, q), -.34, .44 + .05 * math.sin(PI * q)); reach(k, 'R', p + V3(-.16, .04, -.04), (-1, .1, .2)); comb(p, (.2, .15, 0), .62); L1(h, 330, 280, 2); cam_at(cam, h + V3(.1, -4.6, .15), h + V3(0, 0, -.02), 35, 0, None, 3)
 def opened(lt, D, t):        # his hand on the handle, slow
-    w2 = W0(27) + .55; q = ease(min(1, max(0, (t - w2) / 1.25))); gate(1.0, .55 * q); hp = V3(-1.14, 3.20, 0); a = 1.9 * .55 * q; kn = hp + V3(1.98 * math.cos(a) + .30 * math.sin(a), 1.98 * math.sin(a) - .30 * math.cos(a), 1.85); k = bo(t, lerp(.30, .15, q), 1.55, PI - .1, look=(0, 0)); reach(k, 'R', kn + V3(0, -.10, 0), (.6, -.2, -.5)); light(0, (-3, -3, 5), (.4, 3, 2), 420, '#fff0dc', 3); light(1, (.5, 3.5, 2.2), (.4, 1, 1.6), 20 + 420 * q, '#fff0c0', 1.5); u = ease(lt / D); cam_at(cam, V3(lerp(2.1, 1.7, u), lerp(-1.7, -1.1, u), 2.6), V3(.55, 2.9, 2.0), 30, 0, None, 3)
+    w2 = W0(27) + .55; q = ease(min(1, max(0, (t - w2) / 1.25))); gate(1.0, .55 * q); hp = V3(-1.14, 3.20, 0); a = 1.9 * .55 * q; kn = hp + V3(1.98 * math.cos(a) + .30 * math.sin(a), 1.98 * math.sin(a) - .30 * math.cos(a), 1.85); k = bo(t, lerp(.30, .15, q), 1.55, PI - .1, look=(0, 0)); reach(k, 'R', kn + V3(0, -.10, 0), (.6, -.2, -.5)); light(0, (-3, -3, 5), (.4, 3, 2), 420, '#fff0dc', 3); light(1, (.5, 3.5, 2.2), (.4, 1, 1.6), 20 + 420 * q, '#fff0c0', 1.5); u = ease(lt / D); cam_at(cam, V3(lerp(3.0, 2.6, u), lerp(-3.4, -2.9, u), 3.0), V3(.05, 2.5, 2.15), 29, 0, None, 3)
 # ---------------------------------------------------------------- 28..32: the same lady
 def ladysback(lt, D, t):     # a coat
     gate(1.0); u = ease(lt / D); k = at('lady', 0, 0, PI, 'Idle_Loop', t); p = V3(0, 0, 2.3); L1((0, -2, 2), 420, 260, 2); line('b', 26, 5).set(lambda s: V3(.0, 1.4 + s, 0), 1.1, 0, t, 0); hills_ = 0; cam_at(cam, V3(lerp(-.1, .1, u), lerp(-3.3, -3.8, u), lerp(1.9, 2.5, u)), V3(0, 0, lerp(1.9, 2.5, u)), 33, 0, None, 3)
@@ -100,7 +100,7 @@ def another(lt, D, t):       # It wasn't another queue
 def ours(lt, D, t):          # straight up: one giant ring, closed by one green door
     ringland(t, 1.05); D_ = D; u = ease(lt / D_); k = bo(t, -1.5, -RR, -X90); z = lerp(9, 250, u ** 1.9); cam_at(cam, V3(0, lerp(-RR - 9, -2, u), z), V3(0, lerp(-RR, 0, u ** .8), 0), lerp(24, 33, u), 0, None, None)
 def iwasnext(lt, D, t):      # the door from the side: Grandad is next. And Bo ...
-    ringland(t, 1.05).set(ringp, math.tau * RR / RN, 3.4, t, RN - 5); k = bo(t, -1.55, -RR, -X90 + .55, mouth=B_(t)); g = at('gdad', 1.45, -RR, -X90 + .45, 'Idle_Loop', t, mood='calm', mouth='laugh'); l = at('lady', -3.0, -RR, -X90 + .2, 'Idle_Loop', t); L1((0, -RR, 2), 700, 420, 4); u = ease(lt / D); cam_at(cam, V3(lerp(.4, 0, u), -RR - lerp(8.6, 9.6, u), 2.7), V3(-.05, -RR, 2.3), 26, 0, None, None)
+    ringland(t, 1.05).set(ringp, math.tau * RR / RN, 3.4, t, RN - 5); k = bo(t, -1.55, -RR, -X90 + .55, mouth=B_(t)); g = at('gdad', 1.45, -RR, -X90 + .45, 'Idle_Loop', t, mood='calm', mouth='laugh'); l = at('lady', -3.0, -RR, -X90 + .2, 'Idle_Loop', t); L1((0, -RR, 2), 700, 420, 4); u = ease(lt / D); cam_at(cam, V3(lerp(4.0, 3.4, u), -RR - lerp(8.6, 9.6, u), 4.6), V3(-.25, -RR, 2.0), 25, 0, None, None)
 def nowlast(lt, D, t):       # Now I'm last. Nobody behind him, only a door
     gate(.95); k = bo(t, 0, .5, 0, mood='calm', mouth=B_(t), look=(0, 0) if lt < 1.5 else (0, -.1)); h = H(k); u = ease(min(1, lt / 2.6)); L1(h, 340, 300, 3); cam_at(cam, V3(0, lerp(-3.6, -7.4, u), lerp(2.5, 2.9, u)), V3(0, .5, lerp(2.5, 2.45, u)), 30, 0, None, 4)
 def cover_shot(): hook(.9, 2.5, .9)
