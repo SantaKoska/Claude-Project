@@ -2,6 +2,8 @@
 
 Owner (1 Jan 2027): "Write script and idea for til jan 2 week". Two films a day, all story, three parts per story: 9 days, 18 parts, six stories. 3 to 5 January is already covered (The Boy Who Broke the Night + Nine People, finished).
 
+**How they are made (owner, 1 Jan 2027):** one film after another, without asking in between. Every finished film and cover stays in `out/`, its captions in `growth/january_captions.md`, and is handed over only when the owner asks for that one.
+
 Readable version for the phone: `growth/january_stories.html`.
 
 ## Calendar (IST)

@@ -116,18 +116,37 @@ class Tails:
                 o.location = (q + q2) / 2; o.rotation_euler = dd.to_track_quat('Z', 'Y').to_euler(); o.scale = (s / 1.9, s / 1.9, L / .27 * 1.16); o.hide_render = False; q = q2
 def tails(k, t, wind=1., d=None, amp=1.):
     c = CAST[k.name]['scarf']; T_ = need('tails_' + k.name, lambda: Tails(c)); T_.set(k, t, wind, d, amp); return T_
+# ---------------------------------------------------------------- fire: one drop, white-gold in the middle, orange at the rim and the tip
+def _firem(name):
+    m = bpy.data.materials.get(name)
+    if m: return m
+    m = bpy.data.materials.new(name); m.use_nodes = True; T = m.node_tree; N, L = T.nodes, T.links; N.clear(); o = N.new('ShaderNodeOutputMaterial'); e = N.new('ShaderNodeEmission'); g = N.new('ShaderNodeTexCoord'); sp = N.new('ShaderNodeSeparateXYZ'); L.new(g.outputs['Generated'], sp.inputs[0]); lw = N.new('ShaderNodeLayerWeight'); lw.inputs[0].default_value = .35
+    a = N.new('ShaderNodeMath'); a.operation = 'MULTIPLY_ADD'; L.new(sp.outputs[2], a.inputs[0]); a.inputs[1].default_value = .75; a.inputs[2].default_value = -.22; b = N.new('ShaderNodeMath'); b.operation = 'MULTIPLY_ADD'; L.new(lw.outputs['Facing'], b.inputs[0]); b.inputs[1].default_value = .85; L.new(a.outputs[0], b.inputs[2])
+    c = N.new('ShaderNodeValToRGB'); R = c.color_ramp; R.elements[0].position = .0; R.elements[0].color = (1., .86, .36, 1); R.elements[1].position = 1.; R.elements[1].color = (.95, .16, .0, 1); q = R.elements.new(.30); q.color = (1., .62, .06, 1); q = R.elements.new(.62); q.color = (1., .34, .0, 1); L.new(b.outputs[0], c.inputs[0]); L.new(c.outputs[0], e.inputs[0])
+    st = N.new('ShaderNodeMapRange'); L.new(b.outputs[0], st.inputs[0]); st.inputs[1].default_value = 0; st.inputs[2].default_value = .8; st.inputs[3].default_value = 2.3; st.inputs[4].default_value = 1.15; L.new(st.outputs[0], e.inputs[1]); L.new(e.outputs[0], o.inputs[0]); return m
+def drop(name, w, h, m='fire', n=22, k=16):
+    """a flame w wide and h high, standing on z = 0"""
+    V, F_ = [], []
+    for j in range(k + 1):
+        u = j / k; r = w / 2 * (math.sin(PI * min(1, u / .34) / 2) ** .7 if u < .34 else math.cos(X90 * (u - .34) / .66) ** 1.25); V += [(max(r, .0008) * math.cos(i * math.tau / n), max(r, .0008) * math.sin(i * math.tau / n), u * h) for i in range(n)]
+    for j in range(k): F_ += [(j * n + i, j * n + (i + 1) % n, (j + 1) * n + (i + 1) % n, (j + 1) * n + i) for i in range(n)]
+    me = bpy.data.meshes.new(name); me.from_pydata(V, [], F_); me.polygons.foreach_set('use_smooth', [True] * len(F_)); o = bpy.data.objects.new(name, me); bpy.context.scene.collection.objects.link(o); me.materials.append(_firem(m)); o.visible_shadow = False; DROPS[o.name] = (np.array(V), h); return o
+DROPS = {}
+def lick(o, t, a=1., ph=0.):      # the fire bends and stretches: always from the root to the tip
+    V, h = DROPS[o.name]; W = V.copy(); u = V[:, 2] / h; W[:, 0] += a * h * .16 * u ** 1.6 * np.sin(t * 13 - u * 3.2 + ph); W[:, 1] += a * h * .12 * u ** 1.6 * np.sin(t * 10.3 - u * 2.6 + 1.3 + ph); W[:, 2] *= 1 + a * .13 * math.sin(t * 17 + ph); g = 1 + a * .07 * np.sin(t * 21 - u * 5 + ph); W[:, 0] *= g; W[:, 1] *= g
+    o.data.vertices.foreach_set('co', W.astype(np.float32).ravel()); o.data.update()
 # ---------------------------------------------------------------- the torch
 WORDS = ('THIS LIGHT DRAWS THE WORLD.', 'IT ONLY WORKS WHEN IT MOVES.', 'FIRST PRIZE: A REST')
 def _torch(n):
     r = grp('torch' + n); st = mat('tc_steel', '#d8b070', .28, 1.); dk = mat('tc_dark', '#7a4a24', .45, .6); P(cyl('th', .085, 1.05, st, 28, .11), r, (0, 0, .30)); [P(torus(.10 + .012 * i, .022, dk, 28, 8), r, (0, 0, -.18 + i * .30)) for i in range(4)]; P(cyl('tb', .12, .10, dk, 24), r, (0, 0, -.26)); P(cyl('tc', .13, .26, st, 28, .24), r, (0, 0, .92)); P(torus(.24, .028, dk, 32, 8), r, (0, 0, 1.05)); fl = joint('fl', r, (0, 0, 1.08)); L = []
-    for i, (c, e, w, h, z) in enumerate((('#ff9000', 1.25, .36, .62, .28), ('#ffb400', 1.9, .26, .48, .33), ('#ffe060', 2.6, .15, .30, .30))): o = P(rbox('fl%d' % i, w, w, h, w * .42, glow('flm%d' % i, c, e), 4), fl, (0, 0, z), (0, 0, X90 / 2)); L.append((o, z, h))
-    L += [(P(rbox('flt', .10, .10, .16, .045, glow('flm1', '#ffb400', 1.9), 3), fl, (0, 0, .5)), .55, .2) for _ in range(3)]; [erasable(s.material, False) for o in r.children_recursive for s in o.material_slots if not s.material.name.startswith('flm')]; FL[n] = (fl, L); return r
+    L.append((P(drop('fl_' + n, .42, 1.02), fl, (0, 0, -.06)), 0, 0))
+    L += [(P(drop('flt', .10, .20), fl, (0, 0, .5)), .55, .2) for _ in range(3)]; [erasable(s.material, False) for o in r.children_recursive for s in o.material_slots if not s.material.name.startswith('fire')]; FL[n] = (fl, L); return r
 FL = {}
 def torch(n, p, rot=(0, 0, 0), t=0., flame=1., s=1.):
     r = need('torch_' + n, lambda: _torch(n)); r.location = p; r.rotation_euler = rot; r.scale = (s,) * 3; fl, L = FL[n]; fl.scale = (max(.01, flame),) * 3; fl.rotation_euler = Euler((-rot[0], -rot[1], 0)) if not isinstance(rot, Euler) else (0, 0, 0)
     for i, (o, z, h) in enumerate(L):
-        if i < 3: o.scale = (1 + .10 * math.sin(t * 23 + i), 1 + .10 * math.sin(t * 19 + i * 2), 1 + .22 * math.sin(t * 17 + i * 1.7)); o.location = (.03 * math.sin(t * 21 + i), .03 * math.sin(t * 16 + i * 2), z)
-        else: u = (t * 1.9 + i / 3) % 1; o.location = (.10 * math.sin(i * 2.4 + t * 5), .10 * math.cos(i * 2.4), .45 + .75 * u); o.scale = (1 - u,) * 3
+        if i < 1: lick(o, t, 1., len(n))
+        else: u = (t * 1.9 + i / 3) % 1; o.location = (.10 * math.sin(i * 2.4 + t * 5), .10 * math.cos(i * 2.4), .55 + .85 * u); o.scale = (1 - u,) * 3
     return r
 def flamepos(n): bpy.context.view_layer.update(); return FL[n][0].matrix_world.translation.copy()
 BANDS = (('THIS LIGHT', 'DRAWS THE', 'WORLD.'), ('IT ONLY', 'WORKS WHEN', 'IT MOVES.'), ('FIRST PRIZE:', 'A REST'))
@@ -172,7 +191,7 @@ class Folk:
         self.a = []
         for a in (-1, 1): j = joint('fa', r, (a * .64, 0, 2.28)); box(j, (.30, .32, .96), (0, 0, -.42), c, .07); box(j, (.27, .28, .26), (0, 0, -1.0), s, .08); self.a.append(j)
         if kind == 'drum': d = joint('drum', r, (0, -.72, 1.35)); self.dr = d; P(cyl('dm', .55, .62, mat('fk_red', '#d8282c', .7), 28), d, (0, 0, 0)); [P(torus(.555, .045, mat('fk_gold', '#ffc83a', .5), 32, 8), d, (0, 0, q * .30)) for q in (-1, 1)]; P(cyl('dt', .53, .02, mat('fk_wh', '#ffffff', .7), 28), d, (0, 0, .32)); [P(cyl('stk', .035, .75, oak_(), 8), self.a[q], (0, -.24, -1.15), (1.2, 0, 0)) for q in (0, 1)]
-        if kind == 'cand': P(cyl('hc', .09, .75, mat('ck_c%d' % (i % 3), ('#ff5a7a', '#4ab8f0', '#ffd23a')[i % 3], .6), 12), self.a[1], (0, -.05, -1.35)); P(rbox('hf', .24, .24, .42, .10, glow('ck_fl', '#ffb030', 2.2), 3), self.a[1], (0, -.05, -1.95))
+        if kind == 'cand': P(cyl('hc', .09, .75, mat('ck_c%d' % (i % 3), ('#ff5a7a', '#4ab8f0', '#ffd23a')[i % 3], .6), 12), self.a[1], (0, -.05, -1.35)); P(drop('hf', .26, .52, 'fire_ck'), self.a[1], (0, -.05, -1.72), (PI, 0, 0))
         drawn(r); [erasable(_fmat(i, *q)) for q in (('calm', 'laugh'), ('sad', 'small'))]
     def set(self, x, y, rz=0., t=0., act='cheer', mood=None, mouth=None, a=1.):
         r = self.root; i = self.i; ph = i * 1.7; j = abs(math.sin(t * 6.5 + ph)) * .22 if act == 'cheer' else abs(math.sin(t * 11 + ph)) * .30 if act == 'dash' else 0; r.location = (x, y, j); r.rotation_euler = Euler((.16 if act == 'dash' else 0, .10 * math.sin(t * 11 + ph) if act == 'dash' else 0, rz)); r.scale = (self.h,) * 3; visible(r, True); w = math.sin(t * 9 + ph)
@@ -340,12 +359,12 @@ def _cake():
     r = grp('cake'); w = mat('ck_cream', '#fff4e0', .6); p = mat('ck_pink', '#ff8ab4', .6); ck = mat('ck_choc', '#8a4a2a', .7); P(cyl('tb', 2.0, .16, mat('r_oak', '#b87a3e', .6), 32), r, (0, 0, 2.30)); P(cyl('tl', 1.9, 2.2, mat('r_cloth', '#ffffff', .8), 36, 1.75), r, (0, 0, 1.15)); [P(cyl('c%d' % i, R_, .62, m, 40), r, (0, 0, 2.72 + i * .62)) for i, (R_, m) in enumerate(((1.45, ck), (1.08, p)))]; [P(torus(R_, .10, w, 40, 8), r, (0, 0, z)) for R_, z in ((1.44, 3.03), (1.07, 3.65), (1.46, 2.46))]
     for i in range(16): a = i * math.tau / 16; ball(r, (1.30 * math.cos(a), 1.30 * math.sin(a), 3.08), .12, mat('ck_ch', '#ff3a50', .4))
     C = []
-    for i in range(10): a = i * math.tau / 10 + .1; q = (.78 * math.cos(a), .78 * math.sin(a)); P(cyl('cd', .05, .85, mat('ck_c%d' % (i % 3), ('#ff5a7a', '#4ab8f0', '#ffd23a')[i % 3], .6), 12), r, (*q, 4.08)); f = P(rbox('cf', .12, .12, .24, .055, glow('ck_fl', '#ffb030', 7.), 3), r, (*q, 4.64)); C.append(f)
+    for i in range(10): a = i * math.tau / 10 + .1; q = (.78 * math.cos(a), .78 * math.sin(a)); P(cyl('cd', .05, .85, mat('ck_c%d' % (i % 3), ('#ff5a7a', '#4ab8f0', '#ffd23a')[i % 3], .6), 12), r, (*q, 4.08)); f = P(drop('cf%d' % i, .15, .36, 'fire_ck'), r, (*q, 4.51)); C.append(f)
     CK['f'] = C; drawn(r); return r
 CK = {}
 def cake(x, y, t=0., lit=10., s=1., rz=0., a=1.):
     r = need('cake', _cake); r.location = (x, y, 0); r.scale = (s,) * 3; r.rotation_euler = (0, 0, rz); fade(r, a)
-    for i, f in enumerate(CK['f']): u = max(0, min(1, lit - i)); f.scale = (max(.001, u),) * 2 + (max(.001, u * (1 + .25 * math.sin(t * 15 + i * 2))),)
+    for i, f in enumerate(CK['f']): u = max(0, min(1, lit - i)); f.scale = (max(.001, u),) * 3; lick(f, t, .8, i * 2.1)
     return r
 # ---------------------------------------------------------------- places, ready to run through
 V_ = 12.5       # how fast the world passes a runner

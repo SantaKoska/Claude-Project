@@ -56,3 +56,57 @@ YouTube Shorts description:
 A treehouse he no longer fits in, a bike lesson he does not need, and the roof where they always counted the stars. Grandad said never press the button. This time we hear the rest of the sentence. The last part of an original 3D animated story.
 #animatedstory #3danimation #brothers
 ```
+
+## The Hundred-Year Race, Part 1 (out/race_01.mp4, planned 6 Jan, 8:30 AM)
+Instagram:
+```
+Nobody in my family has looked back for a hundred years. Today I did.
+There is one torch, one road and one rule. They never told me why.
+The Hundred-Year Race, Part 1. A 3D animated story.
+#animatedstory #3danimation #animation #fantasystory #filmbyrocky
+```
+YouTube Shorts title:
+```
+Nobody Looked Back for 100 Years. I Did. | The Hundred-Year Race, Part 1 (3D Animated Story)
+```
+YouTube Shorts description:
+```
+Great-grandma started it. Then Grandpa, Mum and Finn. On the day she turns twelve, Kit gets the torch, and every town on the road shouts the same two words at her: don't stop. Part 1 of an original 3D animated story about one family and the longest race in the world.
+#animatedstory #3danimation #fantasy
+```
+
+## The Hundred-Year Race, Part 2 (out/race_02.mp4, planned 7 Jan, 8:30 AM)
+Instagram:
+```
+Behind me there is nothing. If I stop running, you're next.
+I read the words on the torch. We were never runners.
+The Hundred-Year Race, Part 2. A 3D animated story.
+#animatedstory #3danimation #animation #fantasystory #filmbyrocky
+```
+YouTube Shorts title:
+```
+If I Stop Running, You Disappear | The Hundred-Year Race, Part 2 (3D Animated Story)
+```
+YouTube Shorts description:
+```
+The world behind Kit is white paper, and a boy called Oli has had the same birthday for a hundred years. Then there is a light on the road in front of them, and it is coming straight at them. Part 2 of an original 3D animated story.
+#animatedstory #3danimation #fantasy
+```
+
+## The Hundred-Year Race, Part 3 (out/race_03.mp4, planned 8 Jan, 8:30 AM)
+Instagram:
+```
+Two torches. One road. If we both stop, the world ends.
+Then a boy with a birthday cake asked me for a light.
+The Hundred-Year Race, Part 3, the last part. A 3D animated story.
+#animatedstory #3danimation #animation #fantasystory #filmbyrocky
+```
+YouTube Shorts title:
+```
+If We Both Stop, the World Ends | The Hundred-Year Race, Part 3 (3D Animated Story)
+```
+YouTube Shorts description:
+```
+Two families have been racing each other for a hundred years, and both torches have the same words on them. How do you rest when the world needs you to run? The last part of an original 3D animated story.
+#animatedstory #3danimation #fantasy
+```
