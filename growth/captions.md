@@ -2242,7 +2242,7 @@ Instagram:
 Where a ₹349 mobile recharge really goes. Our approximate calculation.
 #mobilerecharge #jio #trai #malayalam #orurupayudekanakku
 
-## 88. Split EP33: 80% OFF and the new 30-day price rule (for 3 Jan 2027, 1:00 PM; waiting for the owner's yes to the script)
+## 88. Split EP33: 80% OFF and the new 30-day price rule (for 3 Jan 2027, 1:00 PM)
 YouTube title: ഓൺലൈൻ ഷോപ്പിംഗ് 80% OFF: ശരിക്കും എത്ര ലാഭം?
 YouTube description:
 80% OFF, but how much did you really save? From 1 January 2027, when an online shop in India announces a discount, it must also show the lowest price of the previous 30 days. We open up a ₹499 T-shirt: about ₹24 GST, ₹117 app fee and delivery, ₹170 to make it, ₹58 returns and packing, and about ₹130 left for the seller before adverts and staff.
@@ -2254,3 +2254,16 @@ Instagram:
 ഓൺലൈൻ ഓഫർ ശരിക്കും ഓഫറാണോ? ജനുവരി 1 മുതൽ പുതിയ നിയമം!
 What the new 30-day price rule shows you, and where ₹499 of a T-shirt goes. Our approximate example.
 #onlineshopping #discount #consumerrights #malayalam #orurupayudekanakku
+
+## 89. അകത്ത് EP5: no meter, free ride (for 2 Jan 2027, 7:30 PM; recheck the fare news first, the film shows ₹30 and ₹15/km)
+YouTube title: മീറ്റർ ഇട്ടില്ലെങ്കിൽ ഓട്ടോ ഫ്രീ? | 5 km Auto Fare
+YouTube description:
+In March 2025 Kerala ordered a sticker on every auto: no meter, free ride. Ten days later the order was being withdrawn. Why? And what should 5 km really cost? ₹30 for the first 1.5 km, then ₹15 a km = ₹82.50 by day, in town.
+മീറ്റർ ഇട്ടില്ലെങ്കിൽ ഓട്ടോ യാത്ര ഫ്രീ എന്ന ഉത്തരവ് പത്ത് ദിവസം മാത്രം. 5 കിലോമീറ്ററിന് സർക്കാർ നിരക്ക് എത്ര?
+Fare as on 1 January 2027; a rise to ₹40 has been recommended. Night and out-of-town trips cost more. Based on news reports of March 2025 and December 2026.
+#autorickshaw #malayalam #kerala
+Instagram:
+No meter? Your auto ride is free! Kerala's rule lasted just 10 days. 🛺
+മീറ്റർ ഇട്ടില്ലെങ്കിൽ ഓട്ടോ ഫ്രീ! എന്തുകൊണ്ട് ആ ഉത്തരവ് വീണു?
+What 5 km should cost in a Kerala auto: ₹82.50 at today's government fare.
+#autorickshaw #keralaauto #autofare #malayalam #insidemalayalam
