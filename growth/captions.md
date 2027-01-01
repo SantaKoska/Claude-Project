@@ -2332,3 +2332,16 @@ Instagram:
 ടാങ്കറിന് പിന്നിൽ ചങ്ങല എന്തിന്? ശരിക്കുള്ള രക്ഷകൻ പക്ഷേ, പമ്പിലാണ്.
 Static charge, one spark, and the small earthing wire that comes before the pipe.
 #petroltanker #lorry #howitworks #malayalam #insidemalayalam
+
+## 95. Split EP35: a 4 km a litre bus beats your 50 km scooter (for 6 Jan 2027, 7:30 PM)
+YouTube title: 4 km മൈലേജ് ബസ് സ്കൂട്ടറിനെ തോൽപ്പിച്ചു! | KSRTC vs Scooter
+YouTube description:
+A KSRTC bus runs only about 4 km on a litre of diesel. Your scooter runs about 50 on a litre of petrol. But the bus carries 50 people: 4 x 50 = 200 km a litre for each person. With only 5 on board the scooter wins; with 13 the bus is ahead.
+ബസിന്റെ മൈലേജ് കൂട്ടുന്നത് എഞ്ചിനല്ല, നിങ്ങളാണ്! നാളെ സ്കൂട്ടറോ, ബസോ?
+Our own approximate calculation, fuel only: one person on the scooter, 50 km a litre; an ordinary bus, 4 km a litre. Two people on the scooter double its number.
+#ksrtc #malayalam #mileage
+Instagram:
+This bus gives only 4 km a litre. And it beats your 50 km scooter! 🚌🛵
+ജയിക്കാൻ എത്ര പേർ വേണം? വെറും 13!
+One litre against one litre, counted per person. Fuel only, approximate.
+#ksrtc #keralabus #scooter #mileage #malayalam
