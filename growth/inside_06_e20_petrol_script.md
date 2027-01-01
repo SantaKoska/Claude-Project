@@ -7,12 +7,12 @@
 - Closing question everybody has an answer to: did your mileage fall?
 - It is not a fourth auto film, but the same viewers.
 
-Hook: "One fifth of the petrol in your bike isn't petrol!"
-Title: see the lint below.
+Hook: "You pay ₹100 for petrol, but up to 20% of it isn't petrol!" (80.8 on hookscore; 20% is by volume)
+Title: പെട്രോളിൽ 20% പെട്രോളല്ല! | E20 Petrol Test Explained (98)
 
 ## Voice (one take, gemini-3.8-flash-tts, Charon, no style prompt; about 60 s)
 ```
-നിങ്ങളുടെ വണ്ടിയിൽ അടിക്കുന്ന പെട്രോളിൽ, ഏകദേശം അഞ്ചിലൊന്ന്... പെട്രോളല്ല!
+നൂറ് രൂപയ്ക്ക് പെട്രോൾ അടിച്ചാൽ, അതിൽ ഇരുപത് ശതമാനം വരെ... പെട്രോളല്ല!
 
 പിന്നെ, എന്താണത്? കുറച്ച് വെള്ളം ഒഴിച്ചാൽ, അത് പുറത്തുവരും.
 
