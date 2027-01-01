@@ -1,6 +1,6 @@
 # NINE PEOPLE: Part 3, "Now there is one" (Final)
 
-Original story, world and characters (31 Dec 2026). The owner said go for all three parts the same evening.
+Original story, world and characters (31 Dec 2026). The owner said go for all three parts the same evening. **Voices recorded 31 Dec 2026** (`audio/nine_03_voice.mp3`), film built 1 Jan 2027 (`out/nine_03.mp4`).
 Length: 192 words, about 74 s (estimate; the recording will give the real times).
 
 Upload title: **Now There Is One | Nine People, Part 3 (Final)** (title check 94 of 100). Cover words: **EVERYBODY HIDE**
