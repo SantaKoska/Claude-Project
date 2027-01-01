@@ -2319,3 +2319,16 @@ You slept for 8 hours. Your fan drank 370 litres of water! 💧
 കറന്റ് ഉണ്ടാക്കുന്നത് ഇടുക്കി ഡാമിലല്ല... ഒരു മലയ്ക്കുള്ളിൽ!
 Inside the Idukki power house at Moolamattom: 660 metres down, 400 km/h water, 6 machines.
 #idukki #moolamattom #kseb #malayalam #insidemalayalam
+
+## 94. അകത്ത് EP9: why does a tanker drag a chain? (for 6 Jan 2027, 1:00 PM)
+YouTube title: 20,000 ലിറ്റർ പെട്രോൾ, ഒരു ചങ്ങല! എന്തിന്? | Tanker Chain
+YouTube description:
+Why does a petrol tanker drag a chain on the road? Moving petrol builds up static charge, and one spark is enough. The chain takes that charge to the ground. But chains wear out, so the real protection is at the pump: 10 still minutes, then an earthing wire clipped on before the pipe.
+പെട്രോൾ ടാങ്കറിന് പിന്നിലെ ചങ്ങല ആരോ മറന്നതല്ല! നിങ്ങളുടെ നാട്ടിലെ ടാങ്കറിൽ അത് ഇപ്പോഴും ഉണ്ടോ?
+Sources: Petroleum Rules 2002 (PESO), IOCL Marketing Discipline Guidelines 2024, IS 13187.
+#petrol #malayalam #insidemalayalam
+Instagram:
+20,000 litres of petrol, and a chain dragging on the road. Nobody forgot it! ⛓️
+ടാങ്കറിന് പിന്നിൽ ചങ്ങല എന്തിന്? ശരിക്കുള്ള രക്ഷകൻ പക്ഷേ, പമ്പിലാണ്.
+Static charge, one spark, and the small earthing wire that comes before the pipe.
+#petroltanker #lorry #howitworks #malayalam #insidemalayalam
