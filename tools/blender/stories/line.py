@@ -1,0 +1,81 @@
+# THE QUEUE: lines of all three parts, with the direction for the voice. (who, line, pause after the line, direction, options)
+# (the file is called line.py because "queue" is a Python module.) B = Bo, G = Grandad, W = the Warden, O = the old man, L = the soup lady; T (twins) and C (ice cream lady) are recorded with L, D (crossed legs) with W
+NAME = 'THE QUEUE'
+_eq = 'equalizer=f=3200:t=q:w=1:g=2,acompressor=threshold=-20dB:ratio=3:attack=6:release=90:makeup=2'
+VOICES = dict(
+    B=dict(voice='Despina', tempo=1.10, pitch=1.06, whole=1, rms=.13, eq='highpass=f=120,' + _eq),
+    G=dict(voice='Sadaltager', tempo=1.06, pitch=.97, rms=.13, eq='highpass=f=75,' + _eq),
+    W=dict(voice='Orus', tempo=1.10, pitch=1.0, rms=.13, eq='highpass=f=80,' + _eq),
+    O=dict(voice='Iapetus', tempo=1.06, pitch=1.02, rms=.13, eq='highpass=f=80,' + _eq),
+    L=dict(voice='Callirrhoe', tempo=1.10, pitch=1.0, rms=.13, eq='highpass=f=110,' + _eq),
+    T=dict(voice='Callirrhoe', files=['L.wav'], tempo=1.10, pitch=1.30, rms=.13, eq='highpass=f=150,' + _eq),
+    C=dict(voice='Callirrhoe', files=['L.wav'], tempo=1.06, pitch=.90, rms=.13, eq='highpass=f=100,' + _eq),
+    D=dict(voice='Orus', files=['W.wav'], tempo=1.10, pitch=1.12, rms=.13, eq='highpass=f=90,' + _eq))
+_b = 'A polite, stubborn eleven-year-old boy telling a strange true story with a straight face. '
+_g = 'A kind, proud old grandfather. '
+_w = 'A very loud official with a whistle. '
+_o = 'A friendly, light, very old man, a little guilty. '
+_l = 'A cheerful lady who loves queues. '
+PARTS = {1: [
+ ('B', "I've waited eleven years in this queue. Nobody knows what it's for. Today, I'm next.", .34, _b + 'Proud, close to the ear.', dict(in_=.22)),
+ ('B', 'It goes over the hills, under the river, and twice around the school.', .30, _b + 'Impressed by it himself.', {}),
+ ('B', 'Ten thousand people. One rule. If you step out, you go to the back.', .22, _b + 'Serious, explaining the law.', dict(in_=.18)),
+ ('W', 'No pushing!', .28, _w + 'Right next to somebody\'s ear.', dict(shout=1)),
+ ('B', 'People get married in the queue. I was born in the queue. I learned to walk in it. Very slowly.', .30, _b + 'Listing it, deadpan at the end.', dict(in_=.20)),
+ ('B', "Everybody has an idea what it's for.", .20, _b + 'Lively.', {}),
+ ('L', 'Soup. The best soup in the world.', .16, _l + 'Dreamy.', dict(in_=.14)),
+ ('T', 'A dragon!', .16, 'Two excited little children shouting together.', dict(shout=1)),
+ ('D', "They told me it's the toilet.", .42, 'A man who urgently needs the toilet, in a small strained voice.', {}),
+ ('B', "Grandad has been here for sixty years. He doesn't guess any more.", .30, _b + 'Warmer, quieter.', dict(in_=.20)),
+ ('G', 'Whatever it is, Bo, it will be worth it.', .46, _g + 'Sure of it.', {}),
+ ('B', 'Then the soup lady went in. And there was nobody in front of me.', .55, _b + 'Slower, amazed.', dict(in_=.30)),
+ ('L', 'Next!', .34, _l + 'Polite, from behind a door.', dict(wet=1)),
+ ('G', 'Shout it back to us! Tell us what it is!', .42, _g + 'Excited like a boy.', dict(in_=.12)),
+ ('B', 'I wiped my shoes. I combed my hair. I opened the door.', .85, _b + 'Slow, very careful, holding his breath.', dict(in_=.26)),
+ ('B', "It was a lady's back. The same lady.", .34, _b + 'Confused.', dict(in_=.30)),
+ ('L', "Oh, hello again! It's another queue. It must be really good!", .42, _l + 'Delighted.', dict(in_=.14)),
+ ('B', 'I looked over her shoulder. The hills. The river. The school. Twice.', .46, _b + 'Slowly understanding, each one heavier.', dict(in_=.28)),
+ ('B', "It wasn't another queue. It was ours. There is no front.", .60, _b + 'Almost a whisper.', dict(in_=.30)),
+ ('B', "I was next. Now I'm last.", 2.2, _b + 'Small and dry.', dict(in_=.24)),
+], 2: [
+ ('B', 'The queue is a circle. There is no front. And nobody believes me.', .30, _b + 'Out of breath, urgent.', dict(in_=.16)),
+ ('L', "Shh. You'll lose your place.", .16, _l + 'Whispering kindly.', dict(in_=.12)),
+ ('B', 'My place in what?', .14, 'An eleven-year-old boy, completely puzzled.', {}),
+ ('L', 'In the new queue!', .42, _l + 'Thrilled.', {}),
+ ('B', 'So I did the worst thing you can do. I stepped out.', .95, _b + 'Brave, then very slow.', dict(in_=.32)),
+ ('B', 'It was just grass.', .36, _b + 'A surprised little laugh.', {}),
+ ('W', 'Back in line! Back in line!', .24, _w + 'Running after somebody.', dict(in_=.08, shout=1)),
+ ('B', 'Who told you to guard it?', .18, 'An eleven-year-old boy, honestly curious.', {}),
+ ('W', 'The people at the front!', .28, _w + 'Very sure.', {}),
+ ('B', 'There is no front.', .70, 'An eleven-year-old boy, gently.', dict(slow=1.03)),
+ ('B', 'He had been blowing that whistle for forty years. He sat down in the grass, and took it off.', .50, _b + 'Quiet, sorry for him.', dict(in_=.30)),
+ ('B', "Then I looked at them. Ten thousand people, and every one of them was looking at the back of somebody's head.", .36, _b + 'Seeing it for the first time.', dict(in_=.22)),
+ ('B', 'Nobody had ever looked sideways.', .46, _b + 'Simple and strong.', dict(slow=1.02)),
+ ('B', "So I did. And I thought, if it's a circle, then what's in the middle?", .50, _b + 'A new idea, getting excited.', dict(in_=.22)),
+ ('B', 'I walked all day. No rope. No whistle. Flowers up to here.', .36, _b + 'Happy and free.', dict(in_=.18)),
+ ('B', 'And right in the middle there was a tree. And under the tree sat a very, very old man.', .40, _b + 'Slower, full of mystery.', dict(in_=.22)),
+ ('B', 'He was tying his shoe.', .85, _b + 'Very quiet.', dict(slow=1.03)),
+ ('O', 'Oh. Hello. Are they still there?', 2.2, _o + 'Surprised by a visitor, then a bit worried.', dict(in_=.32)),
+], 3: [
+ ('B', 'Ten thousand people have waited a hundred years. I just found out what for.', .34, _b + 'Stunned.', dict(in_=.24)),
+ ('O', 'I only stopped to tie my shoe.', .46, _o + 'Apologising.', {}),
+ ('O', 'Somebody stood behind me. Then somebody stood behind her.', .34, _o + 'Remembering, helpless.', dict(in_=.26)),
+ ('B', "Why didn't you say something?", .18, 'An eleven-year-old boy who cannot believe it.', {}),
+ ('O', "I did! I said, I'm only tying my shoe! And they said, no pushing.", .40, _o + 'Protesting, then giving up.', dict(in_=.20)),
+ ('B', 'So what are we waiting for?', .30, 'An eleven-year-old boy, slowly.', {}),
+ ('O', 'No idea. I was on my way to get an ice cream.', .60, _o + 'Cheerful.', dict(in_=.20)),
+ ('B', "I ran all the way back, and I told them. It's nothing! It's for nothing!", .55, _b + 'Running, then shouting.', dict(in_=.20)),
+ ('B', 'Nobody moved.', .55, _b + 'Flat, lonely.', {}),
+ ('G', "Sixty years, Bo. It can't be for nothing.", .60, _g + 'Quiet and hurt.', dict(in_=.24, slow=1.0)),
+ ('B', 'Grandad? Where did you meet Grandma?', .46, 'An eleven-year-old boy, soft.', dict(in_=.22)),
+ ('G', 'Here. She was behind me.', .55, _g + 'Smiling at a memory.', dict(in_=.28, slow=1.0)),
+ ('B', "Then it wasn't for nothing.", .50, 'An eleven-year-old boy, warm and sure.', {}),
+ ('G', 'She was always pushing.', .65, _g + 'Laughing with wet eyes.', dict(slow=1.0)),
+ ('B', "I didn't tell anybody to leave. I just went out on the grass, stopped, and tied my shoe.", .60, _b + 'Calm.', dict(in_=.24)),
+ ('B', 'And somebody came and stood. Not behind me. Next to me.', .50, _b + 'Tender, the last three words slowly.', dict(in_=.34)),
+ ('B', 'Then one more. Then everybody.', .90, _b + 'Growing, full of joy.', dict(in_=.30)),
+ ('B', 'One man stopped, and it started. One man stepped out, and it was over.', .46, _b + 'Simple, like the end of a fairy tale.', dict(in_=.28)),
+ ('B', 'And then we all went to get an ice cream.', .50, _b + 'Happy.', {}),
+ ('C', 'One at a time, please.', .50, 'A friendly lady in an ice cream van.', {}),
+ ('B', 'Oh no.', 2.3, 'An eleven-year-old boy, deadpan, seeing it start again.', {}),
+]}
