@@ -431,3 +431,5 @@ Numbers from the owner's Instagram and YouTube insights. Add a row after every p
 - Cover words go below the object that tells the story: in the first version the title covered half the button and the finger.
 - Scores for all 12 remaining films are written against guessed timing with relative times only (start and end of each line), so they fit as soon as the real voices are cut.
 - The Gemini voice limit is shared with the Malayalam channel: agree who records first each day (new allowance 1:30 PM IST).
+
+- **1 Jan 2027, 8:47 PM IST: three wheels (Inside EP2) 47,777 views, 641 likes, 1 comment at 8.7 h; auto fare 48,740 views, 631 likes, 26 comments at 27 h.** Two best starts in a row, both about the auto, in two different series: the topic is what carries them. Idukki dam 876 views, 17 likes at 1.1 h (no subject overlap with the autos). Channel 1,070 subscribers, 701,572 views.
