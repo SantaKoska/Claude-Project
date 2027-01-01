@@ -396,3 +396,5 @@ Numbers from the owner's Instagram and YouTube insights. Add a row after every p
 - EP32 recharge: the hook was tightened before recording so that '13!' is spoken at about 3 s instead of 7 s.
 
 - **1 Jan 2027, voice pitch check:** Charon's pitch changes from take to take with the same text (108-147 Hz today). Published voices: median 113-131 Hz, 3-second spread 1.8-2.9 semitones. Measure each take with `build/split32/voice/steady.py` before building. Removing exclamation marks did not lower it. Each take uses one of the 10 daily requests.
+- **1 Jan 2027, 1:42 PM IST:** auto fare (EP31) 5,636 views, 222 likes, 9 comments at 19.9 h (2,559 / 38 / 1 at 17 h): the best of the newest 12. Three wheels 945 views, 17 likes at 1.6 h. Subscribers 968 (952 at 10:45 AM). News topic + Malayalam price question + English search words is the recipe to repeat; 80% OFF (EP33) follows it.
+- Title script reuses an existing output frame if it is newer than the source: delete `pt/` before rechecking a label change (finish.sh already clears `final/`).
