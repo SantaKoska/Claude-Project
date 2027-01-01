@@ -75,7 +75,7 @@ PARTS = {1: [
  ('G', "You're late! Three years late! You know the rule!", .28, _g + 'Waving a contract.', dict(in_=.10, shout=1)),
  ('N', 'Whose rule?', .62, 'A thirteen-year-old girl, calm and dangerous.', {}),
  ('B', 'We never liked people. It was in the contract.', .40, _b + 'Shy, a little ashamed.', dict(wet=1, in_=.24)),
- ('N', "It was never the monsters' rule. It was his.", .50, _n + 'Pointing at the truth.', dict(in_=.22)),
+ ('N', "It was never the monsters' rule. It was his.", .95, _n + 'Pointing at the truth.', dict(in_=.22)),
  ('N', "Now he does the deliveries. And my dad and I make the pizza. And if it's late?", .36, _n + 'Warm, cheeky at the end.', dict(in_=.20)),
  ('B', 'I can wait.', 2.6, _b + 'Friendly, enjoying this very much.', dict(wet=1)),
 ]}
