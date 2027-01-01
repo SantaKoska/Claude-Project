@@ -434,3 +434,7 @@ Numbers from the owner's Instagram and YouTube insights. Add a row after every p
 
 - **1 Jan 2027, 8:47 PM IST: three wheels (Inside EP2) 47,777 views, 641 likes, 1 comment at 8.7 h; auto fare 48,740 views, 631 likes, 26 comments at 27 h.** Two best starts in a row, both about the auto, in two different series: the topic is what carries them. Idukki dam 876 views, 17 likes at 1.1 h (no subject overlap with the autos). Channel 1,070 subscribers, 701,572 views.
 - **1 Jan 2027, 9:45 PM IST:** three wheels 60,693 / 743 likes at 9.7 h; auto fare 50,708 / 653 at 27.9 h; Idukki 3,427 / 124 at 2.0 h: like rate 3.6%, the highest of the newest 30 (autos 1.2%). Drivers correct our numbers in the comments (Ape 25 to 27 km a litre): use the cautious figure in trade scripts.
+
+- **1 Jan 2027, 11:56 PM IST:** three wheels 94,246 views / 1,144 likes at 11.9 h (our second biggest video ever, after porotta 275,150); auto fare 54,159 at 30.1 h; Idukki 9,487 / 367 likes at 4.2 h (3.9% like rate); cooker 633. Channel 1,130 subscribers, up 50 in two hours.
+- YouTube search, last 10 days: "why" questions about KSRTC and lorries reach 0.5 to 2 million on channels with 1,000 to 5,000 subscribers. So 5 January = why some lorry wheels hang in the air.
+- Blender scenes: anything moved inside one shot must be put back at the top of state(); the lorry's diesel tank stayed in the air in every later shot.

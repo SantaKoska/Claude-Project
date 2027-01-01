@@ -2293,3 +2293,16 @@ You pay ₹100 for petrol. Up to 20% of it isn't petrol! ⛽
 പെട്രോളിനുള്ളിൽ ശരിക്കും എന്താണ്? 30 ml വെള്ളം അത് കാണിച്ചുതരും.
 E20 petrol and ethanol explained with a lab test. Don't try it at home.
 #e20petrol #petrol #ethanol #malayalam #insidemalayalam
+
+## 92. അകത്ത് EP7: why are some lorry wheels in the air? (for 5 Jan 2027, 1:00 PM)
+YouTube title: 14 ചക്രം, 4 എണ്ണം വായുവിൽ! എന്തിന്? | Why Lorry Wheels Lift
+YouTube description:
+That lorry ahead of you has 14 wheels, but 4 of them don't touch the road. They are not broken: the driver lifted them. An air bag raises the axle when the lorry is empty, to save tyres and diesel. With a load the axle comes down and the lorry may carry 12.5 tonnes more, about 250 bags of cement. And if it stays up with a full load? Double the weight on an axle and the harm to the road is about 16 times.
+ലോറിയുടെ ചില ചക്രങ്ങൾ വായുവിൽ നിൽക്കുന്നത് എന്തുകൊണ്ട്? ലിഫ്റ്റ് ആക്സിൽ എങ്ങനെ പ്രവർത്തിക്കുന്നു?
+Weights are for a 14-wheel 8x2 lorry; tyre price approximate; 16 times comes from the fourth power law, an approximation. Overloading fine: Motor Vehicles Act, Section 194.
+#lorry #malayalam #insidemalayalam
+Instagram:
+That lorry ahead of you has 14 wheels. 4 of them never touch the road! 🚛
+കേടായതല്ല, ഡ്രൈവർ പൊക്കി വെച്ചതാണ്. എന്തിന്?
+How a lorry's lift axle works: the air bag, 250 bags of cement, and what it does to our roads.
+#lorry #liftaxle #truck #malayalam #insidemalayalam
