@@ -37,7 +37,7 @@ def crash_(lt, D, t):           # half a second of Part 1: the helmet, the glass
     hall(); inroom(); table_guards(0, still=True); a = .06; glasspane(lt < a, .10); s = max(0, lt - a); p = V3(.6, -1.2 - 1.6 * s, 6.4 - 1.5 * s * s); helm(p if lt >= a else V3(.6, -1.2 - 5 * (a - lt), 6.4), (-3 * lt, 1.4 * s, 0), 1.2); shards(s * .7 if lt >= a else -1); light(0, (2, -9, 9), (.5, 0, 6), 1300, '#e8f4ff', 3); light(1, (-5, -5, 3), (0, 0, 6), 500, '#7ad0ff', 2); cam_at(cam, V3(-.5, -11.8 - .5 * lt, 4.2) + hit(t, t - lt + a, .55, 5), (.1, 0, 6.3), 25)
 def boots_run(lt, D, t):     # it was keeping them in: painted boots over broken glass
     hall(1.15); inroom(); shards(9.); F_ = (('three', -1.3, 0), ('six', .4, .16), ('seven', 1.6, .30), ('two', -.4, .48), ('five', 1.0, .66), ('four', -1.6, .80))
-    for n, x, t0 in F_: y = 1.0 - 9.0 * (lt - t0 + .45); g_(n, x, y, 0, 'Sprint_Loop', t, max(0, 1.4 * min(1, (y + 2.2) / 2.0)))
+    for n, x, t0 in F_: y = 1.0 - 9.0 * (lt - t0 + .45); g_(n, lerp(x, dict(three=-1.9, six=-1.35, two=-1.35, four=-1.9, seven=2.75, five=2.75)[n], ease(min(1, max(0, (-4.5 - y) / 5.5)))), y, 0, 'Sprint_Loop', t, max(0, 1.4 * min(1, (y + 2.2) / 2.0)))
     prints([(x + (.18 if i % 2 else -.18), -2.4 - 1.5 * i, 0, 1. if -2.4 - 1.5 * i > 1.0 - 9.0 * (lt - t0 + .45) else 0) for n, x, t0 in F_ for i in range(8)]); light(0, (-3, -10, 4), (0, -5, 1), 760, '#fff0dc', 3); light(1, (4, -2, 4), (0, -5, 1), 560, '#7a9cff', 2); cam_at(cam, (.7, -12.4, .62), (0, -3, 2.0), 20, .05)
 # ---------------------------------------------------------------- 3: four doors
 def _rattle(i, lt, t, x=0., cz=3.2):
@@ -189,7 +189,7 @@ def eight_of_us(lt, D, t):   # the guard's own reflection settles on the ninth c
 def cover_shot(lt=0, D=1, t=1.):   # they got out: the row of guards behind a terrified Sam
     hall(1.15); inroom(); k = stand(sam(), 0, -11.2, .04, 'Sprint_Loop', .3, mood='terror', mouth='scream', look=(0, 0)); arm(k, 'R', (-.75, .35, .1), (.35, .35, .9)); arm(k, 'L', (.75, .35, .1), (-.35, .35, .9))
     for n, x, dy in ROW: g_(n, x * 1.12, -7.4 + dy, 0, 'Sprint_Loop', t, mood='cocky', mouth='laugh')
-    h = H(k); two_light(h, 460, 560); light(2, (0, -11, 7), (0, -7, 3), 560, '#ffd8a0', 3); cam_at(cam, (0, -17.6, 2.9), (0, -6, 4.5), 25)
+    h = H(k); two_light(h, 460, 560); light(2, (0, -11, 7), (0, -7, 3), 560, '#ffd8a0', 3); cam_at(cam, (0, -17.6, 2.9), (0, -6, 4.5), 25); cam.data.shift_y = -.085   # the faces sit above the title
 
 SH = [(0, climb), (W0(1), grip), (S_(1) + 1.02, march), (W0(2), boss_says), (S_(2) + 1.16, all_turn), (W0(3) - .05, run_hall), (W0(4), crash_), (S_(4) + .62, boots_run), (W0(5), rat1), (S_(5) + .46, rat2), (S_(5) + .98, rat3), (S_(5) + 1.46, rat4), (W0(7), by_me), (W0(8), gal_wide), (S_(8) + 1.55, gal_close), (W0(9), snow3), (W0(10), sea2), (W0(11), lunch), (S_(11) + 1.22, old_one),
       (W0(12), hide), (W0(13), shh), (W0(14), last_tuesday), (W0(15), keeps), (W0(16), yourself), (W0(17), belong), (W0(18), too_loud), (S_(18) + .98, six_heads), (W0(19), another), (W0(20), six_behind), (W0(21), the_kick), (S_(21) + 1.28, domino1), (S_(21) + 2.14, domino2), (W0(22), door5), (W0(23), funny), (W0(24), only_four), (W0(25), you_first),
