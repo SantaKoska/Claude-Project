@@ -187,6 +187,10 @@ class Folk:
         if kind == 'bride': P(cyl('vl', .62, 1.2, nw.glassy('veilg', .55, .05), 20, .40), hd, (0, .30, .34)); [box(hd, (.14, .14, .14), (-.36 + a * .18, -.28, 1.0), mat('fk_fl%d' % (a % 2), ('#ffffff', '#ff8ab0')[a % 2], .7), .05) for a in range(5)]
         elif kind == 'groom': box(hd, (.70, .66, .50), (0, 0, 1.18), c, .05); box(hd, (1.0, .94, .07), (0, 0, .97), c, .02)
         elif kind == 'drum': box(hd, (.80, .74, .46), (0, 0, 1.18), c, .08); box(hd, (.84, .16, .07), (0, -.40, .97), c2, .02); box(hd, (.16, .16, .34), (0, -.3, 1.52), c2, .05)
+        elif kind == 'del':      # everybody who was ever late: a delivery cap, a box on the back
+            k1 = mat('fk_c%d' % ((i * 3 + 4) % 8), CC[(i * 3 + 4) % 8], .6); box(hd, (1.0, .92, .32), (0, .01, 1.0), k1, .13, seg=4); box(hd, (.86, .42, .07), (0, -.58, .88), k1, .03, (.14, 0, 0)); P(cyl('fpz', .15, .04, mat('fk_gold', '#ffc83a', .5), 18), hd, (0, -.47, 1.02), (X90, 0, 0)); box(r, (.86, .46, .80), (0, .54, 1.86), mat('fk_c%d' % ((i * 5 + 1) % 8), CC[(i * 5 + 1) % 8], .7), .08, seg=3)
+        elif kind == 'win':      # winter: a woollen hat with a bobble, a scarf
+            k1, k2 = mat('fk_c%d' % ((i + 4) % 8), CC[(i + 4) % 8], .9), mat('fk_cr', '#fff0d8', .9); box(hd, (1.0, .92, .40), (0, .01, 1.0), k1, .15, seg=4); box(hd, (1.04, .96, .18), (0, .01, .84), k2, .07, seg=3); box(hd, (.28, .28, .28), (0, 0, 1.30), k2, .11, seg=3); box(r, (1.02, .78, .24), (0, -.02, 2.42), k1, .09, seg=3); box(r, (.26, .12, .70), (.26, -.36, 2.06), k1, .05)
         elif i % 3 == 0: P(cyl('ph', .30, .66, mat('fk_c%d' % ((i + 4) % 8), CC[(i + 4) % 8], .6), 16, .02), hd, (.04, 0, 1.28), (0, .10, 0))
         self.a = []
         for a in (-1, 1): j = joint('fa', r, (a * .64, 0, 2.28)); box(j, (.30, .32, .96), (0, 0, -.42), c, .07); box(j, (.27, .28, .26), (0, 0, -1.0), s, .08); self.a.append(j)

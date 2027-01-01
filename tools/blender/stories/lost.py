@@ -73,5 +73,5 @@ PARTS = {1: [
  ('I', "Mr Pym? I'd like to hand something in.", .42, 'An eleven-year-old girl, kind and gentle, speaking to an old man.', dict(in_=.24)),
  ('P', 'What does it...', 1.0, _p + 'Starts the usual question and his voice breaks off.', {}),
  ('B', 'You said right back.', .70, _b + 'Tender, no blame at all.', dict(slow=1.0)),
- ('P', 'I got lost.', 2.8, 'An old man who sounds like a small boy, close to tears, very quiet.', dict(slow=1.0)),
+ ('P', 'I got lost.', 4.8, 'An old man who sounds like a small boy, close to tears, very quiet.', dict(slow=1.0)),
 ]}

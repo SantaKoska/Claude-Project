@@ -15,9 +15,9 @@ def parcel(name, lines, w=5.2, h=3.0, col='#f2dfb4', ink=(44, 30, 26), sizes=Non
     """a parcel tag as a picture: typed lines on old paper"""
     def mk():
         from PIL import Image, ImageDraw, ImageFont; k = 200; W_, H_ = int(w * k), int(h * k); c = tuple(int(255 * v ** (1 / 2.2)) for v in hexrgb(col)); im = Image.new('RGB', (W_, H_), c); d = ImageDraw.Draw(im); R = random.Random(len(name)); [d.point((R.randrange(W_), R.randrange(H_)), fill=tuple(max(0, q - R.randrange(8, 26)) for q in c)) for _ in range(W_ * H_ // 60)]
-        d.rectangle((26, 26, W_ - 26, H_ - 26), outline=(168, 60, 44), width=8); y0 = H_ / 2 - sum((sizes or [90] * len(lines))) * .62
+        d.rectangle((26, 26, W_ - 26, H_ - 26), outline=(168, 60, 44), width=8); y0 = H_ * (.31 if stamp else .5) - sum((sizes or [90] * len(lines))) * .62
         for i, l in enumerate(lines): s = (sizes or [90] * len(lines))[i]; f = ImageFont.truetype(FONT_T, s); d.text((W_ / 2, y0 + s * .62), l, font=f, fill=ink, anchor='mm'); y0 += s * 1.24
-        if stamp: q = Image.new('RGBA', (W_, H_), (0, 0, 0, 0)); e = ImageDraw.Draw(q); f = ImageFont.truetype(FONT_T, 210); b = e.textbbox((W_ / 2, H_ / 2), stamp[0], font=f, anchor='mm'); e.text((W_ / 2, H_ / 2), stamp[0], font=f, fill=stamp[1] + (235,), anchor='mm'); e.rounded_rectangle((b[0] - 34, b[1] - 30, b[2] + 34, b[3] + 30), 26, outline=stamp[1] + (235,), width=16); q = q.rotate(9, resample=3); im.paste(q, (0, 0), q)
+        if stamp and stamp[0]: q = Image.new('RGBA', (W_, H_), (0, 0, 0, 0)); e = ImageDraw.Draw(q); f = ImageFont.truetype(FONT_T, 210); b = e.textbbox((W_ / 2, H_ * .69), stamp[0], font=f, anchor='mm'); e.text((W_ / 2, H_ * .69), stamp[0], font=f, fill=stamp[1] + (235,), anchor='mm'); e.rounded_rectangle((b[0] - 34, b[1] - 30, b[2] + 34, b[3] + 30), 26, outline=stamp[1] + (235,), width=16); q = q.rotate(6, resample=3, center=(W_ / 2, H_ * .69)); im.paste(q, (0, 0), q)
         return imgmat('lw_' + name, im, .22)
     m = bpy.data.materials.get('lw_' + name) or mk(); return m
 import glob
@@ -128,7 +128,9 @@ def office(k=1., w='lwin', clock=None, glass=0., lobby=False, sh=True):
     if glass is not None: pane(glass)
     if clock is not None: wclock(clock)
     if lobby: need('lobby', _lobby)
-def clear(): rw.clear()
+def clear(): rw.clear(); noglint(True)
+def noglint(v=False): [setattr(o, 'visible_glossy', v) for o in s1_AR]      # no square lamps mirrored in glass
+import shadow01 as _s1; s1_AR = _s1.AR
 # ================================================================ the people
 yel = lambda: L_('mit', '#ffc81e', .95, 34, .9)
 def _mitten(parent=None, c=(0, 0, 0), s=1., rot=(0, 0, 0)):      # cuff up, fingers down
@@ -219,8 +221,8 @@ def _tag(name, lines, w, h, sizes, stamp=None, col='#f2dfb4'):
     r = grp('tag_' + name); c = card('tg', parcel(name, lines, w, h, col, sizes=sizes, stamp=stamp), w, h); P(c, r, (0, -.032, 0)); box(r, (w + .06, .05, h + .06), (0, 0, 0), paperm_(), .02); P(torus(.15, .05, brass(), 24, 8), r, (-w / 2 + .34, -.04, h / 2 - .34), (X90, 0, 0)); return r
 def tag(name, p, rot=(0, 0, 0), s=1.): L = TAGS[name]; r = need('tag_' + name, lambda: _tag(name, *L)); r.location = p; r.rotation_euler = rot; r.scale = (s,) * 3; return r
 RED, GRN = (196, 40, 36), (30, 130, 70)
-TAGS = dict(girl=(('FOUND:', 'ONE GIRL', 'BROWN HAIR', 'BITES HER NAILS'), 5.2, 3.6, (120, 170, 100, 100)), girl2=(('FOUND:', 'ONE GIRL', 'DAY SIX'), 5.2, 3.6, (120, 170, 130)), mem=(('FOUND:', 'ONE MEMORY', "A MAN'S", 'NIGHT TRAIN'), 5.2, 3.6, (120, 150, 110, 100)),
-    boy=(('FOUND:', 'ONE BOY', 'DAY 14000'), 5.2, 3.2, (130, 190, 120), None, '#d8bc84'), shelf=(('ONE RED KITE', 'DAY SEVEN'), 5.2, 3.0, (110, 90), ('SHELF', RED)), umb=(('ONE UMBRELLA', 'BLUE'), 5.2, 3.0, (110, 90), ('FOUND', GRN)), hat_=(('ONE TOP HAT', 'GREEN'), 5.2, 3.0, (110, 90), ('FOUND', GRN)), tooth=(('ONE SET OF TEETH', 'GOLD'), 5.2, 3.0, (100, 90), ('FOUND', GRN)),
+TAGS = dict(girl=(('FOUND:', 'ONE GIRL', 'BROWN HAIR', 'BITES HER NAILS'), 5.2, 3.6, (120, 170, 100, 100)), girl2=(('FOUND:', 'ONE GIRL', 'DAY SIX'), 5.2, 3.6, (120, 170, 130)), mem=(('FOUND:', 'ONE MEMORY', "A MAN'S", 'NIGHT TRAIN'), 5.2, 3.6, (120, 128, 110, 100)),
+    boy=(('FOUND:', 'ONE BOY', 'DAY 14000'), 5.2, 3.2, (130, 190, 120), None, '#d8bc84'), shelf=(('ONE RED KITE', 'DAY SEVEN'), 5.2, 3.9, (140, 110), ('SHELF', RED)), umb=(('ONE UMBRELLA', 'BLUE'), 5.2, 3.9, (128, 110), ('FOUND', GRN)), hat_=(('ONE TOP HAT', 'GREEN'), 5.2, 3.9, (140, 110), ('FOUND', GRN)), tooth=(('ONE SET OF TEETH', 'GOLD'), 5.2, 3.9, (106, 100), ('FOUND', GRN)),
     rule=(('WHAT GETS LOST', 'TOGETHER', 'STAYS TOGETHER'), 5.2, 3.6, (120, 170, 120)), sign=(('CLOSED.', 'EVERYBODY', 'FOUND'), 5.2, 3.8, (150, 150, 200), None, '#fff0c8'), blank=(('FOUND:', '? ? ?'), 5.2, 3.2, (130, 190)))
 def _stamper(): r = grp('stamper'); box(r, (1.25, .62, .16), (0, 0, .10), mat('lw_rub', '#b8242c', .6), .03); box(r, (1.35, .72, .22), (0, 0, .28), walnut(), .06, seg=3); cone(r, (0, 0, .62), .16, .12, .5, walnut2(), 24); ball(r, (0, 0, .98), (.25, .25, .22), walnut()); P(torus(.15, .03, brass(), 24, 8), r, (0, 0, .42)); return r
 def stamper(p, rot=(0, 0, 0), s=1.): r = need('stamper', _stamper); r.location = p; r.rotation_euler = rot; r.scale = (s,) * 3; return r
@@ -229,7 +231,7 @@ def _halom(name, col, a, e=1.):      # soft light around a lamp: strong in the m
     m = bpy.data.materials.get(name)
     if m: return m
     m = bpy.data.materials.new(name); m.use_nodes = True; nt = m.node_tree; N, L = nt.nodes, nt.links; N.clear(); o = N.new('ShaderNodeOutputMaterial'); t = N.new('ShaderNodeBsdfTransparent'); q = N.new('ShaderNodeEmission'); q.inputs[0].default_value = (*hexrgb(col), 1); q.inputs[1].default_value = e; w = N.new('ShaderNodeLayerWeight'); w.inputs[0].default_value = .5; f = N.new('ShaderNodeMath'); f.operation = 'SUBTRACT'; f.inputs[0].default_value = 1; L.new(w.outputs['Facing'], f.inputs[1]); g = N.new('ShaderNodeMath'); g.operation = 'POWER'; L.new(f.outputs[0], g.inputs[0]); g.inputs[1].default_value = 2.6; h = N.new('ShaderNodeMath'); h.operation = 'MULTIPLY'; L.new(g.outputs[0], h.inputs[0]); h.inputs[1].default_value = a; x = N.new('ShaderNodeMixShader'); L.new(h.outputs[0], x.inputs[0]); L.new(t.outputs[0], x.inputs[1]); L.new(q.outputs[0], x.inputs[2]); L.new(x.outputs[0], o.inputs[0]); m.cycles.emission_sampling = 'NONE'; return m
-def _orb(): r = grp('orb'); ball(r, (0, 0, 0), .15, glow('lw_orb', '#ffe08a', 5.)); ball(r, (0, 0, 0), .40, _halom('lw_h1', '#ffc848', .75, 1.5)); ball(r, (0, 0, 0), .78, _halom('lw_h2', '#ffb030', .38, 1.2)); [ball(r, (0, 0, 0), .028, glow('lw_orb2', '#fff2b0', 6.), 'sat') for _ in range(9)]; [setattr(o, 'visible_shadow', False) for o in r.children]; return r
+def _orb(): r = grp('orb'); ball(r, (0, 0, 0), .15, glow('lw_orb', '#ffe08a', 5.)); ball(r, (0, 0, 0), .40, _halom('lw_h1', '#ffc848', .42, 1.4)); ball(r, (0, 0, 0), .78, _halom('lw_h2', '#ffb030', .20, 1.1)); [ball(r, (0, 0, 0), .028, glow('lw_orb2', '#fff2b0', 6.), 'sat') for _ in range(9)]; [setattr(o, 'visible_shadow', False) for o in r.children]; return r
 def orb(p, t, s=1., n='orb', sp=1.):      # a memory: a small warm light with sparks going round it
     r = need('orb_' + n, _orb); r.location = V3(*p) + V3(.02 * math.sin(t * 2.3), 0, .03 * math.sin(t * 3.1)) * s; r.scale = (s * (1 + .05 * math.sin(t * 6)),) * 3
     for i, o in enumerate([o for o in r.children if o.name.startswith('sat')]): a = t * (1.4 + .13 * i) + i * 2.4; q = .38 + .10 * math.sin(i * 1.7 + t); o.location = V3(math.cos(a) * q, math.sin(a) * q, .24 * math.sin(a * 1.3 + i)) * sp
@@ -383,3 +385,63 @@ FL_ = []
 def _flakes(): r = grp('flakes'); R = random.Random(17); FL_[:] = [(ball(r, (0, 0, 0), R.uniform(.022, .060), glow('st_fl', '#ffffff', .9)), V3(R.uniform(-5.5, 6.5), R.uniform(-9, 14), R.uniform(0, 9)), R.uniform(0, 6), R.uniform(.8, 1.5)) for _ in range(190)]; [setattr(o[0], 'visible_shadow', False) for o in FL_]; return r
 def flakes(t, c=(0, 0, 0), v=1.1): r = need('flakes', _flakes); r.location = c; [setattr(o, 'location', (p.x + .35 * math.sin(t * .9 + q), p.y + .2 * math.cos(t * .7 + q), (p.z - v * s_ * t) % 9)) for o, p, q, s_ in FL_]; return r
 def station(k=1., w='lsnow', t=0., snow=True): need('station', _station); rails(3.0, -1.2); look(w, k); snow and flakes(t)
+# ================================================================ small things for Part 1
+def _teeth():
+    r = grp('teeth'); g, w = mat('te_g', '#f06a7a', .25), mat('te_w', '#fffaf0', .15); TE.clear()
+    for i in range(7):
+        j = joint('te', r, ((i % 3 - 1) * 1.15 + (.2 if i > 2 else 0), (i // 3) * 1.1, 0)); up = joint('up', j, (0, .30, .36)); lo = joint('lo', j, (0, 0, .16))
+        for q, zz in ((up, -1), (lo, 1)):
+            box(q, (.86, .60, .17), (0, -.30 if q is up else 0, 0), g, .08, seg=4); [box(q, (.13, .13, .17), ((x - 2.5) * .145, (-.30 if q is up else 0) - .245 + .05 * abs(x - 2.5) * .5, zz * .13), w, .035) for x in range(6)]
+        box(j, (.20, .30, .12), (-.22, -.05, .03), mat('te_f', '#ffc83a', .4), .05); box(j, (.20, .30, .12), (.22, -.05, .03), mat('te_f', '#ffc83a', .4), .05); k = joint('kk', j, (.50, .05, .22)); P(torus(.11, .03, brass(), 16, 6), k, (.10, 0, 0), (X90, 0, 0)); TE.append((j, up, k))
+    return r
+TE = []
+def teeth(p, t, s=1.):
+    r = need('teeth', _teeth); r.location = p; r.scale = (s,) * 3
+    for i, (j, u, k) in enumerate(TE): q = abs(math.sin(t * 11 + i * 1.3)); u.rotation_euler = (-.62 * q, 0, 0); j.location.z = .10 * abs(math.sin(t * 9 + i * 2.1)); j.rotation_euler = (0, 0, .28 * math.sin(t * 3 + i * 2)); k.rotation_euler = (t * 9 + i, 0, 0)
+    return r
+def _sock(r, c, c1, c2, s, rz):
+    j = joint('so', r, c); j.rotation_euler = (0, 0, rz); j.scale = (s,) * 3; m, m2 = L_('so' + c1[1:], c1, .95, 40, .8), L_('so' + c2[1:], c2, .95, 40, .8); box(j, (.40, .24, .92), (0, 0, -.42), m, .11, seg=4); box(j, (.42, .26, .18), (0, 0, .0), m2, .06, seg=3); [box(j, (.41, .25, .09), (0, 0, -.28 - i * .22), m2, .03) for i in range(2)]; box(j, (.66, .25, .34), (.15, 0, -.92), m, .13, seg=4); box(j, (.18, .26, .30), (.42, 0, -.92), m2, .11, seg=4); box(j, (.07, .10, .22), (0, -.12, .16), walnut(), .02); return j
+SK_ = []
+def _socks():
+    r = grp('socks'); box(r, (10, .3, 14), (0, .5, 7), teal(), .02); SK_.clear()
+    for l in range(7): box(r, (10, .10, .10), (0, .22, 1.25 + l * 1.62), brass(), .03); [SK_.append((_sock(r, (-4.2 + i * 1.05 + (.5 if l % 2 else 0), .05, 1.15 + l * 1.62), PAL[(i * 3 + l * 2) % 9], PAL[(i * 5 + l + 4) % 9], .98, 0), i * 1.7 + l)) for i in range(9)]
+    return r
+def socks(t): r = need('socks', _socks); [setattr(j, 'rotation_euler', (0, .09 * math.sin(t * 2.2 + p), .10 * math.sin(t * 1.3 + p))) for j, p in SK_]; return r
+def _broom(): r = grp('broom'); cone(r, (0, 0, 1.3), .045, .045, 2.9, mat('br_h', '#d8a060', .5), 10); box(r, (.72, .26, .20), (0, 0, -.18), mat('br_b', '#c8452e', .5), .05); [box(r, (.10, .20, .52), ((i - 3) * .11, 0, -.50), mat('br_s', '#e8c070', .9), .02, (0, (i - 3) * .07, 0)) for i in range(7)]; return r
+def broom(p, rot=(0, 0, 0), s=1.): r = need('broom', _broom); r.location = p; r.rotation_euler = rot; r.scale = (s,) * 3; return r
+def _ejar(key, word): r = _glassjar(key, 1.25, .52); box(r, (.86, .05, .40), (0, -.53, .58), paperm_(), .02); P(text(word, .215, mat('lw_bt', '#2a1810', .6), .004), r, (0, -.562, .58), (X90, 0, 0)); return r
+def ejar(key, word, p, s=1., rz=0.): r = need('ej' + key, lambda: _ejar('e' + key, word)); r.location = p; r.scale = (s,) * 3; r.rotation_euler = (0, 0, rz); JAR['e' + key].location = (0, 0, 1.45); return r
+def plank(z=1.0, y=0., d=2.4): r = need('plank', lambda: box(grp('plank'), (9, 2.4, .22), (0, 0, -.11), walnut(), .05, seg=3).parent); r.location = (0, y, z); r.scale = (1, d / 2.4, 1); return r
+def shards(c, lt, n='sh', col='#ffe9a8', e=3.): need('shd' + n, lambda: Burst(glow('shm' + n, col, e), 44, 5, (.03, .11))).set(c, max(0, lt), 4.2, 6.5, 0)
+def dustm(c=(0, 0, 2.5), t=0., s=(3.5, 2.5, 4.5), size=.022): motes('dust', 'amber').set(c, s, t, size, .03)
+# ================================================================ Parts 2 and 3
+def _shelfwall(seed, gap, free):      # a stretch of shelf seen from the front; gap = one place as high as a girl; free = (x0, x1) kept empty on the eye-level board
+    r = grp('sw%d' % seed); R = random.Random(seed); W_ = 9.; box(r, (W_, .12, 12), (0, 2.9, 6), teal2(), .01); [box(r, (.16, 1.9, 12), (s * x, 2.0, 6), walnut(), .05) for s in (-1, 1) for x in (1.15, 4.4)]
+    for z in (.08, 3.95, 5.9, 7.85, 9.8): box(r, (W_, 1.9, .14), (0, 2.0, z), walnut(), .03); box(r, (W_, .10, .24), (0, 1.05, z), walnut2(), .03)
+    if gap: [box(r, (3.2, 1.9, .14), (s * 2.78, 2.0, 2.05), walnut(), .03) for s in (-1, 1)]; [box(r, (3.2, .10, .24), (s * 2.78, 1.05, 2.05), walnut2(), .03) for s in (-1, 1)]
+    else: box(r, (W_, 1.9, .14), (0, 2.0, 2.05), walnut(), .03); box(r, (W_, .10, .24), (0, 1.05, 2.05), walnut2(), .03)
+    for z in (.16, 2.13, 4.03, 5.98, 7.93):
+        for x in np.arange(-4., 4.01, 1.0):
+            if gap and abs(x) < 1.2 and z < 3.9 or z == 2.13 and any(a < x < b for a, b in free): continue
+            j = joint('it', r, (x + R.uniform(-.1, .1), 1.75, z)); j.scale = (R.uniform(1.0, 1.25),) * 3; j.rotation_euler = (0, 0, R.uniform(-.3, .3)); ITEMS[R.randrange(len(ITEMS))](j, (0, 0, 0), R)
+    return r
+WALLS = dict(ivy=(44, True, ()), ivy2=(44, True, ((-2.5, -1.2), (1.2, 2.5))), bear=(71, False, ((-1.6, 1.6),)))
+def shelfwall(n): return need('sw_' + n, lambda: _shelfwall(*WALLS[n]))
+def hug(k, t, voice=0., s=.60, head=(0, 0, 0), arms=(0, 0), side=0.):      # she carries the Bear in front of her, in both arms
+    b = hs(k); z = k.root.rotation_euler.z; f, g = fwd(z), rgt(z); p = V3(b.x, b.y, k.root.location.z) + f * .44 + UP * 1.02 + g * side; r = bear(p, z, t, voice, s, head, arms, tilt=(.08, 0), legs=-.5); reach(k, 'L', p + UP * .34 + f * .20 - g * .28, (.9, -.2, -.6)); reach(k, 'R', p + UP * .20 + f * .22 + g * .28, (-.9, -.2, -.6)); return r
+SIL = lambda: slab([(x, z) for x, z in round_pts([(-.30, 0), (.30, 0), (.30, .42), (.11, .48), (.11, .52), (.28, .52), (.30, 1.0), (.18, 1.08), (-.18, 1.08), (-.30, 1.0), (-.28, .52), (-.11, .52), (-.11, .48), (-.30, .42)])], .01, .005, mat('lw_sil', '#3a1c14', .9), 'sil')
+def winsil(p, rz=-X90, s=1.): r = need('winsil', lambda: (lambda g: (P(SIL(), g, (0, 0, 0), (X90, 0, 0)), [box(g, (.13, .03, .16), (q * .42, 0, .55), mat('lw_sil', '#3a1c14', .9), .04) for q in (-1, 1)], g)[2])(grp('winsil'))); r.location = p; r.rotation_euler = (0, 0, rz); r.scale = (s,) * 3; return r
+def _puff(): r = grp('puff'); [ball(r, (0, 0, 0), .2, snow_(), 'pf') for _ in range(22)]; return r
+def puff(c, lt, s=1.):      # a cloud of snow where somebody falls
+    r = need('puff', _puff); r.location = c
+    for i, o in enumerate(r.children): a = i * 2.4; u = max(0, lt); v = 1 - math.exp(-u * 4); o.location = (math.cos(a) * 1.5 * v * s, math.sin(a) * 1.0 * v * s, (.25 + .6 * ((i * 37) % 10) / 10) * v * s - .5 * u * u); q = .30 * s * max(0., 1 - u / .9) * (1 if u > 0 else 0); o.scale = (max(.001, q),) * 3
+    return r
+def warm(p, tgt, e=40, size=.4): light(3, p, tgt, e, '#ffb84a', size)
+def _old(): r = grp('oldtag'); P(_tag('oldt', *TAGS['boy']), r, (0, 0, 0)); return r      # the paper under Mr Pym's collar
+def collartag(k, t, q=1.):      # very old paper, tucked behind the top of his coat; q = how far it has come out
+    b = need('oldtag', _old); h = hs(k); f, g = fwd(k.root.rotation_euler.z), rgt(k.root.rotation_euler.z); b.location = h + f * (.50 + .05 * q) + UP * (-.66 - .20 * q) + g * .03; b.rotation_euler = (-.22, .06 * math.sin(t * 2), k.root.rotation_euler.z + .06); b.scale = (.105 + .02 * q,) * 3; return b
+def _shutter():
+    r = grp('shut'); [box(r, (WW * 2 + .2, .10, .30), (0, 0, .16 + i * .33), (teal(), teal2())[i % 2], .05, seg=3) for i in range(12)]; box(r, (WW * 2 + .2, .16, .16), (0, 0, .05), brass(), .04); return r
+def shutter(q, sign=False, t=0.):      # q = 1: the window is closed
+    r = need('shut', _shutter); r.location = (0, WY - .02, CZ + .12 + (1 - q) * 3.9); r.scale = (1, 1, 1)
+    if sign: a = .10 * math.exp(-t * 1.5) * math.sin(t * 7); tag('sign', (0, WY - .30, CZ + 2.05 + (1 - q) * 3.9), (0, a, 0), .46)
