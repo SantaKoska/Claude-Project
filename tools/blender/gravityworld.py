@@ -12,7 +12,7 @@ WORLDS.update(
     groom_=(('#ffe8cc', '#d8c8b8', '#8a8a9a', '#ffe8cc', .0), .80, (.8, '#ffe4c0', 50, 205, 9)),
     groomn=(('#5a6ab0', '#3a4684', '#20284e', '#5a6ab0', .0), .85, (.3, '#b8c4ff', 50, 205, 9)),
     gtow=(('#d8e0ec', '#a0b0c8', '#5a6a8a', '#d8e0ec', .0), .75, (.6, '#e8f0ff', 50, 205, 9)),
-    gtown=(('#4a5a94', '#303c70', '#1a2246', '#4a5a94', .0), .8, (.3, '#b8c8ff', 50, 205, 9)),
+    gtown=(('#8a9ad8', '#6070b8', '#3a4690', '#8a9ad8', .0), 1.25, (1.5, '#ccd6ff', 50, 205, 6)),
     gmorn=(('#ffd8a0', '#ffb0a0', '#6a90e8', '#fff0d8', .7), 1.1, (3.1, '#ffd8a0', 24, 160, 3)))
 iron = lambda: mat('gv_iron', '#4a5260', .34, .9); iron2 = lambda: mat('gv_iron2', '#2c323e', .45, .9); rope2 = lambda: L_('rope', '#e0b878', .9, 40, .9); soilm = lambda: mat('gv_soil', '#7a4a2c', .95); soil2 = lambda: mat('gv_soil2', '#5a3520', .95); grassm = lambda: mat('gt_g', '#7cc24a', .95)
 # ================================================================ people
@@ -228,9 +228,9 @@ def _machine():
     r = grp('machine'); m, br = mat('mc_m', '#b83a34', .35, .2), brass(); box(r, (4.6, 1.8, 4.4), (0, 0, 2.2), m, .22, seg=5); box(r, (4.9, 2.0, .5), (0, 0, .25), iron2(), .08); box(r, (4.9, 2.0, .35), (0, 0, 4.45), br, .10); [ball(r, (x, -.92, z), .09, br) for x in (-2.1, 2.1) for z in (.9, 1.7, 2.5, 3.3, 4.0)]; [P(cyl('pp', .30, CEIL - 4.4, br, 20), r, (x, .2, (CEIL + 4.4) / 2)) for x in (-1.5, 1.5)]; [P(torus(.32, .06, br, 20, 8), r, (x, .2, z)) for x in (-1.5, 1.5) for z in (4.8, 6.4, 8.0)]
     P(cyl('df', 1.38, .12, cream(), 48), r, (0, -.95, 2.45), (X90, 0, 0)); P(torus(1.40, .11, br, 48, 10), r, (0, -.98, 2.45), (X90, 0, 0)); lab = (('PAID', -.95, '#2a7a3a'), ('UNPAID', 0, '#c8301e'), ('EVERYONE', .95, '#2a2430'))
     for s, a, c in lab: p = (1.02 * math.sin(a), -1.03, 2.45 + 1.02 * math.cos(a) * .88); P(text(s, .27 if s != 'EVERYONE' else .22, mat('ml_' + s, c, .6), .01), r, p, (X90, a * .6, 0)); P(cyl('mk', .05, .05, mat('ml_' + s, c, .6), 12), r, (.70 * math.sin(a), -1.03, 2.45 + .70 * math.cos(a)), (X90, 0, 0))
-    h = joint('dial', r, (0, -1.06, 2.45)); TW['dial'] = h; P(cyl('dk', .30, .24, iron(), 28), h, (0, -.06, 0), (X90, 0, 0)); box(h, (.16, .18, .92), (0, -.16, .26), redm(), .05, seg=3); ball(h, (0, -.20, .78), .17, redm()); box(r, (1.9, .25, .16), (0, -.95, .80), blackm(), .03); [ball(r, (x, -.95, 4.08), .14, glow('ml_l%d' % i, c, 4.)) for i, (x, c) in enumerate(((-1.6, '#5af08a'), (1.6, '#ff5a4a')))]; P(text('GRAVITY', .40, cream(), .03), r, (0, -.96, 4.10), (X90, 0, 0)); return r
+    h = joint('dial', r, (0, -1.06, 2.45)); TW['dial'] = h; P(cyl('dk', .30, .24, iron(), 28), h, (0, -.06, 0), (X90, 0, 0)); box(h, (.16, .18, .74), (0, -.16, .17), redm(), .05, seg=3); ball(h, (0, -.20, .54), .155, redm()); box(r, (1.9, .25, .16), (0, -.95, .80), blackm(), .03); [ball(r, (x, -.95, 4.08), .14, glow('ml_l%d' % i, c, 4.)) for i, (x, c) in enumerate(((-1.6, '#5af08a'), (1.6, '#ff5a4a')))]; P(text('GRAVITY', .40, cream(), .03), r, (0, -.96, 4.10), (X90, 0, 0)); return r
 def machine(p=(0, 2.2, 0), dial=-.95, rot=(0, 0, 0)): r = need('machine', _machine); r.location = p; r.rotation_euler = rot; TW['dial'].rotation_euler = (0, dial, 0); return r
-def dialtip(): bpy.context.view_layer.update(); return TW['dial'].matrix_world @ V3(0, -.25, .78)
+def dialtip(): bpy.context.view_layer.update(); return TW['dial'].matrix_world @ V3(0, -.25, .54)
 def _desk2(): r = grp('desk2'); w = mat('dk_w', '#5a3448', .35); box(r, (3.4, 1.5, .2), (0, 0, 1.75), w, .05); [box(r, (.8, 1.3, 1.65), (s * 1.2, 0, .83), w, .05) for s in (-1, 1)]; [box(r, (.6, .05, .36), (s * 1.2, -.66, z), mat('dk_w2', '#7a4a60', .35), .03) for s in (-1, 1) for z in (.45, .95, 1.4)]; [box(r, (.9, .65, .05), (-.3 + .1 * i, -.1, 1.88 + .05 * i), cream(), .01, (0, 0, .2 * i)) for i in range(4)]; P(cyl('ink', .12, .22, blackm(), 18), r, (1.1, -.2, 1.96)); return r
 def towroom(t=0., k=1., w='gtow', dial=-.95, mach=True, mp=(0, 2.9, 0), desk=True):
     need('groomt', _groomt); look(w, k)
@@ -244,7 +244,7 @@ def fountain(p, s=1.): r = need('fount', _fountain); r.location = p; r.scale = (
 DN = []
 def _downs():     # it snows houses
     r = grp('downs'); R = random.Random(15); _hmods(False)
-    for i in range(26): e = inst(MOD['hh%d0' % (i % 6)], r, (0, 0, 0), 0, 1.); DN.append((e, V3(R.choice((-1, 1)) * R.uniform(2.5, 26), R.uniform(8, 62), R.uniform(0, 34)), R.uniform(0, 6.28), R.uniform(.85, 1.1)))
+    for i in range(44): e = inst(MOD['hh%d0' % (i % 6)], r, (0, 0, 0), 0, 1.); DN.append((e, V3(R.choice((-1, 1)) * R.uniform(2.5, 26), R.uniform(8, 62), R.uniform(0, 34)), R.uniform(0, 6.28), R.uniform(.85, 1.1)))
     return r
 def downs(t, v=1.2, z0=0., x0=0.): _hmods(False); need('downs', _downs); [(setattr(e, 'location', (x0 + p.x * (1 + p.y * .018) + .8 * math.sin(t * .7 + a), p.y, z0 + (p.z - v * t) % 34)), setattr(e, 'rotation_euler', (.10 * math.sin(t * .8 + a), .14 * math.sin(t * .6 + a * 2), a * .2 + .15 * math.sin(t * .4 + a))), setattr(e, 'scale', (s,) * 3)) for e, p, a, s in DN]
 def ups(t, L, v=0.):      # people on their way up: L = [(i, x, y, z, rz)]
