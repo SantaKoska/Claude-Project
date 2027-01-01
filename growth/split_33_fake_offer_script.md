@@ -43,3 +43,9 @@ Shown price 2,499, sold at 499 = 80% off. Sold at 599 last month: real reduction
 
 ## Shots (3D)
 1 a shirt on a hanger with a big 80% OFF tag; the ₹2,499 tag is struck out. 2 the tag flips: ₹599 last month, only one ₹100 note of saving. 3 the struck price hangs alone in the dark. 4 a phone: an offer page, and a 30-day price line with its lowest point lit. 5 the shirt opens into its parts: cloth, parcel box, delivery scooter, the returned parcel; coins leave the pile. 6 the seller's ₹130. 7 an MRP stamp as a ceiling bar the price cannot pass. 8 a phone: "80% OFF" fades, "30 days: ₹599" stays.
+
+## Recorded and built, 1 Jan 2027
+Owner: "Next video start" after seeing the script. One take (a.wav, Charon, 64.5 s, 130 Hz, spread 2.0 semitones). The last 14 s were about 4.3 dB louder than the rest; levelled inside the pause at 49.6-50.0 s, nothing cut (lev.wav).
+Phrase times: `tools/align.py` (pauses + syllable counts; tested on the recharge voice: every phrase within 0.3 s).
+Scenes: `tools/blender/shop33.py`, `shop33_shots.py`, `shop33_post.py`; the T-shirt is a cloth simulation (`shirt_sim.py`).
+Prices per day in the chart are made up for the example (699, 599, 649).
