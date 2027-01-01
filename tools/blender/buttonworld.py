@@ -29,7 +29,7 @@ class Bro(Person):
             on(rbox('ha', .27, .012, .27, .03, steel2()), 'chest', (0, fy - .012, z), key=h); on(rbox('ha', .225, .012, .225, .02, mat('bw_inside', '#1a1626', .6)), 'chest', (0, fy - .016, z), key=h)
             for i, (x, zz, R_) in enumerate(((-.065, .062, .040), (.058, -.070, .046), (-.060, -.066, .030), (.072, .066, .026))):
                 gm = (gold(), steel(), gold2(), steel())[i]; on(cyl('gw', R_, .014, gm, 20), 'chest', (x, fy - .028, z + zz), (X90, 0, 0), h); [on(rbox('gt', .012, .014, R_ * 2.35, .002, gm), 'chest', (x, fy - .028, z + zz), (0, a * PI / 5, 0), h) for a in range(5)]; on(cyl('gh', R_ * .3, .020, blackm(), 12), 'chest', (x, fy - .030, z + zz), (X90, 0, 0), h)
-            hm = mat('heart_live', '#ffb04a', .12, 0., '#ff8a1a', 1.5); hs = slab(heart_pts(.066), .008, .012, hm); on(hs, 'chest', (0, fy - .048, z), (X90, 0, 0), h)
+            hm = mat('heart_live', '#ffa412', .12, 0., '#ffa000', 1.5); hs = slab(heart_pts(.066), .008, .012, hm); on(hs, 'chest', (0, fy - .048, z), (X90, 0, 0), h)
             dr = rbox('hd', .27, .018, .27, .03, F_('tobyhatch', o['coat'], .8, 150, .4)); on(dr, 'chest', (.27, fy - .10, z), (0, 0, -1.05), h); on(rbox('hd2', .23, .01, .23, .02, steel()), 'chest', (.262, fy - .088, z), (0, 0, -1.05), h)
             [on(curve([(x0, 0, z0), ((x0 + x1) / 2 + .02, -.02, (z0 + z1) / 2), (x1, 0, z1)], .006, mat('wire' + c, c, .4)), 'chest', (0, fy - .034, z), key=h) for c, x0, z0, x1, z1 in (('#e23a2a', -.10, .0, -.03, .01), ('#2f86e0', .10, .01, .03, -.005), ('#f2d23e', .0, .10, .0, .05))]
     hatch = False
@@ -46,7 +46,7 @@ CAST.update(
 def who(n): return need('p_' + n, lambda: Bro(CAST[n]))
 EARS = []
 def toby(x=0., y=0., rz=0., clip='Idle_Loop', t=0., z=0., hatch=False, ears=(1, 1), **f):
-    k = who('toby'); stand(k, x, y, rz, clip, t, z, **({'blink': 0.} | f))        # he never blinks: nobody notices
+    k = who('toby'); k.hatch = hatch; stand(k, x, y, rz, clip, t, z, **({'blink': 0.} | f))        # he never blinks: nobody notices
     k.hatch = hatch; k.extra_on('hatch', hatch); return k
 def ear_off(k, side): e = k.ear[k.cur.kind][side]; e.hide_render = True          # side 1 = his left ear, screen right when he faces us
 def maxy(n, x=0., y=0., rz=0., clip='Idle_Loop', t=0., z=0., **f): k = who(n); k.root.scale = (CAST[n]['scale'],) * 3; stand(k, x, y, rz, clip, t, z, **f); return k
@@ -153,7 +153,10 @@ def _doorway():
     box(r, (7.4, .5, .7), (0, 0, 8.1), w, .06); box(r, (7.8, .6, .2), (0, 0, 8.5), w, .05); bg = card('dwb', imgmat('dwb', nw._grad(300, 700, '#ffd89a', '#c87a4a'), .6), 3.6, 8); bg.location = (0, 3, 4); fl = rbox('dwf2', 3.4, 4, .1, .01, oak2(), 1); fl.location = (0, 1.8, -.02); return r
 def _marks(L, x0, name, col, lab):
     r = grp('mk'); m = mat('pencil' + col, col, .9)
-    for a, z in L.items(): box(r, (.40, .02, .034), (x0 - .10, -.222, z), m, .008, (0, R_(a) * .02, 0)); t = text('%s %s' % (lab, a), .165, m, .004, 'LEFT'); P(t, r, (x0 + .15, -.225, z + .0), (X90, 0, 0))
+    for a, z in L.items(): box(r, (.40, .02, .034), (x0 - .10, -.222, z), m, .008, (0, R_(a) * .02, 0))
+    for a, z in L.items():      # 16, 17 and 18 stand so close together that only their lines fit
+        if a in (16, 17, 18): continue
+        t = text('%s %s' % (lab, a), .165, m, .004, 'LEFT'); P(t, r, (x0 + .15, -.225, z + .0), (X90, 0, 0))
     return r
 R_ = lambda a: math.sin(a * 12.9898) 
 def marks8(): need('mk8', lambda: _marks(LINE8, -3.02, 'm8', '#c8402a', 'MAX'))
@@ -251,17 +254,18 @@ SEAT = .24      # top of the ridge: the boys sit on a little brick box, their fe
 def sitback(k, side, z, t, lean=-.30, turn=.34, gap=.0, clip='Sitting_Idle_Loop'):
     """sitting upright with the back at x = 0: side -1 = on the left, facing left"""
     rz = side * (X90 - turn); k.place(0, 0, z, rz); k.pose(clip, t); k.add_rot('spine', x=lean); bpy.context.view_layer.update(); p = chest(k); k.root.location += V3(side * (.145 * k.root.scale.x + gap) - p.x, -p.y, 0); return k
-def backtoback(t, a='toby', b='max8', glow_=0., gap=0., la=(0, 0), lb=(0, 0), fa={}, fb={}, scale=None, clip='Sitting_Idle_Loop'):
+def backtoback(t, a='toby', b='max8', glow_=0., gap=0., la=(0, 0), lb=(0, 0), fa={}, fb={}, scale=None, clip='Sitting_Idle_Loop', near=.42):
     """the two brothers on the ridge, back to back: Toby on the left. glow_ = how warm the contact is, gap = not touching yet"""
     need('brickbox', _brickbox); ka = who(a); kb = who(b); kb.root.scale = (scale or CAST[b]['scale'],) * 3; sitback(ka, -1, SEAT, t, gap=gap, clip=clip); sitback(kb, 1, SEAT - (.17 if b == 'max19' else -.15), t + 1.3, gap=gap + .05, clip=clip)
     ka.face(**({'blink': 0, 'mood': 'calm', 'mouth': 'closed', 'look': (0, -.5)} | fa)); kb.face(**({'blink': blink(t, 3), 'mood': 'calm', 'mouth': 'closed', 'look': (0, -.5)} | fb)); ka.extra_on('hatch', False)
     for k, q in ((ka, la), (kb, lb)): k.add_rot('head', x=-.22 + q[0], y=q[1])
+    if b == 'max19': ka.root.location.y -= near; bpy.context.view_layer.update(); arm(kb, 'R', (-.15, .60, -.75), (.05, .95, .05)); arm(ka, 'L', (.15, .60, -.75), (-.05, .95, .0))      # the small one sits a little nearer, so the big one's hair does not hide his face
     btn(.5 + 5 * glow_); return ka, kb
 def _brickbox():
     r = grp('bbox'); R = random.Random(1); m = mat('chim', '#a85a44', .85); m2 = mat('chimb', '#b8664c', .85); [box(r, (.56, .34, .20), (-.56 + i * .58 + (.14 if j % 2 else 0), y, .28 + j * .215), (m, m2)[(i + j) % 2], .03) for j in range(3) for i in range(3) for y in (-.45, 0, .45)]; box(r, (2.1, 1.5, .12), (0, 0, .93), oak2(), .04); return r
 # ---------------------------------------------------------------- set 6: Grandad's workshop
 def heart(r, c, s=1., lit=False, rot=(0, 0, 0), key=None):
-    m = mat('heart_lit', '#ffb04a', .12, 0., '#ff9a2a', 5.) if lit else mat('heart_dark', '#4a5a74', .10, .2, '#20304a', .2); j = joint('heart', r, c); j.rotation_euler = rot; j.scale = (s,) * 3; P(slab(heart_pts(.5), .06, .10, m), j, (0, 0, 0), (X90, 0, 0)); P(cyl('hc', .07, .16, steel(), 16), j, (0, 0, .36)); P(cyl('hc2', .045, .12, gold(), 12), j, (0, 0, .48)); return j
+    m = mat('heart_lit', '#ffb04a', .12, 0., '#ffa010', 5.) if lit else mat('heart_dark', '#4a5a74', .10, .2, '#20304a', .2); j = joint('heart', r, c); j.rotation_euler = rot; j.scale = (s,) * 3; P(slab(heart_pts(.5), .06, .10, m), j, (0, 0, 0), (X90, 0, 0)); P(cyl('hc', .07, .16, steel(), 16), j, (0, 0, .36)); P(cyl('hc2', .045, .12, gold(), 12), j, (0, 0, .48)); return j
 def _jar(r, c, lit=False, s=1.):
     j = joint('jar', r, c); j.scale = (s,) * 3; P(cyl('jg', .40, .95, nw.glassy('jarg', .10, .14), 28), j, (0, 0, .48)); P(cyl('jl', .36, .14, gold2(), 24), j, (0, 0, 1.01)); heart(j, (0, 0, .46), .50, lit); return j
 def _workshop():
@@ -288,7 +292,10 @@ def armchair(p, rz=0.): r = need('armchair', _armchair); r.location = p; r.rotat
 def _screwdriver(): r = grp('scr'); P(cyl('s1', .075, .42, mat('scr_h', '#ffb02a', .3), 14), r, (0, 0, .0)); P(cyl('s2', .05, .12, mat('scr_h', '#ffb02a', .3), 14, .03), r, (0, 0, .27)); P(cyl('s3', .024, .55, steel(), 10), r, (0, 0, .55)); box(r, (.07, .02, .1), (0, 0, .85), steel(), .006); return r
 def screwdriver(p, rot=(0, 0, 0), s=1.): r = need('screwdr', _screwdriver); r.location = p; r.rotation_euler = rot; r.scale = (s,) * 3; return r
 def workshop(k=1., w='bwarm', lamp=9.): r = need('workshop', _workshop); look(w, k); emit('ws_bulb', lamp); return r
-def bigheart(p, s=1., lit=False, rot=(0, 0, 0)): r = need('bheart%d' % lit, lambda: heart(None, (0, 0, 0), 1., lit)); r.location = p; r.scale = (s,) * 3; r.rotation_euler = rot; return r
+def soft_pts(pts, n=120, w=5):     # the same outline with its sharp tip rounded, so that the bevel stays clean
+    p = np.array(list(pts) + [pts[0]]); d = np.r_[0, np.cumsum(np.hypot(*np.diff(p, axis=0).T))]; u = np.linspace(0, d[-1], n, endpoint=False); q = np.stack([np.interp(u, d, p[:, 0]), np.interp(u, d, p[:, 1])], 1); k = np.exp(-np.linspace(-2, 2, 2 * w + 1) ** 2); k /= k.sum(); return [tuple(sum(k[j + w] * q[(i + j) % n] for j in range(-w, w + 1))) for i in range(n)]
+def _bheart(lit): j = joint('heart', None, (0, 0, 0)); m = mat('heart_lit', '#ffb04a', .12, 0., '#ffa010', 5.) if lit else mat('heart_dark', '#4a5a74', .10, .2, '#20304a', .2); P(slab(soft_pts(heart_pts(.5, 200)), .05, .12, m), j, (0, 0, 0), (X90, 0, 0)); P(cyl('hc', .07, .16, steel(), 16), j, (0, 0, .36)); P(cyl('hc2', .045, .12, gold(), 12), j, (0, 0, .48)); return j
+def bigheart(p, s=1., lit=False, rot=(0, 0, 0)): r = need('bheart%d' % lit, lambda: _bheart(lit)); r.location = p; r.scale = (s,) * 3; r.rotation_euler = rot; return r
 # ---------------------------------------------------------------- small things
 def _magn(): r = grp('magn'); P(torus(.52, .065, gold(), 48, 12), r, (0, 0, 0), (X90, 0, 0)); P(cyl('mg', .09, .95, oak2(), 16), r, (0, 0, -1.05)); P(cyl('mg2', .07, .16, gold(), 16), r, (0, 0, -.58)); P(cyl('mgl', .50, .02, nw.glassy('magg', .04, .10), 48), r, (0, 0, 0), (X90, 0, 0)); return r
 def magnifier(p, rot=(0, 0, 0), s=1.): r = need('magn', _magn); r.location = p; r.rotation_euler = rot; r.scale = (s,) * 3; return r
@@ -296,4 +303,83 @@ def _fork(): r = grp('fork'); box(r, (.06, .03, 1.0), (0, 0, 0), steel(), .01); 
 def clear():
     clear9(); btn(.5)
     for n in ('p_toby', 'p_max8', 'p_max19', 'p_grandad', 'p_lily'):
-        if n in REG: k = REG[n][0]; k.root.rotation_euler = (0, 0, 0)
+        if n in REG: k = REG[n][0]; k.root.rotation_euler = (0, 0, 0); k.hatch = False
+# ================================================================ Parts 2 and 3: eleven years later
+def tint(name, c): m = bpy.data.materials.get(name); m and setattr(m.node_tree.nodes['Principled BSDF'].inputs['Base Color'], 'default_value', (*hexrgb(c), 1))
+WORLDS['bold'] = (('#ffe0b0', '#c8ccd8', '#8aa0c0', '#fff0dc', .5), .72, (2.2, '#ffe2b0', 32, 205, 3))
+def _blueprint(k):
+    """Max's drawings of his brother: page after page"""
+    S, H_ = 700, 900; im = Image.new('RGB', (S, H_), ('#2a58b8', '#24489a', '#3464c8')[k % 3]); d = ImageDraw.Draw(im); R = random.Random(k); w = '#e8f2ff'; F = lambda s: ImageFont.truetype(FONT, s)
+    [d.line((x, 0, x, H_), fill='#3c6ccc', width=2) for x in range(0, S, 50)]; [d.line((0, y, S, y), fill='#3c6ccc', width=2) for y in range(0, H_, 50)]
+    if k % 3 == 0:
+        d.rounded_rectangle((230, 110, 470, 320), 26, outline=w, width=8); [d.rounded_rectangle((x - 30, 190, x + 30, 250), 10, outline=w, width=6) for x in (295, 405)]; d.rounded_rectangle((245, 345, 455, 610), 20, outline=w, width=8); [d.line([(230 if s < 0 else 470, 370), (150 if s < 0 else 550, 560)], fill=w, width=8) for s in (-1, 1)]; [d.line([(x, 612), (x, 800)], fill=w, width=8) for x in (300, 400)]; d.ellipse((310, 420, 390, 500), outline='#ffb04a', width=9); d.line((392, 440, 600, 330), fill='#ffb04a', width=5); d.text((560, 290), 'HEART?', font=F(40), fill='#ffb04a', anchor='mm')
+    elif k % 3 == 1:
+        p = [(350 + x * 480, 430 - z * 480) for x, z in heart_pts(.42, 60)]; d.line(p + p[:1], fill=w, width=10); [d.line((350, 430, 350 + 300 * math.cos(a), 430 + 300 * math.sin(a)), fill='#9ac0ff', width=3) for a in np.linspace(0, 6.28, 9)]; d.text((350, 800), 'No. %d' % (1000 + 731 * k), font=F(70), fill=w, anchor='mm'); d.line((180, 700, 520, 160), fill='#ff5a4a', width=16); d.line((520, 700, 180, 160), fill='#ff5a4a', width=16)
+    else:
+        for i in range(4): x, y, q = 200 + 280 * (i % 2), 250 + 320 * (i // 2), 70 + 20 * (i % 3); d.ellipse((x - q, y - q, x + q, y + q), outline=w, width=8); [d.line((x + q * math.cos(a), y + q * math.sin(a), x + (q + 24) * math.cos(a), y + (q + 24) * math.sin(a)), fill=w, width=12) for a in np.linspace(0, 6.28, 11)[:-1]]
+        d.text((350, 820), 'TOBY', font=F(90), fill='#ffb04a', anchor='mm')
+    return im
+def _web(r, c, s, rot=(0, 0, 0)):
+    j = joint('web', r, c); j.rotation_euler = rot; m = mat('webm', '#eef2f8', .9); A = np.linspace(0, X90, 5); [P(curve([(0, 0, 0), (math.cos(a) * s, 0, -math.sin(a) * s)], .010, m), j, (0, 0, 0)) for a in A]; [P(curve([(math.cos(a) * s * q * (1 - .10 * (i % 2)), 0, -math.sin(a) * s * q * (1 - .10 * (i % 2))) for i, a in enumerate(np.linspace(0, X90, 9))], .008, m), j, (0, 0, 0)) for q in (.3, .5, .7, .9)]; return j
+def _older():     # what eleven years did to the bedroom: drawings, jars with dark hearts, cobwebs
+    r = grp('older'); Y = 3.4; k = 0
+    for x, z, rz in ((-2.75, 3.6, .05), (2.75, 3.55, -.04), (-6.9, 4.1, .03), (-5.6, 4.35, -.05), (-4.2, 4.2, .04), (4.2, 4.3, -.03), (5.6, 4.15, .05), (6.9, 4.35, -.04), (-3.4, 8.7, -.05), (3.5, 8.9, .05), (-5.2, 8.9, .03), (5.2, 8.7, -.03)):
+        c = card('bp%d' % k, imgmat('bprint%d' % k, _blueprint(k), .12), 1.15, 1.5); P(c, r, (x, Y - .10, z), (0, rz, 0)); P(cyl('bpin', .05, .06, redm(), 10), r, (x, Y - .14, z + .66), (X90, 0, 0)); k += 1
+    _web(r, (-7.9, Y - .2, 10.8), 2.4); _web(r, (7.9, Y - .2, 10.8), 2.2, (0, 0, PI)); R = random.Random(8)
+    for i in range(16): _jar(r, (-2.9 + (i % 8) * .85, 2.95 - .0 * i, 0.0 if i < 8 else 0.0) if i < 8 else (R.choice((-3.0, 3.0)) + R.uniform(-.2, .2), 2.2 - (i - 8) * .55, 0), False, .72)
+    return r
+def oldroom(k=1., w='bold', lamp=.6, night=False, empty=True): bedroom(k, night, w, empty, lamp); tint('br_up', '#4f8298'); tint('br_low', '#e4dcc8'); need('older', _older)
+def newroom(): tint('br_up', '#2f8fbe'); tint('br_low', '#f7e7c6')
+def dustair(c=(0, .3, .5), s=(3.4, 1.3, 5.5), t=0., size=.026): motes('dust', 'amber').set(c, s, t, size, .03)
+def _dustcap(k): return None
+def dusty(k, t=0., a=1.):      # dust on Toby's head and shoulders, a cobweb from his finger
+    h = H(k); z = k.root.rotation_euler.z; r = need('dustc', lambda: _dustset()); r.location = h; r.rotation_euler = (0, 0, z); r.scale = (k.root.scale.x / 1.92,) * 3; return r
+def _dustset():
+    r = grp('dustc'); m = [mat('dustm%d' % i, c, 1.) for i, c in enumerate(('#cfcabf', '#b8b2a6', '#e4e0d6'))]; R = random.Random(4); [P(rbox('du', (q := R.uniform(.05, .13)), q * R.uniform(.7, 1.3), .035, .014, m[i % 3], 2), r, (R.uniform(-.42, .42), R.uniform(-.38, .36), .425 + R.uniform(-.014, .014)), (R.uniform(-.1, .1), 0, R.uniform(0, 3))) for i in range(44)]
+    w = _web(r, (.50, -.30, .42), .42, (0, .1, .2)); return r
+def _slipper(): r = grp('slip'); m = F_('slipm', '#e8604a', .95, 40, .8); m2 = F_('slipm2', '#fff3d8', .95, 40, .8); box(r, (.34, .80, .10), (0, 0, 0), m2, .045); box(r, (.38, .44, .26), (0, -.19, .11), m, .10, seg=4); box(r, (.30, .10, .14), (0, .08, .17), m2, .05); [P(rbox('ey', .06, .05, .08, .028, blackm()), r, (s * .09, -.42, .17)) for s in (-1, 1)]; P(rbox('no', .07, .05, .05, .022, mat('slipn', '#ffb0c0', .6)), r, (0, -.43, .09)); [(box(r, (.11, .06, .36), (s * .10, -.22, .40), m, .03, (-.15, s * .16, 0)), box(r, (.05, .02, .24), (s * .105, -.258, .40), m2, .01, (-.15, s * .16, 0))) for s in (-1, 1)]; return r   # a rabbit slipper
+def slipper(p, rot=(0, 0, 0), s=1.1): r = need('slipper', _slipper); r.location = p; r.rotation_euler = rot; r.scale = (s,) * 3; return r
+def _bike():
+    r = grp('bike'); m = mat('bikem', '#e8262a', .22, .2); R_ = .62; w = []
+    for y in (-1.0, 1.0): j = joint('whl', r, (0, y, R_)); w.append(j); P(torus(R_ - .07, .075, blackm(), 40, 10), j, (0, 0, 0), (0, X90, 0)); P(torus(R_ - .15, .022, steel(), 40, 6), j, (0, 0, 0), (0, X90, 0)); [P(cyl('sp', .010, 2 * (R_ - .15), steel(), 6), j, (0, 0, 0), (a, 0, 0)) for a in np.linspace(0, PI, 7)[:-1]]; P(cyl('hb', .06, .16, steel(), 12), j, (0, 0, 0), (0, X90, 0))
+    T_ = lambda a, b, q=.05: P(curve([a, b], q, m), r, (0, 0, 0)); T_((0, 1.0, R_), (0, .25, .55)); T_((0, .25, .55), (0, .45, 1.35)); T_((0, .25, .55), (0, -.72, 1.25)); T_((0, .42, 1.2), (0, -.72, 1.32)); T_((0, 1.0, R_), (0, .42, 1.2)); T_((0, -.72, 1.45), (0, -1.0, R_)); P(curve([(0, -.72, 1.4), (0, -.66, 1.72)], .04, steel()), r, (0, 0, 0)); P(curve([(-.42, -.50, 1.78), (-.2, -.66, 1.74), (.2, -.66, 1.74), (.42, -.50, 1.78)], .04, steel()), r, (0, 0, 0)); [P(cyl('gr', .055, .2, blackm(), 10), r, (s * .42, -.46, 1.79), (X90, 0, s * .4)) for s in (-1, 1)]; box(r, (.28, .52, .12), (0, .50, 1.45), blackm(), .05); P(cyl('pd', .16, .05, steel(), 16), r, (0, .25, .55), (0, X90, 0)); [box(r, (.14, .22, .05), (s * .14, .25 + s * .16, .55 - s * .0), blackm(), .02) for s in (-1, 1)]; box(r, (.5, .40, .34), (0, -1.0, 1.55), mat('bask', '#d8a050', .8), .05); P(cyl('lmp', .09, .1, glow('bkl', '#ffe8a0', 3.), 14), r, (0, -1.24, 1.5), (X90, 0, 0)); r['w'] = 1; BIKE[:] = w; return r
+BIKE = []
+def bike(p, rz=0., t=0., v=0., lean=0., s=1.): r = need('bike', _bike); r.location = p; r.rotation_euler = (0, lean, rz); r.scale = (s,) * 3; [setattr(j, 'rotation_euler', (-v * t / (.62 * s), 0, 0)) for j in BIKE]; return r
+def _hourheart():     # the glass heart seen close: the light inside goes down like sand
+    r = grp('hh'); g = mat('hh_glass', '#8fb0d8', .05, .1); m = bpy.data.materials.new('hh_light'); m.use_nodes = True; nt = m.node_tree; b = nt.nodes['Principled BSDF']; b.inputs['Roughness'].default_value = .08; tc = nt.nodes.new('ShaderNodeTexCoord'); sx = nt.nodes.new('ShaderNodeSeparateXYZ'); nt.links.new(tc.outputs['Object'], sx.inputs[0]); no = nt.nodes.new('ShaderNodeTexNoise'); no.inputs['Scale'].default_value = 9.; nt.links.new(tc.outputs['Object'], no.inputs['Vector']); ad = nt.nodes.new('ShaderNodeMath'); ad.operation = 'MULTIPLY_ADD'; ad.inputs[1].default_value = .05; nt.links.new(no.outputs['Fac'], ad.inputs[0]); nt.links.new(sx.outputs['Y'], ad.inputs[2]); gt = nt.nodes.new('ShaderNodeMath'); gt.operation = 'LESS_THAN'; gt.name = 'level'; gt.inputs[1].default_value = .2; nt.links.new(ad.outputs[0], gt.inputs[0])
+    mx = nt.nodes.new('ShaderNodeMix'); mx.data_type = 'RGBA'; mx.inputs[6].default_value = (*hexrgb('#3a4c70'), 1); mx.inputs[7].default_value = (*hexrgb('#ffa010'), 1); nt.links.new(gt.outputs[0], mx.inputs[0]); nt.links.new(mx.outputs[2], b.inputs['Base Color']); ml = nt.nodes.new('ShaderNodeMath'); ml.operation = 'MULTIPLY'; ml.inputs[1].default_value = 1.6; ml.name = 'em'; nt.links.new(gt.outputs[0], ml.inputs[0]); b.inputs['Emission Color'].default_value = (*hexrgb('#ff9a00'), 1); nt.links.new(ml.outputs[0], b.inputs['Emission Strength'])
+    o = slab(soft_pts(heart_pts(.5, 200)), .06, .14, m); P(o, r, (0, 0, 0), (X90, 0, 0)); P(cyl('hc', .07, .16, steel(), 20), r, (0, 0, .36)); P(cyl('hc2', .05, .14, gold(), 14), r, (0, 0, .49)); return r
+def hourheart(p, lv, s=1., rot=(0, 0, 0), e=.75): r = need('hourh', _hourheart); nt = bpy.data.materials['hh_light'].node_tree; nt.nodes['level'].inputs[1].default_value = lerp(-.62, .48, lv); nt.nodes['em'].inputs[1].default_value = e; r.location = p; r.rotation_euler = rot; r.scale = (s,) * 3; return r
+def _sand(): return [rbox('snd', .028, .028, .028, .012, glow('sandm', '#ffb040', 6.), 2) for _ in range(26)]
+def sand(c, t, h=.5, w=.03): [(setattr(o, 'location', Vector(c) + V3(math.sin(i * 2.4) * w, -.02, -h * ((t * 1.1 + i / 26) % 1) ** 1.6)), setattr(o, 'hide_render', False)) for i, o in enumerate(need('sand', _sand))]
+def box_stool(x, y, z): r = need('stool', lambda: box(grp('stool'), (1.1, 1.0, 1.), (0, 0, .5), redm(), .04).parent); r.location = (x, y, 0); r.scale = (1, 1, z); return r
+def scaled(k, s): k.root.scale = (s,) * 3; return k
+def _spark(): return None
+# ---------------------------------------------------------------- set 7: the stairs (side view), set 8: side by side on the roof, Grandad's secret shelf
+def _stairs():
+    r = grp('stairs'); w = mat('st_w', '#e8a04a', .85); w2 = mat('st_w2', '#fff3da', .6); st = oak(); st2 = oak2(); nw._wallbox(-16, 16, 1.6, 1.8, -12, 16, w, .01)
+    for i in range(-14, 15): x, z = i * .62, i * .42; box(r, (.66, 2.4, .12), (x, .3, z), st, .03); box(r, (.10, 2.3, .42), (x + .30, .3, z + .20), w2, .02); i % 2 == 0 and P(cyl('bal', .05, 1.7, white(), 10), r, (x, -.85, z + .85)); box(r, (.62, .10, 8), (x, 1.56, z - 4.0), w2, .0)
+    a = math.atan2(.42, .62); box(r, (21, .18, .16), (0, -.85, 1.75), st2, .06, (0, -a, 0)); R = random.Random(2)
+    for i, x in enumerate((-4.4, -2.3, -.2, 1.9, 4.0)):
+        z = x / .62 * .42 + 4.3; box(r, (1.25, .10, 1.5), (x, 1.5, z), gold(), .05); c = card('fam', imgmat('fam%d' % i, _family(i), .25), 1.02, 1.26); P(c, r, (x, 1.43, z))
+    return r
+def _family(i):
+    S, H_ = 410, 506; im = nw._grad(S, H_, '#9ad8f4', '#e8f4d8'); d = ImageDraw.Draw(im); d.ellipse((-60, 380, 470, 700), fill='#6cc454')
+    def kid(x, h, hair, coat, w): y = 440 - h; d.rounded_rectangle((x - w * .5, y + w * 1.02, x + w * .5, 440), 10, fill=coat); d.rounded_rectangle((x - w * .58, y, x + w * .58, y + w * 1.05), 14, fill='#f6caa6'); d.rounded_rectangle((x - w * .64, y - w * .16, x + w * .64, y + w * .30), 12, fill=hair); [d.ellipse((x + s * w * .24 - 6, y + w * .46, x + s * w * .24 + 6, y + w * .46 + 14), fill='#2a2030') for s in (-1, 1)]; d.arc((x - 16, y + w * .62, x + 16, y + w * .86), 10, 170, fill='#a03a3a', width=5)
+    ms = (110, 140, 175, 205, 235)[i]; kid(140, 205, '#4a2c1a', '#2d6fe0', 92); kid(285, ms, '#e0702a', '#ffc414', 62 + 7 * i); return im
+def stairs(k=1., w='bwarm'): r = need('stairset', _stairs); look(w, k); return r
+def piggy(a, b, p, rz, t, clip='Walk_Loop', hz=1.95, d=.62, sp=1., **fb):
+    """a carries b on the back"""
+    a.place(*p, rz); a.pose(clip, t * sp); a.add_rot('chest', x=.16); b.place(0, 0, 0, rz); b.pose('Sitting_Idle_Loop', t); b.face(**({'blink': blink(t, 7), 'mood': 'calm', 'mouth': 'grin', 'look': (0, 0)} | fb)); b.add_rot('head', y=-.75); bpy.context.view_layer.update(); c = V3(*p) - fwd(rz) * d + V3(0, -.42, .10) + UP * (hz + .04 * math.sin(t * sp * 12)); hp = b.cur.arm.matrix_world @ b.cur.bone('hips').head; b.root.location += c - hp; h = H(a)
+    for s, x in (('R', 1), ('L', -1)): reach(b, s, h + rgt(rz) * (x * .30) + fwd(rz) * .48 - UP * .78, (-x * .8, 0, -.5)); reach(a, s, c + rgt(rz) * (x * .50) + fwd(rz) * .35 - UP * .30, (-x * .9, -.3, -.3))
+    return a, b
+def sideby(t, a='toby', b='max19', xa=-.62, xb=.62, fa={}, fb={}, la=(0, 0, 0), lb=(0, 0, 0)):
+    """side by side on the brick box, facing us (Toby on the left)"""
+    need('brickbox', _brickbox); K = []
+    for k, x, f, q, rz in ((who(a), xa, fa, la, .16), (who(b), xb, fb, lb, -.16)):
+        scaled(k, CAST[k.name]['scale']); k.place(x, 0, 0, rz); k.pose('Sitting_Idle_Loop', t + x); k.add_rot('spine', x=-.10); bpy.context.view_layer.update(); hp = k.cur.arm.matrix_world @ k.cur.bone('hips').head; k.root.location += V3(x, .12, .99 + .15 * k.root.scale.x) - hp; k.face(**({'blink': 0 if k.name == 'toby' else blink(t, 3), 'mood': 'calm', 'mouth': 'closed', 'look': (0, -.5)} | f)); k.add_rot('head', x=-.10 + q[0], y=q[1], z=q[2]); K.append(k)
+    return K
+def _secret():     # behind the jars: a smaller one, with a label
+    r = grp('secret'); j = joint('mini', r, (0, 0, 0)); sk_ = mat('toby_skin', CAST['toby']['skin'], .5); m = F_('minic', '#ff7ab0', .85, 90, .4); box(j, (.50, .46, .44), (0, 0, 1.02), sk_, .07, seg=4); box(j, (.46, .34, .46), (0, 0, .56), m, .05); [box(j, (.14, .18, .28), (s * .12, 0, .18), mat('minip', '#6a4a8a', .6), .03) for s in (-1, 1)]; [box(j, (.12, .16, .40), (s * .30, 0, .56), m, .03) for s in (-1, 1)]; [box(j, (.05, .12, .15), (s * .27, 0, 1.02), sk_, .03) for s in (-1, 1)]; hr = mat('minih', '#5a2e18', .6); box(j, (.56, .50, .16), (0, .02, 1.26), hr, .06); [box(j, (.16, .30, .16), (s * .36, .04, 1.16), hr, .06) for s in (-1, 1)]; [box(j, (.11, .02, .12), (s * .12, -.235, 1.03), mat('minie', '#1a2038', .1), .03) for s in (-1, 1)]; [box(j, (.07, .01, .012), (s * .12, -.248, 1.03), glow('minieg', '#5a7aa8', .6), .002) for s in (-1, 1)]
+    P(cyl('sck', .06, .05, steel(), 12), j, (0, -.18, .60), (X90, 0, 0)); tg = joint('tag', r, (.02, -.30, .42)); tg.rotation_euler = (0, .10, 0); box(tg, (.86, .03, .28), (0, 0, 0), mat('tagm', '#fff3d0', .7), .015); t = text('FOR TOBY', .145, mat('tagt', '#c8302a', .6), .004); P(t, tg, (0, -.022, 0), (X90, 0, 0)); P(curve([(-.35, 0, .12), (-.15, .05, .36), (0, .1, .42)], .010, mat('string', '#c8a060', .9)), tg, (0, 0, 0)); return r
+def secret(p): r = need('secret', _secret); r.location = p; return r
