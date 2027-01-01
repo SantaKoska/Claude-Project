@@ -1,8 +1,13 @@
-# അകത്ത് EP5: "No meter? The ride is free" and why it lasted 10 days (script v2, 1 Jan 2027; waiting for the owner's yes)
+# അകത്ത് EP5: "No meter? The ride is free" and why it lasted 10 days (script v2, 1 Jan 2027; voice recorded; the owner no longer needs to approve scripts)
 
 Owner on v1 (how the meter counts wheel turns): "in Kerala no one run on meter bro". Right: v2 is about exactly that.
 Hook: "No meter? Your auto ride is free! Kerala's rule lasted just 10 days."
 Title: മീറ്റർ ഇട്ടില്ലെങ്കിൽ ഓട്ടോ ഫ്രീ? | 5 km Auto Fare
+
+## Why this video (checked 1 Jan 2027, 4:08 PM IST)
+- Ours: auto fare 22,715 views and 20 comments in 22 h, three wheels 6,284 in 4 h. The 12 videos before them: 483 to 3,184. Subscribers 968 to 999 in the 2.5 h in which these two took off.
+- Outside: a Malayalam comedy about an auto whose *meter* climbs got 884,158 views in 56 h on a 5,040-subscriber channel; an auto race film 329,533; rain and auto 108,649 on a 227-subscriber channel. Search "price/profit Kerala" found nothing above 17,653.
+- So: auto + meter + fare money, with a surprise rule everybody would argue about.
 
 ## Voice (one take, gemini-3.8-flash-tts, Charon, no style prompt; about 60 s)
 ```
@@ -27,6 +32,7 @@ Title: മീറ്റർ ഇട്ടില്ലെങ്കിൽ ഓട്�
 
 ## Numbers
 - 5 km by day in town: 30 + 3.5 × 15 = ₹82.50. If the recommendation is approved: 40 + 3.5 × 20 = ₹110.
+- Outside town, one way: 50% more on the part above the minimum: 30 + 52.50 × 1.5 = ₹108.75, about ₹109.
 - RECHECK before posting: if the new fare order is out, the rate lines change.
 
 ## Sources (read as search summaries)
@@ -35,6 +41,9 @@ Title: മീറ്റർ ഇട്ടില്ലെങ്കിൽ ഓട്�
 - Drivers: can't live on the meter amount alone: same Malayalam reports.
 - Fare ₹30 for 1.5 km and ₹15 a km; ₹40 and ₹20 recommended: onmanorama.com/news/kerala/2026/12/24/auto-rickshaw-taxi-fare-hike-keralam.html. Night 50% more, and more outside towns: newswith.in/digital/kerala-auto-fare-calculator (sources differ on the outside-town rate, so no number in the voice).
 - The meter counts wheel turns: en.wikipedia.org/wiki/Taximeter.
+
+- One-way trips: +50% of the meter amount above the minimum when only the onward journey is made, G.O.(P) 14/2022/TRANS, 26 April 2022 (scribd.com/document/643379969); outside the big towns: newswith.in/digital/kerala-auto-fare-calculator.
+- After the recording (1 Jan, 4:25 PM IST): viewers of EP31 wrote that the fare already includes return money (top comment, 20 likes; four more). They are right about the rule. No voice request was left for a new take (limit back 2 Jan, 1:30 PM), and what the voice says is true of the meter itself, so the take stays uncut and the rule is on screen: +50% one way in the empty-return shot, and ≈ ₹109 in the out-of-town shot. Never again say that the return is unpaid.
 
 ## Not claimed
 Not "no auto uses the meter" (some do). Not that the empty return is the drivers' stated reason: that is our own point. No minister or union named. No fine amount.
