@@ -406,7 +406,7 @@ Numbers from the owner's Instagram and YouTube insights. Add a row after every p
 - EP31 auto fare 17,995 views, 475 likes, 17 comments at 21.9 h (5,636 at 19.9 h): the second wave came between 20 and 22 h. Three wheels 4,299 views, 112 likes at 3.6 h. Channel 990 subscribers (968 two hours earlier).
 - Both are about the auto, a thing everyone rides and that is in the news. So the next Inside film stays on it: the fare meter (EP5). Don't judge a Short before 24 h.
 
-## 1 Jan 2027, 4:15 PM IST: study before the auto meter film
+## 1 Jan 2027, 4:08 PM IST: study before the auto meter film
 - 999 subscribers. Auto fare 22,715 (22 h), three wheels 6,284 (4 h).
 - Subscribers per 1,000 views, last 30 days (Windsor): Wayanad 5.0, Kozhikode 5.2, What If light speed 4.1, fan vs fan 3.7, pazhampori 2.3, bus ticket 2.1, porotta 1.3, shawarma 1.2, lottery 0.8. Big numbers come from food and money, but "your own place" and "which is better for me" videos turn viewers into subscribers best.
 - Average watched on hits 65-73%; on the 1K videos 39-56%.
