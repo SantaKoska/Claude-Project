@@ -57,7 +57,7 @@ PARTS = {1: [
  ('N', 'Me.', 2.1, 'A thirteen-year-old girl, one tiny guilty word.', dict(slow=1.0)),
 ], 3: [
  ('N', 'Forty of us live inside a monster. And he just swallowed four hundred pizzas.', .22, _n + 'Breathless, very fast.', dict(in_=.14)),
- ('D', 'Everybody on the bus!', .30, 'A father shouting to a whole street over a loud noise.', dict(shout=1)),
+ ('D', 'Everybody on the bus!', .85, 'A father shouting to a whole street over a loud noise.', dict(shout=1)),
  ('N', 'There are two ways out of a monster. Nobody wanted the second one.', .42, _n + 'Dry, disgusted.', dict(in_=.24)),
  ('N', 'Then I remembered page two. If the food is bad, you send it back.', .34, _n + 'The idea of her life.', dict(in_=.18)),
  ('N', 'So we had to become the worst food in the world.', .28, _n + 'Grinning.', {}),
@@ -67,7 +67,7 @@ PARTS = {1: [
  ('D', 'Not onions.', .24, _d + 'Horrified.', {}),
  ('N', 'Dad.', .28, 'A thirteen-year-old girl, one strict word.', {}),
  ('D', 'Fine. Onions.', .24, _d + 'Giving up, disgusted.', dict(in_=.24)),
- ('N', 'One, two, three, jump!', .45, 'A thirteen-year-old girl shouting a count to forty people.', dict(shout=1)),
+ ('N', 'One, two, three, jump!', .80, 'A thirteen-year-old girl shouting a count to forty people.', dict(shout=1)),
  ('B', 'Ugh. What did I eat?', .28, _b + 'Feeling sick.', dict(wet=1, in_=.24)),
  ('N', 'US!', .28, 'A thirteen-year-old girl yelling at the top of her lungs.', dict(shout=1)),
  ('B', 'I want my money back!', 1.55, _b + 'Groaning, about to burp.', dict(wet=1)),

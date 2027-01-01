@@ -22,7 +22,7 @@ PARTS = {1: [
  ('I', 'This morning I cleaned the back room. And there was a box. Exactly my size.', .42, _i + 'Slower, curious.', dict(in_=.22)),
  ('I', 'Found, one girl. Brown hair. Bites her nails.', .36, _i + 'Reading a label aloud, slowly.', dict(in_=.20)),
  ('I', 'I laughed. Who loses a girl?', .40, _i + 'Light, laughing it away.', dict(in_=.14)),
- ('I', 'The box was empty. Only one yellow mitten.', .85, _i + 'Quiet, the last words almost a whisper.', dict(in_=.24)),
+ ('I', 'The box was empty. Only one yellow mitten.', 1.70, _i + 'Quiet, the last words almost a whisper.', dict(in_=.24)),
  ('I', 'Mr Pym? How long have I worked here?', .45, 'An eleven-year-old girl asking a question she is afraid of, small voice.', dict(in_=.20)),
  ('P', 'Six days.', .40, _p + 'Short, not looking up.', {}),
  ('I', 'And before that? I tried to remember. My street. My mum. Nothing.', .42, _i + 'Searching, more and more frightened.', dict(in_=.26)),
