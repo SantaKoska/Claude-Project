@@ -13,7 +13,7 @@ def state(t):
         for i, b in enumerate(BLK):
             h = 0 if n != 1 else .55 * math.exp(-((t - (T[0] + .1 + i * .075)) / .07) ** 2); b.location.z = h; b.rotation_euler = (-.10, 0, b['a'] * .55)
             if n == 12: k = win_(t, T[51] + i * .07, T[51] + .28 + i * .07, .10); b.location.z = .6 * k
-        a13 = T[3] + .02; up = 11 * drop(t, a13 - .12, .26) if n == 1 else 11 * ramp(t, T[52], .5) if n == 12 else 0; B13.location = (0, -4.7, up); B13.rotation_euler = (-.12, 0, 0); B13.hide_render = (n == 1 and t < a13 - .12) or n == 15 or up > 10.9; ANC['b13'] = A_(0, -4.7, up + 2.6); ANC['ph'] = A_(0, 1.4, 8)
+        a13 = T[3] + .02; up = 17 * drop(t, a13 - .18, .32) if n == 1 else 17 * ramp(t, T[52], .55) if n == 12 else 0; B13.location = (0, -4.7, up); B13.rotation_euler = (-.12, 0, 0); B13.hide_render = (n == 1 and t < a13 - .18) or n == 15 or up > 16.9; ANC['b13'] = A_(0, -4.7, up + 2.6); ANC['ph'] = A_(0, 1.4, 8)
         sh = thud(t, a13 + .14, .22) if n == 1 else 0
         if n == 1: look(RG, (lerp(-3.0, .8, e), lerp(-19.5, -18, e), lerp(10.5, 9.0, e) + sh), (0, 0, 5.3), 33, .12, (0, -1, 3))
         elif n == 2: look(RG, mix((.8, -21, 9.5), (2.8, -14.5, 4.6), back(u)), mix((0, -2, 4.6), (0, -4, 2.9), back(u)), 34, .09, (0, -5, 1.4))
@@ -62,7 +62,7 @@ def state(t):
         else: a = T[46] + .05; k = 1 - ramp(t, a, .38); curl(.55 * k, 3.5 * k); STK.hide_render |= t < a; sh = thud(t, a + .38, .10); look(CD, (lerp(3.5, -.5, e), lerp(-11.5, -12.8, e), lerp(5.6, 7.0, e) + sh), (0, 1.9, 4.1), 33, .07, (0, 1.6, 2))
     elif pl == 'SCALE':
         nc = 0
-        for i, o in enumerate(XC): a = T[54] + .15 + i * .17; d_ = drop(t, a - .22, .22); o.hide_render |= t < a - .22; nc += ramp(t, a, .35); o.location = (.55 * math.cos(i * 2.4), -1.15 + .3 * math.sin(i * 2.4), -.30 + i * .16 + 7 * d_)
+        for i, o in enumerate(XC): a = T[54] + .15 + i * .17; d_ = drop(t, a - .32, .32); o.hide_render |= t < a - .32; nc += ramp(t, a, .35); o.location = (.55 * math.cos(i * 2.4), -1.15 + .3 * math.sin(i * 2.4), -.30 + i * .16 + 15 * d_)
         ang = .03 * math.sin((t - s0) * 3) + .045 * nc + thud(t, T[55], .02); BEAM.rotation_euler = (0, ang, 0)
         for s, e_ in zip((-1, 1), PAN): e_.location = (s * 4 * math.cos(ang), 3, 9.5 - s * 4 * math.sin(ang) - 5.0)
         rig(SC, (0, 2, 5), 12, 1, 1.1, 1.2, .9); ANC['p0'] = PAN[0].location + O.location + V3((0, -.3, 3.0)); ANC['p1'] = PAN[1].location + O.location + V3((0, -.3, 3.0))

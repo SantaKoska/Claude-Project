@@ -42,3 +42,7 @@ One day = 349 / 28 = ₹12.46. 365 / 28 = 13.04 recharges. 13 x 349 = ₹4,537; 
 - Same-date monthly plan must be offered; 28-day plans are not banned: TRAI Thirteenth Amendment, Sept 2026 (communicationstoday.co.in, telecombyte.com), and the older 30-day order (techradar.com). Whether each company has launched new packs is not confirmed, so the voice says only that companies must offer one.
 - Expected 2027 price rise: analysts only, no company announcement. Left out of the voice.
 - "Most months" is 2 or 3 days short of the plan: 11 of 12 months; February 2027 is exactly 28. No politician is named, no company is accused.
+
+## Recorded 1 Jan 2027
+Take e.wav, Charon, 66.7 s. Same words as the approved script; the exclamation marks after "13!" became full stops to calm the voice (no measurable effect on pitch by itself).
+Five takes were recorded (a-e), more than our usual two: a, c and d sat at 140-147 Hz and b wandered 10 semitones and skipped words. The voices the owner liked sit at 113-131 Hz. `build/split32/voice/steady.py` measures this; run it on every take.
