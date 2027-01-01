@@ -10,7 +10,7 @@ WORLDS.update(
     psea=(('#5ae0e0', '#1f8ac4', '#0f4488', '#7af0f0', .25), 1.1, (1.5, '#c8fff4', 70, 200, 8)),
     pgiant=(('#ffe2b8', '#ffb0b4', '#7a90e8', '#fff4e8', .85), 1.0, (2.6, '#ffe0b0', 34, 210, 3)),
     pbig=(('#ffb08a', '#8a6ad8', '#2a2c86', '#f0a0c8', .6), 1.15, (1.9, '#ffc8a0', 32, 205, 4)),
-    pstom=(('#ffb4c4', '#f08ca4', '#c0608a', '#ffb4c4', .0), .90, (.5, '#ffe0d0', 70, 200, 10)),
+    pstom=(('#ffeee6', '#f6d8d4', '#e4bcc4', '#ffeee6', .0), .62, (.5, '#fff0e4', 70, 200, 10)),
     pdark=(('#5a2a48', '#3a1a38', '#1c0e24', '#5a2a48', .0), .55, (.15, '#ffc0c0', 60, 200, 10)),
     pdawn=(('#ffd890', '#ff9c8c', '#6a8ae8', '#fff2dc', .85), 1.1, (3.0, '#ffd49a', 24, 158, 3)))
 orange, cream = lambda: mat('pz_or', '#f65c0c', .35), lambda: mat('pz_cr', '#fff0d2', .6)
@@ -23,6 +23,10 @@ def glowy(m, e=.3, col=None):      # a material that also shines a little by its
     m.cycles.emission_sampling = 'NONE'; return m
 pinks = lambda n=0: glowy(mat('pz_ps%d' % n, ('#f48aa8', '#ea7494', '#fba8be', '#c8506e')[n], .22), .17)
 chm = lambda: glowy(mat('ch_w', '#ffb80a', .12), .30, '#ffb400')
+def chwm():      # the wave: deep orange at the foot, bright yellow at the crest
+    if 'ch_wave' in bpy.data.materials: return bpy.data.materials['ch_wave']
+    m = bpy.data.materials.new('ch_wave'); m.use_nodes = True; nt = m.node_tree; b = nt.nodes['Principled BSDF']; g = nt.nodes.new('ShaderNodeNewGeometry'); x = nt.nodes.new('ShaderNodeSeparateXYZ'); r = nt.nodes.new('ShaderNodeMapRange'); c = nt.nodes.new('ShaderNodeValToRGB'); r.inputs['From Min'].default_value = 0; r.inputs['From Max'].default_value = 8.5
+    c.color_ramp.elements[0].color = (*hexrgb('#d85a00'), 1); c.color_ramp.elements[1].color = (*hexrgb('#ffe060'), 1); e = c.color_ramp.elements.new(.55); e.color = (*hexrgb('#ffa408'), 1); nt.links.new(g.outputs['Position'], x.inputs[0]); nt.links.new(x.outputs['Z'], r.inputs['Value']); nt.links.new(r.outputs[0], c.inputs[0]); nt.links.new(c.outputs[0], b.inputs['Base Color']); nt.links.new(c.outputs[0], b.inputs['Emission Color']); b.inputs['Emission Strength'].default_value = .16; b.inputs['Roughness'].default_value = .13; m.cycles.emission_sampling = 'NONE'; return m
 def picture(name, w, h, draw, k=160, emit=.22, bg='#f7ead0'):
     """a card whose picture is drawn by draw(ImageDraw, W, H)"""
     def mk():
@@ -77,7 +81,7 @@ class Eye:
         im, pm = (glow('ey_g' + iris[1:], iris, glow_) if glow_ else mat('ey_' + iris[1:], iris, .18)), mat('ey_p', '#140c12', .08); q = ball(b, (0, -R * .60, 0), (R * .58, R * .46, R * .58), im); ball(b, (0, -R * .60, 0), (R * .64, R * .435, R * .64), mat('ey_d' + iris[1:], tuple_dark(iris), .2)); self.p = ball(b, (0, -R * .80, 0), (R * .32, R * .31, R * .32), pm); ball(b, (-R * .20, -R * 1.02, R * .24), R * .115, glow('ey_h', '#ffffff', 3.)); ball(b, (R * .17, -R * 1.04, -R * .18), R * .05, glow('ey_h', '#ffffff', 3.))
         self.u, self.l = P(_hemi(R * 1.07, lid), j, (0, 0, 0)), P(_hemi(R * 1.06, lid), j, (0, 0, 0))
     def set(self, look=(0, 0), lid=.15, low=.0, pupil=1., tilt=0.):
-        self.b.rotation_euler = (look[1] * .50, 0, look[0] * .55); self.u.rotation_euler = (lerp(-.95, 1.35, lid), tilt, 0); self.l.rotation_euler = (PI + lerp(.95, -.10, low), 0, 0); self.p.scale = tuple(self.R * q * pupil for q in (.32, .31, .32)) if False else self.p.scale; self.j['o'] = 1
+        self.b.rotation_euler = (-look[1] * .50, 0, look[0] * .55); self.u.rotation_euler = (lerp(-.95, 1.35, lid), tilt, 0); self.l.rotation_euler = (PI + lerp(.95, -.10, low), 0, 0); self.p.scale = tuple(self.R * q * pupil for q in (.32, .31, .32)) if False else self.p.scale; self.j['o'] = 1
 def tuple_dark(c): a = [int(c[i:i + 2], 16) for i in (1, 3, 5)]; return '#%02x%02x%02x' % tuple(int(v * .45) for v in a)
 # ================================================================ pizza things
 def _pizza(R_=.62, onions=False):
@@ -322,8 +326,8 @@ def onbus(t, p, rot, n=8, act='cheer', who_=(1, 2, 4, 6, 7, 8, 11, 13, 14, 16), 
     M_ = T(Vector(p)) @ Euler(rot).to_matrix().to_4x4()
     for i in range(n): c = M_ @ V3(-.85 + 1.7 * (i % 2), -2.9 + (i // 2) * 1.55, 3.45); f = folk(who_[(i + first) % len(who_)], c.x, c.y, rot[2], t, act, kind='del'); f.root.location.z += c.z
 # ---------------------------------------------------------------- cheese
-def _wavemesh(nx=44, nz=26): me = bpy.data.meshes.new('wave'); me.from_pydata([(0, 0, 0)] * ((nx + 1) * (nz + 1)), [], [(j * (nx + 1) + i, j * (nx + 1) + i + 1, (j + 1) * (nx + 1) + i + 1, (j + 1) * (nx + 1) + i) for j in range(nz) for i in range(nx)]); me.materials.append(chm()); [setattr(p, 'use_smooth', True) for p in me.polygons]; o = bpy.data.objects.new('wave', me); sc.collection.objects.link(o); return o
-def _cheese(): r = grp('cheese'); o = _wavemesh(); o.parent = r; CH_['m'] = o.data; R = random.Random(4); CH_['dr'] = [(ball(r, (0, 0, 0), 1., chm(), 'drp'), R.uniform(-.95, .95), R.uniform(0, 6), R.uniform(.5, 1.)) for _ in range(22)]; CH_['f'] = [(P(cyl('pep', .55, .14, tom(), 26), r, (0, 0, 0)) if i % 3 else box(r, (1.3, 1.3, .24), (0, 0, 0), cardb(), .04), R.uniform(-.92, .92), R.uniform(.05, .80), R.uniform(0, 6)) for i in range(17)]; return r
+def _wavemesh(nx=44, nz=26): me = bpy.data.meshes.new('wave'); me.from_pydata([(0, 0, 0)] * ((nx + 1) * (nz + 1)), [], [(j * (nx + 1) + i, j * (nx + 1) + i + 1, (j + 1) * (nx + 1) + i + 1, (j + 1) * (nx + 1) + i) for j in range(nz) for i in range(nx)]); me.materials.append(chwm()); [setattr(p, 'use_smooth', True) for p in me.polygons]; o = bpy.data.objects.new('wave', me); sc.collection.objects.link(o); return o
+def _cheese(): r = grp('cheese'); o = _wavemesh(); o.parent = r; CH_['m'] = o.data; R = random.Random(4); fm = glowy(mat('ch_fo', '#ffe68a', .2), .25); CH_['fo'] = [(ball(r, (0, 0, 0), 1., fm, 'foam'), R.uniform(-1, 1), R.uniform(.50, .74), R.uniform(.22, .62), R.uniform(0, 6)) for _ in range(46)]; CH_['dr'] = [(ball(r, (0, 0, 0), 1., chm(), 'drp'), R.uniform(-.95, .95), R.uniform(0, 6), R.uniform(.5, 1.)) for _ in range(22)]; CH_['f'] = [(P(cyl('pep', .55, .14, tom(), 26), r, (0, 0, 0)) if i % 3 else box(r, (1.3, 1.3, .24), (0, 0, 0), cardb(), .04), R.uniform(-.92, .92), R.uniform(.05, .80), R.uniform(0, 6)) for i in range(17)]; return r
 CH_ = {}
 def _wp(u, v, H_, W_, t):      # a point of the wave: u across (-1..1), v from the back foot over the crest to the front foot
     h = H_ * (1 + .07 * math.sin(u * 5 + t * 2.1) + .05 * math.sin(u * 11 - t * 3)); 
@@ -332,6 +336,7 @@ def _wp(u, v, H_, W_, t):      # a point of the wave: u across (-1..1), v from t
     y += .5 * math.sin(u * 4 + t * 1.5) + 2.2 * u * u; z += .10 * math.sin(u * 9 + v * 14 + t * 4); return V3(u * W_, y, max(-.2, z))
 def cheese(t, y, H_=6., W_=6.4):      # the wave: its crest is at y, it runs towards -y
     r = need('cheese', _cheese); r.location = (0, y, 0); nx, nz = 44, 26; co = [c for j in range(nz + 1) for i in range(nx + 1) for c in _wp(i / nx * 2 - 1, j / nz, H_, W_, t)]; CH_['m'].vertices.foreach_set('co', co); CH_['m'].update()
+    for o, u, v, w_, a in CH_['fo']: k_ = w_ * (1 + .18 * math.sin(t * 5 + a)); o.location = _wp(u, v + .02 * math.sin(t * 3 + a), H_, W_, t) + V3(0, 0, .12); o.scale = (k_, k_, k_ * .8)
     for o, u, a, q_ in CH_['dr']: p = _wp(u, .80 + .1 * q_, H_, W_, t); ln = (.5 + .5 * math.sin(t * 2.2 + a)) * .9 * q_ + .35; o.location = p - V3(0, 0, ln * .7); o.scale = (.17 * q_ + .05, .17 * q_ + .05, ln)
     for o, u, v, a in CH_['f']: p = _wp(u, v, H_, W_, t); q = _wp(u, v + .03, H_, W_, t); d = q - p; o.location = p + V3(0, 0, .12); o.rotation_euler = (math.atan2(-d.z, -d.y) if v < .55 else .9, .2 * math.sin(t * 2 + a), a)
     return r
@@ -354,7 +359,7 @@ def _plan(i):
         d.line(c(.10, .12, .90, .88), fill='#d8302a', width=17); d.line(c(.90, .12, .10, .88), fill='#d8302a', width=17)
     return picture('plan%d' % i, 1.25, 1.25, dr, 260, bg='#eef4ff')
 def _flat():
-    r = grp('flat'); wl = mat('ft_w', '#e8909c', .8); P(_plane(mat('ft_f', '#a86a4a', .6), 14), r, (0, 0, 0)); [box(r, (.05, 24, .02), (x, 0, .01), walnut2(), .0) for x in np.arange(-7, 7.1, .7)]; box(r, (5.4, .4, 8), (-4.1, 2.6, 4), wl, .03); box(r, (5.4, .4, 8), (4.1, 2.6, 4), wl, .03); box(r, (3, .4, 3.6), (0, 2.6, 6.3), wl, .03); [box(r, (.24, .7, 4.6), (s * 1.42, 2.5, 2.3), cream(), .06) for s in (-1, 1)]; box(r, (3.1, .7, .24), (0, 2.5, 4.6), cream(), .06); d = joint('fdoor', r, (-1.28, 2.5, 0)); box(d, (2.56, .16, 4.45), (1.28, 0, 2.24), mat('ft_d', '#3a78c0', .4), .06, seg=3); [box(d, (1.7, .08, 1.5), (1.28, -.08, z), mat('ft_d2', '#4a8ad4', .4), .08, seg=3) for z in (1.2, 3.1)]; ball(d, (2.25, -.20, 2.1), .13, brass()); FT['d'] = d; P(text('2', .7, brass(), .03), d, (1.28, -.16, 3.95), (X90, 0, 0)); b = box(r, (.34, .14, .50), (1.95, 2.36, 2.3), brass(), .07); P(cyl('bt', .09, .08, mat('gi_b', '#ff4a3a', .15), 18), r, (1.95, 2.26, 2.34), (X90, 0, 0)); box(r, (2.6, 1.5, .08), (0, 1.3, .05), L_('mat2', '#c86a3a', .98, 30, 1.), .03)
+    r = grp('flat'); wl = mat('ft_w', '#e88a9c', .8); P(_plane(mat('ft_f', '#a86a4a', .6), 14), r, (0, 0, 0)); [box(r, (.05, 24, .02), (x, 0, .01), walnut2(), .0) for x in np.arange(-7, 7.1, .7)]; box(r, (5.4, .4, 8), (-4.1, 2.6, 4), wl, .03); box(r, (5.4, .4, 8), (4.1, 2.6, 4), wl, .03); box(r, (3, .4, 3.6), (0, 2.6, 6.3), wl, .03); [box(r, (.24, .7, 4.6), (s * 1.42, 2.5, 2.3), cream(), .06) for s in (-1, 1)]; box(r, (3.1, .7, .24), (0, 2.5, 4.6), cream(), .06); d = joint('fdoor', r, (-1.28, 2.5, 0)); box(d, (2.56, .16, 4.45), (1.28, 0, 2.24), mat('ft_d', '#3a78c0', .4), .06, seg=3); [box(d, (1.7, .08, 1.5), (1.28, -.08, z), mat('ft_d2', '#4a8ad4', .4), .08, seg=3) for z in (1.2, 3.1)]; ball(d, (2.25, -.20, 2.1), .13, brass()); FT['d'] = d; P(text('2', .7, brass(), .03), d, (1.28, -.16, 3.95), (X90, 0, 0)); b = box(r, (.34, .14, .50), (1.95, 2.36, 2.3), brass(), .07); P(cyl('bt', .09, .08, mat('gi_b', '#ff4a3a', .15), 18), r, (1.95, 2.26, 2.34), (X90, 0, 0)); box(r, (2.6, 1.5, .08), (0, 1.3, .05), L_('mat2', '#c86a3a', .98, 30, 1.), .03)
     ball(r, (2.9, 2.2, 4.5), .26, glow('sm_lg', '#ffe8a8', 5.)); cone(r, (2.9, 2.35, 4.15), .05, .05, .6, brass(), 8); l = lamp3((0, 0, 0), 130, '#ffd898', .4); P(l, r, (2.9, 1.7, 4.3))
     # the room behind the door
     box(r, (9, .3, 9), (0, 7.6, 4.5), mat('ft_b', '#f4c890', .85), .03); [box(r, (.3, 5, 9), (s * 4.4, 5.2, 4.5), mat('ft_b', '#f4c890', .85), .03) for s in (-1, 1)]; R = random.Random(5)

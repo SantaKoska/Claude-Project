@@ -81,7 +81,8 @@ if __name__ == '__main__':
     story, cmd = sys.argv[1:3]; m = importlib.import_module(story); V = os.path.join(ROOT, 'build', story, 'v'); os.makedirs(V, exist_ok=True)
     if cmd == 'lines':
         w = sys.argv[3]; ps = [int(x) for x in sys.argv[4].split(',')] if len(sys.argv) > 4 else sorted(m.PARTS); seen = []
-        for p in ps: seen += [(d, l) for who, l, g, d, o in m.PARTS[p] if who == w]
+        own = {k for k, v in m.VOICES.items() if k == w or v.get('files') == [w + '.wav']}      # small parts are recorded with a big one
+        for p in ps: seen += [(d, l) for who, l, g, d, o in m.PARTS[p] if who in own]
         seen = list(dict((l, (d, l)) for d, l in seen).values()); open(os.path.join(V, w + '.txt'), 'w').write('\n'.join(f'{d} | {l}' for d, l in seen) + '\n'); print(w, len(seen), 'lines', sum(len(l.split()) for d, l in seen), 'words')
     if cmd == 'tts':
         w = sys.argv[3]; out = os.path.join(V, sys.argv[4] if len(sys.argv) > 4 else w + '.wav'); subprocess.run([sys.executable, os.path.join(ROOT, 'tools', 'gemini_tts_acted.py'), out, out[:-4] + '.txt', '--voice', m.VOICES[w]['voice'], *(['--model', sys.argv[5]] if len(sys.argv) > 5 else [])])
