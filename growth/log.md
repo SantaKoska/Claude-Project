@@ -459,3 +459,11 @@ Numbers from the owner's Instagram and YouTube insights. Add a row after every p
 - Waiting only for voice and render: EP34 electric auto, Inside EP6 petrol, EP7 lorry, EP8 power house, EP9 tanker chain, Split EP35 bus against scooter. The free voice allowance (10 a day, shared) is now the limit, not the building.
 - The 7 January pair is chosen after the 24 h numbers of three wheels and Idukki (2 January, 10:15 AM), not before. Five of these six films are about vehicles or fuel: if the lorry or tanker starts weakly, put a different subject on 7 January.
 - Tried here, to compare at 7 days: a winner question ("scooter or bus?") as the closing line, and a twist that corrects the popular answer (the chain is not the real protection).
+
+## Film by Rocky: The Hundred-Year Race, Part 1 finished (2 Jan 2027 IST)
+
+- `out/race_01.mp4`, 62.7 s, 1504 frames, -10.3 LUFS, true peak -1.8 dBTP, at most 2 flashes in any second. Cover `out/race_01_cover.jpg`, captions in `growth/january_captions.md`. Kept until the owner asks for it.
+- Speech check: all 48 lines heard as written. All 104 groups of flagged frames were looked at: running, blinks and cuts.
+- **Fault found and fixed:** in "every town was already cheering" the sky jumped between white and blue in every second frame (10 flashes a second). `skyfade` (the sky turns into paper) belongs to the sky, not to the shot, so it stayed white in every later shot of that render process. `clear()` in `raceworld.py` now gives every sky its colour back. 42 frames drawn again; "I ran faster" has its blue sky back, and the world coming alive again makes the line stronger.
+- `onoff.py` had missed it, because flags and confetti moved at the same time. It now also measures how much of the picture changes for one frame and comes back: more than 12 percent is listed.
+- **New test before every render: `python3 tools/blender/<story>0N.py sticky`** sets up every shot in three different orders and lists everything that keeps a value from another shot. It needs no rendering (about 15 to 20 minutes). Race Parts 1 to 3: only the sky.

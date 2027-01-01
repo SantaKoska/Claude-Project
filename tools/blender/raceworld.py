@@ -389,7 +389,11 @@ def paperm():
     m = bpy.data.materials.get('paperm')
     if m: return m
     m = mat('paperm', '#ffffff', .95, 0., '#ffffff', .72); return m
-def clear(): clear9(); zone(); zone2(); hole(); ez(ink=1., ink0=.8, ink1=4.2, paper=1.15); [setattr(o, 'color', (1, 1, 1, 1)) for n, (r, c) in REG.items() if n.startswith('p_') for o in [r.root, *r.root.children_recursive]]
+def _nosky():      # every sky is whole again: a faded sky used to stay white for all later shots under the same sky
+    for w in bpy.data.worlds:
+        r = w.node_tree.nodes.get('RW_R') if w.node_tree else None
+        if r: r.inputs[3].default_value = r.inputs[4].default_value = 0.
+def clear(): clear9(); _nosky(); zone(); zone2(); hole(); ez(ink=1., ink0=.8, ink1=4.2, paper=1.15); [setattr(o, 'color', (1, 1, 1, 1)) for n, (r, c) in REG.items() if n.startswith('p_') for o in [r.root, *r.root.children_recursive]]
 
 smooth = ease
 # ---------------------------------------------------------------- helpers for the part files
