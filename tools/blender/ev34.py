@@ -103,7 +103,7 @@ def state(t):
         dd = T[10] + (T[11] - T[10]) * .62
         for k, q in enumerate(B290):
             t0 = a + .02 if k == 0 else dd + (k - 1) * .11; w_ = min(1, max(0, (t - t0) / .28)) ** 2; vis(q, t >= t0); r_ = k % 2; q.location = (LOT + 2 - .02 * k, (0 if k == 0 else (.05 if k % 2 else -.05)), .79 * k + (1 - w_) * 2.6 + .03 * max(0, bounce((t - t0 - .28) * 1.5) - 1)); q.rotation_euler = (0, 0, .05 * math.sin(k * 2.3)); q.scale = (1, 1, 1)
-        w_ = ramp(t, dd - .2, 1.3); look((LOT + lerp(lerp(5.6, 5.2, e), 14.6, w_), lerp(-.7, -1.7, w_), lerp(.95, 2.6, w_)), (LOT + 2, 0, lerp(.56, 3.75, w_)), 36, 5, (LOT + 2.2, 0, .5)); key(LOT + 2, -2, 380)
+        w_ = ramp(t, dd - .2, 1.3); look((LOT + lerp(lerp(5.6, 5.2, e), 14.6, w_), lerp(-.7, -1.7, w_), lerp(.95, 2.6, w_)), (LOT + 2, 0, lerp(.56, 3.5, w_)), 36, 5, (LOT + 2.2, 0, .5)); key(LOT + 2, -2, 380)
     elif n == 6:    # the price: the electric one stands higher
         h1 = 2.16 * PH; w_ = ramp(t, T[12] + 1.1, .8); park(AUTO, WHEELS, 0, -1.05, 0, h1); park(EAUTO, EWH, 0, 1.05, 0, h1 + EXH * w_); PL1.location = (LOT, -1.05, 0); PL2.location = (LOT, 1.05, 0); [vis(q, True) for q in (PL1, PL2)]; EXT.location = (LOT, 1.05, h1); vis(EXT, w_ > .01); EXT.scale = (1, 1, max(.02, w_))
         look((LOT + lerp(9.6, 8.7, e), lerp(-2.0, 1.0, e), lerp(1.5, 2.1, e)), (LOT + .4, 0, lerp(1.30, 1.55, e)), 37, 7, (LOT + 1.5, 0, 1.2)); key(LOT, -1, 480)

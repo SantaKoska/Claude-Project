@@ -12,4 +12,4 @@ while t < T[15] - .1: a(t, 'tick', .7); t += .09
 a(T[14] + .1, 'shimmer', .4); a(T[15] + .2, 'heartbeat', .7); a(T[16] - .05, 'hit', .9); a(T[16], 'shimmer', .5); a(T[17], 'scratch', .5); a(T[17] + .3, 'pop', .7); a(T[18], 'thud', .9)
 for p, q in ((T[20], T[22] - .55), (T[22], min(T[24] - .2, T[23] + .55))): [a(p + (q - p) * (k + .75) / 6.3, 'coin', .7) for k in range(6)]
 a(T[21] + 1.6, 'ping', .8); a(T[23], 'hit', .8); a(T[24] + .1, 'note', .5)
-json.dump(X, open('build/split34/sfx.json', 'w')); print(len(X), 'sounds', S)
+json.dump({'duration': E['end'], 'sfx': sorted(X, key=lambda e: e['t']), 'music': {'bpm': 114, 'chords': ['Am', 'F', 'C', 'G'], 'level': .6}, 'beat': None}, open('build/split34/sfx.json', 'w')); print(len(X), 'sounds', S)
