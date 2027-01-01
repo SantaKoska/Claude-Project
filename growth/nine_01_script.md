@@ -1,6 +1,6 @@
 # NINE PEOPLE: Part 1, "The night shift"
 
-Original story, world and characters (31 Dec 2026). **Voices recorded 31 Dec 2026** (`audio/nine_01_voice.mp3`), film not built. Starts after the three parts of The Boy Who Broke the Night.
+Original story, world and characters (31 Dec 2026). **Voices recorded 31 Dec 2026** (`audio/nine_01_voice.mp3`), film built 1 Jan 2027 (`out/nine_01.mp4`). Starts after the three parts of The Boy Who Broke the Night.
 Length: 202 words, 74.4 s. The times below are the real ones from the recording (every word: `growth/nine_01_timing.json`).
 
 Upload title: **I Lost Someone From a Painting | Nine People, Part 1** (title check 94 of 100)

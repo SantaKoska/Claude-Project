@@ -1,7 +1,7 @@
 # Nine People, Part 2: phrase table for shvoice.py (MOD=nine02_voice python3 tools/blender/shvoice.py). A, J = Sam takes 1 and 2, B = the Boss on the radio, G = the new guard, E = Eight.
 import nine01_voice as _n
 OUT = 'nine2'; NAME = dict(A='S', J='S', B='B', C='B', G='G', E='E')
-SRC = dict(A='sam1.wav', B='boss.wav', G='guard_orus.wav', E='eight_aoede.wav')
+SRC = dict(A='sam1.wav', J='sam2.wav', B='boss.wav', G='guard_orus.wav', E='eight_aoede.wav')
 PITCH = dict(A=1.05, J=1.05); TEMPO = dict(A=1.04, J=1.04, B=1.12, C=1.10, G=1.06, E=1.03); RMS = dict(A=.13, J=.13, B=.13, C=.14, G=.13, E=.13)
 _S = _n.EQ['A']; EQ = dict(A=_S, J=_S, B=_n.EQ['B'], C='highpass=f=70,equalizer=f=170:t=q:w=1:g=2,equalizer=f=3000:t=q:w=1:g=2,acompressor=threshold=-22dB:ratio=3:attack=6:release=90:makeup=2', G='highpass=f=70,equalizer=f=3000:t=q:w=1:g=2,acompressor=threshold=-22dB:ratio=3:attack=6:release=90:makeup=2', E='highpass=f=120,equalizer=f=3400:t=q:w=1:g=2,acompressor=threshold=-22dB:ratio=3.5:attack=5:release=90:makeup=2')
 P = [
@@ -24,8 +24,8 @@ P = [
  ('E', 'And you counted yourself.', 5.96, 7.06, 0.34),
  ('E', 'At sunrise, you belong to it.', 7.60, 9.52, 0.12),
  ('A', 'The doors only open at sunrise!', 21.02, 22.57, 0.24),
- ('E', 'I know another door.', 9.92, 10.90, 0.30),
- ('A', 'Six guards were right behind us,', 23.28, 24.46, 0.10),
+ ('E', 'I know another door.', 9.92, 10.90, 0.16),
+ ('J', 'Six guards were right behind us,', 9.36, 10.68, 0.049),
  ('A', "so I did the one thing I'm good at.", 24.58, 26.28, 1.70),
  ('A', 'A fifth door.', 26.90, 27.90, 0.26),
  ('A', 'Funny.', 28.34, 28.71, 0.20),
@@ -42,8 +42,8 @@ P = [
  ('E', 'Sorry, Nine.', 12.62, 13.29, 0.40),
  ('E', 'First one to sit you down goes free.', 13.88, 15.68, 0.50),
  ('A', 'Behind me, a long table.', 42.33, 44.25, 0.26),
- ('A', 'Two empty chairs.', 45.24, 46.61, 0.60),
- ('A', 'My badge said nine.', 47.44, 48.36, 0.36),
+ ('A', 'Two empty chairs.', 45.24, 46.61, 0.46),
+ ('J', 'My badge said nine.', 5.26, 6.30, 0.316),
  ('A', 'Then it said eight.', 48.82, 49.68, 0.75),
  ('A', 'The next night, a new guard stood on the star.', 50.46, 52.94, 0.45),
  ('G', 'Nine people.', 0.00, 0.83, 0.26),
@@ -51,4 +51,4 @@ P = [
  ('G', 'Easy.', 2.42, 2.86, 0.60),
  ('A', 'There are only eight of us.', 53.66, 55.04, 2.20),
 ]
-SLOW = {12: 1.0, 30: 1.0, 31: 1.0, 32: 1.0, 33: 1.0, 34: 1.0, 35: 1.0, 38: 1.0, 39: 1.0, 44: 1.0}; WET = {2: 0.16, 12: 0.1, 13: 0.1, 14: 0.1, 32: 0.1, 33: 0.14, 44: 0.2}; GAIN = {}
+SLOW = {12: 1.0, 20: 1.12, 30: 1.0, 31: 1.0, 32: 1.0, 33: 1.0, 34: 1.0, 35: 1.0, 38: 1.12, 39: 1.0, 44: 1.0}; WET = {2: 0.16, 12: 0.1, 13: 0.1, 14: 0.1, 32: 0.1, 33: 0.14, 44: 0.2}; GAIN = {}
