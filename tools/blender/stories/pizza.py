@@ -1,0 +1,81 @@
+# IF I'M LATE, I'M THE PIZZA: lines of all three parts, with the direction for the voice. (who, line, pause after the line, direction, options)
+# N = Nia, G = Mr Grub, B = the Big One, D = Dad, P = the postman, L = the lava monster. Options as in lost.py
+NAME = "IF I'M LATE, I'M THE PIZZA"
+_eq = 'equalizer=f=3200:t=q:w=1:g=2,acompressor=threshold=-20dB:ratio=3:attack=6:release=90:makeup=2'
+VOICES = dict(
+    N=dict(voice='Aoede', tempo=1.14, pitch=1.12, whole=1, rms=.13, eq='highpass=f=125,' + _eq),
+    G=dict(voice='Sadachbia', tempo=1.14, pitch=1.26, rms=.13, eq='highpass=f=140,' + _eq),
+    B=dict(voice='Alnilam', tempo=1.0, pitch=.72, rms=.14, eq='highpass=f=40,equalizer=f=95:t=q:w=1:g=4,' + _eq),
+    D=dict(voice='Umbriel', tempo=1.08, pitch=1.0, rms=.13, eq='highpass=f=80,' + _eq),
+    P=dict(voice='Zubenelgenubi', tempo=1.10, pitch=1.08, rms=.13, eq='highpass=f=100,' + _eq),
+    L=dict(voice='Algenib', tempo=1.06, pitch=.86, rms=.13, eq='highpass=f=55,equalizer=f=130:t=q:w=1:g=3,' + _eq))
+_n = 'A thirteen-year-old girl who delivers pizza to monsters, fast, dry and brave, telling it to a friend. '
+_g = 'A tiny, furious shop owner with a squeaky voice, shouting. '
+_b = 'A gigantic, ancient monster, very deep and very slow, and secretly polite. '
+_d = 'A gentle father who has not seen his daughter for three years. '
+_p = 'A permanently confused postman. '
+PARTS = {1: [
+ ('N', 'A monster ate my dad three years ago. Tonight, my dad ordered a pizza.', 1.35, _n + 'Flat and serious, then completely amazed.', dict(in_=.28)),
+ ('N', "I deliver pizza to monsters. You get thirty minutes. If you're late, you're the pizza.", .26, _n + 'Explaining the job, quick.', dict(in_=.14)),
+ ('G', "Page one! It's in the contract!", .24, _g + 'Triumphant.', dict(in_=.12, shout=1)),
+ ('N', 'My dad was late. Once.', .36, _n + 'Quieter.', dict(in_=.30)),
+ ('N', "So I'm never late.", .30, _n + 'Hard and quick, like starting an engine.', {}),
+ ('N', 'Order one. The volcano.', .20, _n + 'Rattling off a list.', dict(in_=.12)),
+ ('L', "It's cold!", .18, 'A huge grumpy lava monster complaining about his dinner, roaring.', dict(shout=1)),
+ ('N', "It's on fire, sir.", .34, 'A thirteen-year-old girl, extremely dry and polite.', {}),
+ ('N', 'Order two. The bottom of the sea. Eight arms, eight tips.', .30, _n + 'Very pleased with herself.', dict(in_=.12)),
+ ('N', "Order three. The sleeping giant. Whatever you do, don't ring the bell.", .85, _n + 'Whispering.', dict(in_=.14)),
+ ('N', 'Run!', .55, 'A thirteen-year-old girl screaming one word and running for her life.', dict(shout=1)),
+ ('N', 'Then the last order came in. It was wet.', .28, _n + 'Mysterious, then a bit disgusted.', dict(in_=.22)),
+ ('G', 'Not that one! Bin! It comes every night!', .30, _g + 'In a panic, hiding something.', dict(in_=.10, shout=1)),
+ ('N', 'One small pizza. No onions.', .36, _n + 'Reading a note, slowing down.', dict(in_=.22)),
+ ('N', 'My dad hates onions.', .42, _n + 'Quiet, her heart stops.', dict(slow=1.04)),
+ ('N', 'And I know that handwriting.', .42, _n + 'Almost a whisper.', dict(slow=1.04)),
+ ('N', 'Address. The Big One. Stomach. Second floor.', .46, _n + 'Reading an address, more amazed at each word.', dict(in_=.20)),
+ ('N', "There's only one way into a stomach.", .46, _n + 'Thinking, a plan begins.', {}),
+ ('N', "So tonight, for the first time in my life, I'm going to be late.", 2.2, _n + 'Calm, brave, a small smile.', {}),
+], 2: [
+ ('N', "In one minute this monster is going to eat me. That's the plan.", .34, _n + 'Cheerful and matter of fact.', dict(in_=.20)),
+ ('N', "The Big One. He's a mountain with a mouth. Four hundred pizzas a night. Extra cheese.", .34, _n + 'Introducing a legend.', dict(in_=.14)),
+ ('B', "You're early.", .22, _b + 'Surprised.', dict(wet=1)),
+ ('N', "I know. I'll wait.", .32, 'A thirteen-year-old girl, totally relaxed.', dict(in_=.12)),
+ ('B', 'You could just give me the pizza.', .40, _b + 'A little embarrassed.', dict(wet=1)),
+ ('N', "Three. Two. One. Oh no. I'm late.", .34, 'A thirteen-year-old girl acting very badly on purpose, the flattest voice in the world.', dict(in_=.20)),
+ ('B', 'Rules are rules.', .75, _b + 'With a sigh.', dict(wet=1)),
+ ('N', 'It was dark. It smelled of cheese. And then somebody switched on the light.', .42, _n + 'Hushed, surprised at the end.', dict(in_=.22)),
+ ('N', 'There was a street in there. Lamps. Shops. A bus.', .28, _n + 'Full of wonder.', dict(in_=.16)),
+ ('N', 'Everybody who was ever late. Pizza people. Noodle people. One very confused postman.', .20, _n + 'Listing them, amused.', dict(in_=.13)),
+ ('P', 'I only had a letter!', .36, _p + 'Protesting, for the thousandth time.', {}),
+ ('N', "Second floor. I rang the bell. I'd been practising what to say for three years.", .62, _n + 'Nervous, quieter.', dict(in_=.20)),
+ ('N', 'One small pizza. No onions.', .75, 'A thirteen-year-old girl whose voice shakes, trying to sound normal.', dict(in_=.26, slow=1.02)),
+ ('D', 'You got tall.', .70, _d + 'Stunned, whispering, close to tears.', dict(slow=1.0)),
+ ('D', "Nia, you shouldn't have come. There's no way out. We tried everything.", .46, _d + 'Worried for her.', dict(in_=.18)),
+ ('N', "Dad? What's that noise?", .34, 'A thirteen-year-old girl, alarmed, listening.', dict(in_=.18)),
+ ('D', 'What did he order tonight?', .24, _d + 'Slowly getting scared.', {}),
+ ('N', 'Four hundred pizzas. Extra cheese.', .30, 'A thirteen-year-old girl, a bad feeling growing.', dict(in_=.18)),
+ ('D', 'And who delivered them?', .55, _d + 'Already knowing the answer.', {}),
+ ('N', 'Me.', 2.1, 'A thirteen-year-old girl, one tiny guilty word.', dict(slow=1.0)),
+], 3: [
+ ('N', 'Forty of us live inside a monster. And he just swallowed four hundred pizzas.', .22, _n + 'Breathless, very fast.', dict(in_=.14)),
+ ('D', 'Everybody on the bus!', .30, 'A father shouting to a whole street over a loud noise.', dict(shout=1)),
+ ('N', 'There are two ways out of a monster. Nobody wanted the second one.', .42, _n + 'Dry, disgusted.', dict(in_=.24)),
+ ('N', 'Then I remembered page two. If the food is bad, you send it back.', .34, _n + 'The idea of her life.', dict(in_=.18)),
+ ('N', 'So we had to become the worst food in the world.', .28, _n + 'Grinning.', {}),
+ ('N', 'Socks! Three years old!', .14, 'A thirteen-year-old girl shouting, having fun.', dict(in_=.10, shout=1)),
+ ('P', 'Soap!', .14, _p + 'Joining in, shouting happily.', dict(shout=1)),
+ ('N', 'And onions.', .34, 'A thirteen-year-old girl, sly.', {}),
+ ('D', 'Not onions.', .24, _d + 'Horrified.', {}),
+ ('N', 'Dad.', .28, 'A thirteen-year-old girl, one strict word.', {}),
+ ('D', 'Fine. Onions.', .24, _d + 'Giving up, disgusted.', dict(in_=.24)),
+ ('N', 'One, two, three, jump!', .45, 'A thirteen-year-old girl shouting a count to forty people.', dict(shout=1)),
+ ('B', 'Ugh. What did I eat?', .28, _b + 'Feeling sick.', dict(wet=1, in_=.24)),
+ ('N', 'US!', .28, 'A thirteen-year-old girl yelling at the top of her lungs.', dict(shout=1)),
+ ('B', 'I want my money back!', 1.55, _b + 'Groaning, about to burp.', dict(wet=1)),
+ ('N', 'Forty people flew home. The postman finally delivered his letter.', .36, _n + 'Happy, laughing.', dict(in_=.20)),
+ ('G', "You're late! Three years late! You know the rule!", .28, _g + 'Waving a contract.', dict(in_=.10, shout=1)),
+ ('N', 'Whose rule?', .62, 'A thirteen-year-old girl, calm and dangerous.', {}),
+ ('B', 'We never liked people. It was in the contract.', .40, _b + 'Shy, a little ashamed.', dict(wet=1, in_=.24)),
+ ('N', "It was never the monsters' rule. It was his.", .50, _n + 'Pointing at the truth.', dict(in_=.22)),
+ ('N', "Now he does the deliveries. And my dad and I make the pizza. And if it's late?", .36, _n + 'Warm, cheeky at the end.', dict(in_=.20)),
+ ('B', 'I can wait.', 2.6, _b + 'Friendly, enjoying this very much.', dict(wet=1)),
+]}

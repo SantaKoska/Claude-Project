@@ -226,7 +226,7 @@ class Kid(Character):
             b = rbox(nm, sx, sy, sz, bev, m); M = T(Vector(c)); r.attach(b, k, M @ rot.to_matrix().to_4x4() if rot else M); return b
         cz = (mid.z + neck.z) / 2; ch = neck.z - mid.z + .03; fy = mid.y - sd / 2
         box('chest', sw, sd, ch, (0, mid.y, cz), coat, bev=.055)
-        long = .34 if o['jacket'] == 'keeper' else .13
+        long = .34 if o['jacket'] in ('keeper', 'coat') else .13
         box('abdomen', sw * 1.0, sd * 1.02, mid.z - hips.z + .1 + long * .5, (0, hips.y, (mid.z + hips.z) / 2 - long * .3), coat, 'hips', .05)
         if o['jacket'] != 'knit': box('belt', sw * 1.03, sd * 1.06, .055, (0, hips.y, mid.z - .1), trim, 'hips', .015); box('buckle', .085, .03, .07, (0, hips.y - sd * .53, mid.z - .1), metal, 'hips', .012)
         if o['jacket'] not in ('knit', 'vest', 'dress'): box('placket', .085, .02, ch * .96, (0, fy - .006, cz), trim)
@@ -260,9 +260,9 @@ class Kid(Character):
                 for i in range(3): c = cyl('btn', .018, .014, metal, 16); r.attach(c, 'chest', T((s * .14, fy - .008, cz + .09 - i * .1)) @ Euler((math.pi / 2, 0, 0)).to_matrix().to_4x4())
                 box('epaulet', .17, sd * 1.08, .05, (s * .2, mid.y, neck.z + .005), trim, bev=.018); box('epg', .175, sd * 1.1, .014, (s * .2, mid.y, neck.z - .02), metal, bev=.004)
             box('sash', .09, .02, .62, (.0, fy - .02, cz - .04), trim, bev=.006, rot=Euler((0, .72, 0)))
-        else:
+        elif o['jacket'] != 'coat':
             for s in (-1, 1): box('lapel', .11, .03, ch * .8, (s * .1, fy - .006, cz + .03), trim, bev=.012, rot=Euler((0, s * .22, 0)))
-            box('strap', .06, .022, .66, (0, fy - .02, cz - .02), mat(n + '_leather', '#5a3420', .5), bev=.008, rot=Euler((0, -.68, 0)))
+            if not o.get('nostrap'): box('strap', .06, .022, .66, (0, fy - .02, cz - .02), mat(n + '_leather', '#5a3420', .5), bev=.008, rot=Euler((0, -.68, 0)))
         hw, hh = self.HW, self.HH; nk = cyl('neck', .085, .12, skin); r.attach(nk, 'neck', T((0, neck.y, neck.z + .04)))
         hd = rbox('head', hw, hw * .9, hh, .075, skin, seg=5); hd.data.materials.append(self.face_mat); me = hd.data; uv = me.uv_layers[0] if me.uv_layers else me.uv_layers.new(name='f')
         for p in me.polygons:
