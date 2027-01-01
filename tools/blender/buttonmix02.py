@@ -36,7 +36,7 @@ wind(34.5, 2.7, .11); [creak(34.75 + i * .98, .55, .05, 240, 320) for i in range
 t = 37.21; tvup(t + .35, .28); click(t + .2, .4); F('metal_hit_01', t + .1, .08, 2.4, .2, .2, 0, .15); beep(t + .62, (72, 79, 84), .05, .05); P((53, 57, 60, 64), t, 1.4, .15, 1400, .2, .2)
 t = W(22, 2) - .06; star(t, .30, bell, .14, 12, 5); F('giggle', t + .1, .13, 1.15, 0, .2, .2, .8); whoosh(t + .1, .6, .15)
 # --- the press again, and who it switched off
-P((33, 45, 52), 39.2, 1.35, .17, 520, .05, .1); M(riser(1.0, 7000), 39.25, .2); import button01 as b1; t = 39.21 + (b1.PRESS - b1.SH0 - .10) / .80; t = t if t < 40.5 else 40.1; click(t, 1.1); X(np.sin(2 * np.pi * np.cumsum(180 * np.exp(-tt(.3) * 14)) / SR) * np.exp(-tt(.3) * 12), t, .6)
+P((33, 45, 52), 39.2, 1.35, .17, 520, .05, .1); M(riser(1.0, 7000), 39.25, .2); import button01 as b1; t = 39.21 + (b1.PRESS - b1.SH0 - .10) / .80; t = t if t < 40.5 else 40.1; click(t, .55); X(np.sin(2 * np.pi * np.cumsum(180 * np.exp(-tt(.3) * 14)) / SR) * np.exp(-tt(.3) * 12), t, .22)
 tvdown(40.96, .36); M(boom(2., 28, 60), 40.96, .4); P((45, 52, 56), 40.98, 1.1, .11, 500, .1, .4)
 sad(42.04, 2.3, (57, 60, 64)); [M(piano(n), a, .16, 0, 1.) for n, a in ((71, 42.9), (69, 43.5))]
 # --- eight years old, a toy screwdriver
