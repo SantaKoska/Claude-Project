@@ -417,3 +417,9 @@ Numbers from the owner's Instagram and YouTube insights. Add a row after every p
 - Subscribers per 1,000 views, last 30 days (Windsor): Wayanad 5.0, Kozhikode 5.2, What If light speed 4.1, fan vs fan 3.7, pazhampori 2.3, bus ticket 2.1, porotta 1.3, shawarma 1.2, lottery 0.8. Big numbers come from food and money, but "your own place" and "which is better for me" videos turn viewers into subscribers best.
 - Average watched on hits 65-73%; on the 1K videos 39-56%.
 - YouTube search "ഓട്ടോ", 10 days: auto comedy, auto race, auto in the rain all 100K to 884K, mostly small channels. The object itself is popular.
+
+## 1 Jan 2027, 4:25 PM IST: 1,000 subscribers, and what the comments taught us
+- 1,000 subscribers reached on 1 January 2027 (968 at 1:42 PM). Auto fare 25,971 views at 22.5 h.
+- EP31 says half the ride is never paid for. The top comment (20 likes) and four others: the government fare already covers the return. The 2022 order does allow +50% above the minimum for one-way trips. Before a script on a trade, read the rule itself and the comments of our last video on it (`commentThreads`, 1 unit).
+- Before every video: read the comments too. Viewers also ask for the electric auto.
+- The Gemini voice limit is shared with the other session: it ran out after 7 of ours today.
