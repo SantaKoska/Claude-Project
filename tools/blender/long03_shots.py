@@ -25,7 +25,7 @@ def gor(t, f=0., ghost=False, lake=-20., glake=False, site=False, men=True, staf
         BKS.location.y = 14 * math.sin(t * .35); BKS.location.z = 10.7 + BKS.location.y ** 2 * .006
         for k, (w_, (x_, y_)) in enumerate(zip(WKS, RKS)): a_ = t * (.25 + .15 * (k % 3)) + k; w_.location = (x_ + .35 * math.sin(a_), y_ + .30 * math.cos(a_ * .8), -15.55 + .012 * abs(math.sin(t * 5 + k))); w_.rotation_euler.z = a_
 def forw(t, n=3, walk=True):
-    light((-.42, .50, -.72), 5.2, (1, .88, .68), .55)
+    light((-.42, .50, -.72), 7.0, (1, .90, .74), float(os.environ.get("FSKY", 1.25)))
     for k, (e_, legs) in enumerate(FTR):
         vis(e_, k != 0 or n == 3); w_ = math.sin(t * 5.2 + k * 1.7) if walk else 0.
         for q, s_ in zip(legs, (1, -1)): q.rotation_euler.y = .42 * w_ * s_
