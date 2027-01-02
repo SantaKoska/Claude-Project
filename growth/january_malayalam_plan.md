@@ -5,7 +5,7 @@ How it works: finished films wait in `out/`, captions in `growth/captions.md` (s
 | Day | 1:00 PM | 7:30 PM |
 |---|---|---|
 | 2 Jan | Aravana, 10 tins (§86) FINISHED, limit rechecked 2 Jan, delivered | Auto meter (§89) FINISHED, fare rechecked 2 Jan, still ₹30 |
-| 3 Jan | **HOT: Gulf flight cancelled? (§100)**, rendering; recheck flights and rules before posting (reserve: 80% OFF §88, finished) | ₹349 recharge (§87) FINISHED |
+| 3 Jan | **HOT: Gulf flight cancelled? (§100)** FINISHED; recheck flights and rules before posting (reserve: 80% OFF §88, finished) | ₹349 recharge (§87) FINISHED |
 | 4 Jan | Diesel or electric auto (§90) FINISHED, recheck the diesel and GoGo prices | The conductor, two stones and a bus brake, Inside EP11 (§98) needs voice and render; recheck any official finding on the cause |
 | 5 Jan | Lorry wheels in the air (§92) needs voice and render | Your fan drinks 370 litres: Idukki power house (§93) needs voice and render |
 | 6 Jan | Why a tanker drags a chain (§94) needs voice and render | 4 km bus beats the 50 km scooter, EP35 (§95) needs voice and render |
