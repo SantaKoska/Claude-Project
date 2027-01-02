@@ -4,7 +4,7 @@ NAME = 'LOST AND FOUND'
 _eq = 'equalizer=f=3200:t=q:w=1:g=2,acompressor=threshold=-20dB:ratio=3:attack=6:release=90:makeup=2'
 VOICES = dict(
     I=dict(voice='Autonoe', tempo=1.10, pitch=1.10, whole=1, rms=.13, eq='highpass=f=125,' + _eq),
-    P=dict(voice='Schedar', tempo=1.06, pitch=1.0, rms=.13, eq='highpass=f=80,' + _eq),
+    P=dict(voice='Schedar', files=['P.wav', 'P2.wav'], tempo=1.06, pitch=1.0, rms=.13, eq='highpass=f=80,' + _eq),
     B=dict(voice='Algenib', tempo=1.10, pitch=.94, rms=.13, eq='highpass=f=65,equalizer=f=150:t=q:w=1:g=2,' + _eq),
     D=dict(voice='Enceladus', tempo=1.06, pitch=1.0, rms=.13, eq='highpass=f=80,' + _eq))
 _i = 'An eleven-year-old girl telling you something strange and true, curious, honest, close to your ear. '

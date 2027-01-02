@@ -5,7 +5,7 @@ _eq = 'equalizer=f=3200:t=q:w=1:g=2,acompressor=threshold=-20dB:ratio=3:attack=6
 VOICES = dict(
     N=dict(voice='Aoede', tempo=1.14, pitch=1.12, whole=1, rms=.13, eq='highpass=f=125,' + _eq),
     G=dict(voice='Sadachbia', tempo=1.14, pitch=1.26, rms=.13, eq='highpass=f=140,' + _eq),
-    B=dict(voice='Alnilam', tempo=1.0, pitch=.72, rms=.14, eq='highpass=f=40,equalizer=f=95:t=q:w=1:g=4,' + _eq),
+    B=dict(voice='Alnilam', files=['B.wav', 'B2.wav'], tempo=1.0, pitch=.72, rms=.14, eq='highpass=f=40,equalizer=f=95:t=q:w=1:g=4,' + _eq),
     D=dict(voice='Umbriel', tempo=1.08, pitch=1.0, rms=.13, eq='highpass=f=80,' + _eq),
     P=dict(voice='Zubenelgenubi', tempo=1.10, pitch=1.08, rms=.13, eq='highpass=f=100,' + _eq),
     L=dict(voice='Algenib', tempo=1.06, pitch=.86, rms=.13, eq='highpass=f=55,equalizer=f=130:t=q:w=1:g=3,' + _eq))
