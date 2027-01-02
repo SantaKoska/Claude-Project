@@ -527,3 +527,8 @@ Numbers from the owner's Instagram and YouTube insights. Add a row after every p
 - Aravana 819 views, 14 likes, 0 comments at 1.5 h. Three wheels had 945 / 17 at 1.6 h, so the same start; Idukki was faster (3,427 / 124 at 2.0 h). Auto fare had only 2,559 at 17 h and jumped between 20 and 24 h. Judge at 6 h and 24 h, not before.
 - Three wheels 294,486 / 3,319 at 26.5 h, Idukki 60,819 / 819 at 18.9 h. 1,310 subscribers.
 - If it ends weak, the likely reasons to test: a slow factory story, no vehicle, and the answer ("the cooling rooms") comes after 50 s.
+
+## 2 Jan 2027, 4:10 PM: first hot-topic check (tools/hotnow.py)
+- Hot: the Gulf crisis, 15x to 60x above normal on 24 News, MediaOne, Asianet and Manorama ("check-in stopped at Dubai" 162,561 in 7 h; "stuck at Karipur" 61,707 in 6 h). Everybody shows the cancellations, we saw nobody explain the refund, so HOT 1 does (§100, 3 January 1:30 PM). No war pictures.
+- Also seen: a bus-manners clip (60,020 in 3 h) and railway reservation changes (121,531 in 7 h): possible split or explainer topics.
+- Test: does a same-day news explainer beat a planned film? Compare HOT 1 with EP34 at 24 h and 7 d.

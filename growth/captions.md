@@ -2400,3 +2400,16 @@ An auto with a steering wheel? You told us, and you were right. 🛺
 ആറ് സീറ്റ്, ഏകദേശം ആറര ലക്ഷം. പിന്നെ നമ്മുടെ ഓട്ടോയ്ക്ക് ഇന്നും ഹാൻഡിൽ എന്തുകൊണ്ട്?
 Handlebar or steering wheel in an auto rickshaw: what really changes.
 #autorickshaw #electricauto #keralaauto #malayalam #engineering
+
+## 100. HOT 1: Gulf flight cancelled? Don't press cancel yourself (for 3 Jan 2027, 1:30 PM; recheck flights and rules just before posting)
+YouTube title: CANCEL അമർത്തല്ലേ! ഗൾഫ് വിമാനം റദ്ദായാൽ | Flight Refund 2027
+YouTube description:
+Gulf flight cancelled? Don't rush to cancel the ticket yourself: unless your airline has announced a waiver, you may lose money in cancellation charges. If the airline cancels, Indian rules give you the choice: another flight or a full refund. Card payments: 7 days. Through an agent: 14 working days. A credit shell cannot be forced on you. Extra compensation is not due when closed airspace is the reason.
+ഗൾഫ് വിമാനം റദ്ദായാൽ പണം തിരികെ കിട്ടുമോ? എത്ര ദിവസത്തിൽ?
+Based on the DGCA rules on refunds (in force from 26 March 2026) and cancellations. Foreign airlines follow the rules of their own country. Always check your airline's latest notice first. The ticket price and the closed area on the map are illustrations.
+#gulfmalayali #flightrefund #malayalam
+Instagram:
+Gulf flight cancelled? Don't press CANCEL yourself! ✈️❌
+എയർലൈൻ റദ്ദാക്കിയാൽ മുഴുവൻ പണം കിട്ടും. എത്ര ദിവസത്തിൽ?
+Flight refund rules in India explained in one minute. Check your airline's latest notice first.
+#gulfmalayali #flightrefund #pravasi #malayalam #keralanews
