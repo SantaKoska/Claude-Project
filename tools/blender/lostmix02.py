@@ -20,10 +20,10 @@ t = T(23); P((53, 60, 65, 69, 76), t, T(24) - t, .17, 2200, .3, .5); choir((65, 
 t = T(24); paper(t, .2, .18); stamp(t + .05, .35); pn(((65, t + .2), (69, T(25)), (62, E_(25))), .18); M(taiko(0), T(26), .5); M(taiko(0), T(27), .6); train_(T(26), T(28) - T(26), .10); M(riser(max(.6, T(28) - T(26)), 4000), T(26), .14); M(heart(), E_(27), .7)
 # --- that's private. I opened it
 t = T(28); ticks(t, T(30), .07, .5); pn(((60, t), (58, T(29))), .15); t = T(30); cork(t + .18, .55); M(crash(1.4), t + .2, .08); P((41, 53, 60, 65, 69, 72), t + .2, T(32) - t, .18, 2400, .05, .6); choir((65, 69, 72, 77), t + .25, T(32) - t - .3, .30, .2); sparkle(t + .3, .16)
-waltz(T(31), T(32), 100, ('Fw', 'Bw', 'C7', 'Fw'), .5, light=True)
+waltz(T(31) + .05, T(32), 131, ('Fw', 'Bw', 'C7', 'Fw'), .45, light=True); [M(bell(n), T(31) + .05 + d, .12, 0, 1.) for n, d in ((72, 0), (69, .42), (70, 1.37), (67, 1.79))]
 # --- what happened on the platform
 t = T(32); pn(((65, t), (69, t + .5), (67, E_(32) - .1)), .18); wind(t, T(38) - t, .07); deep(t, T(33) - t, 38, .12)
-t = T(33); train_(t - .1, T(35) - t + .2, .30); whistle_(t, 1.0, .24); drive(t, T(34) + .2, 156, ('Dw',), .9); whoosh(t + .1, .35, .4); [step(t + .1 + i * .09, .3) for i in range(3)]
+t = T(33); train_(t - .1, T(35) - t + .2, .08); whistle_(t - .25, .7, .15); drive(t, T(34) + .2, 156, ('Dw',), .6); whoosh(E_(33) - .1, .35, .35); [step(t - .1 + i * .09, .14) for i in range(3)]
 t = T(34); impact(t + .2, .55); hush_ = t + .32; white(t + .35, T(35) - t, .10); M(bell(38), t + .25, .25, 0, 1.)
 t = T(35); train_(t, T(38) - t, .15, rate=5.); pop(t + .5, .2); pop(t + .8, .2); deep(t, T(38) - t, 34, .16); M(bell(81), T(36) + .05, .2, 0, 1.); M(bell(77), T(37) + .05, .2, 0, 1.); drawer(E_(37) - .5, .5, .2); whistle_(E_(37) - .2, .9, .10)
 # --- he isn't looking
