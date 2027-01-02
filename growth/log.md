@@ -520,3 +520,8 @@ Numbers from the owner's Instagram and YouTube insights. Add a row after every p
 - YouTube search: a 1,670-subscriber channel got 147,015 views with "how does a snake boat drain its water" (Kerala thing + "how"). Our own version of a boat idea is worth a look later in January.
 - The top comment on the three-wheel film (23 likes) corrects us: autos with a steering wheel exist. EP12 answers it. Rule: read the comments of a flying film the same day; the best next idea and the mistakes are both there.
 - Mistake to avoid: "an auto has no steering wheel" was said about every auto. Say "most" unless it is true for all.
+
+## 2 Jan 2027, 2:37 PM: aravana's start (owner worried)
+- Aravana 819 views, 14 likes, 0 comments at 1.5 h. Three wheels had 945 / 17 at 1.6 h, so the same start; Idukki was faster (3,427 / 124 at 2.0 h). Auto fare had only 2,559 at 17 h and jumped between 20 and 24 h. Judge at 6 h and 24 h, not before.
+- Three wheels 294,486 / 3,319 at 26.5 h, Idukki 60,819 / 819 at 18.9 h. 1,310 subscribers.
+- If it ends weak, the likely reasons to test: a slow factory story, no vehicle, and the answer ("the cooling rooms") comes after 50 s.
