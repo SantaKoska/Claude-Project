@@ -2413,3 +2413,18 @@ Gulf flight cancelled? Don't press CANCEL yourself! ✈️❌
 എയർലൈൻ റദ്ദാക്കിയാൽ മുഴുവൻ പണം കിട്ടും. എത്ര ദിവസത്തിൽ?
 Flight refund rules in India explained in one minute. Check your airline's latest notice first.
 #gulfmalayali #flightrefund #pravasi #malayalam #keralanews
+
+## 101. അകത്ത് EP13: why does a JCB lift its own wheels? (for 9 Jan 2027, 1:30 PM)
+YouTube title: 7 ടൺ JCB, കുഴിക്കുമ്പോൾ ചക്രം വായുവിൽ! | Why JCBs Lift
+
+YouTube description:
+A JCB weighs about 7 tonnes, yet when it digs, its back wheels are lifted off the ground. Why? Small front wheels are for steering, big back wheels are for pushing. But tyres are full of air, so the machine would rock with every dig. So it stands on two steel legs and its front bucket, and only then reaches about 15 feet down.
+JCB എന്നത് യന്ത്രത്തിന്റെ പേരല്ല! ശരിക്കുള്ള പേരും ഈ വീഡിയോയിലുണ്ട്.
+Sizes are approximate, for a common Indian model. Simplified 3D model; not connected with the company.
+#jcb #malayalam #howitworks
+
+Instagram:
+A 7-tonne JCB lifts its own back wheels before it digs. Why? 🚜
+കുഴിക്കുമ്പോൾ പിന്നിലെ ചക്രം നിലത്ത് തൊടില്ല! കാരണം, ടയറിനുള്ളിലെ കാറ്റ്.
+Backhoe loader explained: small front wheels, big back wheels, two steel legs.
+#jcb #backhoeloader #howitworks #malayalam #keralagram
