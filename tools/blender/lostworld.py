@@ -82,7 +82,7 @@ def _hall(n=13):
     for i in range(1, 6): c = card('fog', _fogm(.20, '#3a86a8'), 9, 15); P(c, r, (0, 12 + i * 10, 7.5)); c.visible_shadow = False; c.visible_diffuse = False; c.visible_glossy = False
     return r
 def hall(k=1., w='lhall', bulb=7.):
-    [_asmod('m%d' % i, lambda: _module(i)) for i in range(NM)]; _asmod('lamp', _hanglamp); r = need('hall', _hall); look(w, k); gm = bpy.data.materials.get('lw_bulb'); gm.node_tree.nodes['Principled BSDF'].inputs['Emission Strength'].default_value = bulb; return r
+    [_asmod('m%d' % i, lambda: _module(i)) for i in range(NM)]; _asmod('lamp', _hanglamp); r = need('hall', _hall); look(w, k); [setattr(o, 'hide_render', False) for o in REG['hall'][0].children if o.instance_collection == MOD['lamp']]; gm = bpy.data.materials.get('lw_bulb'); gm.node_tree.nodes['Principled BSDF'].inputs['Emission Strength'].default_value = bulb; return r
 # ================================================================ the window
 WY = -3.; CZ = 1.62; WW = 2.05; WH = 5.35       # wall, counter top, half width and top of the opening
 def _letters(r, s, c, size, m, gap=.02): t = text(s, size, m, .05); P(t, r, c, (X90, 0, 0)); return t

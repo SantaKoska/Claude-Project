@@ -443,6 +443,14 @@ Numbers from the owner's Instagram and YouTube insights. Add a row after every p
 
 - **1 Jan 2027, 9:45 PM IST:** three wheels 60,693 / 743 likes at 9.7 h; auto fare 50,708 / 653 at 27.9 h; Idukki 3,427 / 124 at 2.0 h: like rate 3.6%, the highest of the newest 30 (autos 1.2%). Drivers correct our numbers in the comments (Ape 25 to 27 km a litre): use the cautious figure in trade scripts.
 
+## Film by Rocky: Don't Press It, Part 3 finished (2 Jan 2027 IST)
+
+- `out/button_03.mp4`, 75.6 s, 1815 frames, -10.2 LUFS, true peak -1.7 dBTP, at most 1 flash in any second. Cover and captions ready. The three-part story is complete. Kept until the owner asks for it.
+- Speech check: all lines heard as written except three single words a small recogniser guessed wrong ("Noon", "Grandad"; "at midnight" was right on a second listen); the captions show them.
+- **Fault found and fixed:** in "Four hundred and six" the moon and stars were missing in 22 of 41 frames. Cause: the sunrise shot hides the night sky with `hide_render`, and the second render process drew that shot before this one. Rule: a shot that hides something must never be the only place that decides it; the set function (`roof`, `hall`, `stomach`) switches everything back on every frame. Fixed in Lost and Found and the pizza film before their render too.
+- New check `tools/blender/onoff.py` (runs in `storyfinish.sh`): finds anything that switches on and off for one frame. All eight earlier films were run through it: only blinks, shakes and lamp flickers that are meant to be there.
+- `shpost.py` now finishes a frame again when its raw frame is newer. The AAC encoder's noise substitution made single spikes of 2 dB, so it is off (`-aac_pns 0`).
+
 - **1 Jan 2027, 11:56 PM IST:** three wheels 94,246 views / 1,144 likes at 11.9 h (our second biggest video ever, after porotta 275,150); auto fare 54,159 at 30.1 h; Idukki 9,487 / 367 likes at 4.2 h (3.9% like rate); cooker 633. Channel 1,130 subscribers, up 50 in two hours.
 - YouTube search, last 10 days: "why" questions about KSRTC and lorries reach 0.5 to 2 million on channels with 1,000 to 5,000 subscribers. So 5 January = why some lorry wheels hang in the air.
 - Blender scenes: anything moved inside one shot must be put back at the top of state(); the lorry's diesel tank stayed in the air in every later shot.
@@ -458,3 +466,18 @@ Numbers from the owner's Instagram and YouTube insights. Add a row after every p
 - The owner asked about EP35: "the scooter holds 2 people, right?" Right: comparing a full bus with a half-empty scooter is the first hole a viewer finds. The film now answers it itself: 50 x 2 = 100, half of a full bus, and the bus needs 26 people (not 13) to pass it. **Rule: in every comparison, ask what the fair opposite case is and put it in the film.**
 - Second riders wear a helmet too (Kerala viewers notice).
 - A scene with thousands of separate small objects loaded in over 90 s a process; shared meshes and one merged stone mesh brought it to about 8 s (train10.py).
+
+## Film by Rocky: The Hundred-Year Race, Part 1 finished (2 Jan 2027 IST)
+
+- `out/race_01.mp4`, 62.7 s, 1504 frames, -10.3 LUFS, true peak -1.8 dBTP, at most 2 flashes in any second. Cover `out/race_01_cover.jpg`, captions in `growth/january_captions.md`. Kept until the owner asks for it.
+- Speech check: all 48 lines heard as written. All 104 groups of flagged frames were looked at: running, blinks and cuts.
+- **Fault found and fixed:** in "every town was already cheering" the sky jumped between white and blue in every second frame (10 flashes a second). `skyfade` (the sky turns into paper) belongs to the sky, not to the shot, so it stayed white in every later shot of that render process. `clear()` in `raceworld.py` now gives every sky its colour back. 42 frames drawn again; "I ran faster" has its blue sky back, and the world coming alive again makes the line stronger.
+- `onoff.py` had missed it, because flags and confetti moved at the same time. It now also measures how much of the picture changes for one frame and comes back: more than 12 percent is listed.
+- **New test before every render: `python3 tools/blender/<story>0N.py sticky`** sets up every shot in three different orders and lists everything that keeps a value from another shot. It needs no rendering (about 15 to 20 minutes). Race Parts 1 to 3: only the sky.
+
+## Film by Rocky: The Hundred-Year Race, Part 2 finished (2 Jan 2027 IST)
+
+- `out/race_02.mp4`, 61.1 s, 1466 frames, -10.2 LUFS, peak -2.2 dBFS, at most 1 flash in any second. Cover `out/race_02_cover.jpg`, captions in `growth/january_captions.md`. Kept until the owner asks for it.
+- Speech check: all 38 lines heard as written. All 107 groups of flagged frames were looked at.
+- **Fault found and fixed:** in the storm shot ("So I can't stop") a raindrop right in front of the lens filled a wide strip of the picture for one frame (frame 1190, smaller ones in 1184, 1209, 1214). Part 1 had one too (frame 646, across Kit's face). `raceworld.py` now keeps rain at least 2.8 units away from the camera; both storm shots were drawn again.
+- Rule for all weather, confetti and dust: nothing small may pass within about 3 units of the lens. One big blurred strip for a single frame looks like a fault, not like rain.
