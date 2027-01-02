@@ -16,7 +16,7 @@ def parcel(name, lines, w=5.2, h=3.0, col='#f2dfb4', ink=(44, 30, 26), sizes=Non
     def mk():
         from PIL import Image, ImageDraw, ImageFont; k = 200; W_, H_ = int(w * k), int(h * k); c = tuple(int(255 * v ** (1 / 2.2)) for v in hexrgb(col)); im = Image.new('RGB', (W_, H_), c); d = ImageDraw.Draw(im); R = random.Random(len(name)); [d.point((R.randrange(W_), R.randrange(H_)), fill=tuple(max(0, q - R.randrange(8, 26)) for q in c)) for _ in range(W_ * H_ // 60)]
         d.rectangle((26, 26, W_ - 26, H_ - 26), outline=(168, 60, 44), width=8); y0 = H_ * (.31 if stamp else .5) - sum((sizes or [90] * len(lines))) * .62
-        for i, l in enumerate(lines): s = (sizes or [90] * len(lines))[i]; f = ImageFont.truetype(FONT_T, s); d.text((W_ / 2, y0 + s * .62), l, font=f, fill=ink, anchor='mm'); y0 += s * 1.24
+        for i, l in enumerate(lines): s = (sizes or [90] * len(lines))[i]; f = ImageFont.truetype(FONT_T, s); wd = d.textlength(l, font=f); f = f if wd <= W_ - 150 else ImageFont.truetype(FONT_T, int(s * (W_ - 150) / wd)); d.text((W_ / 2, y0 + s * .62), l, font=f, fill=ink, anchor='mm'); y0 += s * 1.24
         if stamp and stamp[0]: q = Image.new('RGBA', (W_, H_), (0, 0, 0, 0)); e = ImageDraw.Draw(q); f = ImageFont.truetype(FONT_T, 210); b = e.textbbox((W_ / 2, H_ * .69), stamp[0], font=f, anchor='mm'); e.text((W_ / 2, H_ * .69), stamp[0], font=f, fill=stamp[1] + (235,), anchor='mm'); e.rounded_rectangle((b[0] - 34, b[1] - 30, b[2] + 34, b[3] + 30), 26, outline=stamp[1] + (235,), width=16); q = q.rotate(6, resample=3, center=(W_ / 2, H_ * .69)); im.paste(q, (0, 0), q)
         return imgmat('lw_' + name, im, .22)
     m = bpy.data.materials.get('lw_' + name) or mk(); return m
@@ -128,7 +128,10 @@ def office(k=1., w='lwin', clock=None, glass=0., lobby=False, sh=True):
     if glass is not None: pane(glass)
     if clock is not None: wclock(clock)
     if lobby: need('lobby', _lobby)
-def clear(): rw.clear(); noglint(True)
+def clear():
+    rw.clear(); noglint(True)
+    if 'hall' in REG:      # the long hall slides in one shot and loses its lamps in another
+        r = REG['hall'][0]; r.location.y = 0; [setattr(o, 'hide_render', False) for o in r.children if o.instance_collection == MOD['lamp']]
 def noglint(v=False): [setattr(o, 'visible_glossy', v) for o in s1_AR]      # no square lamps mirrored in glass
 import shadow01 as _s1; s1_AR = _s1.AR
 # ================================================================ the people
@@ -409,7 +412,7 @@ def _socks():
 def socks(t): r = need('socks', _socks); [setattr(j, 'rotation_euler', (0, .09 * math.sin(t * 2.2 + p), .10 * math.sin(t * 1.3 + p))) for j, p in SK_]; return r
 def _broom(): r = grp('broom'); cone(r, (0, 0, 1.3), .045, .045, 2.9, mat('br_h', '#d8a060', .5), 10); box(r, (.72, .26, .20), (0, 0, -.18), mat('br_b', '#c8452e', .5), .05); [box(r, (.10, .20, .52), ((i - 3) * .11, 0, -.50), mat('br_s', '#e8c070', .9), .02, (0, (i - 3) * .07, 0)) for i in range(7)]; return r
 def broom(p, rot=(0, 0, 0), s=1.): r = need('broom', _broom); r.location = p; r.rotation_euler = rot; r.scale = (s,) * 3; return r
-def _ejar(key, word): r = _glassjar(key, 1.25, .52); box(r, (.86, .05, .40), (0, -.53, .58), paperm_(), .02); P(text(word, .215, mat('lw_bt', '#2a1810', .6), .004), r, (0, -.562, .58), (X90, 0, 0)); return r
+def _ejar(key, word): r = _glassjar(key, 1.25, .52); box(r, (.86, .05, .40), (0, -.53, .58), paperm_(), .02); P(text(word, .215 * min(1, 7.6 / len(word)), mat('lw_bt', '#2a1810', .6), .004), r, (0, -.562, .58), (X90, 0, 0)); return r
 def ejar(key, word, p, s=1., rz=0.): r = need('ej' + key, lambda: _ejar('e' + key, word)); r.location = p; r.scale = (s,) * 3; r.rotation_euler = (0, 0, rz); JAR['e' + key].location = (0, 0, 1.45); return r
 def plank(z=1.0, y=0., d=2.4): r = need('plank', lambda: box(grp('plank'), (9, 2.4, .22), (0, 0, -.11), walnut(), .05, seg=3).parent); r.location = (0, y, z); r.scale = (1, d / 2.4, 1); return r
 def shards(c, lt, n='sh', col='#ffe9a8', e=3.): need('shd' + n, lambda: Burst(glow('shm' + n, col, e), 44, 5, (.03, .11))).set(c, max(0, lt), 4.2, 6.5, 0)
