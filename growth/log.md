@@ -493,3 +493,11 @@ Numbers from the owner's Instagram and YouTube insights. Add a row after every p
 - out/race_03.mp4 (58.1 s, 1395 frames, -10.2 LUFS, peak -1.4 dBFS, at most 1 flash a second) + out/race_03_cover.jpg; captions in january_captions.md. The whole story (Parts 1 to 3) is ready.
 - **Found in the finished film:** the twist is written on the torch ("FIRST PRIZE: A REST"), and nobody could read it: twelve letters in one row wrapped around the metal, and it kept turning. Redone: three short rows, letters spaced by their real width, it turns in, stops, and lights up with a small chime.
 - **New rule: words that carry the story must be readable on a phone.** On a round object at most 6 letters a row, the whole line in view for at least 0.8 s, standing still, and clear of the word captions. Look at every shot with words in it at 320 px width before rendering.
+
+## 2 January 2027, 11:30 AM IST: long videos and monetisation (owner asked)
+
+- Rules (YouTube Help 72851 and 12843009, YouTube blog 12 Aug 2026, read through search summaries): until 31 Jan 2027 ad money needs 1,000 subs + 4,000 h (365 days) or 10M Shorts views (90 days); from 1 Feb 8,000 h or 20M. Fan funding tier stays 500 subs + 3 uploads + 3,000 h or 3M Shorts views. **Shorts feed watch time never counts for hours, nor do ads.** Vertical up to 3 minutes is a Short.
+- At 4 minutes watched on average: 3,000 h = 45,000 long views, 4,000 h = 60,000, 8,000 h = 120,000.
+- Our two long videos (English): Parashurama 5:54, 302 views in 26 days; India-Pakistan 9:40, 55 in 23 days. English on a Malayalam channel, and neither subject is what our viewers came for.
+- Malayalam long videos that win: Sharique "Should you buy an EV" 13 min 892,737; "Dark side of discounts" 14 min 1,270,510; JR Studio "Why so much oil in Arabia" 15 min 368,338; alexplain median 167,161 over 50 long videos. Kerala Business Katha (3,730 subs): Nesto vs LuLu 7 min 672,850 and Dileep 435,341, but 0.2% likes and most of its other long videos at 1,000 to 15,000: possibly promoted, don't copy its numbers as a promise.
+- Proposal: one horizontal Malayalam long video of 8 to 10 minutes each Sunday, grown out of a Short that already won, linked from that Short as Related video. First: Idukki dam, the full story (10 January). Next: auto, porotta.
