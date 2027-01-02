@@ -534,3 +534,9 @@ Numbers from the owner's Instagram and YouTube insights. Add a row after every p
 - Test: does a same-day news explainer beat a planned film? Compare HOT 1 with EP34 at 24 h and 7 d.
 - 2 Jan 2027, 6:15 PM: three wheels 360,709 views at 30 h and still climbing, Idukki 75,933 at 22 h, auto fare 69,058 at 48 h, aravana 2,028 at 5 h (3.2% likes, our usual level in views). Subscribers 1,360. The three big films are all "why is this Kerala thing built or priced like that", told about an object people see every day. Next one in that line: why a JCB lifts its own wheels (§101).
 - 2 Jan 2027, 7:00 PM: aravana 2,388 views / 80 likes at 5.9 h (3.4% likes). Same age: three wheels 16,883/372 at 6.1 h; Idukki 9,487/367 at 4.2 h. So about 7 times slower than three wheels, but ahead of the auto fare film, which had only 2,559 at 17 h before jumping to 41,803 at 24 h. Viewers who see it like it as much as the winners' early viewers did (2.2% and 3.9%); YouTube is just showing it to fewer people. It is a festival rule, not an object people see every day. Decision: no more festival-rule films this month unless the subject is hot that day; judge aravana at 24 h and 7 d. Three wheels 369,284 at 30.5 h, Idukki 77,496, subscribers 1,370.
+
+## 2 Jan 2027, 10:30 PM: check people at full size
+- Pinki (EP11) passed every automatic check, yet at full size the trouser legs ended in points above loose shoes, in the closing close-up. Cause: `loft()` smooths open ends, so a tube shrinks at its last section. Fix: repeat the last section two or three times close together. Fixed in `brake11.py` and `long03.py`; the five shots with the figure are rendered again.
+- New rule: after every render, look at one full-size frame of every person, not only the contact sheet.
+- To do before the long Idukki render: brighten the forest shots ("kol", "guide", about 37-44 s); they look too dark.
+- No official cause of the bus's brake failure found on 2 Jan; the film's wording stands.
