@@ -99,8 +99,25 @@ def _sail(i, x, y, s): b = need('sl%d' % i, lambda: drawn(_boat(grp('sl'), 0, 0,
 def _sit(t, **f): k = at('kit', 0, 0, 0, 'Sitting_Idle_Loop', t, **f); seat(k, 1.86); k.root.location.y += .25; return k
 def chair_(lt, D, t):        # somebody puts a chair behind her
     place('sea', 2.6, 1.05); u = ease(min(1, lt / .8)); k = at('kit', 0, -.5, 0, 'Idle_Loop', t, mood='sad', mouth='open', look=(0, -.4)); k.add_rot('head', x=.18, z=.08 * math.sin(t * 3)); torch('kit', V3(1.15, -1.0, .25), (0, 0, 0), t, .8, .95); reach(k, 'L', V3(1.10, -.95, 1.15), (.5, -.3, -.8)); tails(k, t, .1); y = lerp(4.5, 1.1, u); chair(.0, y); w = at('oldw', .1, y + 1.75, 0, 'Walk_Loop' if u < 1 else 'Idle_Loop', t, mood='calm', mouth='laugh', look=(0, .1)); [reach(w, s, V3(.1 + x * .55, y + .68, 2.75), (x * .5, -.3, -.8)) for s, x in (('L', 1), ('R', -1))]; day(V3(0, 0, 3), 460, 330, 320); cam_at(cam, V3(lerp(-5.2, -4.7, lt / D), -6.8, 3.3), V3(.0, .7, 2.5), 31, 0, None, 3.8)
-def firstprize(lt, D, t):    # the last line on the torch
-    place('sea', 2.6, 1.05); u = ease(lt / D); bigtorch(t, V3(0, 0, 3), (.0, .02, 0), lerp(.75, -.60, u), .9); light(0, (-2.2, -4, 5), (0, 0, 3.), 120, '#fff0dc', 2); light(1, (3, 2, 4), (0, 0, 3.), 200, '#a8c8ff', 1.5); zc = 3 + 1.25 * (-.03); cam_at(cam, V3(lerp(.12, .0, u), lerp(-1.6, -1.30, u), zc + .05), V3(0, 0, zc), 40, 0, None, 3.4)
+LAST = ('FIRST', 'PRIZE:', 'A REST')
+def _last():                 # the last line of the torch in three short rows, so that every letter faces us
+    r = grp('scr3'); m = mat('scrm3', '#3a1c06', .6, 0., '#ffe9a8', .01)
+    for b, L_ in enumerate(rw.BANDS[:2]):
+        for j, w in enumerate(L_):
+            z = .57 - .30 * b + .078 - .078 * j; R_ = .085 + .025 * (z + .225) / 1.05 + .001; d = mat('scrm', '#2c1608', .9)
+            for i, ch in enumerate(w):
+                if ch != ' ': a = (i - (len(w) - 1) / 2) * .235 - X90; P(text(ch, .066, d, .003), r, (R_ * math.cos(a), R_ * math.sin(a), z), (X90, 0, a + X90))
+    for j, w in enumerate(LAST):
+        z = -.03 + .080 - .080 * j; R_ = .085 + .025 * (z + .225) / 1.05 + .0015
+        os_ = [None if ch == ' ' else text(ch, .074, m, .0015) for ch in w]; bpy.context.view_layer.update(); W = [.011 if o is None else o.dimensions.x for o in os_]; x = -(sum(W) + .0075 * (len(W) - 1)) / 2      # spaced by their real widths
+        for o, wd in zip(os_, W):
+            if o: a = (x + wd / 2) / R_ - X90; P(o, r, (R_ * math.cos(a), R_ * math.sin(a), z), (X90, 0, a + X90))
+            x += wd + .0075
+    return r
+def firstprize(lt, D, t):    # the last line on the torch: it turns in, stops, and lights up
+    place('sea', 2.6, 1.05); u = ease(lt / D); v = ease(min(1, lt / (D * .34))); turn = lerp(1.15, .05, v) - .10 * (lt / D); torch('big', V3(0, 0, 3), (0, .02, 0), t, .9, 1.25); q = need('scr3', _last); q.location = V3(0, 0, 3); q.scale = (1.25,) * 3; q.rotation_mode = 'QUATERNION'; q.rotation_quaternion = Euler((0, .02, 0)).to_quaternion() @ Quaternion((0, 0, 1), turn)
+    g = ease(min(1, max(0, lt / D - .22) / .26)); bpy.data.materials['scrm3'].node_tree.nodes['Principled BSDF'].inputs['Emission Strength'].default_value = .01 + 2.2 * g
+    light(0, (-2.2, -4, 5), (0, 0, 3.), 90, '#fff0dc', 2); light(1, (3, 2, 4), (0, 0, 3.), 200, '#a8c8ff', 1.5); zc = 3 + 1.25 * (-.03); cam_at(cam, V3(lerp(.10, .0, u), lerp(-1.55, -1.06, u), zc + .03), V3(0, 0, zc + lerp(-.02, -.055, u)), 40, 0, None, 3.4)
 def satdown(lt, D, t):       # I sat down
     place('sea', 2.6, 1.05); u = ease(min(1, lt / .30)); chair(0, .15); k = _sit(t, mood='closed', mouth='open' if lt < .6 else 'laugh'); k.root.location.z += lerp(1.0, 0, u) - .05 * math.sin(PI * min(1, max(0, lt - .3) / .25)); k.add_rot('head', x=-.14); torch('kit', V3(1.35, -.3, .25), (0, 0, 0), t, .8, .95); tails(k, t, .1); need('puff', lambda: Burst(mat('pfm', '#f0e4c8', .9), 30, 5, (.06, .16))).set(V3(0, .2, .2), max(0, lt - .28), 4, 3, 0) if lt > .28 else None; day(V3(0, 0, 3), 460, 330, 320); cam_at(cam, V3(.8, lerp(-7.2, -6.5, ease(lt / D)), 2.5) + hit(t, t - lt + .3, .12), V3(.15, 0, 2.4), 32, 0, None, 3)
 def lastrule(lt, D, t):      # the road behind her, still far too bright
