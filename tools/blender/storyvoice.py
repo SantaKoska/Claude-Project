@@ -8,7 +8,7 @@ import sys, os, re, json, subprocess, importlib, difflib
 H = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(H, '..', '..')); sys.path[:0] = [H, os.path.join(H, 'stories')]
 def sents(s): return re.split(r'(?<=[.!?])\s+', s)
 norm = lambda x: re.sub(r'[^a-z0-9]', '', x.lower())
-NUM = {'1': 'one', '2': 'two', '3': 'three', '4': 'four', '5': 'five', '6': 'six', '7': 'seven', '8': 'eight', '9': 'nine', '10': 'ten', '11': 'eleven', '19': 'nineteen', '4000': 'fourthousand', '400': 'fourhundred', '406': 'fourhundredandsix', '407': 'fourhundredandseven'}
+NUM = {'14000': 'fourteenthousand', '1': 'one', '2': 'two', '3': 'three', '4': 'four', '5': 'five', '6': 'six', '7': 'seven', '8': 'eight', '9': 'nine', '10': 'ten', '11': 'eleven', '19': 'nineteen', '4000': 'fourthousand', '400': 'fourhundred', '406': 'fourhundredandsix', '407': 'fourhundredandseven'}
 def words(f):
     """words with times, cached beside the take"""
     c = f[:-4] + '.words.json'

@@ -5,7 +5,7 @@ from lost_sound import *
 ding(0, .34); waltz(.05, T(1), 152, ('Fw', 'Cw'), 1.); M(boom(1.8, 34, 70), 0, .25); sparkle(.35, .12)
 t = T(1); white(t, E_(1) - t + .2, .05); deep(t, E_(1) - t + .2, 38, .18); M(heart(), E_(1) - .6, .6); M(bell(81), E_(1) - .15, .2, 0, 1.); paper(E_(1) - .25, .2, .16)
 # --- the night train and the shelves
-t = T(2); train_(t, E_(2) - t + .1, .24, True); whistle_(t + .15, .9, .15); waltz(t, T(10), 160, ('Fw', 'Dw', 'Bw', 'C7'), .9); lull(t + .1, 60 / 160, bell, .10, 6)
+t = T(2); train_(t, E_(2) - t + .1, .12, True); whistle_(t + .15, .9, .08); waltz(t, T(10), 160, ('Fw', 'Dw', 'Bw', 'C7'), .75); lull(t + .1, 60 / 160, bell, .10, 6)
 whoosh(T(3), .25, .3); [pop(T(3) + .1 + i * .07, .12) for i in range(5)]; [tack(T(4) + .05 + i * .11, .28) for i in range(6)]; boing(T(5) + .25, .13); M(pizz(64), T(5) + .9, .3); M(pizz(60), T(5) + 1.1, .3)
 ding(T(6) + .1, .3); scribble(T(7), .8, .10); M(pizz(69), T(8), .2); stamp(E_(8) - .1, .7); M(bell(84), E_(8), .16, 0, .9)
 # --- a knight, a king, a singer
