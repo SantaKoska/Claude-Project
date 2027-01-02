@@ -4,12 +4,12 @@ How it works: finished films wait in `out/`, captions in `growth/captions.md` (s
 
 | Day | 1:00 PM | 7:30 PM |
 |---|---|---|
-| 2 Jan | Aravana, 10 tins (§86) FINISHED, recheck the limit | Auto meter (§89) FINISHED, recheck the ₹40 fare |
+| 2 Jan | Aravana, 10 tins (§86) FINISHED, limit rechecked 2 Jan, delivered | Auto meter (§89) FINISHED, fare rechecked 2 Jan, still ₹30 |
 | 3 Jan | 80% OFF (§88) FINISHED | ₹349 recharge (§87) FINISHED |
 | 4 Jan | Diesel or electric auto (§90) needs voice and render | Inside your petrol, E20 (§91) needs voice and render |
 | 5 Jan | Lorry wheels in the air (§92) needs voice and render | Your fan drinks 370 litres: Idukki power house (§93) needs voice and render |
 | 6 Jan | Why a tanker drags a chain (§94) needs voice and render | 4 km bus beats the 50 km scooter, EP35 (§95) needs voice and render |
-| 7 Jan | A train has no steering, Inside EP10 (§96) needs voice and render | open: chosen next |
+| 7 Jan | A train has no steering, Inside EP10 (§96) needs voice and render | open. First idea: the auto fare decision, if the cabinet decides on 6 January (₹30 to ₹40 is only a recommendation until then); otherwise another "why is it built like that" |
 
 ## Ideas for 7 to 31 January (not researched yet; vehicles and big Kerala things first, because they win)
 - Vehicles and roads: how a petrol nozzle knows the tank is full; how an AI camera reads a number plate; FASTag in under a second; why ghat roads have hairpin bends; how an air brake stops a bus (and why it hisses); bike ABS; why a JCB has small front wheels; how a speed breaker should be built by rule; Kuthiran tunnel's fans; the auto with a steering wheel (viewers asked).

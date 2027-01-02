@@ -482,6 +482,13 @@ Numbers from the owner's Instagram and YouTube insights. Add a row after every p
 - **Fault found and fixed:** in the storm shot ("So I can't stop") a raindrop right in front of the lens filled a wide strip of the picture for one frame (frame 1190, smaller ones in 1184, 1209, 1214). Part 1 had one too (frame 646, across Kit's face). `raceworld.py` now keeps rain at least 2.8 units away from the camera; both storm shots were drawn again.
 - Rule for all weather, confetti and dust: nothing small may pass within about 3 units of the lens. One big blurred strip for a single frame looks like a fault, not like rain.
 
+## 2 January 2027, 10:15 AM IST: 22 h and 14.5 h numbers
+
+- 1,240 subscribers (+40 since 8:22 AM). Three wheels 201,676 views, 2,476 likes, 16 comments at 22.2 h: our second biggest ever after porotta (275,157 in 24 days), and already more likes than porotta. Idukki 42,132, 726 likes, 0 comments at 14.5 h. Auto fare 60,364, 751 likes, 30 comments at 40.5 h.
+- Like rate: Idukki 1.7%, three wheels 1.2%, auto fare 1.2%, porotta 0.8%. Two of the last three films with a Malayalam title are above 60,000; the ten price films with English titles before them are mostly 700 to 2,000.
+- Idukki has 42,000 views and no comment: it ends on a payoff, without a question. Compare with today's two films, which end on a question.
+- Fare check: the cabinet discusses ₹40 on 6 January (mediaoneonline.com, metrovaartha.com); ₹30 and ₹15/km stay right until then. Aravana: 10 tins still in force (sabarimalauptodate.in, January 2027).
+
 ## Film by Rocky: The Hundred-Year Race, Part 3 finished (2 Jan 2027 IST)
 - out/race_03.mp4 (58.1 s, 1395 frames, -10.2 LUFS, peak -1.4 dBFS, at most 1 flash a second) + out/race_03_cover.jpg; captions in january_captions.md. The whole story (Parts 1 to 3) is ready.
 - **Found in the finished film:** the twist is written on the torch ("FIRST PRIZE: A REST"), and nobody could read it: twelve letters in one row wrapped around the metal, and it kept turning. Redone: three short rows, letters spaced by their real width, it turns in, stops, and lights up with a small chime.

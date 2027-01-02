@@ -2255,12 +2255,12 @@ Instagram:
 What the new 30-day price rule shows you, and where ₹499 of a T-shirt goes. Our approximate example.
 #onlineshopping #discount #consumerrights #malayalam #orurupayudekanakku
 
-## 89. അകത്ത് EP5: no meter, free ride (for 2 Jan 2027, 7:30 PM; recheck the fare news first, the film shows ₹30 and ₹15/km)
+## 89. അകത്ത് EP5: no meter, free ride (for 2 Jan 2027, 7:30 PM; fare rechecked 2 Jan 10:15 AM: ₹30 and ₹15/km still in force, no decision before the cabinet of 6 Jan)
 YouTube title: മീറ്റർ ഇട്ടില്ലെങ്കിൽ ഓട്ടോ ഫ്രീ? | 5 km Auto Fare
 YouTube description:
 In March 2025 Kerala ordered a sticker on every auto: no meter, free ride. Ten days later the order was being withdrawn. Why? And what should 5 km really cost? ₹30 for the first 1.5 km, then ₹15 a km = ₹82.50 by day, in town. Outside town, one way: about ₹109, because half of the amount above the minimum is added for the way back.
 മീറ്റർ ഇട്ടില്ലെങ്കിൽ ഓട്ടോ യാത്ര ഫ്രീ എന്ന ഉത്തരവ് പത്ത് ദിവസം മാത്രം. 5 കിലോമീറ്ററിന് സർക്കാർ നിരക്ക് എത്ര?
-Fare as on 1 January 2027; a rise to ₹40 has been recommended. Night trips cost more. Based on news reports of March 2025 and December 2026.
+Fare as on 2 January 2027; a rise to ₹40 is recommended, and the cabinet is to discuss it on 6 January. Night trips cost more. Based on news reports of March 2025 and December 2026.
 #autorickshaw #malayalam #kerala
 Instagram:
 No meter? Your auto ride is free! Kerala's rule lasted just 10 days. 🛺
