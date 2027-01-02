@@ -387,6 +387,10 @@ navy_ = lambda: mat('tn_navy', '#1c2c60', .3)
 FL_ = []
 def _flakes(): r = grp('flakes'); R = random.Random(17); FL_[:] = [(ball(r, (0, 0, 0), R.uniform(.022, .060), glow('st_fl', '#ffffff', .9)), V3(R.uniform(-5.5, 6.5), R.uniform(-9, 14), R.uniform(0, 9)), R.uniform(0, 6), R.uniform(.8, 1.5)) for _ in range(190)]; [setattr(o[0], 'visible_shadow', False) for o in FL_]; return r
 def flakes(t, c=(0, 0, 0), v=1.1): r = need('flakes', _flakes); r.location = c; [setattr(o, 'location', (p.x + .35 * math.sin(t * .9 + q), p.y + .2 * math.cos(t * .7 + q), (p.z - v * s_ * t) % 9)) for o, p, q, s_ in FL_]; return r
+_camF, FLS = cam_at, {}
+def cam_at(c, *a, **k):      # a snowflake shrinks away before it gets close to the lens (one became a big white ball)
+    _camF(c, *a, **k); g = REG.get('flakes'); o0 = g[0].location if g else None
+    for o, *_ in (FL_ if g else ()): b = FLS.setdefault(o.name, tuple(o.scale)); d = (o0 + o.location - c.location).length; q = max(.001, min(1, (d - 2.6) / 1.9)); o.scale = tuple(x * q for x in b)
 def station(k=1., w='lsnow', t=0., snow=True): need('station', _station); rails(3.0, -1.2); look(w, k); snow and flakes(t)
 # ================================================================ small things for Part 1
 def _teeth():

@@ -79,7 +79,7 @@ def noonions(lt, D, t):      # NO onions!
 def hates(lt, D, t):         # my dad hates onions
     shop(.80); u = ease(lt / D); k = nia(t, 0, 0, 0, mood='shock' if lt > D * .5 else 'sad', mouth=N_(t, 'small'), look=(0, -.2 * (1 - u))); h = H(k); light(0, h + V3(-2.4, -4, 1.6), h, 280, '#ffe8cc', 1.8); light(1, h + V3(3, 2, 2), h, 300, '#8ab4ff', 2); cam_at(cam, h + V3(.15, lerp(-4.5, -3.4, u), -.05), h + V3(0, 0, -.12), 37, 0, None, 2.6)
 def handwriting(lt, D, t):   # she holds it next to the note in his cap
-    shop(.8); u = ease(lt / D); c = V3(.1, 3.0, 3.3); slip((-.30, 1.35, 4.55), (0, .03 * math.sin(t * 2), .05), .50, 1., t, .02); x = lerp(1.9, .22, ease(min(1, lt / .5))); capnote((x, 1.2, 3.02), (0, -.06, -.04), .74); light(0, c + V3(-2, -6, 2), c + V3(0, -1.7, .2), 210, '#ffe8cc', 1.5); light(1, c + V3(3, -4, 2), c, 90, '#a8c8ff', 2); cam_at(cam, V3(lerp(.3, .1, u), lerp(-3.7, -3.1, u), 3.5), V3(.02, 1.3, 3.35), 32, 0, None, None)
+    shop(.8); u = ease(lt / D); c = V3(.1, 3.0, 3.3); slip((-.30, 1.35, 4.55), (0, .03 * math.sin(t * 2), .05), .50, 1., t, .02); x = lerp(1.9, .14, ease(min(1, lt / .28))); capnote((x, 1.2, 3.02), (0, -.06, -.04), .74); light(0, c + V3(-2, -6, 2), c + V3(0, -1.7, .2), 210, '#ffe8cc', 1.5); light(1, c + V3(3, -4, 2), c, 90, '#a8c8ff', 2); cam_at(cam, V3(lerp(.3, .1, u), lerp(-3.9, -3.5, u), 3.5), V3(.02, 1.3, 3.42), 32, 0, None, None)
 # ---------------------------------------------------------------- 30..33: the address
 def address(lt, D, t):
     town(1., big=False, t=t); k = nia(t, .28, .4, -.05, mood='calm', mouth=N_(t), look=(-.45, -.3)); h = H(k); p = h + V3(-.72, -.85, .10); slip(p, (0, .03 * math.sin(t * 3), .12), .45, 1., t); reach(k, 'R', p + V3(.1, .05, .02)); sh(h, 420, 320, 280); cam_at(cam, h + V3(.3, -5.6, -.2), h + V3(-.28, 0, -.38), 33, 0, None, 3.2)
@@ -88,7 +88,7 @@ def bigeye(lt, D, t):        # behind the town a mountain opens one eye
 def stomachw(lt, D, t):      # Stomach.
     town(1., big=False, t=t); k = nia(t, 0, .4, 0, mood='shock', mouth=N_(t, 'small'), look=(0, .3)); h = H(k); sh(h, 420, 320, 280); cam_at(cam, h + V3(.1, lerp(-4.5, -4.1, lt / D), -.1), h + V3(0, 0, -.14), 36, 0, None, 2.8)
 def secondfl(lt, D, t):      # Second floor.
-    look('pnight', 1.); u = ease(lt / D); slip((0, 0, 4.0), (0, .02 * math.sin(t * 3), 0), 1., 1., t, .02); c = V3(0, 0, lerp(2.35, 2.0, u)); light(0, (-2.5, -4, 5), c, 200, '#fff0dc', 1.5); light(1, (3, -2, 3), c, 90, '#a8c8ff', 2); cam_at(cam, c + V3(lerp(-.4, -.1, u), lerp(-5.3, -4.8, u), .0), c, 31, lerp(.05, 0, u), None, None)
+    look('pnight', 1.); u = ease(lt / D); slip((0, 0, 4.0), (0, .02 * math.sin(t * 3), 0), 1., 1., t, .02); c = V3(0, 0, lerp(2.45, 2.35, u)); light(0, (-2.5, -4, 5), c, 200, '#fff0dc', 1.5); light(1, (3, -2, 3), c, 90, '#a8c8ff', 2); cam_at(cam, c + V3(lerp(-.4, -.1, u), lerp(-5.8, -5.3, u), .0), c, 31, lerp(.05, 0, u), None, None)
 # ---------------------------------------------------------------- 34..35: the plan
 def oneway(lt, D, t):        # there's only one way into a stomach: he yawns
     q = math.sin(PI * min(1, lt / D * 1.05)) ** .7; bigset(1.1, t, mouth=.95 * q, lid=.35 + .55 * q, look_=(0, -.6), brow=-.6 * q); k = nia(t, .2, -9.0, PI, mood='calm'); bigL(); light(2, V3(-3, -15, 5), V3(.2, -9, 2), 700, '#ffe2b8', 3); cam_at(cam, V3(lerp(-1.6, -.9, lt / D), -24.5, 2.2), V3(.1, 0, 10.2), 20, 0, None, None)
