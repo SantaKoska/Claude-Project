@@ -302,8 +302,16 @@ def _storm(r, Ln=36.):
         ball(j, (0, 1., 5.2 * s), (1.5 * s, 1.9 * s, 1.1 * s), mat('r_dleaf', '#2f4a44', .9))
 class Rain:
     def __init__(self, n=420, seed=4): R = np.random.default_rng(seed); self.p = R.uniform((-9, -11, 0), (9, 16, 13), (n, 3)); self.o = box_cloud('rain', [(0, 0, 0, 1, 1, 1, 0, '#ffffff')] * n, glow('rainm', '#b8d4ff', .8)); self.B = np.array([[x, y, z] for z in (-.5, .5) for x, y in ((-.5, -.5), (.5, -.5), (.5, .5), (-.5, .5))]) * (.022, .03, .95); self.B[:, 1] += self.B[:, 2] * -.45
-    def set(self, t): p = self.p.copy(); p[:, 2] = (p[:, 2] - t * 26) % 13; p[:, 1] = (p[:, 1] + t * 12 + 11) % 27 - 11; V = (self.B[None] + p[:, None]).astype(np.float32); self.o.data.vertices.foreach_set('co', V.ravel()); self.o.data.update(); return self
-rain = lambda t: need('rain', lambda: Rain()).set(t)
+    def set(self, t, eye=None, near=2.8):      # eye: no drops right in front of the lens (one of them fills the picture for one frame and looks like a fault)
+        p = self.p.copy(); p[:, 2] = (p[:, 2] - t * 26) % 13; p[:, 1] = (p[:, 1] + t * 12 + 11) % 27 - 11; V = (self.B[None] + p[:, None]).astype(np.float32)
+        if eye is not None: q = np.array(eye); d = np.min([np.linalg.norm(p + np.array((0, -.45 * z, z)) - q, axis=1) for z in (-.5, -.25, 0, .25, .5)], 0); V[d < near] = (0, 0, -50)
+        self.o.data.vertices.foreach_set('co', V.ravel()); self.o.data.update(); return self
+RT = [None]      # the time of the rain in this shot (cam_at clears the drops near the lens)
+def rain(t, eye=None): RT[0] = t; return need('rain', lambda: Rain()).set(t, eye)
+_cam0 = cam_at
+def cam_at(*a, **k):
+    _cam0(*a, **k)
+    if RT[0] is not None: rain(RT[0], a[0].location)
 def _wedding(r, Ln=30.):
     _tufts(r, Ln, 160, ('#6abb42', '#8fd050', '#4ea03a'), x0=9, h=.5, fl=('#ffffff', '#ffb0c8')); w = mat('r_cloth', '#ffffff', .8); g = mat('r_goldc', '#ffc83a', .35, .6); pk = mat('r_pink', '#ff8ab4', .7); rd = mat('r_rose', '#ff4a78', .7); lf = G1(); R = random.Random(6)
     for i in range(3):                       # flower arches over the road
@@ -393,7 +401,7 @@ def _nosky():      # every sky is whole again: a faded sky used to stay white fo
     for w in bpy.data.worlds:
         r = w.node_tree.nodes.get('RW_R') if w.node_tree else None
         if r: r.inputs[3].default_value = r.inputs[4].default_value = 0.
-def clear(): clear9(); _nosky(); zone(); zone2(); hole(); ez(ink=1., ink0=.8, ink1=4.2, paper=1.15); [setattr(o, 'color', (1, 1, 1, 1)) for n, (r, c) in REG.items() if n.startswith('p_') for o in [r.root, *r.root.children_recursive]]
+def clear(): clear9(); _nosky(); RT[0] = None; zone(); zone2(); hole(); ez(ink=1., ink0=.8, ink1=4.2, paper=1.15); [setattr(o, 'color', (1, 1, 1, 1)) for n, (r, c) in REG.items() if n.startswith('p_') for o in [r.root, *r.root.children_recursive]]
 
 smooth = ease
 # ---------------------------------------------------------------- helpers for the part files
