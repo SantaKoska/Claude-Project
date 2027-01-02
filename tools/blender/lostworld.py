@@ -128,7 +128,10 @@ def office(k=1., w='lwin', clock=None, glass=0., lobby=False, sh=True):
     if glass is not None: pane(glass)
     if clock is not None: wclock(clock)
     if lobby: need('lobby', _lobby)
-def clear(): rw.clear(); noglint(True)
+def clear():
+    rw.clear(); noglint(True)
+    if 'hall' in REG:      # the long hall slides in one shot and loses its lamps in another
+        r = REG['hall'][0]; r.location.y = 0; [setattr(o, 'hide_render', False) for o in r.children if o.instance_collection == MOD['lamp']]
 def noglint(v=False): [setattr(o, 'visible_glossy', v) for o in s1_AR]      # no square lamps mirrored in glass
 import shadow01 as _s1; s1_AR = _s1.AR
 # ================================================================ the people
