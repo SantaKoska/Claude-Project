@@ -190,7 +190,7 @@ def spath(s):      # twice around the school, then away over the meadow
 def _schoolset():
     r = grp('schoolset'); P(_plane(mat('gt_g', '#7cc24a', .95), 90), r, (0, 0, -.02)); _school(r, (0, 1.2, 0), 1.0); m = mat('gt_p', '#ecd29c', .9); R = random.Random(3)
     for s in np.arange(0, 136, .9): p = spath(s); o = P(cyl('pd', .95, .04, m, 14), r, (p.x, p.y, .0 + .002 * (int(s / .9) % 3)))
-    for i in range(46): a, d = R.uniform(0, 6.28), R.uniform(16, 50); _tree(r, d * math.cos(a), abs(d * math.sin(a)) * (1 if i % 5 else -1) + 4, R.uniform(.9, 1.7), (G1, G2, G3)[i % 3](), i)
+    for i in range(46): a, d = R.uniform(0, 6.28), R.uniform(16, 50); _tree(r, d * math.cos(a) + (0 if i % 5 else math.copysign(17, math.cos(a))), abs(d * math.sin(a)) * (1 if i % 5 else -1) + 4, R.uniform(.9, 1.7), (G1, G2, G3)[i % 3](), i)
     return r
 def schoolset(t=0., k=1., w='qday', turn=0., s0=0.): need('schoolset', _schoolset); look(w, k); return line('school', 118, 5).set(spath, 1.12, s0, t, turn=turn)
 # the river cut open like a cake: a boat on top, fish in the middle, and a lamp-lit tunnel with the line below

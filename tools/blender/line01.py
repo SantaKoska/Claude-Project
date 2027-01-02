@@ -22,7 +22,7 @@ def imnext(lt, D, t):        # Today, I'm next
 def hills(lt, D, t):
     hland(t, 1.05); u = lt / D; s = lerp(6, 34, u); p, q = hpath(s), hpath(s + 15); cam_at(cam, V3(p.x - 3.4, p.y - 4, p.z + lerp(3.6, 6.4, u)), V3(q.x, q.y, q.z + 1.4), 21, .06 * math.sin(u * 3), None, None); light(0, p + V3(-6, -6, 9), p, 900, '#fff0dc', 6)
 def river(lt, D, t): riverset(t, 1.05); u = lt / D; cam_at(cam, V3(lerp(-1.6, 1.4, u), -18.6, lerp(-1.6, -3.6, u)), V3(lerp(-1.0, .8, u), 0, lerp(-2.2, -4.0, u)), 22, 0, None, None)
-def school(lt, D, t): schoolset(t, 1.05); u = ease(lt / D); a = lerp(-.25, .30, u); cam_at(cam, V3(27 * math.sin(a), -27 * math.cos(a), lerp(11, 17, u)), V3(0, 0, 2.6), 24, 0, None, None); light(0, (-9, -18, 14), (0, 0, 2), 3000, '#fff0dc', 8)
+def school(lt, D, t): schoolset(t, 1.05); u = ease(lt / D); a = lerp(-.25, .30, u); cam_at(cam, V3(27 * math.sin(a), -27 * math.cos(a), lerp(13.5, 18, u)), V3(0, 0, 2.6), 24, 0, None, None); light(0, (-9, -18, 14), (0, 0, 2), 3000, '#fff0dc', 8)
 # ---------------------------------------------------------------- 4..7: one rule
 def tenk(lt, D, t): hland(t, 1.05); u = ease(lt / D); cam_at(cam, V3(lerp(-9, -12, u), lerp(1, -3, u), lerp(9, 15, u)), V3(5, 34, 5), 22, 0, None, None)
 def onerule(lt, D, t):       # a knee-high rope, a row of shoes, and two boots walking past
