@@ -92,11 +92,13 @@ for k in range(3): e = empty('arw'); cyl(.055, .55, (0, 0, .55), 'redarr', par=e
 GAP = box((1.05, .75, .006), (0, 0, .012), 'limep', 0)
 S = [0, T[2], T[5], T[6], T[8], T[9], T[13], T[15], T[17], T[19], T[22], T[24]]
 PROPS = [LOR, TY, PR, FINE, TON] + DMG + CUB + ARW
+NPALM = [o for o in sc.objects if (o.name.startswith('fr') and o.type == 'MESH' and abs(o.location.x) < 120 and o.location.y < -5) or (o.type == 'CURVE' and o.parent is None and o.data.materials and o.data.materials[0] == M['trunk'] and max(p.co.y for s_ in o.data.splines for p in s_.points) < -5 and abs(o.data.splines[0].points[0].co.x) < 120)]   # palms on the camera's side of the road
 def state(t):
     n = max(i for i, s in enumerate(S) if t >= s) + 1; a = S[n - 1]; b = S[n] if n < len(S) else END; u = (t - a) / (b - a); e = sm(u); v = t - a; info = dict(n=n); X = LOT
     for i_ in INST: i_.instance_type = 'NONE'; i_.hide_render = True
     vis(AUTO, n == 12); [setattr(o, 'hide_render', True) for o in AUTO.children if o.get('dead')]; vis(STK, False); vis(WIRE, False); [vis(q, False) for q in PROPS]; [show(k, False) for k in COINS]; strip(LIME, 0, 0); strip(REDL, 0, 0); FILL.hide_render = True; FILL.data.color = (1, .85, .7); night(False); GAP.hide_render = True
     if n not in (5, 10): vis(LOR, True)
+    [setattr(o, 'hide_render', n == 9) for o in NPALM]
     bags(250 if n in (8, 9, 12) else 0); [setattr(p, 'hide_render', True) for p in PUF]; BED.location = TNK.location = CAB.location = (0, 0, 0); lift(1)
     if n == 1:      # the lorry ahead: along its side to the wheels that hang
         x = -26 + 4.2 * v; put(x, 1.5); roll(x); w_ = ramp(t, T[1] - .5, 1.4); look((x + lerp(13.6 - .5 * v, 1.5, w_), lerp(-5.2, -4.5, w_), lerp(2.1, .72, w_)), (x + lerp(1.2, -1.15, w_), lerp(1.0, 1.4, w_), lerp(1.55, .92, w_)), lerp(33, 32, w_), 6, (x + lerp(4, -.5, w_), .4, .9)); fill((x + 4, -7, 3), (x, 1, .8), 260, 4)
