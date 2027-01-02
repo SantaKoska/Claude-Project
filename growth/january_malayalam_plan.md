@@ -10,6 +10,7 @@ How it works: finished films wait in `out/`, captions in `growth/captions.md` (s
 | 5 Jan | Lorry wheels in the air (§92) needs voice and render | Your fan drinks 370 litres: Idukki power house (§93) needs voice and render |
 | 6 Jan | Why a tanker drags a chain (§94) needs voice and render | 4 km bus beats the 50 km scooter, EP35 (§95) needs voice and render |
 | 7 Jan | A train has no steering, Inside EP10 (§96) needs voice and render | open. First idea: the auto fare decision, if the cabinet decides on 6 January (₹30 to ₹40 is only a recommendation until then); otherwise another "why is it built like that" |
+| Sun 10 Jan | **Long video 03: Idukki dam, the full story** (16:9, about 7 min, §97): script, 80 shots, titles and sounds ready; needs voice (one take, 3 January after 1:30 PM) and about a day of rendering | one Short only, or none, so the long video gets the day |
 
 ## Ideas for 7 to 31 January (not researched yet; vehicles and big Kerala things first, because they win)
 - Vehicles and roads: how a petrol nozzle knows the tank is full; how an AI camera reads a number plate; FASTag in under a second; why ghat roads have hairpin bends; how an air brake stops a bus (and why it hisses); bike ABS; why a JCB has small front wheels; how a speed breaker should be built by rule; Kuthiran tunnel's fans; the auto with a steering wheel (viewers asked).

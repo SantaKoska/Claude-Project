@@ -216,6 +216,12 @@ def comic_music(dur, cfg):
 
 
 def music(dur, cfg):
+    if cfg.get("sections"):                 # long videos: [[start seconds, {bpm, chords, style, level}], ...], each part fades into the next
+        N = int(dur * SR); out = np.zeros((2, N)); sec = cfg["sections"]
+        for i, (t0, c) in enumerate(sec):
+            t1 = min(dur, (sec[i + 1][0] if i + 1 < len(sec) else dur) + 1.4); part = music(t1 - t0, c); k = int(t0 * SR); part = part[:, :N - k]; rms = np.sqrt(np.mean(part ** 2)) + 1e-9
+            out[:, k:k + part.shape[1]] += part / rms * .1 * c.get("level", 1.0)
+        return out
     if cfg.get("style") == "dark": return dark_music(dur, cfg)
     if cfg.get("style") == "rise": return rise_music(dur, cfg)
     if cfg.get("style") == "comic": return comic_music(dur, cfg)

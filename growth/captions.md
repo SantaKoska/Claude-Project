@@ -2358,3 +2358,18 @@ A train has no steering wheel. So how does it turn? 🚆
 രഹസ്യം ചക്രത്തിന്റെ ആകൃതിയിലാണ്. രണ്ട് പേപ്പർ കപ്പ് മതി, വീട്ടിൽ പരീക്ഷിക്കാം!
 How train wheels work, in 50 seconds.
 #train #indianrailways #engineering #malayalam #keralagram
+
+## 97. Long video 03: Idukki dam, the full story (16:9, for Sunday 10 Jan 2027)
+Cover: out/long03_cover.jpg. Put the real chapter times from build/long03/chapters.txt into the description after the voice is recorded (YouTube needs the first one at 0:00).
+YouTube title: ഇടുക്കി ഡാം: 20 മീറ്റർ മതിൽ, 2 ലക്ഷം കോടി ലിറ്റർ! | Idukki
+YouTube description:
+Idukki dam, the full story: the tribal guide who showed the place in 1922 and never saw the finished dam, why a wall only about 20 metres thick can hold 2 lakh crore litres, why ice went into the concrete, the village that sleeps under the lake, what really happened in August 2018, and how the water becomes your electricity 40 km away.
+കാടിനെ അറിയുന്ന കൊലുമ്പൻ കാണിച്ചുകൊടുത്ത സ്ഥലം മുതൽ, ഇന്നത്തെ കറന്റ് വരെ. ഇടുക്കി ഡാമിന്റെ മുഴുവൻ കഥ.
+(chapters go here)
+Sources: KSEB, Central Water Commission report on the 2018 floods, the amicus curiae report to the Kerala High Court, Manorama, Asianet News, Kerala Kaumudi, The News Minute. Satellite pictures: EOX, Copernicus Sentinel-2. The scenes are our own 3D pictures, not real footage.
+#idukkidam #kerala #malayalam
+Instagram (for a short clip that points to the topic):
+He showed them the place for Idukki dam. He never saw the dam. 🌊
+1922-ൽ കൊലുമ്പൻ കാണിച്ചുകൊടുത്ത രണ്ട് മലകൾ, ഇന്ന് 2 ലക്ഷം കോടി ലിറ്റർ വെള്ളം പിടിച്ചുനിർത്തുന്നു.
+The full story of Idukki dam, in Malayalam.
+#idukkidam #idukki #kerala #malayalam #keralahistory

@@ -503,3 +503,10 @@ Numbers from the owner's Instagram and YouTube insights. Add a row after every p
 - Proposal: one horizontal Malayalam long video of 8 to 10 minutes each Sunday, grown out of a Short that already won, linked from that Short as Related video. First: Idukki dam, the full story (10 January). Next: auto, porotta.
 
 - **Words check on the twelve films still to render (2 Jan):** every shot with words drawn at 320 px. Fixed: Lost and Found's Rule 1 sign cut off at both edges and labels over their borders (labels now shrink to fit), the two labels under the caption, "SOAP" pink on pink behind a black bubble (two glass bubbles behind each other render black: keep them in separate lanes), the gravity dial losing "EVERYONE" at the edge. Order test: two leftovers fixed (Lost 1: the hall stayed shifted; Gravity 3: the hand stayed tilted); all twelve pass.
+
+## 2 Jan 2027, 12:10 PM: how the first Malayalam long video is built (Idukki, for Sunday 10 January)
+- Why: watch hours count only from long videos, and Idukki is our proven subject (Short: 42,132 views, 726 likes in 14.5 h).
+- Shape: 7 chapters with a name and number in the corner, a new picture every 5 s on average (80 shots in about 7 minutes), one human thread from the first 12 seconds to the last line.
+- The strongest finds came from the third round of searching (the shorter dam next door used 3.5 times more concrete; the town Vairamani under the lake). Search until the story has a proof and a person, not only numbers.
+- Music changes with the chapter (`"sections"` in tools/audio.py). Cover helper: `tools/longthumb.py`.
+
