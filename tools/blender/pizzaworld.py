@@ -399,9 +399,12 @@ def icecream(p, s=1., rot=(0, 0, 0)): r = need('icec', _ice); r.location = p; r.
 def _juice(): r = grp('juice'); box(r, (.36, .26, .52), (0, 0, 0), mat('ju_m', '#ffd23a', .4), .03); box(r, (.37, .27, .16), (0, 0, .02), mat('ju_2', '#3fae5a', .5), .02); ball(r, (0, -.14, -.12), (.10, .03, .10), orange()); P(cyl('str', .02, .34, cream(), 8), r, (.08, 0, .38), (0, .18, 0)); return r
 def juice(p, s=1., rot=(0, 0, 0)): r = need('juice', _juice); r.location = p; r.rotation_euler = rot; r.scale = (s,) * 3; return r
 def capprop(p, rot=(0, 0, 0), s=.78, col='#2f5fb8', n='a'): r = need('capprop' + n, lambda: (lambda g: (_dcap(g, (0, 0, 0), col, 1.), g)[1])(grp('capprop' + n))); r.location = p; r.rotation_euler = rot; r.scale = (s,) * 3; return r
-def boxrain(t, lt, c=(0, 0, 0), sp=6., v=11.):      # four hundred pizzas
+def boxrain(t, lt, c=(0, 0, 0), sp=6., v=11., lane=None):      # four hundred pizzas; lane = (x, y, r): none of them falls through the lens there
     need('boxrain', _boxrain)
-    for j, p, a in BXR: q = (p.z + lt * v) % 26; j.location = V3(*c) + V3(p.x * sp * .18, p.y * sp * .18, 15 - q); j.rotation_euler = (t * 2 + a, t * 1.3 + a, a)
+    for j, p, a in BXR:
+        q = (p.z + lt * v) % 26; o = V3(*c) + V3(p.x * sp * .18, p.y * sp * .18, 15 - q)
+        if lane: dx, dy = o.x - lane[0], o.y - lane[1]; e = max(.01, math.hypot(dx, dy)); k = max(1., lane[2] / e); o.x, o.y = lane[0] + dx * k, lane[1] + dy * k
+        j.location = o; j.rotation_euler = (t * 2 + a, t * 1.3 + a, a)
 BXR = []
 def _boxrain(): r = grp('boxrain'); R = random.Random(2); BXR[:] = [((lambda j: (box(j, (1.5, 1.5, .24), (0, 0, 0), cardb(), .03), box(j, (1.51, 1.51, .05), (0, 0, .05), mat('pz_st%d' % (i % 3), ('#d8302a', '#d8302a', '#f0a02c')[i % 3], .7), .01), j)[2])(joint('br', r, (0, 0, 0))), V3(R.uniform(-3, 3), R.uniform(-2, 2), R.uniform(0, 26)), R.uniform(0, 6)) for i in range(36)]; return r
 def people(t, L, act='look', **k):

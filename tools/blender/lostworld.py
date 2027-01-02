@@ -16,7 +16,7 @@ def parcel(name, lines, w=5.2, h=3.0, col='#f2dfb4', ink=(44, 30, 26), sizes=Non
     def mk():
         from PIL import Image, ImageDraw, ImageFont; k = 200; W_, H_ = int(w * k), int(h * k); c = tuple(int(255 * v ** (1 / 2.2)) for v in hexrgb(col)); im = Image.new('RGB', (W_, H_), c); d = ImageDraw.Draw(im); R = random.Random(len(name)); [d.point((R.randrange(W_), R.randrange(H_)), fill=tuple(max(0, q - R.randrange(8, 26)) for q in c)) for _ in range(W_ * H_ // 60)]
         d.rectangle((26, 26, W_ - 26, H_ - 26), outline=(168, 60, 44), width=8); y0 = H_ * (.31 if stamp else .5) - sum((sizes or [90] * len(lines))) * .62
-        for i, l in enumerate(lines): s = (sizes or [90] * len(lines))[i]; f = ImageFont.truetype(FONT_T, s); d.text((W_ / 2, y0 + s * .62), l, font=f, fill=ink, anchor='mm'); y0 += s * 1.24
+        for i, l in enumerate(lines): s = (sizes or [90] * len(lines))[i]; f = ImageFont.truetype(FONT_T, s); wd = d.textlength(l, font=f); f = f if wd <= W_ - 150 else ImageFont.truetype(FONT_T, int(s * (W_ - 150) / wd)); d.text((W_ / 2, y0 + s * .62), l, font=f, fill=ink, anchor='mm'); y0 += s * 1.24
         if stamp and stamp[0]: q = Image.new('RGBA', (W_, H_), (0, 0, 0, 0)); e = ImageDraw.Draw(q); f = ImageFont.truetype(FONT_T, 210); b = e.textbbox((W_ / 2, H_ * .69), stamp[0], font=f, anchor='mm'); e.text((W_ / 2, H_ * .69), stamp[0], font=f, fill=stamp[1] + (235,), anchor='mm'); e.rounded_rectangle((b[0] - 34, b[1] - 30, b[2] + 34, b[3] + 30), 26, outline=stamp[1] + (235,), width=16); q = q.rotate(6, resample=3, center=(W_ / 2, H_ * .69)); im.paste(q, (0, 0), q)
         return imgmat('lw_' + name, im, .22)
     m = bpy.data.materials.get('lw_' + name) or mk(); return m
