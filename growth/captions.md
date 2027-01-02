@@ -2365,7 +2365,14 @@ YouTube title: ഇടുക്കി ഡാം: 20 മീറ്റർ മതി�
 YouTube description:
 Idukki dam, the full story: the tribal guide who showed the place in 1922 and never saw the finished dam, why a wall only about 20 metres thick can hold 2 lakh crore litres, why ice went into the concrete, the village that sleeps under the lake, what really happened in August 2018, and how the water becomes your electricity 40 km away.
 കാടിനെ അറിയുന്ന കൊലുമ്പൻ കാണിച്ചുകൊടുത്ത സ്ഥലം മുതൽ, ഇന്നത്തെ കറന്റ് വരെ. ഇടുക്കി ഡാമിന്റെ മുഴുവൻ കഥ.
-(chapters go here)
+0:00 20 മീറ്റർ മതിൽ, ഒരു കടൽ
+0:27 1922: കൊലുമ്പനും കൊടുംകാടും
+1:23 വളവിന്റെ രഹസ്യം
+2:31 ഐസും മനുഷ്യരും
+3:22 മുങ്ങിയ നാട്, വൈരമണി
+4:20 2018-ലെ പ്രളയം
+5:34 വെള്ളം കറന്റാകുന്നത്
+7:35 കൊലുമ്പനിലേക്ക്
 Sources: KSEB, Central Water Commission report on the 2018 floods, the amicus curiae report to the Kerala High Court, Manorama, Asianet News, Kerala Kaumudi, The News Minute. Satellite pictures: EOX, Copernicus Sentinel-2. The scenes are our own 3D pictures, not real footage.
 #idukkidam #kerala #malayalam
 Instagram (for a short clip that points to the topic):
