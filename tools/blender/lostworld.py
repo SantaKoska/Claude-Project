@@ -412,7 +412,7 @@ def _socks():
 def socks(t): r = need('socks', _socks); [setattr(j, 'rotation_euler', (0, .09 * math.sin(t * 2.2 + p), .10 * math.sin(t * 1.3 + p))) for j, p in SK_]; return r
 def _broom(): r = grp('broom'); cone(r, (0, 0, 1.3), .045, .045, 2.9, mat('br_h', '#d8a060', .5), 10); box(r, (.72, .26, .20), (0, 0, -.18), mat('br_b', '#c8452e', .5), .05); [box(r, (.10, .20, .52), ((i - 3) * .11, 0, -.50), mat('br_s', '#e8c070', .9), .02, (0, (i - 3) * .07, 0)) for i in range(7)]; return r
 def broom(p, rot=(0, 0, 0), s=1.): r = need('broom', _broom); r.location = p; r.rotation_euler = rot; r.scale = (s,) * 3; return r
-def _ejar(key, word): r = _glassjar(key, 1.25, .52); box(r, (.86, .05, .40), (0, -.53, .58), paperm_(), .02); P(text(word, .215, mat('lw_bt', '#2a1810', .6), .004), r, (0, -.562, .58), (X90, 0, 0)); return r
+def _ejar(key, word): r = _glassjar(key, 1.25, .52); box(r, (.86, .05, .40), (0, -.53, .58), paperm_(), .02); P(text(word, .215 * min(1, 7.6 / len(word)), mat('lw_bt', '#2a1810', .6), .004), r, (0, -.562, .58), (X90, 0, 0)); return r
 def ejar(key, word, p, s=1., rz=0.): r = need('ej' + key, lambda: _ejar('e' + key, word)); r.location = p; r.scale = (s,) * 3; r.rotation_euler = (0, 0, rz); JAR['e' + key].location = (0, 0, 1.45); return r
 def plank(z=1.0, y=0., d=2.4): r = need('plank', lambda: box(grp('plank'), (9, 2.4, .22), (0, 0, -.11), walnut(), .05, seg=3).parent); r.location = (0, y, z); r.scale = (1, d / 2.4, 1); return r
 def shards(c, lt, n='sh', col='#ffe9a8', e=3.): need('shd' + n, lambda: Burst(glow('shm' + n, col, e), 44, 5, (.03, .11))).set(c, max(0, lt), 4.2, 6.5, 0)
