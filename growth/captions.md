@@ -2373,3 +2373,16 @@ He showed them the place for Idukki dam. He never saw the dam. 🌊
 1922-ൽ കൊലുമ്പൻ കാണിച്ചുകൊടുത്ത രണ്ട് മലകൾ, ഇന്ന് 2 ലക്ഷം കോടി ലിറ്റർ വെള്ളം പിടിച്ചുനിർത്തുന്നു.
 The full story of Idukki dam, in Malayalam.
 #idukkidam #idukki #kerala #malayalam #keralahistory
+
+## 98. അകത്ത് EP11: the conductor, two stones and a bus brake (for 4 Jan 2027, 7:30 PM; E20 §91 moves to 7 Jan, 7:30 PM)
+YouTube title: ബ്രേക്ക് പോയ KSRTC ബസ്, 2 കല്ല്, ഒരു കണ്ടക്ടർ! | Pinki
+YouTube description:
+The brakes of a KSRTC bus failed on a steep descent near Pathampuzha, Kottayam, on 10 December 2026, with about 60 people on board. Conductor M P Pinki jumped out of the moving bus and put a stone under the wheel, then a bigger one. The bus stopped. So how can the brake of such a big bus fail, and why do drivers use a low gear on a descent?
+ബ്രേക്ക് പോയ ബസ്, രണ്ട് കല്ല് കൊണ്ട് നിർത്തിയ കണ്ടക്ടർ പിങ്കിയുടെ കഥ.
+Sources: PTI (ThePrint), Madhyamam. The scenes are our own 3D re-creation, not real footage. The reports do not say what failed in this bus; the brake part explains air brakes in general.
+#ksrtc #kerala #malayalam
+Instagram:
+The brakes failed with 60 people on the bus. The conductor jumped out. Not to escape. 🚌
+രണ്ട് കല്ലും, പിങ്കിയുടെ ധൈര്യവും. പാതാമ്പുഴയിലെ ഇറക്കത്തിൽ അന്ന് നടന്നത് ഇതാണ്.
+KSRTC conductor M P Pinki, and how a bus brake works.
+#ksrtc #keralanews #kottayam #malayalam #keralabus

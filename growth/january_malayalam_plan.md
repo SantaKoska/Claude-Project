@@ -6,10 +6,10 @@ How it works: finished films wait in `out/`, captions in `growth/captions.md` (s
 |---|---|---|
 | 2 Jan | Aravana, 10 tins (§86) FINISHED, limit rechecked 2 Jan, delivered | Auto meter (§89) FINISHED, fare rechecked 2 Jan, still ₹30 |
 | 3 Jan | 80% OFF (§88) FINISHED | ₹349 recharge (§87) FINISHED |
-| 4 Jan | Diesel or electric auto (§90) needs voice and render | Inside your petrol, E20 (§91) needs voice and render |
+| 4 Jan | Diesel or electric auto (§90) needs voice and render | The conductor, two stones and a bus brake, Inside EP11 (§98) needs voice and render; recheck any official finding on the cause |
 | 5 Jan | Lorry wheels in the air (§92) needs voice and render | Your fan drinks 370 litres: Idukki power house (§93) needs voice and render |
 | 6 Jan | Why a tanker drags a chain (§94) needs voice and render | 4 km bus beats the 50 km scooter, EP35 (§95) needs voice and render |
-| 7 Jan | A train has no steering, Inside EP10 (§96) needs voice and render | open. First idea: the auto fare decision, if the cabinet decides on 6 January (₹30 to ₹40 is only a recommendation until then); otherwise another "why is it built like that" |
+| 7 Jan | A train has no steering, Inside EP10 (§96) needs voice and render | Inside your petrol, E20 (§91) needs voice and render. Gives way to: the auto fare decision, if the cabinet decides on 6 January (₹30 to ₹40 is only a recommendation until then); otherwise another "why is it built like that" |
 | Sun 10 Jan | **Long video 03: Idukki dam, the full story** (16:9, about 7 min, §97): script, 80 shots, titles and sounds ready; needs voice (one take, 3 January after 1:30 PM) and about a day of rendering | one Short only, or none, so the long video gets the day |
 
 ## Ideas for 7 to 31 January (not researched yet; vehicles and big Kerala things first, because they win)

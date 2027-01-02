@@ -510,3 +510,6 @@ Numbers from the owner's Instagram and YouTube insights. Add a row after every p
 - The strongest finds came from the third round of searching (the shorter dam next door used 3.5 times more concrete; the town Vairamani under the lake). Search until the story has a proof and a person, not only numbers.
 - Music changes with the chapter (`"sections"` in tools/audio.py). Cover helper: `tools/longthumb.py`.
 
+## 2 Jan 2027, 12:40 PM: a fresh news story replaces a plain "how it works"
+- The air brake film became the story of KSRTC conductor M P Pinki (honoured at the New Year): person first, machine second. Compare its average watched with the machine-only Inside films after 7 days.
+- New reusable set: a falling hill road with bank, drain and valley, a woman conductor in khaki, an opened drum brake with air chamber and spring (tools/blender/brake11.py).
