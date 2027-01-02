@@ -155,7 +155,7 @@ def s_home(t, v, u, e):
     cam_(hw, (4.6, -7.4, 2.3), (4.4, -4.6, 1.8), (.6, 7, 1.7), (2.3, 6, 1.4), 27, 27, e)
 def s_q(t, v, u, e): geo(t); look(gg(lerp(-30, -44, e), lerp(-24, -12, e), lerp(16, 22, e)), gg(lerp(-60, -70, e), lerp(30, 24, e), 0), 22)
 def batt(w_, on=True): stu('bat'); w_ = max(.01, w_); BWT.scale.x = 6.5 * w_; BWT.location.x = -3.25 + 3.25 * w_; BLT.hide_render = not on
-def s_bat(t, v, u, e): batt(1 - ramp(t, K['bat'] + 1.0, K['shock'] - K['bat'] - 1.3) * .985, False); cam_(tw, (-4.2, -10.5, 4.6), (.8, -10.8, 3.6), (0, 0, 2.0), (.1, 0, 2.0), 30, 31, e)
+def s_bat(t, v, u, e): batt(1 - ramp(t, K['bat'] + 1.0, K['d25'] + .7 - K['bat'] - 1.0) * .985, False); cam_(tw, (-4.2, -10.5, 4.6), (.8, -10.8, 3.6), (0, 0, 2.0), (.1, 0, 2.0), 30, 31, e)
 def s_use(t, v, u, e): cit(t, 9); cam_(cw, (-9, -22, 10), (-3, -19, 8), (0, 12, 1), (0, 12, 1.5), 25, 25, e)
 def s_qtr(t, v, u, e):
     stu('qtr')
