@@ -2386,3 +2386,17 @@ The brakes failed with 60 people on the bus. The conductor jumped out. Not to es
 രണ്ട് കല്ലും, പിങ്കിയുടെ ധൈര്യവും. പാതാമ്പുഴയിലെ ഇറക്കത്തിൽ അന്ന് നടന്നത് ഇതാണ്.
 KSRTC conductor M P Pinki, and how a bus brake works.
 #ksrtc #keralanews #kottayam #malayalam #keralabus
+
+## 99. അകത്ത് EP12: the auto with a steering wheel (for 8 Jan 2027, 7:30 PM)
+Recheck the price before posting. Related video: the three-wheel film (9eyqBQ28GGM).
+YouTube title: സ്റ്റിയറിങ് ഉള്ള ഓട്ടോ, 6 സീറ്റ്, ₹6.5 ലക്ഷം! | Auto
+YouTube description:
+You told us in the comments: an auto with a steering wheel exists. You were right. A six-seat electric auto sold in India has one, for about ₹6.5 lakh. So why does the auto on your road still have a scooter handle? A handle turns the wheel directly and quickly, but all the force comes from the driver's arms. A steering wheel uses gears: more turning, less force.
+നിങ്ങളുടെ കമന്റ് ശരിയായിരുന്നു! സ്റ്റിയറിങ് ഉള്ള ഓട്ടോയും ഉണ്ട്. പിന്നെ നമ്മുടെ ഓട്ടോയ്ക്ക് ഇന്നും ഹാൻഡിൽ എന്തുകൊണ്ട്?
+Price is the published ex-showroom price and can change. The vehicle and gears are simplified 3D models.
+#auto #autorickshaw #malayalam
+Instagram:
+An auto with a steering wheel? You told us, and you were right. 🛺
+ആറ് സീറ്റ്, ഏകദേശം ആറര ലക്ഷം. പിന്നെ നമ്മുടെ ഓട്ടോയ്ക്ക് ഇന്നും ഹാൻഡിൽ എന്തുകൊണ്ട്?
+Handlebar or steering wheel in an auto rickshaw: what really changes.
+#autorickshaw #electricauto #keralaauto #malayalam #engineering

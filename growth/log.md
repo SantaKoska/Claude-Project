@@ -513,3 +513,10 @@ Numbers from the owner's Instagram and YouTube insights. Add a row after every p
 ## 2 Jan 2027, 11:59 AM: a fresh news story replaces a plain "how it works"
 - The air brake film became the story of KSRTC conductor M P Pinki (honoured at the New Year): person first, machine second. Compare its average watched with the machine-only Inside films after 7 days.
 - New reusable set: a falling hill road with bank, drain and valley, a woman conductor in khaki, an opened drum brake with air chamber and spring (tools/blender/brake11.py).
+
+## 2 Jan 2027, 1:40 PM: numbers, seven voices, and a film that answers a comment
+- Channel 900,740 views, 1,290 subscribers (1,240 at 10:15 AM). Three wheels 279,124 views at 26 h (our biggest), auto fare 64,789 at 44 h, Idukki 56,564 at 18 h, aravana 418 at 1 h.
+- Seven voices recorded in Charon, one take each, all words right. tools/fillcues.py now puts real cue times into ev.json.
+- YouTube search: a 1,670-subscriber channel got 147,015 views with "how does a snake boat drain its water" (Kerala thing + "how"). Our own version of a boat idea is worth a look later in January.
+- The top comment on the three-wheel film (23 likes) corrects us: autos with a steering wheel exist. EP12 answers it. Rule: read the comments of a flying film the same day; the best next idea and the mistakes are both there.
+- Mistake to avoid: "an auto has no steering wheel" was said about every auto. Say "most" unless it is true for all.
