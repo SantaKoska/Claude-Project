@@ -5,13 +5,13 @@ How it works: finished films wait in `out/`, captions in `growth/captions.md` (s
 | Day | 1:00 PM | 7:30 PM |
 |---|---|---|
 | 2 Jan | Aravana, 10 tins (§86) FINISHED, limit rechecked 2 Jan, delivered | Auto meter (§89) FINISHED, fare rechecked 2 Jan, still ₹30, delivered |
-| 3 Jan | **HOT: Gulf flight cancelled? (§100)** FINISHED; recheck flights and rules before posting (reserve: 80% OFF §88, finished) | ₹349 recharge (§87) FINISHED |
-| 4 Jan | Diesel or electric auto (§90) FINISHED, recheck the diesel and GoGo prices | The conductor, two stones and a bus brake, Inside EP11 (§98) FINISHED 3 Jan 12:15 AM; on 4 Jan recheck any official finding on the cause |
-| 5 Jan | Lorry wheels in the air (§92) needs voice and render | Your fan drinks 370 litres: Idukki power house (§93) needs voice and render |
-| 6 Jan | Why a tanker drags a chain (§94) needs voice and render | 4 km bus beats the 50 km scooter, EP35 (§95) needs voice and render |
-| 7 Jan | A train has no steering, Inside EP10 (§96) needs voice and render | Inside your petrol, E20 (§91) needs voice and render. Gives way to: the auto fare decision, if the cabinet decides on 6 January (₹30 to ₹40 is only a recommendation until then); otherwise another "why is it built like that" |
-| 8 Jan | 80% OFF (§88) FINISHED, moved from 3 January | The auto with a steering wheel, Inside EP12 (§99): answers the top comment on our biggest film; needs voice and render, recheck the price |
-| 9 Jan | A JCB lifts its own wheels, Inside EP13 (§101): script, scene, titles and sounds ready; needs voice and render | open: chosen on the week's numbers |
+| 3 Jan | **HOT: Gulf flight cancelled? (§100)** FINISHED; recheck flights and rules before posting | **Conductor Pinki, Inside EP11 (§98)** FINISHED, moved up from 4 Jan; cause rechecked 2 Jan, none reported |
+| 4 Jan | Lorry wheels in the air, Inside EP7 (§92), rendering | **The auto with a steering wheel, Inside EP12 (§99)**, moved up from 8 Jan: its comment has 40 likes, and half the comments say the same. Record FIRST on 3 Jan after 1:30 PM and render at once; recheck the price. Fallback: electric auto (§90) |
+| 5 Jan | Your fan drinks 370 litres: Idukki power house, EP8 (§93), in the render queue | A train has no steering, EP10 (§96), in the render queue |
+| 6 Jan | Diesel or electric auto, EP34 (§90) FINISHED, moved from 4 Jan; recheck the diesel and GoGo prices | The auto fare decision, if the cabinet decides that day; otherwise why a tanker drags a chain, EP9 (§94), in the render queue |
+| 7 Jan | Inside your petrol, E20, EP6 (§91): needs voice and render; recheck Kerala test results | A JCB lifts its own wheels, EP13 (§101): needs voice and render |
+| 8 Jan | 4 km bus beats the 50 km scooter, EP35 (§95), in the render queue | NEW: how a snake boat drains its water (a 1,670-subscriber channel got 147,015 views with it); needs study, script, scene, voice |
+| 9 Jan | NEW: a "why is it built like that" film, chosen on the week's numbers | NEW: the same |
 | Sun 10 Jan | **Long video 03: Idukki dam, the full story** (16:9, about 7 min, §97): script, 80 shots, titles and sounds ready; needs voice (one take, 3 January after 1:30 PM) and about a day of rendering | one Short only, or none, so the long video gets the day |
 
 ## Ideas for 7 to 31 January (not researched yet; vehicles and big Kerala things first, because they win)
@@ -21,6 +21,7 @@ How it works: finished films wait in `out/`, captions in `growth/captions.md` (s
 - Money, one a day at most: FD or gold (which is better for me); online fraud money back, the new rule; a ₹10 lakh car's on-road price; chicken price farm to shop; lottery prize after tax; Nesto or Lulu or the corner shop; school bag cost; a ₹500 note's printing cost.
 - Kerala seasons: Thaipooyam kavadi, Makaravilakku on 14 January (recheck the date; respectful), Republic Day: the flag's size rules.
 
+- Taken out of the plan on 3 Jan, kept as finished reserves: ₹349 recharge (§87) and 80% OFF (§88). Both are plain price films with no object people see on the road; our last ten price films stayed between about 950 and 3,300 views.
 - Checked and dropped: railway reservation changes from 1 January 2027 (no official circular found by a fact-check, sites contradict each other).
 
 ## Rules for choosing

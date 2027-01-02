@@ -540,3 +540,9 @@ Numbers from the owner's Instagram and YouTube insights. Add a row after every p
 - New rule: after every render, look at one full-size frame of every person, not only the contact sheet.
 - To do before the long Idukki render: brighten the forest shots ("kol", "guide", about 37-44 s); they look too dark.
 - No official cause of the bus's brake failure found on 2 Jan; the film's wording stands.
+
+## 3 Jan 2027, 1:45 AM: the plan changed on the numbers (owner asked)
+- Channel 1,140,908 views, 1,460 subscribers (900,740 and 1,290 twelve hours earlier). Three wheels 457,977 at 38 h, Idukki 88,061 at 30 h, auto fare 76,410 at 56 h, **aravana 27,360 at 13 h** (2,388 at 6 h), meter film 1,790 at 4 h (2.4% likes, 7 comments in 4 h, viewers telling what they paid).
+- I was wrong at 7 PM about aravana: it jumped after 6 h like the auto fare film did. Rule again: no verdict before 24 h. A Kerala subject with a "why" works too; it need not be a vehicle.
+- Every film since the Malayalam "why" titles (31 Dec evening) that is older than 12 h passed 27,000. The ten price films from 21 to 30 December got about 950 to 3,300. So: plain price films leave the plan (recharge, 80% OFF); price films about a vehicle on the road stay (electric auto, bus against scooter).
+- The steering-wheel comment has 40 likes now: EP12 moves to 4 January.
