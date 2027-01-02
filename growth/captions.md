@@ -2336,12 +2336,25 @@ Static charge, one spark, and the small earthing wire that comes before the pipe
 ## 95. Split EP35: a 4 km a litre bus beats your 50 km scooter (for 6 Jan 2027, 7:30 PM)
 YouTube title: 4 km മൈലേജ് ബസ് സ്കൂട്ടറിനെ തോൽപ്പിച്ചു! | KSRTC vs Scooter
 YouTube description:
-A KSRTC bus runs only about 4 km on a litre of diesel. Your scooter runs about 50 on a litre of petrol. But the bus carries 50 people: 4 x 50 = 200 km a litre for each person. With only 5 on board the scooter wins; with 13 the bus is ahead.
+A KSRTC bus runs only about 4 km on a litre of diesel. Your scooter runs about 50 on a litre of petrol. But the bus carries 50 people: 4 x 50 = 200 km a litre for each person. Two people on the scooter? 100, still half of a full bus. With only 5 on board the bus loses; with 13 it passes a scooter with one rider, with 26 a scooter with two.
 ബസിന്റെ മൈലേജ് കൂട്ടുന്നത് എഞ്ചിനല്ല, നിങ്ങളാണ്! നാളെ സ്കൂട്ടറോ, ബസോ?
-Our own approximate calculation, fuel only: one person on the scooter, 50 km a litre; an ordinary bus, 4 km a litre. Two people on the scooter double its number.
+Our own approximate calculation, fuel only: a scooter, 50 km a litre; an ordinary bus, 4 km a litre. 
 #ksrtc #malayalam #mileage
 Instagram:
 This bus gives only 4 km a litre. And it beats your 50 km scooter! 🚌🛵
-ജയിക്കാൻ എത്ര പേർ വേണം? വെറും 13!
+ജയിക്കാൻ എത്ര പേർ വേണം? വെറും 13! (സ്കൂട്ടറിൽ 2 പേരെങ്കിൽ 26)
 One litre against one litre, counted per person. Fuel only, approximate.
 #ksrtc #keralabus #scooter #mileage #malayalam
+
+## 96. അകത്ത് EP10: a train has no steering, so how does it turn? (for 7 Jan 2027, 1:00 PM)
+YouTube title: 1,000 ടൺ ട്രെയിൻ, സ്റ്റിയറിംഗ് ഇല്ല! എങ്ങനെ വളയും? | Train
+YouTube description:
+A train has no steering wheel. So how does over 1,000 tonnes go round a curve? The wheels are not flat: they are slightly cone shaped, bigger on the inside, smaller on the outside. In a curve the train moves a little outwards, the outer wheel rolls on its big part, the inner one on its small part, and the train turns by itself. You can test it at home with two paper cups.
+ട്രെയിൻ വളവിൽ തനിയെ തിരിയുന്നതിന്റെ രഹസ്യം, ചക്രത്തിന്റെ ആകൃതിയിലാണ്!
+The slope is drawn much steeper than in life (really about 1 in 20). On very sharp curves the rim of the wheel helps too.
+#train #indianrailways #malayalam
+Instagram:
+A train has no steering wheel. So how does it turn? 🚆
+രഹസ്യം ചക്രത്തിന്റെ ആകൃതിയിലാണ്. രണ്ട് പേപ്പർ കപ്പ് മതി, വീട്ടിൽ പരീക്ഷിക്കാം!
+How train wheels work, in 50 seconds.
+#train #indianrailways #engineering #malayalam #keralagram

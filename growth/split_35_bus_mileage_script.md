@@ -20,9 +20,11 @@ Title: 4 km മൈലേജ് ബസ് സ്കൂട്ടറിനെ ത�
 
 നാല്, ഗുണം അമ്പത്... ഇരുന്നൂറ്! ഒരാളുടെ കണക്കെടുത്താൽ, ബസിന്റെ മൈലേജ്, സ്കൂട്ടറിന്റെ നാലിരട്ടി!
 
-ഇനി, ബസ് കാലിയാണെങ്കിലോ? അഞ്ച് പേർ മാത്രം. അപ്പോൾ, വെറും ഇരുപത്. സ്കൂട്ടർ, ജയിച്ചു!
+സ്കൂട്ടറിൽ, രണ്ട് പേർ കയറിയാലോ? അപ്പോൾ, നൂറ്. എന്നാലും, നിറഞ്ഞ ബസിന്റെ, പകുതി മാത്രം!
 
-ബസിന് ജയിക്കാൻ, എത്ര പേർ വേണം? വെറും... പതിമൂന്ന്!
+ഇനി, ബസ് കാലിയാണെങ്കിലോ? അഞ്ച് പേർ മാത്രം. അപ്പോൾ, വെറും ഇരുപത്. ഒരാളുള്ള സ്കൂട്ടർ പോലും, ജയിച്ചു!
+
+ബസിന് ജയിക്കാൻ, എത്ര പേർ വേണം? വെറും... പതിമൂന്ന്! സ്കൂട്ടറിൽ രണ്ട് പേരെങ്കിൽ, ഇരുപത്തിയാറ്.
 
 അതായത്, ബസിന്റെ മൈലേജ് കൂട്ടുന്നത്, എഞ്ചിനല്ല... നിങ്ങളാണ്! ഓരോ ആളും കയറുമ്പോൾ, നാല് കിലോമീറ്റർ കൂടും.
 
@@ -32,6 +34,6 @@ Title: 4 km മൈലേജ് ബസ് സ്കൂട്ടറിനെ ത�
 ## Numbers (our calculation, EXAMPLE · APPROX. on screen)
 - Bus: about 4 km a litre. KSRTC's own test: the same 100 km took 18 to 20 litres with one driver, 22 to 24 with another (Kerala Kaumudi, 2025) = 4.2 to 5.5 km a litre; the transport minister said about 3 km for older buses (Onmanorama, December 2023). "About 4" sits between them.
 - Scooter: 50 km a litre, a common figure for a 110 cc scooter; in town it is often less, which only helps the bus.
-- Per person: 4 x 50 passengers = 200; 4 x 5 = 20; 50 / 4 = 12.5, so 13 passengers (52). Two on the scooter = 100, and then the bus needs 25 or 26 (ready answer for the comments; on screen "1 ആൾ").
+- Per person: 4 x 50 passengers = 200; 4 x 5 = 20; 50 / 4 = 12.5, so 13 passengers (52). Two on the scooter = 100: a full bus is still double, and the bus needs 26 passengers (104) to pass it; 25 is a tie. Added on 2 January because the owner asked "the scooter holds 2 people, right?", which is what viewers would ask too.
 - A litre of diesel holds about 10% more energy than petrol; not counted, in the description. Waiting time, parking and distance to the stop are not counted either: a fuel comparison only, never "you must take the bus".
 - 50 passengers: a seated load of about 50 for an ordinary bus (EP25 used the same).

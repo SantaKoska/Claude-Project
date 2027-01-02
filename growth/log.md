@@ -451,3 +451,10 @@ Numbers from the owner's Instagram and YouTube insights. Add a row after every p
 - Waiting only for voice and render: EP34 electric auto, Inside EP6 petrol, EP7 lorry, EP8 power house, EP9 tanker chain, Split EP35 bus against scooter. The free voice allowance (10 a day, shared) is now the limit, not the building.
 - The 7 January pair is chosen after the 24 h numbers of three wheels and Idukki (2 January, 10:15 AM), not before. Five of these six films are about vehicles or fuel: if the lorry or tanker starts weakly, put a different subject on 7 January.
 - Tried here, to compare at 7 days: a winner question ("scooter or bus?") as the closing line, and a twist that corrects the popular answer (the chain is not the real protection).
+
+## 2 January 2027, 8:22 AM IST: numbers, and a question from the owner
+
+- 1,200 subscribers, 701,572 channel views. Three wheels 167,011 views, 1,954 likes, 15 comments at 20.3 h. Idukki 35,591, 652 likes, 0 comments at 12.6 h. Auto fare 58,537, 726 likes, 28 comments at 38.6 h. Cooker 719, Thums Up 1,208. "Why is this vehicle built like that" and the big dam both beat prices.
+- The owner asked about EP35: "the scooter holds 2 people, right?" Right: comparing a full bus with a half-empty scooter is the first hole a viewer finds. The film now answers it itself: 50 x 2 = 100, half of a full bus, and the bus needs 26 people (not 13) to pass it. **Rule: in every comparison, ask what the fair opposite case is and put it in the film.**
+- Second riders wear a helmet too (Kerala viewers notice).
+- A scene with thousands of separate small objects loaded in over 90 s a process; shared meshes and one merged stone mesh brought it to about 8 s (train10.py).
